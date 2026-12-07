@@ -12,4 +12,12 @@ export default tseslint.config(
       "no-inline-comments": "error",
     },
   },
+  {
+    files: ["apps/mobile/tailwind.config.js"],
+    languageOptions: {
+      globals: {
+        module: "readonly",
+      },
+    },
+  },
 );
