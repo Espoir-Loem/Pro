@@ -31,7 +31,6 @@ function VideoFeedContent({ video }: { video: Video }) {
     <>
       <Media video={video} />
       <Caption video={video} />
-      <CreatorActions video={video} />
       <SideActions video={video} />
     </>
   );
@@ -113,15 +112,19 @@ function CaptionDetailsBottom({ video }: { video: Video }) {
 }
 
 function CreatorActions({ video }: { video: Video }) {
+  return <CreatorProfile video={video} />;
+}
+
+function CreatorProfile({ video }: { video: Video }) {
   return (
-    <View className="absolute top-[88px] right-3 items-center gap-[10px]">
-      <CreatorProfile video={video} />
+    <View className="relative h-11 w-11 overflow-visible">
+      <CreatorProfileButton video={video} />
       <AddCreatorButton />
     </View>
   );
 }
 
-function CreatorProfile({ video }: { video: Video }) {
+function CreatorProfileButton({ video }: { video: Video }) {
   return (
     <Pressable {...creatorProfileProps}>
       <Avatar initials={video.initials} size={44} tone="warm" />
@@ -132,7 +135,8 @@ function CreatorProfile({ video }: { video: Video }) {
 const creatorProfileProps = {
   accessibilityRole: "button" as const,
   accessibilityLabel: "Profil créateur",
-  className: "min-h-[44px] min-w-[44px] items-center justify-center",
+  className:
+    "h-11 w-11 items-center justify-center overflow-visible rounded-full border border-white/30",
   style: squircle,
 };
 
@@ -147,8 +151,8 @@ function AddCreatorButton() {
 
 function addIconProps(added: boolean) {
   return {
-    name: added ? ("checkmark.circle.fill" as const) : ("plus.circle.fill" as const),
-    size: 24,
+    name: added ? ("checkmark" as const) : ("plus" as const),
+    size: 22,
     tintColor: "#FFFFFF",
   };
 }
@@ -159,14 +163,15 @@ function addProps(added: boolean, setAdded: (value: boolean) => void) {
     accessibilityLabel: added ? "Retirer" : "Ajouter",
     accessibilityState: { selected: added },
     onPress: () => setAdded(!added),
-    className: "min-h-[44px] min-w-[44px] items-center justify-center",
+    className: "absolute inset-0 items-center justify-center overflow-visible rounded-full",
     style: squircle,
   };
 }
 
 function SideActions({ video }: { video: Video }) {
   return (
-    <View className="absolute bottom-[30px] right-3 items-center gap-[18px]">
+    <View className="absolute bottom-[30px] right-3 items-center gap-[12px]">
+      <CreatorActions video={video} />
       {actions(video).map((action) => (
         <SideAction key={action.key} action={action} />
       ))}
