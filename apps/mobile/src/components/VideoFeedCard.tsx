@@ -2,7 +2,7 @@ import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { formatCityAndDate } from "../feedDate";
+import { formatDateAndCity } from "../feedDate";
 import { squircle } from "../squircle";
 import type { Video } from "../types";
 import { Avatar } from "./Avatar";
@@ -112,7 +112,7 @@ function CaptionDetailsTop({ video }: { video: Video }) {
 function CaptionDetailsBottom({ video }: { video: Video }) {
   return (
     <Text className="mt-[3px] text-[12px] text-white/80">
-      {formatCityAndDate(video.city, video.publishedAt)}
+      {formatDateAndCity(video.publishedAt, video.city)}
     </Text>
   );
 }
