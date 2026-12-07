@@ -2,7 +2,7 @@ import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { formatFeedDate } from "../feedDate";
+import { formatCityAndDate } from "../feedDate";
 import { squircle } from "../squircle";
 import type { Video } from "../types";
 import { Avatar } from "./Avatar";
@@ -111,12 +111,9 @@ function CaptionDetailsTop({ video }: { video: Video }) {
 
 function CaptionDetailsBottom({ video }: { video: Video }) {
   return (
-    <>
-      <Text className="mt-[6px] text-[12px] text-white/80">{video.city}</Text>
-      <Text className="mt-[3px] text-[11px] text-white/70">
-        {formatFeedDate(video.publishedAt)}
-      </Text>
-    </>
+    <Text className="mt-[3px] text-[12px] text-white/80">
+      {formatCityAndDate(video.city, video.publishedAt)}
+    </Text>
   );
 }
 
@@ -152,7 +149,7 @@ function FollowButton() {
   const [following, setFollowing] = useState(false);
   return (
     <Pressable hitSlop={8} {...followProps(following, setFollowing)}>
-      <Text className="text-[11px] font-extrabold text-white">Suivre</Text>
+      <Text className="text-[11px] font-extrabold text-white">Se connecter</Text>
     </Pressable>
   );
 }
@@ -160,7 +157,7 @@ function FollowButton() {
 function followProps(following: boolean, setFollowing: (value: boolean) => void) {
   return {
     accessibilityRole: "button" as const,
-    accessibilityLabel: "Suivre",
+    accessibilityLabel: "Se connecter",
     accessibilityState: { selected: following },
     onPress: () => setFollowing(!following),
     className: "min-h-[28px] items-center justify-center rounded-full border border-white/30 px-2",
