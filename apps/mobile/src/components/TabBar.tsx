@@ -4,7 +4,6 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { squircle } from "../squircle";
 import { colors } from "../theme";
-import tw from "../tw";
 import type { TabKey } from "../types";
 
 type SymbolName = SymbolViewProps["name"];
@@ -18,7 +17,7 @@ type TabDefinition = {
   key: TabKey;
   label: string;
   icon: SymbolName;
-  activeIcon?: SymbolName;
+  activeIcon?: SymbolName | undefined;
 };
 
 type ItemProps = {
@@ -36,7 +35,7 @@ type TabContentProps = {
 
 type VisualProps = {
   icon: SymbolName;
-  activeIcon?: SymbolName;
+  activeIcon?: SymbolName | undefined;
   active: boolean;
   onFeed: boolean;
 };
@@ -56,18 +55,23 @@ export function TabBar(props: Props) {
 
 function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: number }) {
   return (
-    <View accessibilityRole="tablist" style={barStyle(bottomInset, active === "feed")}>
+    <View accessibilityRole="tablist" {...barStyle(bottomInset, active === "feed")}>
       <TabItems active={active} onChange={onChange} />
     </View>
   );
 }
 
 function barStyle(bottomInset: number, onFeed: boolean) {
-  return [
-    tw`flex-row items-stretch border-t px-1 pt-1.5`,
-    onFeed ? feedBarStyle : lightBarStyle,
-    { minHeight: 48 + bottomInset, paddingBottom: bottomInset, borderTopWidth: 1 },
-  ];
+  return { className: barClass, style: barInlineStyle(bottomInset, onFeed) };
+}
+
+function barInlineStyle(bottomInset: number, onFeed: boolean) {
+  return {
+    minHeight: 48 + bottomInset,
+    paddingBottom: bottomInset,
+    borderTopWidth: 1,
+    ...(onFeed ? feedBarStyle : lightBarStyle),
+  };
 }
 
 function TabItems({ active, onChange }: Props) {
@@ -105,10 +109,10 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
   return {
     accessibilityRole: "tab" as const,
     accessibilityState: { selected: active },
-    "aria-selected": active,
     accessibilityLabel: tab.label,
     onPress: () => onChange(tab.key),
-    style: [tw`min-h-[41px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`, squircle],
+    className: "min-h-[41px] min-w-[48px] flex-1 items-center justify-center px-1 py-0",
+    style: squircle,
   };
 }
 
@@ -124,7 +128,8 @@ function TabContent({ tab, active, onFeed }: TabContentProps) {
 function TabLabel({ label, active, onFeed }: { label: string; active: boolean; onFeed: boolean }) {
   return (
     <Text
-      style={[tw`mt-[1px] text-[11px] font-semibold`, { color: tabLabelColor(active, onFeed) }]}
+      className="mt-[1px] text-[11px] font-semibold"
+      style={{ color: tabLabelColor(active, onFeed) }}
     >
       {label}
     </Text>
@@ -135,7 +140,7 @@ function TabVisual({ icon, activeIcon, active, onFeed }: VisualProps) {
   const color = active ? (onFeed ? onDark : colors.accentInk) : onFeed ? onDarkMuted : colors.muted;
   const name = active ? (activeIcon ?? icon) : icon;
   return (
-    <View style={tw`h-[28px] min-w-[56px] items-center justify-center`}>
+    <View className="h-[28px] min-w-[56px] items-center justify-center">
       <AppIcon name={name} size={24} tintColor={color} />
     </View>
   );
@@ -146,6 +151,7 @@ function tabLabelColor(active: boolean, onFeed: boolean) {
   return active ? colors.accentInk : colors.muted;
 }
 
+const barClass = "flex-row items-stretch border-t px-1 pt-1.5";
 const feedBarStyle = { backgroundColor: "#111318", borderTopColor: "rgba(255,255,255,0.16)" };
 const lightBarStyle = { backgroundColor: colors.surface, borderTopColor: colors.line };
 const onDark = "#FFFFFF";
