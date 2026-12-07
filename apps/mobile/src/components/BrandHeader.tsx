@@ -6,7 +6,6 @@ import { squircle } from "../squircle";
 import { colors, space } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
-import { Avatar } from "./Avatar";
 
 type SymbolName = SymbolViewProps["name"];
 
@@ -28,15 +27,10 @@ type IconProps = {
   onChange: (tab: TabKey) => void;
 };
 
-const profileItem: HeaderTab = {
-  key: "profile",
-  label: "Profile",
-  icon: "person",
-  activeIcon: "person.fill",
-};
+const searchItem: HeaderTab = { key: "search", label: "Search", icon: "magnifyingglass" };
 
 const headerTabs: HeaderTab[] = [
-  { key: "search", label: "Search", icon: "magnifyingglass" },
+  { key: "chat", label: "Chat", icon: "message", activeIcon: "message.fill" },
   { key: "notifications", label: "Notifications", icon: "bell", activeIcon: "bell.fill" },
 ];
 
@@ -53,7 +47,7 @@ export function BrandHeader(props: Props) {
 function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
   return (
     <View style={barStyle(topInset)}>
-      <ProfileIcon active={active} onChange={onChange} />
+      <HeaderIcon item={searchItem} active={active} onChange={onChange} />
       <HeaderActions active={active} onChange={onChange} />
     </View>
   );
@@ -64,26 +58,6 @@ function barStyle(topInset: number) {
     tw`absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between px-4 pb-2`,
     { paddingTop: topInset + space.md },
   ];
-}
-
-function ProfileIcon({ active, onChange }: Props) {
-  const on = active === profileItem.key;
-  return (
-    <Pressable {...profileProps(on, onChange)}>
-      <Avatar initials="EM" size={48} />
-    </Pressable>
-  );
-}
-
-function profileProps(active: boolean, onChange: (tab: TabKey) => void) {
-  return {
-    accessibilityRole: "button" as const,
-    accessibilityLabel: profileItem.label,
-    accessibilityState: { selected: active },
-    "aria-pressed": active,
-    onPress: () => onChange(profileItem.key),
-    style: [tw`min-h-[48px] min-w-[48px] items-center justify-center`, squircle],
-  };
 }
 
 function HeaderActions({ active, onChange }: Props) {
