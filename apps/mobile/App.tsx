@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
+import { BrandHeader } from "./src/components/BrandHeader";
 import { TabBar } from "./src/components/TabBar";
 import { FeedScreen } from "./src/screens/FeedScreen";
 import { JobScreen } from "./src/screens/JobScreen";
@@ -19,14 +20,23 @@ function ScreenFor({ tab }: { tab: TabKey }) {
   return <FeedScreen />;
 }
 
-function Shell({ tab, onChange }: { tab: TabKey; onChange: (tab: TabKey) => void }) {
+function Shell(props: { tab: TabKey; onChange: (tab: TabKey) => void }) {
   return (
     <View style={styles.backdrop}>
       <View style={styles.phone}>
-        <ScreenFor tab={tab} />
-        <TabBar active={tab} onChange={onChange} />
+        <ShellContent {...props} />
       </View>
     </View>
+  );
+}
+
+function ShellContent({ tab, onChange }: { tab: TabKey; onChange: (tab: TabKey) => void }) {
+  return (
+    <>
+      <BrandHeader onProfile={() => onChange("profile")} profileActive={tab === "profile"} />
+      <ScreenFor tab={tab} />
+      <TabBar active={tab} onChange={onChange} />
+    </>
   );
 }
 
