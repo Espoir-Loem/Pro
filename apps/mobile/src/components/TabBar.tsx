@@ -1,8 +1,8 @@
-import { CirclePlus, House, MessageCircle, Search, User } from "lucide-react-native";
+import { Briefcase, CirclePlus, House, MessageCircle, User } from "lucide-react-native";
 import type { LucideIcon } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { colors, space } from "../theme";
+import { colors } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
 
@@ -29,11 +29,11 @@ type VisualProps = {
 };
 
 const tabs: TabDefinition[] = [
-  { key: "feed", label: "Fil", icon: House },
-  { key: "search", label: "Chercher", icon: Search },
-  { key: "publish", label: "Publier", icon: CirclePlus },
-  { key: "messages", label: "Messages", icon: MessageCircle },
-  { key: "profile", label: "Profil", icon: User },
+  { key: "feed", label: "Feed", icon: House },
+  { key: "job", label: "Job", icon: Briefcase },
+  { key: "add", label: "Add", icon: CirclePlus },
+  { key: "chat", label: "Chat", icon: MessageCircle },
+  { key: "profile", label: "Profile", icon: User },
 ];
 
 export function TabBar(props: Props) {
@@ -51,8 +51,8 @@ function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: n
 
 function barStyle(bottomInset: number) {
   return [
-    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-1`,
-    { minHeight: 56 + bottomInset, paddingBottom: bottomInset + space.xs },
+    tw`flex-row items-stretch border-t border-line bg-surface px-1`,
+    { minHeight: 48 + bottomInset, paddingBottom: bottomInset },
   ];
 }
 
@@ -78,8 +78,8 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
   return {
     accessibilityRole: "tab" as const,
     accessibilityState: { selected: active },
+    "aria-selected": active,
     accessibilityLabel: tab.label,
-    android_ripple: { color: colors.accentSoft, borderless: false },
     onPress: () => onChange(tab.key),
     style: tw`min-h-[48px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`,
   };
@@ -100,12 +100,12 @@ function TabLabel({ label, active }: { label: string; active: boolean }) {
 }
 
 function TabVisual({ icon: Icon, active }: VisualProps) {
-  const frame = active ? tw`bg-accent-soft` : tw`bg-transparent`;
   const color = active ? colors.accentInk : colors.muted;
+  const fill = active ? color : "none";
   const strokeWidth = active ? 2.4 : 1.8;
   return (
-    <View style={[tw`h-[28px] min-w-[56px] items-center justify-center rounded-full`, frame]}>
-      <Icon color={color} size={24} strokeWidth={strokeWidth} />
+    <View style={tw`h-[28px] min-w-[56px] items-center justify-center`}>
+      <Icon color={color} fill={fill} size={24} strokeWidth={strokeWidth} />
     </View>
   );
 }
