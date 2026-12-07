@@ -82,7 +82,7 @@ function profileProps(active: boolean, onChange: (tab: TabKey) => void) {
 
 function HeaderActions({ active, onChange }: Props) {
   return (
-    <View style={tw`flex-row items-center gap-3 rounded-[22px] border border-line px-3 py-[10px]`}>
+    <View style={tw`flex-row items-center gap-3 rounded-[22px] border border-line p-1.5`}>
       {headerTabs.map((item) => (
         <HeaderIcon key={item.key} item={item} active={active} onChange={onChange} />
       ))}
