@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FlatList, StyleSheet, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
-import { TikTokVideoCard } from "../components/TikTokVideoCard";
+import { VideoFeedCard } from "../components/VideoFeedCard";
 import { videos } from "../data";
 import type { Video } from "../types";
 
@@ -45,7 +45,7 @@ function renderItem(pageHeight: number) {
 }
 
 function renderVideo(video: Video, height: number) {
-  return <TikTokVideoCard video={video} height={height} />;
+  return <VideoFeedCard video={video} height={height} />;
 }
 
 function videoKey(video: Video) {
