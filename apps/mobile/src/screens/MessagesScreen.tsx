@@ -7,7 +7,7 @@ import type { Conversation } from "../types";
 export function MessagesScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Messages</Text>
+      <Text style={styles.title}>Chat</Text>
       <Text style={styles.subtitle}>Vos échanges professionnels</Text>
       <ConversationList />
     </ScrollView>
