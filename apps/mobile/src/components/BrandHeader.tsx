@@ -1,10 +1,12 @@
-import { Bell, Search, Smile } from "lucide-react-native";
-import type { LucideIcon } from "lucide-react-native";
+import { SymbolView } from "expo-symbols";
+import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, space } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
+
+type SymbolName = SymbolViewProps["name"];
 
 type Props = {
   active: TabKey;
@@ -14,7 +16,8 @@ type Props = {
 type HeaderTab = {
   key: TabKey;
   label: string;
-  icon: LucideIcon;
+  icon: SymbolName;
+  activeIcon?: SymbolName;
 };
 
 type IconProps = {
@@ -24,9 +27,9 @@ type IconProps = {
 };
 
 const headerTabs: HeaderTab[] = [
-  { key: "search", label: "Search", icon: Search },
-  { key: "notifications", label: "Notifications", icon: Bell },
-  { key: "profile", label: "Profile", icon: Smile },
+  { key: "search", label: "Search", icon: "magnifyingglass" },
+  { key: "notifications", label: "Notifications", icon: "bell", activeIcon: "bell.fill" },
+  { key: "profile", label: "Profile", icon: "person", activeIcon: "person.fill" },
 ];
 
 export function BrandHeader(props: Props) {
@@ -45,7 +48,7 @@ function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
 
 function barStyle(topInset: number) {
   return [
-    tw`flex-row items-center justify-between border-b border-line bg-surface px-4 pb-2`,
+    tw`absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between px-4 pb-2`,
     { paddingTop: topInset + space.md },
   ];
 }
@@ -61,12 +64,12 @@ function HeaderActions({ active, onChange }: Props) {
 }
 
 function HeaderIcon({ item, active, onChange }: IconProps) {
-  const Icon = item.icon;
   const on = active === item.key;
   const color = on ? colors.accentInk : colors.muted;
+  const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable {...iconProps(item, on, onChange)}>
-      <Icon color={color} size={22} strokeWidth={on ? 2.4 : 1.8} />
+      <SymbolView name={name} size={22} tintColor={color} />
     </Pressable>
   );
 }
