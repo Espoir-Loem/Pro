@@ -1,14 +1,13 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { Avatar } from "../components/Avatar";
 import { copy } from "../copy";
 import { profileStats } from "../data";
-import { colors, radius, space } from "../theme";
 import type { Stat } from "../types";
 
 export function ProfileScreen() {
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <View style={styles.cover} />
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="pb-8">
+      <View className="h-[92px] bg-accent-ink" />
       <Identity />
       <StatsRow />
       <AboutCard />
@@ -18,17 +17,17 @@ export function ProfileScreen() {
 
 function Identity() {
   return (
-    <View style={styles.identity}>
+    <View className="-mt-8 items-center gap-1">
       <Avatar initials="EM" size={64} tone="warm" />
-      <Text style={styles.name}>Espoir Loemba</Text>
-      <Text style={styles.role}>Chef de projet, Brazzaville</Text>
+      <Text className="mt-2 text-[20px] font-extrabold text-ink">Espoir Loemba</Text>
+      <Text className="text-[13px] text-muted">Chef de projet, Brazzaville</Text>
     </View>
   );
 }
 
 function StatsRow() {
   return (
-    <View style={styles.stats}>
+    <View className="mx-4 mt-4 flex-row rounded-[14px] border border-line bg-surface py-3">
       {profileStats.map((stat) => (
         <StatCell key={stat.label} stat={stat} />
       ))}
@@ -38,52 +37,18 @@ function StatsRow() {
 
 function StatCell({ stat }: { stat: Stat }) {
   return (
-    <View style={styles.stat}>
-      <Text style={styles.statValue}>{stat.value}</Text>
-      <Text style={styles.statLabel}>{stat.label}</Text>
+    <View className="flex-1 items-center gap-[2px]">
+      <Text className="text-[17px] font-extrabold text-ink">{stat.value}</Text>
+      <Text className="text-[11px] tracking-[0.6px] text-muted uppercase">{stat.label}</Text>
     </View>
   );
 }
 
 function AboutCard() {
   return (
-    <View style={styles.card}>
-      <Text style={styles.cardTitle}>À propos</Text>
-      <Text style={styles.cardText}>{copy.profileBio}</Text>
+    <View className="mx-4 mt-4 gap-[6px] rounded-[14px] border border-line bg-surface p-3">
+      <Text className="text-[14px] font-extrabold text-ink">À propos</Text>
+      <Text className="text-[13px] leading-[19px] text-muted">{copy.profileBio}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.canvas },
-  content: { paddingBottom: space.xxl },
-  cover: { height: 92, backgroundColor: colors.accentInk },
-  identity: { alignItems: "center", marginTop: -32, gap: 4 },
-  name: { color: colors.ink, fontSize: 20, fontWeight: "800", marginTop: space.sm },
-  role: { color: colors.muted, fontSize: 13 },
-  stats: {
-    flexDirection: "row",
-    marginTop: space.lg,
-    marginHorizontal: space.lg,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.md,
-    paddingVertical: space.md,
-  },
-  stat: { flex: 1, alignItems: "center", gap: 2 },
-  statValue: { color: colors.ink, fontSize: 17, fontWeight: "800" },
-  statLabel: { color: colors.muted, fontSize: 11, textTransform: "uppercase", letterSpacing: 0.6 },
-  card: {
-    marginTop: space.lg,
-    marginHorizontal: space.lg,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.md,
-    padding: space.md,
-    gap: 6,
-  },
-  cardTitle: { color: colors.ink, fontSize: 14, fontWeight: "800" },
-  cardText: { color: colors.muted, fontSize: 13, lineHeight: 19 },
-});
