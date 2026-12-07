@@ -33,9 +33,8 @@ function SheetContent(props: SheetContentProps) {
 
 function SheetCard({ video, activeTab, onClose, onSelect }: SheetContentProps) {
   return (
-    <View className="max-h-[70%] rounded-t-[22px] border-t border-white/10 bg-[#111318] p-4">
-      <SheetHeader onClose={onClose} />
-      <SheetTabs activeTab={activeTab} onSelect={onSelect} />
+    <View className="h-[92%] rounded-t-[22px] border-t border-white/10 bg-[#111318] p-4">
+      <SheetTabs activeTab={activeTab} onSelect={onSelect} onClose={onClose} />
       <SheetPanel video={video} activeTab={activeTab} />
     </View>
   );
@@ -60,14 +59,6 @@ function modalProps(visible: boolean, onClose: () => void) {
   };
 }
 
-function SheetHeader({ onClose }: HeaderProps) {
-  return (
-    <View className="flex-row items-center justify-end pb-3">
-      <CloseButton onClose={onClose} />
-    </View>
-  );
-}
-
 function CloseButton({ onClose }: HeaderProps) {
   return (
     <Pressable {...closeProps(onClose)}>
@@ -85,15 +76,20 @@ function closeProps(onClose: () => void) {
   };
 }
 
-function SheetTabs({ activeTab, onSelect }: SheetTabsProps) {
+function SheetTabs({ activeTab, onSelect, onClose }: SheetTabsProps) {
   return (
-    <View className="mb-3 flex-row border-b border-white/10">
+    <View className="mb-3 flex-row items-center border-b border-white/10">
       {sheetTabs.map((tab) => renderSheetTab(tab, activeTab, onSelect))}
+      <CloseButton onClose={onClose} />
     </View>
   );
 }
 
-type SheetTabsProps = { activeTab: SheetTab; onSelect: (tab: SheetTab) => void };
+type SheetTabsProps = {
+  activeTab: SheetTab;
+  onSelect: (tab: SheetTab) => void;
+  onClose: () => void;
+};
 
 function renderSheetTab(
   tab: SheetTabDefinition,
