@@ -1,56 +1,61 @@
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text } from "react-native";
-import { FilterRow } from "../components/FilterRow";
-import { VideoCard } from "../components/VideoCard";
-import { copy } from "../copy";
-import { cities, videos } from "../data";
-import { colors, space } from "../theme";
+import { FlatList, StyleSheet, View } from "react-native";
+import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
+import { TikTokVideoCard } from "../components/TikTokVideoCard";
+import { videos } from "../data";
+import type { Video } from "../types";
 
 export function FeedScreen() {
-  const [city, setCity] = useState(cities[0]);
-  return <FeedBody city={city} onCity={setCity} />;
-}
-
-function FeedBody({ city, onCity }: { city: string; onCity: (city: string) => void }) {
+  const [pageHeight, setPageHeight] = useState(1);
+  const onLayout = (event: LayoutChangeEvent) => setPageHeight(event.nativeEvent.layout.height);
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <FeedContent city={city} onCity={onCity} />
-    </ScrollView>
+    <View style={styles.screen} onLayout={onLayout}>
+      <VideoPages pageHeight={pageHeight} />
+    </View>
   );
 }
 
-function FeedContent({ city, onCity }: { city: string; onCity: (city: string) => void }) {
-  return (
-    <>
-      <Text style={styles.kicker}>{copy.feedKicker}</Text>
-      <FilterRow items={cities} active={city} onSelect={onCity} />
-      <FeedList />
-    </>
-  );
+function VideoPages({ pageHeight }: { pageHeight: number }) {
+  return <FlatList {...flatListProps(pageHeight)} style={styles.screen} />;
 }
 
-function FeedList() {
-  return (
-    <>
-      {videos.map((video) => (
-        <VideoCard key={video.id} video={video} />
-      ))}
-    </>
-  );
+function flatListProps(pageHeight: number) {
+  return { ...renderingProps(pageHeight), ...pagingProps, snapToInterval: pageHeight };
+}
+
+function renderingProps(pageHeight: number) {
+  return {
+    data: videos,
+    keyExtractor: videoKey,
+    renderItem: renderItem(pageHeight),
+    getItemLayout: (_data: Readonly<ArrayLike<Video>> | undefined, index: number) =>
+      itemLayout(index, pageHeight),
+  };
+}
+
+const pagingProps = {
+  pagingEnabled: true,
+  showsVerticalScrollIndicator: false,
+  decelerationRate: "fast" as const,
+  snapToAlignment: "start" as const,
+};
+
+function renderItem(pageHeight: number) {
+  return (info: ListRenderItemInfo<Video>) => renderVideo(info.item, pageHeight);
+}
+
+function renderVideo(video: Video, height: number) {
+  return <TikTokVideoCard video={video} height={height} />;
+}
+
+function videoKey(video: Video) {
+  return video.id;
+}
+
+function itemLayout(index: number, length: number) {
+  return { length, offset: length * index, index };
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.canvas },
-  content: {
-    paddingHorizontal: space.lg,
-    paddingBottom: space.xxl,
-  },
-  kicker: {
-    color: colors.muted,
-    fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 1,
-    textTransform: "uppercase",
-    marginTop: space.md,
-  },
+  screen: { flex: 1, backgroundColor: "#111318" },
 });
