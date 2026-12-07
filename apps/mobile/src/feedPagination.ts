@@ -9,6 +9,7 @@ export function appendPage(source: Video[], current: Video[]): Video[] {
 function clonedVideo(source: Video[], current: Video[], index: number): Video {
   const originalIndex = (current.length + index) % source.length;
   const original = source[originalIndex];
+  if (original === undefined) throw new Error("Source video missing");
   const id = `${original.id}-${current.length + index}`;
   return { ...original, id };
 }
