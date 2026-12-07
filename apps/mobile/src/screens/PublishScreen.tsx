@@ -11,7 +11,7 @@ export function PublishScreen() {
   );
 }
 
-function PublishForm() {
+export function PublishForm() {
   return (
     <>
       <DropZone />
