@@ -1,4 +1,4 @@
-import { SymbolView } from "expo-symbols";
+import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Video } from "../types";
@@ -31,7 +31,7 @@ function Media({ video }: { video: Video }) {
 function PlayButton() {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Lire" style={styles.play}>
-      <SymbolView name="play" size={52} tintColor="#FFFFFF" />
+      <AppIcon name="play" size={52} tintColor="#FFFFFF" />
     </Pressable>
   );
 }
@@ -104,7 +104,7 @@ function sideActionProps(action: Action) {
 function SideContent({ action }: { action: Action }) {
   return (
     <>
-      <SymbolView name={action.icon} size={30} tintColor="#FFFFFF" />
+      <AppIcon name={action.icon} size={30} tintColor="#FFFFFF" />
       {action.value ? <Text style={styles.sideValue}>{action.value}</Text> : null}
     </>
   );
