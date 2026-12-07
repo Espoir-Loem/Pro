@@ -24,13 +24,21 @@ type TabDefinition = {
 type ItemProps = {
   tab: TabDefinition;
   active: boolean;
+  onFeed: boolean;
   onChange: (tab: TabKey) => void;
+};
+
+type TabContentProps = {
+  tab: TabDefinition;
+  active: boolean;
+  onFeed: boolean;
 };
 
 type VisualProps = {
   icon: SymbolName;
   activeIcon?: SymbolName;
   active: boolean;
+  onFeed: boolean;
 };
 
 const tabs: TabDefinition[] = [
@@ -48,33 +56,47 @@ export function TabBar(props: Props) {
 
 function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: number }) {
   return (
-    <View accessibilityRole="tablist" style={barStyle(bottomInset)}>
+    <View accessibilityRole="tablist" style={barStyle(bottomInset, active === "feed")}>
       <TabItems active={active} onChange={onChange} />
     </View>
   );
 }
 
-function barStyle(bottomInset: number) {
+function barStyle(bottomInset: number, onFeed: boolean) {
   return [
-    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-1.5`,
-    { minHeight: 48 + bottomInset, paddingBottom: bottomInset },
+    tw`flex-row items-stretch border-t px-1 pt-1.5`,
+    onFeed ? feedBarStyle : lightBarStyle,
+    { minHeight: 48 + bottomInset, paddingBottom: bottomInset, borderTopWidth: 1 },
   ];
 }
 
 function TabItems({ active, onChange }: Props) {
-  return (
-    <>
-      {tabs.map((tab) => (
-        <TabItem key={tab.key} tab={tab} active={tab.key === active} onChange={onChange} />
-      ))}
-    </>
-  );
+  const onFeed = active === "feed";
+  return <>{tabs.map((tab) => renderTab(tab, active, onFeed, onChange))}</>;
 }
 
-function TabItem({ tab, active, onChange }: ItemProps) {
+function renderTab(
+  tab: TabDefinition,
+  active: TabKey,
+  onFeed: boolean,
+  onChange: (tab: TabKey) => void,
+) {
+  return <TabItem key={tab.key} {...renderTabProps(tab, active, onFeed, onChange)} />;
+}
+
+function renderTabProps(
+  tab: TabDefinition,
+  active: TabKey,
+  onFeed: boolean,
+  onChange: (tab: TabKey) => void,
+) {
+  return { tab, active: tab.key === active, onFeed, onChange };
+}
+
+function TabItem({ tab, active, onFeed, onChange }: ItemProps) {
   return (
     <Pressable {...buttonProps(tab, active, onChange)}>
-      <TabContent tab={tab} active={active} />
+      <TabContent tab={tab} active={active} onFeed={onFeed} />
     </Pressable>
   );
 }
@@ -90,22 +112,27 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
   };
 }
 
-function TabContent({ tab, active }: { tab: TabDefinition; active: boolean }) {
+function TabContent({ tab, active, onFeed }: TabContentProps) {
   return (
     <>
-      <TabVisual icon={tab.icon} activeIcon={tab.activeIcon} active={active} />
-      <TabLabel label={tab.label} active={active} />
+      <TabVisual icon={tab.icon} activeIcon={tab.activeIcon} active={active} onFeed={onFeed} />
+      <TabLabel label={tab.label} active={active} onFeed={onFeed} />
     </>
   );
 }
 
-function TabLabel({ label, active }: { label: string; active: boolean }) {
-  const color = active ? tw`text-accent-ink` : tw`text-muted`;
-  return <Text style={[tw`mt-[1px] text-[11px] font-semibold`, color]}>{label}</Text>;
+function TabLabel({ label, active, onFeed }: { label: string; active: boolean; onFeed: boolean }) {
+  return (
+    <Text
+      style={[tw`mt-[1px] text-[11px] font-semibold`, { color: tabLabelColor(active, onFeed) }]}
+    >
+      {label}
+    </Text>
+  );
 }
 
-function TabVisual({ icon, activeIcon, active }: VisualProps) {
-  const color = active ? colors.accentInk : colors.muted;
+function TabVisual({ icon, activeIcon, active, onFeed }: VisualProps) {
+  const color = active ? (onFeed ? onDark : colors.accentInk) : onFeed ? onDarkMuted : colors.muted;
   const name = active ? (activeIcon ?? icon) : icon;
   return (
     <View style={tw`h-[28px] min-w-[56px] items-center justify-center`}>
@@ -113,3 +140,13 @@ function TabVisual({ icon, activeIcon, active }: VisualProps) {
     </View>
   );
 }
+
+function tabLabelColor(active: boolean, onFeed: boolean) {
+  if (onFeed) return active ? onDark : onDarkMuted;
+  return active ? colors.accentInk : colors.muted;
+}
+
+const feedBarStyle = { backgroundColor: "#111318", borderTopColor: "rgba(255,255,255,0.16)" };
+const lightBarStyle = { backgroundColor: colors.surface, borderTopColor: colors.line };
+const onDark = "#FFFFFF";
+const onDarkMuted = "rgba(255,255,255,0.78)";
