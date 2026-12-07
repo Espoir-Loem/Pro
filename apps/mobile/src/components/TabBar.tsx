@@ -1,4 +1,4 @@
-import { Briefcase, CalendarDays, CirclePlus, House } from "lucide-react-native";
+import { Briefcase, CalendarDays, CirclePlus, House, MessageCircle } from "lucide-react-native";
 import type { LucideIcon } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -32,6 +32,7 @@ const tabs: TabDefinition[] = [
   { key: "feed", label: "Feed", icon: House },
   { key: "job", label: "Job", icon: Briefcase },
   { key: "add", label: "Add", icon: CirclePlus },
+  { key: "chat", label: "Chat", icon: MessageCircle },
   { key: "event", label: "Event", icon: CalendarDays },
 ];
 
