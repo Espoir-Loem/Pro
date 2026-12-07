@@ -76,8 +76,17 @@ const playProps = {
 function Caption({ video }: { video: Video }) {
   return (
     <View className="absolute bottom-6 left-4 right-[68px]">
-      <Text className="text-[15px] font-extrabold text-white">{video.author}</Text>
+      <CaptionName video={video} />
       <CaptionDetails video={video} />
+    </View>
+  );
+}
+
+function CaptionName({ video }: { video: Video }) {
+  return (
+    <View className="flex-row items-center gap-[6px]">
+      <Text className="flex-shrink text-[15px] font-extrabold text-white">{video.author}</Text>
+      <FollowButton />
     </View>
   );
 }
@@ -119,7 +128,6 @@ function CreatorProfile({ video }: { video: Video }) {
   return (
     <View className="relative h-11 w-11 overflow-visible">
       <CreatorProfileButton video={video} />
-      <AddCreatorButton />
     </View>
   );
 }
@@ -140,33 +148,22 @@ const creatorProfileProps = {
   style: squircle,
 };
 
-function AddCreatorButton() {
-  const [added, setAdded] = useState(false);
+function FollowButton() {
+  const [following, setFollowing] = useState(false);
   return (
-    <Pressable hitSlop={8} {...addProps(added, setAdded)}>
-      <AppIcon {...addIconProps(added)} />
+    <Pressable hitSlop={8} {...followProps(following, setFollowing)}>
+      <Text className="text-[11px] font-extrabold text-white">Suivre</Text>
     </Pressable>
   );
 }
 
-function addIconProps(added: boolean) {
-  return {
-    name: added ? ("checkmark" as const) : ("plus" as const),
-    size: 14,
-    tintColor: "#FFFFFF",
-  };
-}
-
-const addClass =
-  "absolute bottom-0 left-1/2 h-[22px] w-[22px] -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-visible rounded-full border border-white";
-
-function addProps(added: boolean, setAdded: (value: boolean) => void) {
+function followProps(following: boolean, setFollowing: (value: boolean) => void) {
   return {
     accessibilityRole: "button" as const,
-    accessibilityLabel: added ? "Retirer" : "Ajouter",
-    accessibilityState: { selected: added },
-    onPress: () => setAdded(!added),
-    className: addClass,
+    accessibilityLabel: "Suivre",
+    accessibilityState: { selected: following },
+    onPress: () => setFollowing(!following),
+    className: "min-h-[28px] items-center justify-center rounded-full border border-white/30 px-2",
     style: squircle,
   };
 }
