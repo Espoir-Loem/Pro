@@ -9,7 +9,7 @@ export const videos: Video[] = [
     id: "v1",
     author: "Aline Mabiala",
     initials: "AM",
-    trade: "Développement",
+    trade: "UI Designer",
     city: "Brazzaville",
     caption:
       "Trois écrans, une seule base de code. Je montre comment je structure un projet mobile.",
