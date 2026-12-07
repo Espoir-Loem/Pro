@@ -1,71 +1,69 @@
-import { useCornerRadius } from "expo-screen-corner-radius";
 import { useState } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
-import { squircle } from "../squircle";
+import { Pressable, Text, View } from "react-native";
 import { sheetTabs } from "../sheetTabs";
 import type { SheetTab, SheetTabDefinition } from "../sheetTabs";
 import type { Video } from "../types";
+import { BottomSheet } from "./BottomSheet";
 
 type Props = { video: Video; visible: boolean; onClose: () => void };
 type HeaderProps = { onClose: () => void };
 type TabProps = { tab: SheetTabDefinition; active: boolean; onSelect: (tab: SheetTab) => void };
 
 export function CommentsSheet({ video, visible, onClose }: Props) {
-  return (
-    <Modal {...modalProps(visible, onClose)}>
-      <CommentsSheetContent video={video} onClose={onClose} />
-    </Modal>
-  );
+  return <CommentsSheetContent video={video} visible={visible} onClose={onClose} />;
 }
 
-function CommentsSheetContent({ video, onClose }: ContentProps) {
+function CommentsSheetContent({ video, visible, onClose }: Props) {
   const [activeTab, setActiveTab] = useState<SheetTab>("comments");
-  return (
-    <SheetContent video={video} activeTab={activeTab} onClose={onClose} onSelect={setActiveTab} />
-  );
+  return <CommentsSheetBody {...{ video, visible, onClose, activeTab, setActiveTab }} />;
 }
 
-function SheetContent(props: SheetContentProps) {
-  return (
-    <View className="flex-1 justify-end bg-ink/20">
-      <SheetCard {...props} />
-    </View>
-  );
+function CommentsSheetBody(props: CommentsSheetBodyProps) {
+  return <BottomSheet {...bottomSheetProps(props)}>{renderSheetCardSections(props)}</BottomSheet>;
 }
 
-function SheetCard(props: SheetContentProps) {
-  const screenCornerRadius = useCornerRadius();
-  return <SheetCardFrame {...props} screenCornerRadius={screenCornerRadius} />;
+function bottomSheetProps({ visible, onClose }: CommentsSheetBodyProps) {
+  return { visible, onClose };
 }
 
-function SheetCardFrame({ screenCornerRadius, ...props }: SheetCardFrameProps) {
-  return (
-    <View
-      className="h-[92%] border-t border-line bg-surface p-4"
-      style={sheetCornerStyle(screenCornerRadius)}
-    >
-      <SheetCardSections {...props} />
-    </View>
-  );
+function renderSheetCardSections(props: CommentsSheetBodyProps) {
+  return <SheetCardSections {...sheetCardSectionsProps(props)} />;
 }
+
+function sheetCardSectionsProps({
+  video,
+  activeTab,
+  onClose,
+  setActiveTab,
+}: CommentsSheetBodyProps) {
+  return { video, activeTab, onClose, onSelect: setActiveTab };
+}
+
+type CommentsSheetBodyProps = {
+  video: Video;
+  visible: boolean;
+  onClose: () => void;
+  activeTab: SheetTab;
+  setActiveTab: (tab: SheetTab) => void;
+};
 
 function SheetCardSections({ video, activeTab, onClose, onSelect }: SheetContentProps) {
   return (
     <>
-      <SheetTabs activeTab={activeTab} onSelect={onSelect} onClose={onClose} />
+      <SheetTop activeTab={activeTab} onSelect={onSelect} onClose={onClose} />
       <SheetPanel video={video} activeTab={activeTab} />
     </>
   );
 }
 
-type SheetCardFrameProps = SheetContentProps & { screenCornerRadius: number | null };
-
-function sheetCornerStyle(screenCornerRadius: number | null) {
-  const radius = screenCornerRadius ?? 22;
-  return { ...squircle, borderTopLeftRadius: radius, borderTopRightRadius: radius };
+function SheetTop({ activeTab, onSelect, onClose }: SheetTabsProps) {
+  return (
+    <View className="mb-3 flex-row items-center justify-between gap-[8px] border-b border-line">
+      <SheetTabs activeTab={activeTab} onSelect={onSelect} />
+      <CloseButton onClose={onClose} />
+    </View>
+  );
 }
-
-type ContentProps = { video: Video; onClose: () => void };
 
 type SheetContentProps = {
   video: Video;
@@ -73,16 +71,6 @@ type SheetContentProps = {
   onClose: () => void;
   onSelect: (tab: SheetTab) => void;
 };
-
-function modalProps(visible: boolean, onClose: () => void) {
-  return {
-    transparent: true,
-    animationType: "slide" as const,
-    visible,
-    onRequestClose: onClose,
-    accessibilityViewIsModal: true,
-  };
-}
 
 function CloseButton({ onClose }: HeaderProps) {
   return (
@@ -101,20 +89,16 @@ function closeProps(onClose: () => void) {
   };
 }
 
-function SheetTabs({ activeTab, onSelect, onClose }: SheetTabsProps) {
+function SheetTabs({ activeTab, onSelect }: SheetTabsSelectionProps) {
   return (
-    <View className="mb-3 flex-row items-center justify-start gap-[8px] border-b border-line">
+    <View className="flex-row items-center justify-start gap-[8px] shrink">
       {sheetTabs.map((tab) => renderSheetTab(tab, activeTab, onSelect))}
-      <CloseButton onClose={onClose} />
     </View>
   );
 }
 
-type SheetTabsProps = {
-  activeTab: SheetTab;
-  onSelect: (tab: SheetTab) => void;
-  onClose: () => void;
-};
+type SheetTabsSelectionProps = { activeTab: SheetTab; onSelect: (tab: SheetTab) => void };
+type SheetTabsProps = SheetTabsSelectionProps & { onClose: () => void };
 
 function renderSheetTab(
   tab: SheetTabDefinition,
