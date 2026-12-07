@@ -1,13 +1,14 @@
-import { Bookmark, Heart, MessageCircle, Play, Share2 } from "lucide-react-native";
-import type { LucideIcon } from "lucide-react-native";
+import { SymbolView } from "expo-symbols";
+import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import type { Video } from "../types";
 import { Avatar } from "./Avatar";
 
 type Props = { video: Video; height: number };
-type Action = { key: string; icon: LucideIcon; label: string; value: string };
+type SymbolName = SymbolViewProps["name"];
+type Action = { key: string; icon: SymbolName; label: string; value: string };
 
-export function TikTokVideoCard({ video, height }: Props) {
+export function VideoFeedCard({ video, height }: Props) {
   return (
     <View style={[styles.page, { height, backgroundColor: video.posterDeep }]}>
       <Media video={video} />
@@ -30,7 +31,7 @@ function Media({ video }: { video: Video }) {
 function PlayButton() {
   return (
     <Pressable accessibilityRole="button" accessibilityLabel="Lire" style={styles.play}>
-      <Play color="#FFFFFF" fill="rgba(255,255,255,0.16)" size={52} strokeWidth={1.5} />
+      <SymbolView name="play" size={52} tintColor="#FFFFFF" />
     </Pressable>
   );
 }
@@ -77,10 +78,10 @@ function SideActions({ video }: { video: Video }) {
 
 function actions(video: Video): Action[] {
   return [
-    { key: "like", icon: Heart, label: "J'aime", value: video.likes },
-    { key: "comment", icon: MessageCircle, label: "Commenter", value: video.comments },
-    { key: "save", icon: Bookmark, label: "Sauvegarder", value: "" },
-    { key: "share", icon: Share2, label: "Partager", value: "" },
+    { key: "like", icon: "heart", label: "J'aime", value: video.likes },
+    { key: "comment", icon: "message", label: "Commenter", value: video.comments },
+    { key: "save", icon: "bookmark", label: "Sauvegarder", value: "" },
+    { key: "share", icon: "square.and.arrow.up", label: "Partager", value: "" },
   ];
 }
 
@@ -101,10 +102,9 @@ function sideActionProps(action: Action) {
 }
 
 function SideContent({ action }: { action: Action }) {
-  const Icon = action.icon;
   return (
     <>
-      <Icon color="#FFFFFF" size={30} strokeWidth={1.8} />
+      <SymbolView name={action.icon} size={30} tintColor="#FFFFFF" />
       {action.value ? <Text style={styles.sideValue}>{action.value}</Text> : null}
     </>
   );
