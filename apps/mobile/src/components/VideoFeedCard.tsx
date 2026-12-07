@@ -1,6 +1,9 @@
 import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
+import { formatFeedDate } from "../feedDate";
+import { squircle } from "../squircle";
 import type { Video } from "../types";
 import { Avatar } from "./Avatar";
 
@@ -8,67 +11,162 @@ type Props = { video: Video; height: number };
 type SymbolName = SymbolViewProps["name"];
 type Action = { key: string; icon: SymbolName; label: string; value: string };
 
-export function VideoFeedCard({ video, height }: Props) {
+export function VideoFeedCard(props: Props) {
+  return <VideoFeedPage {...props} />;
+}
+
+function VideoFeedPage({ video, height }: Props) {
   return (
-    <View style={[styles.page, { height, backgroundColor: video.posterDeep }]}>
+    <View
+      className="w-full overflow-hidden bg-[#111318]"
+      style={{ height, backgroundColor: video.posterDeep }}
+    >
+      <VideoFeedContent video={video} />
+    </View>
+  );
+}
+
+function VideoFeedContent({ video }: { video: Video }) {
+  return (
+    <>
       <Media video={video} />
       <Caption video={video} />
+      <CreatorActions video={video} />
       <SideActions video={video} />
-    </View>
+    </>
   );
 }
 
 function Media({ video }: { video: Video }) {
   return (
     <>
-      <View style={[styles.media, { backgroundColor: video.poster }]} />
-      <View style={styles.scrim} />
+      <Poster video={video} />
+      <Scrim />
       <PlayButton />
     </>
   );
 }
 
+function Poster({ video }: { video: Video }) {
+  return (
+    <View
+      className="absolute top-0 right-0 bottom-0 left-0"
+      style={{ backgroundColor: video.poster }}
+    />
+  );
+}
+
+function Scrim() {
+  return <View className="absolute top-0 right-0 bottom-0 left-0 bg-[rgba(0,0,0,0.12)]" />;
+}
+
 function PlayButton() {
   return (
-    <Pressable accessibilityRole="button" accessibilityLabel="Lire" style={styles.play}>
+    <Pressable {...playProps}>
       <AppIcon name="play" size={52} tintColor="#FFFFFF" />
     </Pressable>
   );
 }
 
+const playProps = {
+  accessibilityRole: "button" as const,
+  accessibilityLabel: "Lire",
+  className: "absolute top-0 right-0 bottom-0 left-0 items-center justify-center",
+};
+
 function Caption({ video }: { video: Video }) {
   return (
-    <View style={styles.caption}>
-      <Author video={video} />
-      <CaptionText video={video} />
+    <View className="absolute bottom-6 left-4 right-[68px]">
+      <Text className="text-[15px] font-extrabold text-white">{video.author}</Text>
+      <CaptionDetails video={video} />
     </View>
   );
 }
 
-function Author({ video }: { video: Video }) {
-  return (
-    <View style={styles.author}>
-      <Avatar initials={video.initials} size={34} />
-      <Text style={styles.authorName}>{video.author}</Text>
-      <Text style={styles.duration}>{video.duration}</Text>
-    </View>
-  );
-}
-
-function CaptionText({ video }: { video: Video }) {
+function CaptionDetails({ video }: { video: Video }) {
   return (
     <>
-      <Text style={styles.captionText}>{video.caption}</Text>
-      <Text style={styles.meta}>
-        {video.trade}, {video.city}
+      <CaptionDetailsTop video={video} />
+      <CaptionDetailsBottom video={video} />
+    </>
+  );
+}
+
+function CaptionDetailsTop({ video }: { video: Video }) {
+  return (
+    <>
+      <Text className="mt-[3px] text-[12px] text-white/80">{video.trade}</Text>
+      <Text className="mt-2 text-[14px] leading-5 text-white">{video.caption}</Text>
+    </>
+  );
+}
+
+function CaptionDetailsBottom({ video }: { video: Video }) {
+  return (
+    <>
+      <Text className="mt-[6px] text-[12px] text-white/80">{video.city}</Text>
+      <Text className="mt-[3px] text-[11px] text-white/70">
+        {formatFeedDate(video.publishedAt)}
       </Text>
     </>
   );
 }
 
+function CreatorActions({ video }: { video: Video }) {
+  return (
+    <View className="absolute top-[88px] right-3 items-center gap-[10px]">
+      <CreatorProfile video={video} />
+      <AddCreatorButton />
+    </View>
+  );
+}
+
+function CreatorProfile({ video }: { video: Video }) {
+  return (
+    <Pressable {...creatorProfileProps}>
+      <Avatar initials={video.initials} size={44} tone="warm" />
+    </Pressable>
+  );
+}
+
+const creatorProfileProps = {
+  accessibilityRole: "button" as const,
+  accessibilityLabel: "Profil créateur",
+  className: "min-h-[44px] min-w-[44px] items-center justify-center",
+  style: squircle,
+};
+
+function AddCreatorButton() {
+  const [added, setAdded] = useState(false);
+  return (
+    <Pressable hitSlop={8} {...addProps(added, setAdded)}>
+      <AppIcon {...addIconProps(added)} />
+    </Pressable>
+  );
+}
+
+function addIconProps(added: boolean) {
+  return {
+    name: added ? ("checkmark.circle.fill" as const) : ("plus.circle.fill" as const),
+    size: 24,
+    tintColor: "#FFFFFF",
+  };
+}
+
+function addProps(added: boolean, setAdded: (value: boolean) => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: added ? "Retirer" : "Ajouter",
+    accessibilityState: { selected: added },
+    onPress: () => setAdded(!added),
+    className: "min-h-[44px] min-w-[44px] items-center justify-center",
+    style: squircle,
+  };
+}
+
 function SideActions({ video }: { video: Video }) {
   return (
-    <View style={styles.side}>
+    <View className="absolute bottom-[30px] right-3 items-center gap-[18px]">
       {actions(video).map((action) => (
         <SideAction key={action.key} action={action} />
       ))}
@@ -97,7 +195,7 @@ function sideActionProps(action: Action) {
   return {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
-    style: styles.sideButton,
+    className: "min-h-[44px] min-w-[44px] items-center justify-center gap-[3px]",
   };
 }
 
@@ -105,31 +203,9 @@ function SideContent({ action }: { action: Action }) {
   return (
     <>
       <AppIcon name={action.icon} size={30} tintColor="#FFFFFF" />
-      {action.value ? <Text style={styles.sideValue}>{action.value}</Text> : null}
+      {action.value ? (
+        <Text className="text-[11px] font-bold text-white">{action.value}</Text>
+      ) : null}
     </>
   );
 }
-
-const absolute = { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 };
-
-const styles = StyleSheet.create({
-  page: { width: "100%", overflow: "hidden", backgroundColor: "#111318" },
-  media: { ...absolute },
-  scrim: { ...absolute, backgroundColor: "rgba(0,0,0,0.12)" },
-  play: { ...absolute, alignItems: "center", justifyContent: "center" },
-  caption: { position: "absolute", left: 16, right: 68, bottom: 24 },
-  author: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 10 },
-  authorName: { color: "#FFFFFF", fontSize: 15, fontWeight: "800", flexShrink: 1 },
-  duration: { color: "#FFFFFF", fontSize: 11, fontWeight: "700", marginLeft: "auto" },
-  captionText: { color: "#FFFFFF", fontSize: 14, lineHeight: 20 },
-  meta: { color: "rgba(255,255,255,0.82)", fontSize: 12, marginTop: 6 },
-  side: { position: "absolute", right: 12, bottom: 30, alignItems: "center", gap: 18 },
-  sideButton: {
-    alignItems: "center",
-    justifyContent: "center",
-    minHeight: 44,
-    minWidth: 44,
-    gap: 3,
-  },
-  sideValue: { color: "#FFFFFF", fontSize: 11, fontWeight: "700" },
-});
