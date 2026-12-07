@@ -1,5 +1,4 @@
 import { ScrollView } from "react-native";
-import tw from "../tw";
 import { Chip } from "./Chip";
 
 type Props = {
@@ -11,7 +10,7 @@ type Props = {
 const scrollProps = {
   horizontal: true,
   showsHorizontalScrollIndicator: false,
-  contentContainerStyle: tw`gap-2 py-1`,
+  contentContainerClassName: "gap-2 py-1",
 };
 
 export function FilterRow({ items, active, onSelect }: Props) {
