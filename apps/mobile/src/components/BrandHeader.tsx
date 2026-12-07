@@ -1,6 +1,6 @@
 import { SymbolView } from "expo-symbols";
 import type { SymbolViewProps } from "expo-symbols";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, space } from "../theme";
 import tw from "../tw";
@@ -26,10 +26,16 @@ type IconProps = {
   onChange: (tab: TabKey) => void;
 };
 
+const profileItem: HeaderTab = {
+  key: "profile",
+  label: "Profile",
+  icon: "person",
+  activeIcon: "person.fill",
+};
+
 const headerTabs: HeaderTab[] = [
   { key: "search", label: "Search", icon: "magnifyingglass" },
   { key: "notifications", label: "Notifications", icon: "bell", activeIcon: "bell.fill" },
-  { key: "profile", label: "Profile", icon: "person", activeIcon: "person.fill" },
 ];
 
 export function BrandHeader(props: Props) {
@@ -40,7 +46,7 @@ export function BrandHeader(props: Props) {
 function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
   return (
     <View style={barStyle(topInset)}>
-      <Text style={tw`text-ink text-[24px] font-extrabold tracking-tight`}>Pro</Text>
+      <HeaderIcon item={profileItem} active={active} onChange={onChange} />
       <HeaderActions active={active} onChange={onChange} />
     </View>
   );
