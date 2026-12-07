@@ -51,7 +51,7 @@ function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: n
 
 function barStyle(bottomInset: number) {
   return [
-    tw`flex-row items-stretch border-t border-line bg-surface px-1`,
+    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-1.5`,
     { minHeight: 48 + bottomInset, paddingBottom: bottomInset },
   ];
 }
@@ -81,7 +81,7 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
     "aria-selected": active,
     accessibilityLabel: tab.label,
     onPress: () => onChange(tab.key),
-    style: tw`min-h-[47px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`,
+    style: tw`min-h-[41px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`,
   };
 }
 
@@ -96,7 +96,7 @@ function TabContent({ tab, active }: { tab: TabDefinition; active: boolean }) {
 
 function TabLabel({ label, active }: { label: string; active: boolean }) {
   const color = active ? tw`text-accent-ink` : tw`text-muted`;
-  return <Text style={[tw`mt-[2px] text-[11px] font-semibold`, color]}>{label}</Text>;
+  return <Text style={[tw`mt-[1px] text-[11px] font-semibold`, color]}>{label}</Text>;
 }
 
 function TabVisual({ icon: Icon, active }: VisualProps) {
