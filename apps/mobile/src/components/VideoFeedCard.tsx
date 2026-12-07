@@ -152,10 +152,13 @@ function AddCreatorButton() {
 function addIconProps(added: boolean) {
   return {
     name: added ? ("checkmark" as const) : ("plus" as const),
-    size: 22,
+    size: 14,
     tintColor: "#FFFFFF",
   };
 }
+
+const addClass =
+  "absolute bottom-0 left-1/2 h-[22px] w-[22px] -translate-x-1/2 translate-y-1/2 items-center justify-center overflow-visible rounded-full border border-white";
 
 function addProps(added: boolean, setAdded: (value: boolean) => void) {
   return {
@@ -163,7 +166,7 @@ function addProps(added: boolean, setAdded: (value: boolean) => void) {
     accessibilityLabel: added ? "Retirer" : "Ajouter",
     accessibilityState: { selected: added },
     onPress: () => setAdded(!added),
-    className: "absolute inset-0 items-center justify-center overflow-visible rounded-full",
+    className: addClass,
     style: squircle,
   };
 }
