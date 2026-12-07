@@ -1,7 +1,8 @@
-import { SymbolView } from "expo-symbols";
+import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { squircle } from "../squircle";
 import { colors } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
@@ -85,7 +86,7 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
     "aria-selected": active,
     accessibilityLabel: tab.label,
     onPress: () => onChange(tab.key),
-    style: tw`min-h-[41px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`,
+    style: [tw`min-h-[41px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`, squircle],
   };
 }
 
@@ -108,7 +109,7 @@ function TabVisual({ icon, activeIcon, active }: VisualProps) {
   const name = active ? (activeIcon ?? icon) : icon;
   return (
     <View style={tw`h-[28px] min-w-[56px] items-center justify-center`}>
-      <SymbolView name={name} size={24} tintColor={color} />
+      <AppIcon name={name} size={24} tintColor={color} />
     </View>
   );
 }
