@@ -7,6 +7,15 @@ export function formatFeedDate(value: string, now: Date = new Date()): string {
   return absoluteDate(date, now.getFullYear());
 }
 
+export function formatCityAndDate(
+  city: string,
+  publishedAt: string,
+  now: Date = new Date(),
+): string {
+  const date = formatFeedDate(publishedAt, now);
+  return date ? `${city} | ${date}` : city;
+}
+
 function sameDay(a: Date, b: Date) {
   return (
     a.getFullYear() === b.getFullYear() &&
