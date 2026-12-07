@@ -62,8 +62,7 @@ function modalProps(visible: boolean, onClose: () => void) {
 
 function SheetHeader({ onClose }: HeaderProps) {
   return (
-    <View className="flex-row items-center gap-2 pb-3">
-      <Text className="flex-1 text-[16px] font-extrabold text-white">Commentaires</Text>
+    <View className="flex-row items-center justify-end pb-3">
       <CloseButton onClose={onClose} />
     </View>
   );
@@ -133,7 +132,6 @@ function tabClass(active: boolean): string {
 function SheetPanel({ video, activeTab }: { video: Video; activeTab: SheetTab }) {
   if (activeTab === "description") return <DescriptionPanel video={video} />;
   if (activeTab === "likes") return <LikesPanel video={video} />;
-  if (activeTab === "views") return <ViewsPanel />;
   return <CommentsPanel video={video} />;
 }
 
@@ -147,10 +145,6 @@ function CommentsPanel({ video }: { video: Video }) {
 
 function LikesPanel({ video }: { video: Video }) {
   return <EmptyPanel message="Aucun like affiché pour le moment." count={video.likes} />;
-}
-
-function ViewsPanel() {
-  return <EmptyPanel message="Aucune vue détaillée pour le moment." />;
 }
 
 function EmptyPanel({ message, count }: { message: string; count?: string }) {
