@@ -13,11 +13,10 @@ export default tseslint.config(
     },
   },
   {
-    files: ["apps/mobile/tailwind.config.js"],
-    languageOptions: {
-      globals: {
-        module: "readonly",
-      },
+    files: ["apps/mobile/metro.config.js"],
+    rules: {
+      "@typescript-eslint/no-require-imports": "off",
+      "no-undef": "off",
     },
   },
 );
