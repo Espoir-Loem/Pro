@@ -1,7 +1,16 @@
 import { Platform } from "react-native";
 import type { TabKey } from "./types";
 
-const valid: TabKey[] = ["feed", "job", "add", "event", "profile"];
+const valid: TabKey[] = [
+  "feed",
+  "job",
+  "add",
+  "chat",
+  "event",
+  "search",
+  "notifications",
+  "profile",
+];
 
 export function initialTab(): TabKey {
   if (Platform.OS !== "web") return "feed";
