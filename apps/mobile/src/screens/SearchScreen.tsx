@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, Text, TextInput, View } from "react-native";
 import { Avatar } from "../components/Avatar";
 import { FilterRow } from "../components/FilterRow";
 import { copy } from "../copy";
 import { people, trades } from "../data";
-import { inputProps } from "../form";
-import { colors, radius, space } from "../theme";
+import { colors } from "../theme";
 import type { Person } from "../types";
 
 export function SearchScreen() {
   const [query, setQuery] = useState("");
-  const [trade, setTrade] = useState(trades[1]);
+  const [trade, setTrade] = useState<string>(trades[1] ?? "");
   return <SearchBody {...{ query, setQuery, trade, setTrade }} />;
 }
 
@@ -23,7 +22,7 @@ type BodyProps = {
 
 function SearchBody(props: BodyProps) {
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="px-4 pb-8">
       <SearchContent {...props} />
     </ScrollView>
   );
@@ -32,7 +31,7 @@ function SearchBody(props: BodyProps) {
 function SearchContent(props: BodyProps) {
   return (
     <>
-      <Text style={styles.title}>Chercher</Text>
+      <Text className="mt-3 text-[26px] font-extrabold text-ink">Chercher</Text>
       <SearchField value={props.query} onChange={props.setQuery} />
       <FilterRow items={trades} active={props.trade} onSelect={props.setTrade} />
       <PeopleList />
@@ -41,18 +40,22 @@ function SearchContent(props: BodyProps) {
 }
 
 function SearchField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  const field = {
-    ...inputProps,
+  return <TextInput {...searchProps(value, onChange)} />;
+}
+
+function searchProps(value: string, onChange: (value: string) => void) {
+  return {
     value,
     onChangeText: onChange,
     placeholder: copy.searchPlaceholder,
+    placeholderTextColor: colors.muted,
+    className: "mt-3 rounded-[14px] border border-line bg-surface px-3 py-3 text-[14px] text-ink",
   };
-  return <TextInput {...field} />;
 }
 
 function PeopleList() {
   return (
-    <View style={styles.list}>
+    <View className="mt-3 gap-2">
       {people.map((person) => (
         <PersonRow key={person.id} person={person} />
       ))}
@@ -62,7 +65,7 @@ function PeopleList() {
 
 function PersonRow({ person }: { person: Person }) {
   return (
-    <View style={styles.person}>
+    <View className="flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
       <Avatar initials={person.initials} size={44} tone="warm" />
       <PersonInfo person={person} />
     </View>
@@ -72,42 +75,10 @@ function PersonRow({ person }: { person: Person }) {
 function PersonInfo({ person }: { person: Person }) {
   const place = `${person.trade}, ${person.city}`;
   return (
-    <View style={styles.who}>
-      <Text style={styles.name}>{person.name}</Text>
-      <Text style={styles.note}>{person.note}</Text>
-      <Text style={styles.place}>{place}</Text>
+    <View className="flex-1">
+      <Text className="text-[15px] font-bold text-ink">{person.name}</Text>
+      <Text className="mt-[2px] text-[12px] text-muted">{person.note}</Text>
+      <Text className="mt-1 text-[11px] font-semibold text-accent-ink">{place}</Text>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.canvas },
-  content: { paddingHorizontal: space.lg, paddingBottom: space.xxl },
-  title: { color: colors.ink, fontSize: 26, fontWeight: "800", marginTop: space.md },
-  input: {
-    marginTop: space.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.md,
-    paddingHorizontal: space.md,
-    paddingVertical: space.md,
-    color: colors.ink,
-    fontSize: 14,
-  },
-  list: { gap: space.sm, marginTop: space.md },
-  person: {
-    flexDirection: "row",
-    gap: space.md,
-    alignItems: "center",
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.md,
-    padding: space.md,
-  },
-  who: { flex: 1 },
-  name: { color: colors.ink, fontSize: 15, fontWeight: "700" },
-  note: { color: colors.muted, fontSize: 12, marginTop: 2 },
-  place: { color: colors.accentInk, fontSize: 11, fontWeight: "600", marginTop: 4 },
-});
