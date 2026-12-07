@@ -1,5 +1,6 @@
 import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
+import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { squircle } from "../squircle";
@@ -39,6 +40,19 @@ const headerActionsStyle = [
   squircle,
 ];
 
+const scrimProps = {
+  colors: ["rgba(0,0,0,0.1)", "rgba(0,0,0,0)"] as const,
+  locations: [0, 1] as const,
+  start: { x: 0, y: 0 },
+  end: { x: 0, y: 1 },
+  style: { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 },
+};
+const feedBarStyle = { backgroundColor: "#111318", borderTopColor: "rgba(255,255,255,0.16)" };
+const lightBarStyle = { backgroundColor: colors.surface, borderTopColor: colors.line };
+const feedActionsStyle = { borderColor: "rgba(255,255,255,0.22)" };
+const onDark = "#FFFFFF";
+const onDarkMuted = "rgba(255,255,255,0.78)";
+
 export function BrandHeader(props: Props) {
   const insets = useSafeAreaInsets();
   return <Bar {...props} topInset={insets.top} />;
@@ -46,23 +60,38 @@ export function BrandHeader(props: Props) {
 
 function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
   return (
-    <View style={barStyle(topInset)}>
-      <HeaderIcon item={searchItem} active={active} onChange={onChange} />
-      <HeaderActions active={active} onChange={onChange} />
+    <View style={barStyle(topInset, active === "feed")}>
+      <HeaderScrim active={active} />
+      <BarContent active={active} onChange={onChange} />
     </View>
   );
 }
 
-function barStyle(topInset: number) {
+function BarContent({ active, onChange }: Props) {
+  return (
+    <>
+      <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+      <HeaderActions active={active} onChange={onChange} />
+    </>
+  );
+}
+
+function HeaderScrim({ active }: { active: TabKey }) {
+  if (active !== "feed") return null;
+  return <LinearGradient {...scrimProps} />;
+}
+
+function barStyle(topInset: number, onFeed: boolean) {
   return [
-    tw`absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between px-4 pb-2`,
+    tw`absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between border-t-0 px-4 pb-2`,
+    onFeed ? feedBarStyle : lightBarStyle,
     { paddingTop: topInset + space.md },
   ];
 }
 
 function HeaderActions({ active, onChange }: Props) {
   return (
-    <View style={headerActionsStyle}>
+    <View style={[headerActionsStyle, active === "feed" ? feedActionsStyle : null]}>
       {headerTabs.map((item) => (
         <HeaderIcon key={item.key} item={item} active={active} onChange={onChange} />
       ))}
@@ -72,13 +101,18 @@ function HeaderActions({ active, onChange }: Props) {
 
 function HeaderIcon({ item, active, onChange }: IconProps) {
   const on = active === item.key;
-  const color = on ? colors.accentInk : colors.muted;
+  const color = headerIconColor(on, active === "feed");
   const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable {...iconProps(item, on, onChange)}>
       <AppIcon name={name} size={20} tintColor={color} />
     </Pressable>
   );
+}
+
+function headerIconColor(on: boolean, onFeed: boolean) {
+  if (onFeed) return on ? onDark : onDarkMuted;
+  return on ? colors.accentInk : colors.muted;
 }
 
 function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => void) {
