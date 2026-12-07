@@ -1,14 +1,9 @@
 import { expect, it } from "vitest";
 import { sheetTabs } from "./sheetTabs";
 
-it("ordonne les onglets description, commentaires, likes et vues", testSheetTabs);
+it("ordonne les trois onglets info, commentaires et likes", testSheetTabs);
 
 function testSheetTabs() {
-  expect(sheetTabs.map((tab) => tab.key)).toEqual(["description", "comments", "likes", "views"]);
-  expect(sheetTabs.map((tab) => tab.label)).toEqual([
-    "Description",
-    "Commentaires",
-    "Likes",
-    "Vues",
-  ]);
+  expect(sheetTabs.map((tab) => tab.key)).toEqual(["description", "comments", "likes"]);
+  expect(sheetTabs.map((tab) => tab.label)).toEqual(["Info", "Commentaires", "Likes"]);
 }
