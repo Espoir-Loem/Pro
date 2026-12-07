@@ -4,7 +4,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TabBar } from "./src/components/TabBar";
 import { FeedScreen } from "./src/screens/FeedScreen";
 import { JobScreen } from "./src/screens/JobScreen";
-import { MessagesScreen } from "./src/screens/MessagesScreen";
+import { EventScreen } from "./src/screens/EventScreen";
 import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { PublishScreen } from "./src/screens/PublishScreen";
 import { initialTab } from "./src/initialTab";
@@ -14,7 +14,7 @@ import type { TabKey } from "./src/types";
 function ScreenFor({ tab }: { tab: TabKey }) {
   if (tab === "job") return <JobScreen />;
   if (tab === "add") return <PublishScreen />;
-  if (tab === "chat") return <MessagesScreen />;
+  if (tab === "event") return <EventScreen />;
   if (tab === "profile") return <ProfileScreen />;
   return <FeedScreen />;
 }
