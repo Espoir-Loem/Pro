@@ -3,29 +3,62 @@ import { FlatList, StyleSheet, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { VideoFeedCard } from "../components/VideoFeedCard";
 import { videos } from "../data";
+import { useInfiniteFeed } from "../hooks/useInfiniteFeed";
 import type { Video } from "../types";
+
+type VideoPagesProps = {
+  pageHeight: number;
+  items: Video[];
+  onEndReached: () => void;
+};
 
 export function FeedScreen() {
   const [pageHeight, setPageHeight] = useState(1);
+  const feed = useInfiniteFeed(videos);
   const onLayout = (event: LayoutChangeEvent) => setPageHeight(event.nativeEvent.layout.height);
+  return <FeedLayout {...{ pageHeight, onLayout, feed }} />;
+}
+
+function FeedLayout(props: FeedLayoutProps) {
   return (
-    <View style={styles.screen} onLayout={onLayout}>
-      <VideoPages pageHeight={pageHeight} />
+    <View style={styles.screen} onLayout={props.onLayout}>
+      <VideoPages {...videoPagesProps(props)} />
     </View>
   );
 }
 
-function VideoPages({ pageHeight }: { pageHeight: number }) {
-  return <FlatList {...flatListProps(pageHeight)} style={styles.screen} />;
-}
-
-function flatListProps(pageHeight: number) {
-  return { ...renderingProps(pageHeight), ...pagingProps, snapToInterval: pageHeight };
-}
-
-function renderingProps(pageHeight: number) {
+function videoPagesProps(props: FeedLayoutProps): VideoPagesProps {
   return {
-    data: videos,
+    pageHeight: props.pageHeight,
+    items: props.feed.items,
+    onEndReached: props.feed.loadMore,
+  };
+}
+
+type FeedLayoutProps = {
+  pageHeight: number;
+  onLayout: (event: LayoutChangeEvent) => void;
+  feed: Feed;
+};
+
+type Feed = ReturnType<typeof useInfiniteFeed>;
+
+function VideoPages({ pageHeight, items, onEndReached }: VideoPagesProps) {
+  return <FlatList {...flatListProps(pageHeight, items, onEndReached)} style={styles.screen} />;
+}
+
+function flatListProps(pageHeight: number, items: Video[], onEndReached: () => void) {
+  return {
+    ...renderingProps(pageHeight, items),
+    ...pagingProps,
+    snapToInterval: pageHeight,
+    onEndReached,
+  };
+}
+
+function renderingProps(pageHeight: number, items: Video[]) {
+  return {
+    data: items,
     keyExtractor: videoKey,
     renderItem: renderItem(pageHeight),
     getItemLayout: (_data: Readonly<ArrayLike<Video>> | undefined, index: number) =>
@@ -38,6 +71,10 @@ const pagingProps = {
   showsVerticalScrollIndicator: false,
   decelerationRate: "fast" as const,
   snapToAlignment: "start" as const,
+  onEndReachedThreshold: 0.4,
+  initialNumToRender: 4,
+  maxToRenderPerBatch: 4,
+  windowSize: 7,
 };
 
 function renderItem(pageHeight: number) {
