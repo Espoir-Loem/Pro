@@ -1,7 +1,8 @@
-import { SymbolView } from "expo-symbols";
+import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { squircle } from "../squircle";
 import { colors, space } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
@@ -37,6 +38,11 @@ const profileItem: HeaderTab = {
 const headerTabs: HeaderTab[] = [
   { key: "search", label: "Search", icon: "magnifyingglass" },
   { key: "notifications", label: "Notifications", icon: "bell", activeIcon: "bell.fill" },
+];
+
+const headerActionsStyle = [
+  tw`flex-row items-center gap-3 rounded-[22px] border border-line p-1.5`,
+  squircle,
 ];
 
 export function BrandHeader(props: Props) {
@@ -76,13 +82,13 @@ function profileProps(active: boolean, onChange: (tab: TabKey) => void) {
     accessibilityState: { selected: active },
     "aria-pressed": active,
     onPress: () => onChange(profileItem.key),
-    style: tw`min-h-[48px] min-w-[48px] items-center justify-center`,
+    style: [tw`min-h-[48px] min-w-[48px] items-center justify-center`, squircle],
   };
 }
 
 function HeaderActions({ active, onChange }: Props) {
   return (
-    <View style={tw`flex-row items-center gap-3 rounded-[22px] border border-line p-1.5`}>
+    <View style={headerActionsStyle}>
       {headerTabs.map((item) => (
         <HeaderIcon key={item.key} item={item} active={active} onChange={onChange} />
       ))}
@@ -96,7 +102,7 @@ function HeaderIcon({ item, active, onChange }: IconProps) {
   const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable {...iconProps(item, on, onChange)}>
-      <SymbolView name={name} size={20} tintColor={color} />
+      <AppIcon name={name} size={20} tintColor={color} />
     </Pressable>
   );
 }
@@ -108,6 +114,6 @@ function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => 
     "aria-pressed": active,
     hitSlop: 8,
     onPress: () => onChange(item.key),
-    style: tw`min-h-[44px] min-w-[44px] items-center justify-center`,
+    style: [tw`min-h-[44px] min-w-[44px] items-center justify-center`, squircle],
   };
 }
