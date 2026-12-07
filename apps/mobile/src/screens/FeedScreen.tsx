@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ScrollView, StyleSheet, Text } from "react-native";
-import { BrandHeader } from "../components/BrandHeader";
 import { FilterRow } from "../components/FilterRow";
 import { VideoCard } from "../components/VideoCard";
 import { copy } from "../copy";
@@ -23,7 +22,6 @@ function FeedBody({ city, onCity }: { city: string; onCity: (city: string) => vo
 function FeedContent({ city, onCity }: { city: string; onCity: (city: string) => void }) {
   return (
     <>
-      <BrandHeader city={city} />
       <Text style={styles.kicker}>{copy.feedKicker}</Text>
       <FilterRow items={cities} active={city} onSelect={onCity} />
       <FeedList />
