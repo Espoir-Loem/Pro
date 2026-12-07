@@ -1,5 +1,7 @@
+import { useCornerRadius } from "expo-screen-corner-radius";
 import { useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
+import { squircle } from "../squircle";
 import { sheetTabs } from "../sheetTabs";
 import type { SheetTab, SheetTabDefinition } from "../sheetTabs";
 import type { Video } from "../types";
@@ -25,19 +27,42 @@ function CommentsSheetContent({ video, onClose }: ContentProps) {
 
 function SheetContent(props: SheetContentProps) {
   return (
-    <View className="flex-1 justify-end bg-black/30">
+    <View className="flex-1 justify-end bg-ink/20">
       <SheetCard {...props} />
     </View>
   );
 }
 
-function SheetCard({ video, activeTab, onClose, onSelect }: SheetContentProps) {
+function SheetCard(props: SheetContentProps) {
+  const screenCornerRadius = useCornerRadius();
+  return <SheetCardFrame {...props} screenCornerRadius={screenCornerRadius} />;
+}
+
+function SheetCardFrame({ screenCornerRadius, ...props }: SheetCardFrameProps) {
   return (
-    <View className="h-[92%] rounded-t-[22px] border-t border-white/10 bg-[#111318] p-4">
-      <SheetTabs activeTab={activeTab} onSelect={onSelect} onClose={onClose} />
-      <SheetPanel video={video} activeTab={activeTab} />
+    <View
+      className="h-[92%] border-t border-line bg-surface p-4"
+      style={sheetCornerStyle(screenCornerRadius)}
+    >
+      <SheetCardSections {...props} />
     </View>
   );
+}
+
+function SheetCardSections({ video, activeTab, onClose, onSelect }: SheetContentProps) {
+  return (
+    <>
+      <SheetTabs activeTab={activeTab} onSelect={onSelect} onClose={onClose} />
+      <SheetPanel video={video} activeTab={activeTab} />
+    </>
+  );
+}
+
+type SheetCardFrameProps = SheetContentProps & { screenCornerRadius: number | null };
+
+function sheetCornerStyle(screenCornerRadius: number | null) {
+  const radius = screenCornerRadius ?? 22;
+  return { ...squircle, borderTopLeftRadius: radius, borderTopRightRadius: radius };
 }
 
 type ContentProps = { video: Video; onClose: () => void };
@@ -62,7 +87,7 @@ function modalProps(visible: boolean, onClose: () => void) {
 function CloseButton({ onClose }: HeaderProps) {
   return (
     <Pressable {...closeProps(onClose)}>
-      <Text className="text-[12px] font-bold text-white/80">Fermer</Text>
+      <Text className="text-[12px] font-bold text-muted">Fermer</Text>
     </Pressable>
   );
 }
@@ -78,7 +103,7 @@ function closeProps(onClose: () => void) {
 
 function SheetTabs({ activeTab, onSelect, onClose }: SheetTabsProps) {
   return (
-    <View className="mb-3 flex-row items-center border-b border-white/10">
+    <View className="mb-3 flex-row items-center justify-start gap-[8px] border-b border-line">
       {sheetTabs.map((tab) => renderSheetTab(tab, activeTab, onSelect))}
       <CloseButton onClose={onClose} />
     </View>
@@ -115,14 +140,12 @@ function tabProps(tab: SheetTabDefinition, active: boolean, onSelect: (tab: Shee
     accessibilityState: { selected: active },
     accessibilityLabel: tab.label,
     onPress: () => onSelect(tab.key),
-    className: "min-h-[44px] flex-1 items-center justify-center px-1",
+    className: "min-h-[44px] items-center justify-center px-1",
   };
 }
 
 function tabClass(active: boolean): string {
-  return active
-    ? "text-[11px] font-extrabold text-white"
-    : "text-[11px] font-semibold text-white/55";
+  return active ? "text-[11px] font-extrabold text-ink" : "text-[11px] font-semibold text-muted";
 }
 
 function SheetPanel({ video, activeTab }: { video: Video; activeTab: SheetTab }) {
@@ -132,7 +155,7 @@ function SheetPanel({ video, activeTab }: { video: Video; activeTab: SheetTab })
 }
 
 function DescriptionPanel({ video }: { video: Video }) {
-  return <Text className="min-h-[120px] text-[13px] leading-5 text-white/80">{video.caption}</Text>;
+  return <Text className="min-h-[120px] text-[13px] leading-5 text-muted">{video.caption}</Text>;
 }
 
 function CommentsPanel({ video }: { video: Video }) {
@@ -154,8 +177,8 @@ function EmptyPanel({ message, count }: { message: string; count?: string }) {
 function EmptyPanelContent({ message, count }: { message: string; count?: string }) {
   return (
     <>
-      {count ? <Text className="mb-1 text-[14px] font-extrabold text-white">{count}</Text> : null}
-      <Text className="text-center text-[13px] leading-5 text-white/60">{message}</Text>
+      {count ? <Text className="mb-1 text-[14px] font-extrabold text-ink">{count}</Text> : null}
+      <Text className="text-center text-[13px] leading-5 text-muted">{message}</Text>
     </>
   );
 }
