@@ -61,6 +61,8 @@ Toute demande qui contredit une décision retenue impose une réouverture écrit
 
 Avant toute ouverture publique, les points A-06 à A-11 sont arbitrés depuis le 26 novembre 2026, la file de modération est armée, l'astreinte est nominée et le test à blanc du signalement visiteur jusqu'à la notification d'auteur est réussi. La condition 7 de la définition de terminé exige la preuve de signature, de retour arrière et de non interruption de session sur les trois clients.
 
+Dérogation du 7 décembre 2026. Le porteur autorise le démarrage du code du client mobile avant la sortie de la Phase 0, pour voir une première version de l'application. La dérogation est temporaire, limitée au client mobile, tracée dans `reports/avenant-code-avant-phase0.md` et ne lève aucune autre porte. Les règles de sécurité, de version épinglée, de test et de traçabilité restent opposables.
+
 ## 5. Stack retenue, D-009
 
 | Couche | Choix | Contrainte |
@@ -178,6 +180,9 @@ Le dossier canonique du client mobile est `apps/mobile`. Chaque application gard
 - Un script est nommé clairement, documenté, idempotent et exécutable sans contexte humain.
 - Si un audit ou un modèle ne sait pas faire une vérification de façon fiable, écrire le script plutôt que de deviner.
 - Les tokens servent aux échecs, aux arbitrages et au jugement. Ils ne servent pas à refaire à la main ce qu'un script peut rejouer.
+- Aucun fichier temporaire dans le répertoire `/tmp` du système. Le répertoire de travail temporaire est `.tmp/` à la racine du dépôt, déjà ignoré par Git. Il est créé au besoin puis vidé à la fin de chaque tâche.
+- Aucune ressource de longue durée n'est laissée après une tâche : serveur de développement, veille ou build sont arrêtés. La machine ne doit pas rester chargée par un processus orphelin.
+- Tout changement est commité et poussé sur sa branche de travail à la fin de la tâche. Rien ne reste uniquement local. Le push direct sur `main`, `staging` et `develop` reste interdit.
 
 ## 14. Conduite en cas de contradiction
 
