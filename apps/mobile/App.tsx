@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { TabBar } from "./src/components/TabBar";
 import { FeedScreen } from "./src/screens/FeedScreen";
 import { MessagesScreen } from "./src/screens/MessagesScreen";
@@ -31,7 +32,11 @@ function Shell({ tab, onChange }: { tab: TabKey; onChange: (tab: TabKey) => void
 
 export default function App() {
   const [tab, setTab] = useState<TabKey>(initialTab);
-  return <Shell tab={tab} onChange={setTab} />;
+  return (
+    <SafeAreaProvider>
+      <Shell tab={tab} onChange={setTab} />
+    </SafeAreaProvider>
+  );
 }
 
 const styles = StyleSheet.create({
