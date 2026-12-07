@@ -37,7 +37,7 @@ const tabs: TabDefinition[] = [
   { key: "feed", label: "Feed", icon: "house", activeIcon: "house.fill" },
   { key: "job", label: "Job", icon: "briefcase", activeIcon: "briefcase.fill" },
   { key: "add", label: "Add", icon: "plus.circle", activeIcon: "plus.circle.fill" },
-  { key: "chat", label: "Chat", icon: "message", activeIcon: "message.fill" },
+  { key: "profile", label: "Profile", icon: "person", activeIcon: "person.fill" },
   { key: "event", label: "Event", icon: "calendar", activeIcon: "calendar" },
 ];
 
