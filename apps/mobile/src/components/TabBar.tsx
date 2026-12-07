@@ -1,10 +1,12 @@
-import { Briefcase, CalendarDays, CirclePlus, House, MessageCircle } from "lucide-react-native";
-import type { LucideIcon } from "lucide-react-native";
+import { SymbolView } from "expo-symbols";
+import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
+
+type SymbolName = SymbolViewProps["name"];
 
 type Props = {
   active: TabKey;
@@ -14,7 +16,8 @@ type Props = {
 type TabDefinition = {
   key: TabKey;
   label: string;
-  icon: LucideIcon;
+  icon: SymbolName;
+  activeIcon?: SymbolName;
 };
 
 type ItemProps = {
@@ -24,16 +27,17 @@ type ItemProps = {
 };
 
 type VisualProps = {
-  icon: LucideIcon;
+  icon: SymbolName;
+  activeIcon?: SymbolName;
   active: boolean;
 };
 
 const tabs: TabDefinition[] = [
-  { key: "feed", label: "Feed", icon: House },
-  { key: "job", label: "Job", icon: Briefcase },
-  { key: "add", label: "Add", icon: CirclePlus },
-  { key: "chat", label: "Chat", icon: MessageCircle },
-  { key: "event", label: "Event", icon: CalendarDays },
+  { key: "feed", label: "Feed", icon: "house", activeIcon: "house.fill" },
+  { key: "job", label: "Job", icon: "briefcase", activeIcon: "briefcase.fill" },
+  { key: "add", label: "Add", icon: "plus.circle", activeIcon: "plus.circle.fill" },
+  { key: "chat", label: "Chat", icon: "message", activeIcon: "message.fill" },
+  { key: "event", label: "Event", icon: "calendar", activeIcon: "calendar" },
 ];
 
 export function TabBar(props: Props) {
@@ -88,7 +92,7 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
 function TabContent({ tab, active }: { tab: TabDefinition; active: boolean }) {
   return (
     <>
-      <TabVisual icon={tab.icon} active={active} />
+      <TabVisual icon={tab.icon} activeIcon={tab.activeIcon} active={active} />
       <TabLabel label={tab.label} active={active} />
     </>
   );
@@ -99,13 +103,12 @@ function TabLabel({ label, active }: { label: string; active: boolean }) {
   return <Text style={[tw`mt-[1px] text-[11px] font-semibold`, color]}>{label}</Text>;
 }
 
-function TabVisual({ icon: Icon, active }: VisualProps) {
+function TabVisual({ icon, activeIcon, active }: VisualProps) {
   const color = active ? colors.accentInk : colors.muted;
-  const fill = active ? color : "none";
-  const strokeWidth = active ? 2.4 : 1.8;
+  const name = active ? (activeIcon ?? icon) : icon;
   return (
     <View style={tw`h-[28px] min-w-[56px] items-center justify-center`}>
-      <Icon color={color} fill={fill} size={24} strokeWidth={strokeWidth} />
+      <SymbolView name={name} size={24} tintColor={color} />
     </View>
   );
 }
