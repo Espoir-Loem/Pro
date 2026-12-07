@@ -1,11 +1,11 @@
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { copy } from "../copy";
-import { colors, radius, space } from "../theme";
+import { colors } from "../theme";
 
 export function PublishScreen() {
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Add</Text>
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="gap-3 px-4 pb-8">
+      <Text className="mt-3 text-[26px] font-extrabold text-ink">Add</Text>
       <PublishForm />
     </ScrollView>
   );
@@ -24,88 +24,40 @@ function PublishForm() {
 
 function DropZone() {
   return (
-    <View style={styles.drop}>
-      <Text style={styles.dropTitle}>Choisir une vidéo</Text>
-      <Text style={styles.dropNote}>60 secondes et 200 Mo au plus</Text>
+    <View className="h-[170px] items-center justify-center gap-[6px] rounded-[22px] border border-dashed border-accent bg-accent-soft">
+      <Text className="text-[16px] font-bold text-accent-ink">Choisir une vidéo</Text>
+      <Text className="text-[12px] text-accent-ink">60 secondes et 200 Mo au plus</Text>
     </View>
   );
 }
 
 function CaptionField() {
-  return (
-    <TextInput
-      placeholder={copy.publishCaption}
-      placeholderTextColor={colors.muted}
-      multiline
-      style={styles.caption}
-    />
-  );
+  return <TextInput {...captionProps} />;
 }
+
+const captionProps = {
+  placeholder: copy.publishCaption,
+  placeholderTextColor: colors.muted,
+  multiline: true,
+  textAlignVertical: "top" as const,
+  className: "min-h-[88px] rounded-[14px] border border-line bg-surface p-3 text-[14px] text-ink",
+};
 
 function SubtitleNote() {
   return (
-    <View style={styles.note}>
-      <Text style={styles.noteTitle}>Sous-titres</Text>
-      <Text style={styles.noteText}>{copy.subtitles}</Text>
+    <View className="gap-1 rounded-[14px] bg-warm-soft p-3">
+      <Text className="text-[12px] font-extrabold tracking-[0.6px] text-warm uppercase">
+        Sous-titres
+      </Text>
+      <Text className="text-[13px] leading-[19px] text-ink">{copy.subtitles}</Text>
     </View>
   );
 }
 
 function PublishButton() {
   return (
-    <Pressable style={styles.button}>
-      <Text style={styles.buttonText}>Envoyer pour vérification</Text>
+    <Pressable className="items-center rounded-[14px] bg-accent py-4">
+      <Text className="text-[14px] font-bold text-surface">Envoyer pour vérification</Text>
     </Pressable>
   );
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.canvas },
-  content: { paddingHorizontal: space.lg, paddingBottom: space.xxl, gap: space.md },
-  title: { color: colors.ink, fontSize: 26, fontWeight: "800", marginTop: space.md },
-  drop: {
-    height: 170,
-    borderRadius: radius.lg,
-    borderWidth: 1,
-    borderStyle: "dashed",
-    borderColor: colors.accent,
-    backgroundColor: colors.accentSoft,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 6,
-  },
-  dropTitle: { color: colors.accentInk, fontSize: 16, fontWeight: "700" },
-  dropNote: { color: colors.accentInk, fontSize: 12 },
-  caption: {
-    minHeight: 88,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.md,
-    padding: space.md,
-    color: colors.ink,
-    fontSize: 14,
-    textAlignVertical: "top",
-  },
-  note: {
-    backgroundColor: colors.warmSoft,
-    borderRadius: radius.md,
-    padding: space.md,
-    gap: 4,
-  },
-  noteTitle: {
-    color: colors.warm,
-    fontSize: 12,
-    fontWeight: "800",
-    textTransform: "uppercase",
-    letterSpacing: 0.6,
-  },
-  noteText: { color: colors.ink, fontSize: 13, lineHeight: 19 },
-  button: {
-    backgroundColor: colors.accent,
-    borderRadius: radius.md,
-    paddingVertical: space.lg,
-    alignItems: "center",
-  },
-  buttonText: { color: colors.surface, fontSize: 14, fontWeight: "700" },
-});
