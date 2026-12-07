@@ -6,6 +6,8 @@ import { formatDateAndCity } from "../feedDate";
 import { squircle } from "../squircle";
 import type { Video } from "../types";
 import { Avatar } from "./Avatar";
+import { CommentsSheet } from "./CommentsSheet";
+import { FeedDescription } from "./FeedDescription";
 
 type Props = { video: Video; height: number };
 type SymbolName = SymbolViewProps["name"];
@@ -27,14 +29,29 @@ function VideoFeedPage({ video, height }: Props) {
 }
 
 function VideoFeedContent({ video }: { video: Video }) {
+  const [commentsOpen, setCommentsOpen] = useState(false);
+  const openComments = () => setCommentsOpen(true);
+  const closeComments = () => setCommentsOpen(false);
+  return <VideoFeedBody {...{ video, commentsOpen, openComments, closeComments }} />;
+}
+
+function VideoFeedBody({ video, commentsOpen, openComments, closeComments }: VideoFeedBodyProps) {
   return (
     <>
       <Media video={video} />
-      <Caption video={video} />
-      <SideActions video={video} />
+      <Caption video={video} onOpenComments={openComments} />
+      <SideActions video={video} onOpenComments={openComments} />
+      <CommentsSheet video={video} visible={commentsOpen} onClose={closeComments} />
     </>
   );
 }
+
+type VideoFeedBodyProps = {
+  video: Video;
+  commentsOpen: boolean;
+  openComments: () => void;
+  closeComments: () => void;
+};
 
 function Media({ video }: { video: Video }) {
   return (
@@ -73,14 +90,16 @@ const playProps = {
   className: "absolute top-0 right-0 bottom-0 left-0 items-center justify-center",
 };
 
-function Caption({ video }: { video: Video }) {
+function Caption({ video, onOpenComments }: CaptionProps) {
   return (
     <View className="absolute bottom-6 left-4 right-[68px]">
       <CaptionName video={video} />
-      <CaptionDetails video={video} />
+      <CaptionDetails video={video} onOpenComments={onOpenComments} />
     </View>
   );
 }
+
+type CaptionProps = { video: Video; onOpenComments: () => void };
 
 function CaptionName({ video }: { video: Video }) {
   return (
@@ -91,20 +110,20 @@ function CaptionName({ video }: { video: Video }) {
   );
 }
 
-function CaptionDetails({ video }: { video: Video }) {
+function CaptionDetails({ video, onOpenComments }: CaptionProps) {
   return (
     <>
-      <CaptionDetailsTop video={video} />
+      <CaptionDetailsTop video={video} onOpenComments={onOpenComments} />
       <CaptionDetailsBottom video={video} />
     </>
   );
 }
 
-function CaptionDetailsTop({ video }: { video: Video }) {
+function CaptionDetailsTop({ video, onOpenComments }: CaptionProps) {
   return (
     <>
       <Text className="mt-[3px] text-[12px] text-white/80">{video.trade}</Text>
-      <Text className="mt-2 text-[14px] leading-5 text-white">{video.caption}</Text>
+      <FeedDescription value={video.caption} onOpenComments={onOpenComments} />
     </>
   );
 }
@@ -165,15 +184,29 @@ function followProps(following: boolean, setFollowing: (value: boolean) => void)
   };
 }
 
-function SideActions({ video }: { video: Video }) {
+function SideActions({ video, onOpenComments }: SideActionsProps) {
   return (
     <View className="absolute bottom-[30px] right-3 items-center gap-[12px]">
       <CreatorActions video={video} />
-      {actions(video).map((action) => (
-        <SideAction key={action.key} action={action} />
-      ))}
+      {actions(video).map((action) => renderSideAction(action, onOpenComments))}
     </View>
   );
+}
+
+type SideActionsProps = { video: Video; onOpenComments: () => void };
+
+function renderSideAction(action: Action, onOpenComments: () => void) {
+  return (
+    <SideAction
+      key={action.key}
+      action={action}
+      onPress={sideActionPress(action.key, onOpenComments)}
+    />
+  );
+}
+
+function sideActionPress(key: string, onOpenComments: () => void): (() => void) | undefined {
+  return key === "comment" ? onOpenComments : undefined;
 }
 
 function actions(video: Video): Action[] {
@@ -185,19 +218,22 @@ function actions(video: Video): Action[] {
   ];
 }
 
-function SideAction({ action }: { action: Action }) {
+function SideAction({ action, onPress }: SideActionProps) {
   return (
-    <Pressable {...sideActionProps(action)}>
+    <Pressable {...sideActionProps(action, onPress)}>
       <SideContent action={action} />
     </Pressable>
   );
 }
 
-function sideActionProps(action: Action) {
+type SideActionProps = { action: Action; onPress?: (() => void) | undefined };
+
+function sideActionProps(action: Action, onPress: (() => void) | undefined) {
   return {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
     className: "min-h-[44px] min-w-[44px] items-center justify-center gap-[3px]",
+    onPress,
   };
 }
 
