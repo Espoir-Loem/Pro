@@ -1,14 +1,13 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
 import { Avatar } from "../components/Avatar";
 import { conversations } from "../data";
-import { colors, radius, space } from "../theme";
 import type { Conversation } from "../types";
 
 export function MessagesScreen() {
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Chat</Text>
-      <Text style={styles.subtitle}>Vos échanges professionnels</Text>
+    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="px-4 pb-8">
+      <Text className="mt-3 text-[26px] font-extrabold text-ink">Chat</Text>
+      <Text className="mt-[2px] text-[13px] text-muted">Vos échanges professionnels</Text>
       <ConversationList />
     </ScrollView>
   );
@@ -16,7 +15,7 @@ export function MessagesScreen() {
 
 function ConversationList() {
   return (
-    <View style={styles.list}>
+    <View className="mt-4 gap-2">
       {conversations.map((conversation) => (
         <ConversationRow key={conversation.id} conversation={conversation} />
       ))}
@@ -26,7 +25,7 @@ function ConversationList() {
 
 function ConversationRow({ conversation }: { conversation: Conversation }) {
   return (
-    <View style={styles.row}>
+    <View className="flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
       <Avatar initials={conversation.initials} size={44} />
       <Who conversation={conversation} />
       <Side conversation={conversation} />
@@ -36,9 +35,9 @@ function ConversationRow({ conversation }: { conversation: Conversation }) {
 
 function Who({ conversation }: { conversation: Conversation }) {
   return (
-    <View style={styles.who}>
-      <Text style={styles.name}>{conversation.name}</Text>
-      <Text style={styles.preview} numberOfLines={1}>
+    <View className="flex-1">
+      <Text className="text-[14px] font-bold text-ink">{conversation.name}</Text>
+      <Text className="mt-[3px] text-[12px] text-muted" numberOfLines={1}>
         {conversation.preview}
       </Text>
     </View>
@@ -47,44 +46,18 @@ function Who({ conversation }: { conversation: Conversation }) {
 
 function Side({ conversation }: { conversation: Conversation }) {
   return (
-    <View style={styles.side}>
-      <Text style={styles.time}>{conversation.time}</Text>
-      {conversation.unread > 0 ? <Text style={styles.badge}>{conversation.unread}</Text> : null}
+    <View className="items-end gap-[6px]">
+      <Text className="text-[11px] text-muted">{conversation.time}</Text>
+      <UnreadBadge conversation={conversation} />
     </View>
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.canvas },
-  content: { paddingHorizontal: space.lg, paddingBottom: space.xxl },
-  title: { color: colors.ink, fontSize: 26, fontWeight: "800", marginTop: space.md },
-  subtitle: { color: colors.muted, fontSize: 13, marginTop: 2 },
-  list: { gap: space.sm, marginTop: space.lg },
-  row: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: space.md,
-    backgroundColor: colors.surface,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: radius.md,
-    padding: space.md,
-  },
-  who: { flex: 1 },
-  name: { color: colors.ink, fontSize: 14, fontWeight: "700" },
-  preview: { color: colors.muted, fontSize: 12, marginTop: 3 },
-  side: { alignItems: "flex-end", gap: 6 },
-  time: { color: colors.muted, fontSize: 11 },
-  badge: {
-    color: colors.surface,
-    backgroundColor: colors.accent,
-    fontSize: 11,
-    fontWeight: "700",
-    minWidth: 20,
-    textAlign: "center",
-    paddingVertical: 2,
-    paddingHorizontal: 6,
-    borderRadius: radius.pill,
-    overflow: "hidden",
-  },
-});
+function UnreadBadge({ conversation }: { conversation: Conversation }) {
+  if (conversation.unread === 0) return null;
+  return (
+    <Text className="min-w-[20px] overflow-hidden rounded-full bg-accent px-[6px] py-[2px] text-center text-[11px] font-bold text-surface">
+      {conversation.unread}
+    </Text>
+  );
+}
