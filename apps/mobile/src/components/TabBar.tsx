@@ -51,8 +51,8 @@ function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: n
 
 function barStyle(bottomInset: number) {
   return [
-    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-2`,
-    { minHeight: 64 + bottomInset, paddingBottom: bottomInset + space.xs },
+    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-1`,
+    { minHeight: 56 + bottomInset, paddingBottom: bottomInset + space.xs },
   ];
 }
 
@@ -81,7 +81,7 @@ function buttonProps(tab: TabDefinition, active: boolean, onChange: (tab: TabKey
     accessibilityLabel: tab.label,
     android_ripple: { color: colors.accentSoft, borderless: false },
     onPress: () => onChange(tab.key),
-    style: tw`min-h-[48px] min-w-[48px] flex-1 items-center justify-center px-1 py-1`,
+    style: tw`min-h-[48px] min-w-[48px] flex-1 items-center justify-center px-1 py-0`,
   };
 }
 
@@ -96,7 +96,7 @@ function TabContent({ tab, active }: { tab: TabDefinition; active: boolean }) {
 
 function TabLabel({ label, active }: { label: string; active: boolean }) {
   const color = active ? tw`text-accent-ink` : tw`text-muted`;
-  return <Text style={[tw`mt-1 text-[11px] font-semibold`, color]}>{label}</Text>;
+  return <Text style={[tw`mt-[2px] text-[11px] font-semibold`, color]}>{label}</Text>;
 }
 
 function TabVisual({ icon: Icon, active }: VisualProps) {
@@ -104,7 +104,7 @@ function TabVisual({ icon: Icon, active }: VisualProps) {
   const color = active ? colors.accentInk : colors.muted;
   const strokeWidth = active ? 2.4 : 1.8;
   return (
-    <View style={[tw`h-[32px] min-w-[56px] items-center justify-center rounded-full`, frame]}>
+    <View style={[tw`h-[28px] min-w-[56px] items-center justify-center rounded-full`, frame]}>
       <Icon color={color} size={24} strokeWidth={strokeWidth} />
     </View>
   );
