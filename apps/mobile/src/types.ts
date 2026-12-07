@@ -1,4 +1,5 @@
-export type TabKey = "feed" | "job" | "add" | "event" | "profile";
+export type TabKey =
+  "feed" | "job" | "add" | "chat" | "event" | "search" | "notifications" | "profile";
 
 export type Video = {
   id: string;
