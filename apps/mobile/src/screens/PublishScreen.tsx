@@ -5,7 +5,7 @@ import { colors, radius, space } from "../theme";
 export function PublishScreen() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      <Text style={styles.title}>Publier</Text>
+      <Text style={styles.title}>Add</Text>
       <PublishForm />
     </ScrollView>
   );
