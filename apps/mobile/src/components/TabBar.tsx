@@ -51,7 +51,7 @@ function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: n
 
 function barStyle(bottomInset: number) {
   return [
-    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-1.5`,
+    tw`flex-row items-stretch border-t border-line bg-surface px-1 pt-1`,
     { minHeight: 48 + bottomInset, paddingBottom: bottomInset },
   ];
 }
