@@ -1,5 +1,6 @@
+import "./global.css";
 import { useState } from "react";
-import { StyleSheet, View } from "react-native";
+import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { BrandHeader } from "./src/components/BrandHeader";
 import { TabBar } from "./src/components/TabBar";
@@ -12,7 +13,6 @@ import { ProfileScreen } from "./src/screens/ProfileScreen";
 import { PublishScreen } from "./src/screens/PublishScreen";
 import { SearchScreen } from "./src/screens/SearchScreen";
 import { initialTab } from "./src/initialTab";
-import { colors } from "./src/theme";
 import type { TabKey } from "./src/types";
 
 function ScreenFor({ tab }: { tab: TabKey }) {
@@ -28,8 +28,8 @@ function ScreenFor({ tab }: { tab: TabKey }) {
 
 function Shell(props: { tab: TabKey; onChange: (tab: TabKey) => void }) {
   return (
-    <View style={styles.backdrop}>
-      <View style={styles.phone}>
+    <View className="flex-1 items-center bg-backdrop">
+      <View className="flex-1 w-full max-w-[430px] bg-canvas">
         <ShellContent {...props} />
       </View>
     </View>
@@ -54,8 +54,3 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  backdrop: { flex: 1, alignItems: "center", backgroundColor: colors.backdrop },
-  phone: { flex: 1, width: "100%", maxWidth: 430, backgroundColor: colors.canvas },
-});
