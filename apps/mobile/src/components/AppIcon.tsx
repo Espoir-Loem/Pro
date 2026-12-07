@@ -39,5 +39,9 @@ export function AppIcon({ name, size = 24, tintColor }: Props) {
   const color = tintColor ?? "currentColor";
   const CustomIcon = typeof name === "string" ? customIcons[name] : undefined;
   if (CustomIcon) return <CustomIcon size={size} color={color} />;
-  return <SymbolView name={name} size={size} tintColor={tintColor} style={squircle} />;
+  return <SymbolView {...symbolProps(name, size, tintColor)} />;
+}
+
+function symbolProps(name: SymbolName, size: number, tintColor: string | undefined) {
+  return { name, size, style: squircle, ...(tintColor === undefined ? {} : { tintColor }) };
 }
