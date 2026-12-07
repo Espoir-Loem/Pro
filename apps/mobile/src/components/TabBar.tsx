@@ -1,4 +1,4 @@
-import { Briefcase, CalendarDays, CirclePlus, House, User } from "lucide-react-native";
+import { Briefcase, CalendarDays, CirclePlus, House } from "lucide-react-native";
 import type { LucideIcon } from "lucide-react-native";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -33,7 +33,6 @@ const tabs: TabDefinition[] = [
   { key: "job", label: "Job", icon: Briefcase },
   { key: "add", label: "Add", icon: CirclePlus },
   { key: "event", label: "Event", icon: CalendarDays },
-  { key: "profile", label: "Profile", icon: User },
 ];
 
 export function TabBar(props: Props) {
