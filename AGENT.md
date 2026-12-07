@@ -165,6 +165,7 @@ Le dossier canonique du client mobile est `apps/mobile`. Chaque application gard
 
 - Aucune UI décorative. Chaque élément est rattaché à une FS, une US, un O, un H ou une exigence d'accessibilité.
 - Le design est professionnel, propre, réfléchi et humain. Pas de couleurs ni de polices qui font IA. Pas de palette par défaut. Pas d'emoji, pas de faux icônes.
+- Aucune ombre dans les designs. Une ombre n'est ajoutée que sur demande explicite du porteur.
 - Une seule famille typographique justifiée par écrit. Les tokens de couleur sont documentés avec leur contraste AA. Les sources sont archivées dans `memoires/`.
 - Tailwind ou tout autre outil reste un détail d'implémentation, jamais une source de style.
 - Avant de produire une interface, rechercher en profondeur les directives WCAG 2.2 et les guides natifs Windows et macOS. Si le doute reste, rechercher encore avant de générer.
