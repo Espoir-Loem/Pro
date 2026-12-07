@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { colors, space } from "../theme";
 import tw from "../tw";
 import type { TabKey } from "../types";
+import { Avatar } from "./Avatar";
 
 type SymbolName = SymbolViewProps["name"];
 
@@ -46,7 +47,7 @@ export function BrandHeader(props: Props) {
 function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
   return (
     <View style={barStyle(topInset)}>
-      <HeaderIcon item={profileItem} active={active} onChange={onChange} />
+      <ProfileIcon active={active} onChange={onChange} />
       <HeaderActions active={active} onChange={onChange} />
     </View>
   );
@@ -59,9 +60,29 @@ function barStyle(topInset: number) {
   ];
 }
 
+function ProfileIcon({ active, onChange }: Props) {
+  const on = active === profileItem.key;
+  return (
+    <Pressable {...profileProps(on, onChange)}>
+      <Avatar initials="EM" size={48} />
+    </Pressable>
+  );
+}
+
+function profileProps(active: boolean, onChange: (tab: TabKey) => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: profileItem.label,
+    accessibilityState: { selected: active },
+    "aria-pressed": active,
+    onPress: () => onChange(profileItem.key),
+    style: tw`min-h-[48px] min-w-[48px] items-center justify-center`,
+  };
+}
+
 function HeaderActions({ active, onChange }: Props) {
   return (
-    <View style={tw`flex-row items-center gap-1`}>
+    <View style={tw`flex-row items-center gap-3 rounded-[22px] border border-line px-3 py-[10px]`}>
       {headerTabs.map((item) => (
         <HeaderIcon key={item.key} item={item} active={active} onChange={onChange} />
       ))}
@@ -75,7 +96,7 @@ function HeaderIcon({ item, active, onChange }: IconProps) {
   const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable {...iconProps(item, on, onChange)}>
-      <SymbolView name={name} size={22} tintColor={color} />
+      <SymbolView name={name} size={20} tintColor={color} />
     </Pressable>
   );
 }
@@ -84,9 +105,9 @@ function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => 
   return {
     accessibilityRole: "button" as const,
     accessibilityLabel: item.label,
-    accessibilityState: { selected: active },
     "aria-pressed": active,
+    hitSlop: 8,
     onPress: () => onChange(item.key),
-    style: tw`min-h-[44px] min-w-[44px] items-center justify-center rounded-full`,
+    style: tw`min-h-[44px] min-w-[44px] items-center justify-center`,
   };
 }
