@@ -9,6 +9,7 @@ export type Video = {
   city: string;
   caption: string;
   duration: string;
+  publishedAt: string;
   likes: string;
   comments: string;
   poster: string;
