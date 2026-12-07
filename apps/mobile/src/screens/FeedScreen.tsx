@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FlatList, StyleSheet, View } from "react-native";
+import { FlatList, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { VideoFeedCard } from "../components/VideoFeedCard";
 import { videos } from "../data";
@@ -21,7 +21,7 @@ export function FeedScreen() {
 
 function FeedLayout(props: FeedLayoutProps) {
   return (
-    <View style={styles.screen} onLayout={props.onLayout}>
+    <View className="flex-1 bg-[#111318]" onLayout={props.onLayout}>
       <VideoPages {...videoPagesProps(props)} />
     </View>
   );
@@ -44,7 +44,9 @@ type FeedLayoutProps = {
 type Feed = ReturnType<typeof useInfiniteFeed>;
 
 function VideoPages({ pageHeight, items, onEndReached }: VideoPagesProps) {
-  return <FlatList {...flatListProps(pageHeight, items, onEndReached)} style={styles.screen} />;
+  return (
+    <FlatList {...flatListProps(pageHeight, items, onEndReached)} className="flex-1 bg-[#111318]" />
+  );
 }
 
 function flatListProps(pageHeight: number, items: Video[], onEndReached: () => void) {
@@ -92,7 +94,3 @@ function videoKey(video: Video) {
 function itemLayout(index: number, length: number) {
   return { length, offset: length * index, index };
 }
-
-const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: "#111318" },
-});
