@@ -1,87 +1,56 @@
-import { StyleSheet, Text, View } from "react-native";
-import { colors, radius, space } from "../theme";
+import { Text, View } from "react-native";
 import type { Video } from "../types";
 
 export function VideoPoster({ video }: { video: Video }) {
   return (
-    <View style={[styles.poster, { backgroundColor: video.poster }]}>
-      <View style={[styles.deep, { backgroundColor: video.posterDeep }]} />
+    <View className="h-[216px] justify-end" style={{ backgroundColor: video.poster }}>
+      <PosterBackground video={video} />
       <Play />
-      <Text style={styles.tag}>{video.trade}</Text>
-      <Text style={styles.time}>{video.duration}</Text>
+      <PosterCorners video={video} />
     </View>
+  );
+}
+
+function PosterBackground({ video }: { video: Video }) {
+  return (
+    <View
+      className="absolute bottom-0 left-0 right-0 h-[108px] opacity-60"
+      style={{ backgroundColor: video.posterDeep }}
+    />
+  );
+}
+
+function PosterCorners({ video }: { video: Video }) {
+  return (
+    <>
+      <PosterTag video={video} />
+      <PosterDuration video={video} />
+    </>
+  );
+}
+
+function PosterTag({ video }: { video: Video }) {
+  return (
+    <Text className="absolute top-3 left-3 text-[11px] font-bold tracking-[0.8px] text-play uppercase">
+      {video.trade}
+    </Text>
+  );
+}
+
+function PosterDuration({ video }: { video: Video }) {
+  return (
+    <Text className="absolute bottom-3 right-3 text-[12px] font-semibold text-play">
+      {video.duration}
+    </Text>
   );
 }
 
 function Play() {
   return (
-    <View style={styles.center}>
-      <View style={styles.play}>
-        <View style={styles.triangle} />
+    <View className="absolute top-0 right-0 bottom-0 left-0 items-center justify-center">
+      <View className="h-[58px] w-[58px] items-center justify-center rounded-full border border-[rgba(246,244,238,0.45)] bg-[rgba(246,244,238,0.16)]">
+        <View className="ml-1 h-0 w-0 border-y-[11px] border-l-[18px] border-y-transparent border-l-play" />
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  poster: {
-    height: 216,
-    justifyContent: "flex-end",
-  },
-  deep: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-    height: 108,
-    opacity: 0.6,
-  },
-  center: {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  play: {
-    width: 58,
-    height: 58,
-    borderRadius: radius.pill,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "rgba(246,244,238,0.16)",
-    borderWidth: 1,
-    borderColor: "rgba(246,244,238,0.45)",
-  },
-  triangle: {
-    width: 0,
-    height: 0,
-    marginLeft: 4,
-    borderTopWidth: 11,
-    borderBottomWidth: 11,
-    borderLeftWidth: 18,
-    borderTopColor: "transparent",
-    borderBottomColor: "transparent",
-    borderLeftColor: colors.play,
-  },
-  tag: {
-    position: "absolute",
-    top: space.md,
-    left: space.md,
-    color: colors.play,
-    fontSize: 11,
-    fontWeight: "700",
-    letterSpacing: 0.8,
-    textTransform: "uppercase",
-  },
-  time: {
-    position: "absolute",
-    right: space.md,
-    bottom: space.md,
-    color: colors.play,
-    fontSize: 12,
-    fontWeight: "600",
-  },
-});
