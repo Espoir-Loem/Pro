@@ -1,21 +1,38 @@
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import tw from "../tw";
 import { Avatar } from "./Avatar";
 
-export function BrandHeader({ city }: { city: string }) {
+type Props = {
+  onProfile: () => void;
+  profileActive: boolean;
+};
+
+export function BrandHeader({ onProfile, profileActive }: Props) {
   return (
-    <View style={tw`flex-row items-center justify-between pt-3 pb-2`}>
-      <BrandBlock city={city} />
-      <Avatar initials="EM" size={38} tone="warm" />
+    <View
+      style={tw`flex-row items-center justify-between border-b border-line bg-surface px-4 pt-3 pb-2`}
+    >
+      <Text style={tw`text-ink text-[24px] font-extrabold tracking-tight`}>Pro</Text>
+      <ProfileButton active={profileActive} onPress={onProfile} />
     </View>
   );
 }
 
-function BrandBlock({ city }: { city: string }) {
+function ProfileButton({ active, onPress }: { active: boolean; onPress: () => void }) {
   return (
-    <View>
-      <Text style={tw`text-ink text-[28px] font-extrabold tracking-tight`}>Pro</Text>
-      <Text style={tw`text-muted text-[12px] mt-[1px]`}>{city}, Congo</Text>
-    </View>
+    <Pressable {...profileProps(active, onPress)}>
+      <Avatar initials="EM" size={36} tone="warm" />
+    </Pressable>
   );
+}
+
+function profileProps(active: boolean, onPress: () => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: "Profile",
+    accessibilityState: { selected: active },
+    "aria-selected": active,
+    onPress,
+    style: tw`min-h-[44px] min-w-[44px] items-center justify-center`,
+  };
 }
