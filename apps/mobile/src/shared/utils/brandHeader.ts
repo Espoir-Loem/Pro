@@ -1,0 +1,51 @@
+import { headerActionsHeight, headerIconSize } from "./headerLayout";
+import { squircle } from "./squircle";
+import type { TabKey } from "../types";
+import type { HeaderTab } from "../types/components/BrandHeader";
+
+const feedActionsStyle = { borderColor: "rgba(255,255,255,0.22)" };
+const onDark = "#FFFFFF";
+const onDarkMuted = "rgba(255,255,255,0.78)";
+
+export const actionsHeightStyle = { height: headerActionsHeight };
+export const iconSizeStyle = { minHeight: headerIconSize, minWidth: headerIconSize };
+
+export function headerActionsProps(onFeed: boolean) {
+  return {
+    className: "flex-row items-center gap-1.5 rounded-[22px] border border-line px-1",
+    style: [squircle, actionsHeightStyle, onFeed ? feedActionsStyle : null],
+  };
+}
+
+export function backButtonProps(onPress: () => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: "Retour",
+    hitSlop: 8,
+    onPress,
+    className: "items-center justify-center",
+    style: [squircle, iconSizeStyle],
+  };
+}
+
+export function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: item.label,
+    accessibilityState: { selected: active },
+    onPress: () => onChange(item.key),
+    className: "items-center justify-center",
+    style: [squircle, iconSizeStyle],
+  };
+}
+
+export function scopeTabClass(active: boolean) {
+  return active
+    ? "text-[13px] font-extrabold text-white"
+    : "text-[13px] font-semibold text-white/60";
+}
+
+export function feedIconColor(on: boolean, onFeed: boolean) {
+  if (onFeed) return on ? onDark : onDarkMuted;
+  return on ? "#0A4337" : "#5F646D";
+}
