@@ -14,7 +14,7 @@ export function ConversationSheet({ conversation, messages, onSend, onClose }: P
   return (
     <BottomSheet visible onClose={onClose}>
       <SheetHeader onClose={onClose}>
-        <Text className="text-[17px] font-extrabold text-ink">{conversation.name}</Text>
+        <Text className="text-xl font-extrabold text-ink">{conversation.name}</Text>
       </SheetHeader>
       <MessageList messages={messages} />
       <MessageComposer onSend={onSend} />
@@ -38,16 +38,14 @@ function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <View className={mine ? "items-end" : "items-start"}>
       <Bubble body={message.body} mine={mine} />
-      <Text className="mt-[2px] text-[10px] text-muted">{formatFeedDate(message.sentAt)}</Text>
+      <Text className="mt-[2px] text-xs text-muted">{formatFeedDate(message.sentAt)}</Text>
     </View>
   );
 }
 
 function Bubble({ body, mine }: { body: string; mine: boolean }) {
   const frame = mine ? "bg-accent" : "bg-canvas";
-  const tone = mine
-    ? "text-[13px] leading-[18px] text-surface"
-    : "text-[13px] leading-[18px] text-ink";
+  const tone = mine ? "text-base text-surface" : "text-base text-ink";
   return (
     <View className={`max-w-[85%] rounded-[14px] px-3 py-2 ${frame}`}>
       <RichText value={body} className={tone} />
@@ -57,9 +55,7 @@ function Bubble({ body, mine }: { body: string; mine: boolean }) {
 
 function EmptyMessages() {
   return (
-    <Text className="flex-1 py-3 text-[13px] text-muted">
-      Aucun message dans cette conversation.
-    </Text>
+    <Text className="flex-1 py-3 text-base text-muted">Aucun message dans cette conversation.</Text>
   );
 }
 
