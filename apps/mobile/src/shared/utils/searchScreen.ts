@@ -26,7 +26,7 @@ export function searchInputProps(value: string, onChange: (value: string) => voi
     onChangeText: onChange,
     placeholder: copy.searchPlaceholder,
     placeholderTextColor: colors.muted,
-    className: "mt-3 rounded-[14px] border border-line bg-surface px-3 py-3 text-[14px] text-ink",
+    className: "mt-3 rounded-[14px] border border-line bg-surface px-3 py-3 text-base text-ink",
   };
 }
 
