@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
+import { RichText } from "./RichText";
 import type { TextPost } from "../types";
 import type { Props } from "../types/components/TextPostList";
 
@@ -36,7 +37,7 @@ function EmptyPosts() {
 function PostCard({ post }: { post: TextPost }) {
   return (
     <View className="gap-2 rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[14px] leading-[20px] text-ink">{post.body}</Text>
+      <RichText value={post.body} className="text-[14px] leading-[20px] text-ink" />
       <Text className="text-[11px] text-muted">
         {formatFeedDate(post.publishedAt)} · {post.likes} J'aime · {post.comments} commentaires
       </Text>
