@@ -7,6 +7,7 @@ import { SheetHeader } from "./SheetHeader";
 type Props = {
   visible: boolean;
   onClose: () => void;
+  accountId: string;
   accountName: string;
   accountKind: AccountKind;
   canPublish: boolean;
@@ -24,7 +25,7 @@ function AddSheetFrame(props: Props) {
     <BottomSheet visible={props.visible} onClose={props.onClose}>
       <SheetHeader onClose={props.onClose} />
       <ScrollView className="flex-1" contentContainerClassName="gap-3 pb-8">
-        <PublishForm {...props} />
+        <PublishForm key={props.accountId} {...props} />
       </ScrollView>
     </BottomSheet>
   );
