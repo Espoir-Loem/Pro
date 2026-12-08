@@ -12,18 +12,13 @@ export function toggleFeedAction(state: FeedActionState, key: FeedActionKey): Fe
 export function feedActions(
   video: Video,
   state: FeedActionState = initialFeedActionState,
+  comments: string = video.comments,
 ): FeedAction[] {
-  return [likeAction(video, state), commentAction(video), saveAction(state), shareAction()];
+  return [likeAction(video, state), commentAction(comments), saveAction(state), shareAction()];
 }
 
-function commentAction(video: Video): FeedAction {
-  return {
-    key: "comment",
-    icon: "message",
-    label: "Commenter",
-    value: video.comments,
-    active: false,
-  };
+function commentAction(comments: string): FeedAction {
+  return { key: "comment", icon: "message", label: "Commenter", value: comments, active: false };
 }
 
 function shareAction(): FeedAction {
