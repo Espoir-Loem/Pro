@@ -1,5 +1,5 @@
 import { useLocalSearchParams } from "expo-router";
-import { CompanyScreen } from "../../src/screens/CompanyScreen";
+import { CompanyScreen } from "../../../src/screens/CompanyScreen";
 
 export default function CompanyRoute() {
   const { name } = useLocalSearchParams<{ name: string }>();
