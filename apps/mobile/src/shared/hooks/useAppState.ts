@@ -8,5 +8,8 @@ export function useAppState(): AppState {
   const accounts = useAccounts();
   const social = useSocial(accounts.activeAccount);
   const [scope, setScope] = useState<FeedScope>("for-you");
-  return { accounts, social, scope, changeScope: setScope };
+  const [addOpen, setAddOpen] = useState(false);
+  const openAdd = () => setAddOpen(true);
+  const closeAdd = () => setAddOpen(false);
+  return { accounts, social, scope, changeScope: setScope, addOpen, openAdd, closeAdd };
 }
