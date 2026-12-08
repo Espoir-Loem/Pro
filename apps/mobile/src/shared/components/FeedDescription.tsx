@@ -5,14 +5,12 @@ import {
   descriptionLayout,
   isDescriptionToggleVisible,
 } from "../utils/description";
-
-type Props = { value: string; onOpenComments: () => void };
-type ContentProps = Props & {
-  expanded: boolean;
-  truncated: boolean;
-  setExpanded: (value: boolean) => void;
-  setTruncated: (value: boolean) => void;
-};
+import type {
+  Props,
+  ContentProps,
+  DescriptionTextProps,
+  ToggleButtonProps,
+} from "../types/components/FeedDescription";
 
 export function FeedDescription({ value, onOpenComments }: Props) {
   const [expanded, setExpanded] = useState(false);
@@ -45,13 +43,6 @@ function DescriptionText({ expanded, value, setTruncated, onOpenComments }: Desc
   );
 }
 
-type DescriptionTextProps = {
-  expanded: boolean;
-  value: string;
-  setTruncated: (value: boolean) => void;
-  onOpenComments: () => void;
-};
-
 function descriptionPressProps(onOpenComments: () => void) {
   return {
     accessibilityRole: "button" as const,
@@ -72,8 +63,6 @@ function DescriptionToggle({ expanded, truncated, value, setExpanded }: ContentP
   if (!isDescriptionToggleVisible(truncated, value)) return null;
   return <DescriptionToggleButton expanded={expanded} onToggle={() => setExpanded(!expanded)} />;
 }
-
-type ToggleButtonProps = { expanded: boolean; onToggle: () => void };
 
 function DescriptionToggleButton({ expanded, onToggle }: ToggleButtonProps) {
   return (
