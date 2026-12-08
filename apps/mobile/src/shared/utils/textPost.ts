@@ -1,9 +1,7 @@
 import type { TextPost } from "../types";
+import type { TextCheck, TextCounter } from "../types/utils/textPost";
 
 export const textPostLimit = 500;
-
-export type TextCheck =
-  { ok: true; body: string } | { ok: false; reason: "empty" | "too_long"; length: number };
 
 export function checkTextPost(raw: string): TextCheck {
   const body = raw.trim();
@@ -12,7 +10,7 @@ export function checkTextPost(raw: string): TextCheck {
   return { ok: true, body };
 }
 
-export function textPostCounter(raw: string) {
+export function textPostCounter(raw: string): TextCounter {
   const length = raw.trim().length;
   return { length, limit: textPostLimit, over: length > textPostLimit };
 }
