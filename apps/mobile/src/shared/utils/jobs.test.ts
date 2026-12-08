@@ -1,0 +1,152 @@
+import { expect, it } from "vitest";
+import { personalAccount } from "./accounts";
+import { accounts, jobOffers } from "../data";
+import {
+  canPublishOffer,
+  checkJobOffer,
+  jobDescriptionCounter,
+  jobDescriptionLimit,
+  makeJobOffer,
+  sortOffers,
+} from "./jobs";
+import type { Account, AccountKind, AccountRole, JobOfferInput } from "../types";
+
+it("accepte une offre valide et nettoie les espaces", testValidOffer);
+it("refuse un titre hors de 3 à 80 caractères", testTitle);
+it("refuse une description de moins de 20 caractères", testShortDescription);
+it("refuse une description de plus de 800 caractères", testLongDescription);
+it("compte les caractères d’une description trop longue", testDescriptionCounter);
+it("refuse un métier, une ville ou un contrat absent", testPlaceAndContract);
+it("réserve la publication d'offre au rôle recruteur d'une page", testCanPublishOffer);
+it("construit une offre publiée par une page", testMakeOffer);
+it("trie les offres de la plus récente à la plus ancienne", testSortOffers);
+it("porte les offres de démonstration par des pages recruteur", testSeedPages);
+it("valide les offres de démonstration", testSeedOffers);
+
+function testValidOffer() {
+  const check = checkJobOffer(draft({ title: "  Menuisier agenceur  " }));
+  expect(check).toEqual({ ok: true, title: "Menuisier agenceur", description: description() });
+}
+
+function testTitle() {
+  expect(checkJobOffer(draft({ title: "ab" }))).toMatchObject({ ok: false, reason: "title" });
+  expect(checkJobOffer(draft({ title: "a".repeat(81) }))).toMatchObject({
+    ok: false,
+    reason: "title",
+  });
+}
+
+function testShortDescription() {
+  expect(checkJobOffer(draft({ description: "Trop court" }))).toMatchObject({
+    ok: false,
+    reason: "description",
+  });
+}
+
+function testLongDescription() {
+  const long = "a".repeat(jobDescriptionLimit + 1);
+  expect(checkJobOffer(draft({ description: long }))).toMatchObject({
+    ok: false,
+    reason: "description",
+  });
+}
+
+function testDescriptionCounter() {
+  const long = "a".repeat(jobDescriptionLimit + 1);
+  expect(jobDescriptionCounter(long)).toEqual({
+    length: jobDescriptionLimit + 1,
+    limit: jobDescriptionLimit,
+    over: true,
+  });
+}
+
+function testPlaceAndContract() {
+  expect(checkJobOffer(draft({ trade: "  " }))).toMatchObject({ ok: false, reason: "place" });
+  expect(checkJobOffer(draft({ city: "" }))).toMatchObject({ ok: false, reason: "place" });
+  const broken = { ...draft(), contract: "Freelance" } as unknown as JobOfferInput;
+  expect(checkJobOffer(broken)).toMatchObject({ ok: false, reason: "contract" });
+}
+
+function testCanPublishOffer() {
+  expect(canPublishOffer(account("organization", "recruiter"))).toBe(true);
+  expect(canPublishOffer(account("organization", "editor"))).toBe(false);
+  expect(canPublishOffer(account("organization", "owner"))).toBe(false);
+  expect(canPublishOffer(account("personal", "owner"))).toBe(false);
+}
+
+function testMakeOffer() {
+  const offer = makeJobOffer(draft(), "a-page", "j-new", "2026-12-08T10:00:00");
+  expect(offer).toEqual(offerShape());
+  expect(makeJobOffer(draft({ title: "" }), "a-page", "j-bad", "2026-12-08T10:00:00")).toBeNull();
+}
+
+function testSortOffers() {
+  const older = makeJobOffer(draft(), "a-page", "j-1", "2026-12-01T10:00:00");
+  const newer = makeJobOffer(draft(), "a-page", "j-2", "2026-12-08T10:00:00");
+  if (!older || !newer) throw new Error("Offre de test absente");
+  expect(sortOffers([older, newer]).map((offer) => offer.id)).toEqual(["j-2", "j-1"]);
+}
+
+function testSeedPages() {
+  const pages = accounts.filter(canPublishOffer).map((account) => account.id);
+  expect(jobOffers.every((offer) => pages.includes(offer.accountId))).toBe(true);
+}
+
+function testSeedOffers() {
+  expect(jobOffers.length).toBeGreaterThan(0);
+  expect(jobOffers.every((offer) => checkJobOffer(offer).ok)).toBe(true);
+}
+
+function offerShape() {
+  return { ...offerIdentity(), ...offerBody() };
+}
+
+function offerIdentity() {
+  return { id: "j-new", accountId: "a-page" };
+}
+
+function offerBody() {
+  return {
+    title: "Menuisier agenceur",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    contract: "CDI",
+    description: description(),
+    publishedAt: "2026-12-08T10:00:00",
+  };
+}
+
+function account(kind: AccountKind, role: AccountRole): Account {
+  return {
+    ...personalAccount(accountDraft(), "a-test"),
+    kind,
+    role,
+    organizationId: "a-test",
+    parentId: "a-test",
+  };
+}
+
+function accountDraft() {
+  return {
+    kind: "personal" as const,
+    name: "Page test",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    parentId: null,
+  };
+}
+
+function draft(overrides: Partial<JobOfferInput> = {}): JobOfferInput {
+  return {
+    title: "Menuisier agenceur",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    contract: "CDI",
+    description: description(),
+    ...overrides,
+  };
+}
+
+function description() {
+  return "Nous cherchons un menuisier pour l'agencement et la pose chez le client.";
+}
