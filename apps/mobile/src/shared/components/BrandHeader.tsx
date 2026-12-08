@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { headerActionsHeight, headerIconSize } from "../utils/headerLayout";
+import { headerActionsHeight, headerIconSize, headerZIndex } from "../utils/headerLayout";
 import { feedScopes } from "../utils/feedScope";
 import { squircle } from "../utils/squircle";
 import { colors, scrim, space } from "../utils/theme";
@@ -50,7 +50,7 @@ export function BrandHeader(props: Props) {
 
 function Bar({ topInset, ...props }: Props & { topInset: number }) {
   return (
-    <View className={barClass} style={{ paddingTop: topInset + space.md }}>
+    <View className={barClass} pointerEvents="box-none" style={barStyle(topInset)}>
       <HeaderScrim active={props.active} />
       <BarContent {...props} />
     </View>
@@ -60,7 +60,7 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
 function BarContent({ active, onChange, scope, onScopeChange }: Props) {
   return (
     <>
-      <View className="flex-1 flex-row items-center gap-3">
+      <View className="flex-1 flex-row items-center gap-3" pointerEvents="box-none">
         <HeaderIcon item={searchItem} active={active} onChange={onChange} />
         {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
       </View>
@@ -108,11 +108,14 @@ function scopeTabClass(active: boolean) {
 
 function HeaderScrim({ active }: { active: TabKey }) {
   const tone = active === "feed" ? scrim.dark : scrim.light;
-  return <LinearGradient {...scrimProps} colors={tone} />;
+  return <LinearGradient {...scrimProps} colors={tone} pointerEvents="none" />;
 }
 
-const barClass =
-  "absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between px-4 pb-2";
+const barClass = "absolute top-0 right-0 left-0 flex-row items-center justify-between px-4 pb-2";
+
+function barStyle(topInset: number) {
+  return { paddingTop: topInset + space.md, zIndex: headerZIndex };
+}
 
 function HeaderActions({ active, onChange }: { active: TabKey; onChange: (tab: TabKey) => void }) {
   return (
