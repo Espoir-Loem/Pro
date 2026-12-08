@@ -1,9 +1,10 @@
 import { Pressable, Text, View } from "react-native";
 import { NotificationList } from "../shared/components/NotificationList";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
-import type { ScreenProps } from "../shared/types/screenRegistry";
+import { useApp } from "../shared/hooks/useApp";
 
-export function NotificationScreen({ social }: ScreenProps) {
+export function NotificationScreen() {
+  const { social } = useApp();
   const unread = social.unreadNotifications;
   return (
     <ScreenScroll>
