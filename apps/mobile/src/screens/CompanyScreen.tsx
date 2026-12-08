@@ -34,14 +34,14 @@ function Identity({ account }: { account: Account }) {
   return (
     <View className="mt-3 items-center gap-1">
       <Avatar seed={account.name} animal={account.mascot} size={72} />
-      <Text className="text-[20px] font-extrabold text-ink">{account.name}</Text>
-      <Text className="text-[11px] font-extrabold tracking-[0.6px] text-accent-ink uppercase">
+      <Text className="text-2xl font-extrabold text-ink">{account.name}</Text>
+      <Text className="text-sm font-extrabold tracking-[0.6px] text-accent-ink uppercase">
         Page entreprise
       </Text>
-      <Text className="text-[13px] text-muted">
+      <Text className="text-base text-muted">
         {account.trade}, {account.city}
       </Text>
-      <Text className="mt-1 text-center text-[13px] leading-[19px] text-muted">{account.bio}</Text>
+      <Text className="mt-1 text-center text-base text-muted">{account.bio}</Text>
     </View>
   );
 }
@@ -59,8 +59,8 @@ function StatsRow({ stats }: { stats: Stat[] }) {
 function StatCell({ stat }: { stat: Stat }) {
   return (
     <View className="flex-1 items-center gap-[2px]">
-      <Text className="text-[17px] font-extrabold text-ink">{stat.value}</Text>
-      <Text className="text-[11px] tracking-[0.6px] text-muted uppercase">{stat.label}</Text>
+      <Text className="text-xl font-extrabold text-ink">{stat.value}</Text>
+      <Text className="text-sm tracking-[0.6px] text-muted uppercase">{stat.label}</Text>
     </View>
   );
 }
@@ -68,8 +68,8 @@ function StatCell({ stat }: { stat: Stat }) {
 function UnknownCompany({ name }: { name: string }) {
   return (
     <ScreenScroll>
-      <Text className="mt-3 text-[20px] font-extrabold text-ink">{name}</Text>
-      <Text className="mt-2 text-[13px] text-muted">Cette page entreprise n'existe pas.</Text>
+      <Text className="mt-3 text-2xl font-extrabold text-ink">{name}</Text>
+      <Text className="mt-2 text-base text-muted">Cette page entreprise n'existe pas.</Text>
     </ScreenScroll>
   );
 }
