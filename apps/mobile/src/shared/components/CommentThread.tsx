@@ -5,16 +5,18 @@ import type { CommentThreadProps, RepliesToggleProps } from "../types/components
 import { CommentRow } from "./CommentRow";
 import { ReplyStack } from "./ReplyStack";
 
-export function CommentThread({ node, onReply, onLike }: CommentThreadProps) {
+export function CommentThread({ node, onReply, onLike, onDislike }: CommentThreadProps) {
   const expanded = useToggle(false);
   const count = replyTotal(node);
   return (
-    <View className="gap-3">
-      <CommentRow comment={node.comment} onReply={onReply} onLike={onLike} />
+    <View className="gap-[16px]">
+      <CommentRow comment={node.comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
       {count === 0 ? null : (
         <RepliesToggle expanded={expanded.value} count={count} onPress={expanded.toggle} />
       )}
-      {expanded.value ? <ReplyStack node={node} onReply={onReply} onLike={onLike} /> : null}
+      {expanded.value ? (
+        <ReplyStack node={node} onReply={onReply} onLike={onLike} onDislike={onDislike} />
+      ) : null}
     </View>
   );
 }
@@ -34,7 +36,7 @@ function repliesProps(expanded: boolean, count: number, onPress: () => void) {
     accessibilityState: { expanded },
     accessibilityLabel: repliesLabel(expanded, count),
     onPress,
-    className: "ml-[48px] min-h-[44px] flex-row items-center gap-2 py-1",
+    className: "ml-[48px] min-h-[44px] flex-row items-center gap-[16px] py-1",
   };
 }
 
