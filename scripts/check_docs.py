@@ -11,7 +11,7 @@ SKIPPED_PREFIXES = ("http://", "https://", "mailto:", "#", "data:", "file:")
 MARKERS = ("TO" + "DO", "FI" + "XME", "T" + "BD", "X" + "X" + "X")
 CJK_RANGES = ((0x3400, 0x9FFF), (0x3040, 0x30FF), (0xAC00, 0xD7AF))
 CJK_RE = re.compile("[" + "".join(chr(start) + "-" + chr(end) for start, end in CJK_RANGES) + "]")
-SEQUENCES = (("FS-", 2, 11, "FS"), ("US-", 2, 17, "US"), ("D-", 3, 24, "D"), ("A-", 2, 13, "A"))
+SEQUENCES = (("FS-", 2, 14, "FS"), ("US-", 2, 19, "US"), ("D-", 3, 25, "D"), ("A-", 2, 13, "A"))
 
 
 @dataclass

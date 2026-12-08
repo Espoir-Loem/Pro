@@ -120,6 +120,30 @@ flowchart TD
 
 **Accessibilité desktop du parcours B.** API natives Windows et macOS pour le lecteur d'écran et le sélecteur de fichier ; ordre de focus clavier et souris de la sélection à la publication, avec focus conservé après « Réessayer » ; contraste des limites et des motifs selon les directives natives ; mouvement réduit appliqué à l'aperçu ; taille de cible de « Réessayer » et de « Corriger les sous-titres » conforme aux directives natives Windows et macOS.
 
+## Parcours D : compte multiple et publication texte sur mobile
+
+**Entrée.** Prototype mobile local ouvert par D-025. Aucun backend, aucun compte réel et aucune vérification réelle.
+
+1. Le membre ouvre le sélecteur de compte depuis son profil.
+2. Il choisit un compte personnel ou une page d'organisation.
+3. Le profil, les publications et le nom de publication suivent le compte actif.
+4. Il peut créer un compte personnel, une organisation ou une page rattachée.
+5. Une page rattachée hérite de l'organisation et affiche son rôle.
+6. Il ouvre la feuille Add, choisit « Texte » et écrit entre 1 et 500 caractères.
+7. La publication texte apparaît sur le profil du compte actif.
+8. Les offres d'emploi, les candidatures et la vérification réelle restent hors de ce parcours.
+
+**Embranchements.**
+
+- Compte sans rôle de publication : le bouton de publication est absent.
+- Texte vide ou supérieur à 500 caractères : publication refusée avec un message court.
+- Changement de compte : les publications de l'ancien compte ne restent pas visibles.
+- Page non vérifiée : elle reste locale et n'est pas présentée comme publique.
+
+**Sortie.** Compte actif sélectionné et publication texte visible sur son profil.
+
+**Accessibilité du parcours D sur le web.** Le parcours n'est pas livré sur le web dans cette réouverture. Les règles d'accessibilité du client mobile s'appliquent au prototype, avec des cibles de 24 sur 24 pixels CSS au minimum et un contraste AA.
+
 ## Parcours C : contact entre deux membres
 
 **Entrée.** Profil public ou vidéo ouverte par un membre. Un visiteur qui touche « Message » reçoit la phrase FS-05 sur l'identité nécessaire, sans formulaire complet.

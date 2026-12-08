@@ -1,6 +1,6 @@
 # Pro : cahier des charges produit, MVP
 
-**Statut** : version 6, 26 novembre 2026  
+**Statut** : version 7, 8 décembre 2026  
 **Périmètre** : phase 1, MVP  
 **Documents liés** : [Vision](./vision.md), [Manifeste](./manifeste.md), [Décisions](./decisions.md), [Mesure](./mesure.md), [Expérimentation](./experimentation.md), [Tableau de bord](./tableau-de-bord.md), [Grille de relecture](../Redaction/ia-defauts-et-tips.md), [Parcours](../UX/userflow.md), [Histoires](../UX/userstories.md)
 
@@ -28,7 +28,8 @@ Ces lignes ne sont pas des hypothèses. Leur statut est celui du [registre des d
 
 | Décision | Identifiant | Portée | Effet sur le MVP |
 |---|---|---|---|
-| Périmètre fil, profils, publication, chat, recherche, modération de base | D-003 | Phase 1 | FS-01 à FS-11 |
+| Périmètre fil, profils, publication, chat, recherche, modération de base | D-003 | Phase 1, extension mobile par D-025 | FS-01 à FS-14 |
+| Comptes multiples, pages d'organisation et publication texte sur mobile | D-025 | Phase 1 mobile, prototype local | FS-12, FS-13, FS-14 |
 | Les clients `mobile`, `web` et `desktop` livrés ensemble | D-004 | Phase 1 | Chaque FS est validée sur les trois plateformes |
 | Client desktop exécutable Windows et macOS, léger et rapide, sans attente perceptible | D-023 | Phase 1 | Cinq cibles de revue arbitrées le 26 novembre 2026 par A-03, section 9.1 |
 | Gratuité des phases 1 à 4, niveau payant en phase 5 | D-005 | Phases 1 à 4 | Aucun privilège payant dans le MVP |
@@ -64,6 +65,7 @@ Les trois clients, `mobile`, `web` et `desktop`, sont livrés ensemble en Phase 
 - Choix du métier et de la ville à la première ouverture, sans création de compte.
 - Profil public simple pour les membres.
 - Publication de vidéos avec compression et modération asynchrone.
+- Sur le client mobile, un prototype local de comptes multiples, de pages d'organisation et de publication texte, selon D-025.
 - Sous-titres des vidéos avec son, générés puis corrigés avant publication, selon D-021.
 - Like, commentaire, suivi et sauvegarde.
 - Chat 1:1 entre membres.
@@ -76,7 +78,7 @@ Les trois clients, `mobile`, `web` et `desktop`, sont livrés ensemble en Phase 
 
 - Client desktop pour Linux. Linux est différé et non spécifié en phase 1, selon la définition de `desktop` en section 2.
 - Lives.
-- Pages entreprise, organisations et offres d'emploi. Le modèle de pages et de rôles est spécifié en section 14, mais aucune de ces fonctions n'est livrée dans le MVP. Elles seront gratuites dans leur première version.
+- Offres d'emploi, candidatures, messagerie recruteur et vérification réelle des organisations. Le modèle de pages et de rôles est spécifié en section 14. Une première version mobile des pages d'organisation, des comptes multiples et de la publication texte est ouverte par D-025, dans un prototype local et sans backend.
 - Candidatures, messagerie recruteur, badge N2 et comportement propre aux niveaux N2 et N3.
 - Monétisation et publicité. Le niveau organisations payant relève de la Phase 5, avec le nom et les privilèges définis par D-011, retenue le 26 novembre 2026.
 - Recommandations personnalisées à partir d'un historique conservé.
@@ -97,10 +99,11 @@ Le MVP a besoin de quatre services extérieurs : stockage d'objets, CDN avec tra
 | Créateur | Montrer son travail sans remplir un CV | Publier une vidéo courte et voir qui la regarde |
 | Membre | Entrer en contact avec une personne réelle | Envoyer un message à partir d'un profil ou d'une vidéo |
 | Modérateur | Garder la file sous contrôle | Traiter un signalement avec une décision tracée |
-| Propriétaire d'organisation | Créer et faire vérifier une organisation, nommer les rôles | Voir section 14, phase 2 |
-| Administrateur de page | Gérer une page au nom de l'organisation | Voir section 14, phase 2 |
+| Propriétaire d'organisation | Créer et faire vérifier une organisation, nommer les rôles | Prototype mobile en Phase 1 par D-025, vérification réelle en phase 2 |
+| Administrateur de page | Gérer une page au nom de l'organisation | Prototype mobile en Phase 1 par D-025 |
+| Éditeur de contenu | Publier des vidéos et des textes au nom de la page | Prototype mobile en Phase 1 par D-025 |
 
-Le recruteur et l'entreprise sont des rôles de la phase 2. Leurs besoins sont documentés dans la vision, mais aucune fonctionnalité ne leur est destinée dans le MVP. Les rôles internes à une organisation sont détaillés en section 14.
+Le recruteur et l'entreprise sont des rôles de la phase 2. Leurs besoins sont documentés dans la vision, mais aucune fonctionnalité ne leur est destinée dans le MVP. Les rôles internes à une organisation sont détaillés en section 14. Le propriétaire, l'administrateur et l'éditeur disposent d'une première version mobile locale par D-025, sans vérification réelle ni offres d'emploi.
 
 ## 5. Matrice des droits par action
 
@@ -111,13 +114,16 @@ Le recruteur et l'entreprise sont des rôles de la phase 2. Leurs besoins sont d
 | Chercher par métier ou ville | Oui | Oui | Oui | Oui |
 | Liker, commenter, suivre, sauvegarder | Non | Oui | Oui | Oui |
 | Publier une vidéo | Non | Oui | Oui | Oui |
+| Publier un texte | Non | Oui | Oui | Oui |
+| Changer de compte | Non | Oui | Oui | Oui |
+| Créer une page d'organisation | Non | Non | Non | Oui, propriétaire ou administrateur |
 | Envoyer un message | Non | Oui | Oui | Oui |
 | Recevoir des notifications | Non | Oui | Oui | Oui |
 | Postuler à une offre | Non | Non | Phase 2, après D-010 | Phase 2 |
 | Publier une offre | Non | Non | Non | Phase 2 |
 | Voir les statistiques d’audience | Non | Non | Non | Phase 2 |
 
-Le profil vérifié et l'organisation n'ont pas de comportement propre dans le MVP. Ils figurent dans le tableau pour éviter une contradiction avec la vision. Leur activation arrive avec les offres d'emploi, et les rôles internes sont décrits en section 14.
+Le profil vérifié et l'organisation n'ont pas de comportement propre dans le MVP, sauf la première version mobile locale ouverte par D-025. Ils figurent dans le tableau pour éviter une contradiction avec la vision. Leur activation complète arrive avec les offres d'emploi, et les rôles internes sont décrits en section 14.
 
 ## 6. Parcours principaux
 
@@ -383,6 +389,67 @@ Le [modèle de décision de l'ajout des avertissements arnaque](../../research_n
 - Soit un tableau de bord, quand il affiche les inscriptions avec email vérifié pour 1 000 sessions de fil, alors le chiffre correspond à `signup_verified / feed_session_start * 1000` sur les événements enregistrés.
 - Soit un événement conservé, quand il dépasse 30 jours, alors il est supprimé et aucun identifiant d'appareil permanent n'a été introduit.
 
+### FS-12 : comptes multiples
+
+**Histoire.** En tant que membre, je veux passer d'un compte personnel à un compte d'organisation, afin de publier au bon nom sans partager mes identifiants.
+
+**Règles.**
+
+- Un appareil peut contenir plusieurs comptes locaux dans le prototype mobile.
+- Un compte est de type personnel ou organisation.
+- Le compte actif détermine le profil affiché, les publications visibles et le nom utilisé pour publier.
+- Un rôle s'applique toujours à une page précise, jamais à l'ensemble du réseau.
+- Le prototype ne crée aucun compte réel, aucun email réel et aucune vérification réelle.
+- Le sélecteur de compte ne demande ni mot de passe partagé ni identifiant d'appareil.
+
+**Critères d’acceptation.**
+
+- Soit un membre avec deux comptes, quand il change de compte, alors le profil et les publications affichés correspondent au compte actif.
+- Soit un membre, quand il crée un compte personnel, alors le nouveau compte apparaît dans le sélecteur sans rechargement.
+- Soit une organisation, quand elle est créée, alors elle apparaît comme compte d'organisation et peut recevoir une page rattachée.
+- Soit une réponse publique, quand elle est inspectée, alors elle ne contient ni email ni téléphone.
+
+### FS-13 : pages d'organisation
+
+**Histoire.** En tant que propriétaire, je veux créer une page rattachée à mon organisation, afin de représenter une équipe ou une antenne.
+
+**Règles.**
+
+- Une organisation possède une page principale et autant de pages rattachées que nécessaire dans le prototype.
+- Toutes les pages ont les mêmes capacités de publication.
+- Les rôles propriétaire, administrateur et éditeur sont affichés et propres à chaque page.
+- Un propriétaire ou un administrateur peut créer une page rattachée.
+- Un éditeur peut publier au nom de la page, sans modifier les rôles.
+- Une page non vérifiée reste locale et n'est pas présentée comme publique dans le prototype.
+- Aucune vérification réelle, aucun document légal et aucune invitation par email ne sont traités dans le prototype.
+
+**Critères d’acceptation.**
+
+- Soit un propriétaire, quand il crée une page rattachée, alors la page apparaît dans le sélecteur avec son rattachement.
+- Soit un éditeur, quand il ouvre la page, alors il peut publier et ne voit pas les actions de gestion des rôles.
+- Soit un membre sans rôle de publication, quand il ouvre la page, alors le bouton de publication est absent.
+- Soit une page rattachée, quand elle publie, alors la publication est attribuée à cette page et non au compte personnel.
+
+### FS-14 : publication texte
+
+**Histoire.** En tant que membre, je veux publier un texte, afin de partager une idée ou une annonce sans produire de vidéo.
+
+**Règles.**
+
+- Publication réservée aux comptes N1 et plus et aux pages dont le rôle autorise la publication.
+- Texte de 1 à 500 caractères.
+- Aucun média obligatoire.
+- La publication apparaît sur le profil du compte actif dans le prototype.
+- L'état local est `published` et aucune modération réelle n'est exécutée.
+- Le compteur de publications du profil inclut les textes et les vidéos.
+
+**Critères d’acceptation.**
+
+- Soit un texte vide, quand la personne tente de publier, alors la publication est refusée avec un message court.
+- Soit un texte de plus de 500 caractères, quand la personne tente de publier, alors la publication est refusée et le compteur indique la limite.
+- Soit un texte valide, quand la personne publie, alors il apparaît sur le profil du compte actif.
+- Soit un changement de compte, quand il survient, alors seules les publications du nouveau compte restent visibles.
+
 ## 8. Modèle de données minimal
 
 | Table | Champs principaux |
@@ -390,6 +457,9 @@ Le [modèle de décision de l'ajout des avertissements arnaque](../../research_n
 | `guest_session` | jeton, métier, ville, création, expiration |
 | `account` | identifiant, email, empreinte du mot de passe, état, création |
 | `profile` | compte, nom affiché, métier, ville, bio, photo, visibilité des champs |
+| `organization` | identifiant, nom, état de vérification, propriétaire, création |
+| `page` | identifiant, organisation, page mère, nom, rôle, état de vérification, création |
+| `post` | identifiant, auteur, type vidéo ou texte, corps, état, création |
 | `video` | identifiant, auteur, clé d'objet, état, légende, durée, création |
 | `interaction` | identifiant, compte, vidéo, type, création |
 | `comment` | identifiant, vidéo, compte, corps, état de livraison, état de modération, création |
@@ -514,6 +584,7 @@ Aucune question ouverte ne reste au registre au 26 novembre 2026. Les décisions
 | Règle N2 pour les candidatures, vérification à la demande de l'employeur | D-010 retenue le 26 novembre 2026 | Phase 2, hors MVP | Avant l'ouverture des offres |
 | Niveau organisations payant `Organisation Avancée`, privilèges définis | D-011 retenue le 26 novembre 2026 | Phase 5 | Avant la conception du niveau payant |
 | Budget CDN et modération, 1 000 USD par mois et 0,001 USD par vue | D-022 retenue le 26 novembre 2026 | Phase 1, avant FS-02 | Inscrite avant `video.md` et la montée en charge |
+| Comptes multiples, pages d'organisation et publication texte sur mobile | D-025 retenue le 8 décembre 2026 | Phase 1 mobile, prototype local | Avenant de réouverture mobile, FS-12 à FS-14 |
 | Équipe intérimaire et outils IA, jamais auteurs, prestataires `desktop` à nommer | A-04 arbitrée le 26 novembre 2026 | Avant le premier commit de code de stack | Porteur unique et intérimaire ; effectif du PRD comme référence de planification, pas comme engagement |
 | Jalons par critères de sortie, sans date de lancement fixée | A-05 arbitrée le 26 novembre 2026 | Toutes les phases | Date de lancement à nommer avant le planning ; recrutement et astreinte déclenchés par les critères |
 | Français seul jusqu'à la Phase 3, langues suivantes inscrites au registre | A-08 arbitrée le 26 novembre 2026, D-008 | Phases 0 à 5 | Date, responsable et marché inscrits avant le premier contenu dans une nouvelle langue |
@@ -528,7 +599,7 @@ La question de l'ordre de lecture des fichiers est tranchée dans `docs/README.m
 
 ## 14. Phase 2 : organisations, entreprises et pages
 
-Une organisation vérifiée peut posséder plusieurs pages. Toutes les pages utilisent le même modèle, avec les mêmes capacités. Une page parle au nom de l'organisation, jamais au nom d'une personne. Les actions réalisées depuis une page sont attribuées à un compte identifié et journalisées. Cette section ne modifie pas le périmètre du MVP défini en section 3.
+Une organisation vérifiée peut posséder plusieurs pages. Toutes les pages utilisent le même modèle, avec les mêmes capacités. Une page parle au nom de l'organisation, jamais au nom d'une personne. Les actions réalisées depuis une page sont attribuées à un compte identifié et journalisées. Cette section ne modifie pas le périmètre du MVP défini en section 3, sauf la première version mobile locale ouverte par D-025.
 
 ### 14.1 Pages et rattachement
 
@@ -537,7 +608,7 @@ Une organisation vérifiée peut posséder plusieurs pages. Toutes les pages uti
 - Aucune catégorie de page n'est réservée à un usage particulier dans le modèle. Une page peut publier, modérer et afficher des personnes dès sa création.
 - Les offres d'emploi arriveront avec la phase emploi et seront disponibles sur toutes les pages, sans créer un type de page distinct.
 
-Une page commence à l'état `unverified`. Elle ne devient publique qu'après vérification de l'entité mère. Une personne peut appartenir à plusieurs organisations avec des rôles différents, mais un rôle s'applique toujours à une page précise, jamais à l'ensemble du réseau.
+Une page commence à l'état `unverified`. Elle ne devient publique qu'après vérification de l'entité mère. Une personne peut appartenir à plusieurs organisations avec des rôles différents, mais un rôle s'applique toujours à une page précise, jamais à l'ensemble du réseau. Dans le prototype mobile de D-025, l'état de vérification reste local et ne remplace pas cette règle.
 
 ### 14.2 Rôles dans une organisation
 
@@ -566,7 +637,7 @@ Une organisation peut être refusée ou suspendue. Dans ce cas, ses pages cessen
 
 ### 14.4 Ce que cela change pour le MVP
 
-Rien dans la phase 1. Cette section sert de spécification pour la phase 2 et évite de devoir réécrire la matrice des droits plus tard. Les écrans, les endpoints et les tests associés seront détaillés dans un cahier des charges de phase 2 ou dans un fichier `docs/pages-organisation.md` si le sujet devient plus dense.
+D-025 ouvre sur le client mobile une première version locale des comptes multiples, des pages d'organisation et de la publication texte. Cette version ne traite ni vérification réelle, ni backend, ni offres d'emploi, ni candidatures. Le reste de cette section sert de spécification pour la phase 2 et évite de devoir réécrire la matrice des droits plus tard. Les écrans, les endpoints et les tests associés seront détaillés dans un cahier des charges de phase 2 ou dans un fichier `docs/pages-organisation.md` si le sujet devient plus dense.
 
 ### 14.5 Gratuité des phases 1 à 4 et niveau payant de la phase 5
 

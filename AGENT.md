@@ -37,7 +37,7 @@ Ordre de prévalence en cas de divergence : `docs/Product/decisions.md`, puis `d
 
 ## 3. Décisions opposables et questions ouvertes
 
-Décisions retenues : D-001 à D-024. Arbitrages inscrits au registre sans numéro D : A-04, A-05, A-08, A-09 et A-10.
+Décisions retenues : D-001 à D-025. Arbitrages inscrits au registre sans numéro D : A-04, A-05, A-08, A-09 et A-10.
 
 Questions ouvertes au registre : aucune au 26 novembre 2026. Point A-12 à lever selon `docs/Product/arbitrage.md` ; A-01 à A-11 et A-13 sont arbitrés. A-04, A-05, A-08, A-09 et A-10 sont inscrits dans la section des arbitrages du registre, sans numéro D supplémentaire. A-09 retient une couverture de 08:00 à 20:00 en heure locale avec astreinte P1 hors plage, et un renfort bénévole coopté par le référent ville avec engagement écrit et relecture obligatoire. Le point A-13 précise la portée mobile de D-024 sans rouvrir D-024.
 

@@ -1,13 +1,13 @@
 # Histoires utilisateur
 
-**Statut** : version 2, 25 novembre 2026
+**Statut** : version 3, 8 décembre 2026
 **Rôle** : alias historique. Le backlog canonique est [userstories.md](./userstories.md).
 
-`usertories.md` est l'ancien nom conservé pour les liens historiques. La version corrigée `userstories.md` contient les dix-sept histoires, leurs priorités P0 et P1 et leur rattachement à O1 à O5 ou H1 à H9.
+`usertories.md` est l'ancien nom conservé pour les liens historiques. La version corrigée `userstories.md` contient les dix-neuf histoires, leurs priorités P0 et P1 et leur rattachement à O1 à O5, H1 à H9 ou à une décision retenue comme D-025.
 
 ## Ce que contient le fichier canonique
 
-- Dix-sept histoires nommées US-01 à US-17, chacune reliée à une fonction FS du [PRD](../Product/prd.md).
+- Dix-neuf histoires nommées US-01 à US-19, chacune reliée à une fonction FS du [PRD](../Product/prd.md).
 - Une colonne Opportunité ou hypothèse renseignée avant l'entrée en sprint, avec O1 à O5 ou H1 à H9.
 - Des priorités P0 pour le MVP et P1 pour la phase suivante, sans priorité sur une décision ouverte.
 
