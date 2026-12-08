@@ -18,6 +18,7 @@ function testValidText() {
     body: "Une annonce courte",
   });
   expect(checkTextPost("a".repeat(textPostLimit)).ok).toBe(true);
+  expect(checkTextPost("  " + "a".repeat(textPostLimit) + "  ").ok).toBe(true);
 }
 
 function testEmptyText() {
