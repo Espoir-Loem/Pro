@@ -2,8 +2,8 @@ import { AppIcon } from "./AppIcon";
 import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { squircle } from "../squircle";
-import { colors } from "../theme";
+import { squircle } from "../utils/squircle";
+import { colors } from "../utils/theme";
 import type { TabKey } from "../types";
 
 type SymbolName = SymbolViewProps["name"];
