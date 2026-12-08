@@ -5,7 +5,12 @@ import { CommentThread } from "./CommentThread";
 export function CommentList({ comments, onReply, onLike, onDislike }: CommentListProps) {
   if (comments.length === 0) return <EmptyComments />;
   return (
-    <ScrollView className="flex-1" contentContainerClassName="gap-[16px] py-3">
+    <ScrollView
+      className="flex-1"
+      contentContainerClassName="gap-[18px] py-3"
+      keyboardShouldPersistTaps="handled"
+      automaticallyAdjustKeyboardInsets
+    >
       {comments.map((node) => (
         <CommentThread
           key={node.comment.id}
