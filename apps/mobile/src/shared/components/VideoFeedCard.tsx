@@ -12,8 +12,10 @@ import { useToggle } from "../hooks/useToggle";
 import { feedActionPress, feedActions } from "../utils/feedActions";
 import type { FeedAction } from "../types/utils/feedActions";
 import { commentCount } from "../utils/comments";
+import { useSwipeToProfile } from "../hooks/useSwipeToProfile";
 import { profilePath } from "../utils/companyProfile";
-import { creatorProfileProps } from "../utils/profileLink";
+import { authorNameProps, creatorProfileProps } from "../utils/profileLink";
+import { rootProps } from "../utils/videoCard";
 import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
@@ -33,11 +35,12 @@ import type {
 } from "../types/components/VideoFeedCard";
 
 export function VideoFeedCard({ video, height, social }: Props) {
+  const router = useRouter();
+  const { accounts } = useApp();
+  const openProfile = () => router.push(profilePath(video.author, accounts.accounts));
+  const pan = useSwipeToProfile(openProfile);
   return (
-    <View
-      className="w-full overflow-hidden bg-[#111318]"
-      style={{ height, backgroundColor: video.posterDeep }}
-    >
+    <View {...rootProps(video, height, pan)}>
       <VideoFeedContent video={video} social={social} />
     </View>
   );
@@ -158,10 +161,15 @@ function Caption({ video, social, onOpenComments }: CaptionProps & { social: Soc
 }
 
 function CaptionName({ video, social }: { video: Video; social: SocialState }) {
+  const router = useRouter();
+  const { accounts } = useApp();
   const following = social.following.includes(video.author);
+  const onPress = () => router.push(profilePath(video.author, accounts.accounts));
   return (
     <View className="flex-row items-center gap-[6px]">
-      <Text className="flex-shrink text-[15px] font-extrabold text-white">{video.author}</Text>
+      <Pressable {...authorNameProps(video.author, onPress)}>
+        <Text className="flex-shrink text-[15px] font-extrabold text-white">{video.author}</Text>
+      </Pressable>
       <FollowButton following={following} onPress={() => social.toggleFollow(video.author)} />
     </View>
   );
