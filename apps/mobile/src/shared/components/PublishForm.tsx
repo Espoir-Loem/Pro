@@ -1,17 +1,23 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
-import { copy } from "../copy";
-import { textPostCounter, textPostLimit } from "../textPost";
-import { colors } from "../theme";
+import { Text, TextInput, View } from "react-native";
+import { copy } from "../utils/copy";
+import { textPostCounter, textPostLimit } from "../utils/textPost";
+import { colors } from "../utils/theme";
+import type { AccountKind, JobOfferInput } from "../types";
 import { Chip } from "./Chip";
+import { OfferForm } from "./OfferForm";
+import { PublishButton } from "./PublishButton";
 
 type Props = {
   accountName: string;
+  accountKind: AccountKind;
   canPublish: boolean;
+  canPublishOffer: boolean;
   onPublishText: (body: string) => boolean;
+  onPublishOffer: (input: JobOfferInput) => boolean;
 };
 
-type Mode = "video" | "text";
+type Mode = "video" | "text" | "offer";
 type BodyProps = Props & { mode: Mode };
 type Counter = ReturnType<typeof textPostCounter>;
 type TextBodyProps = Props & {
@@ -21,7 +27,6 @@ type TextBodyProps = Props & {
   setNotice: (value: string) => void;
   counter: Counter;
 };
-type ButtonProps = { label: string; disabled: boolean; onPress?: () => void };
 
 const bodyInputClass =
   "min-h-[140px] rounded-[14px] border border-line bg-surface p-3 text-[14px] text-ink";
@@ -29,30 +34,65 @@ const bodyTextProps = { multiline: true, textAlignVertical: "top" as const };
 
 export function PublishForm(props: Props) {
   const [mode, setMode] = useState<Mode>("video");
+  const showOffer = props.accountKind === "organization";
   return (
     <>
-      <ModePicker mode={mode} onSelect={setMode} />
+      <ModePicker {...{ mode, onSelect: setMode, showOffer }} />
       <PublishBody {...props} mode={mode} />
     </>
   );
 }
 
-function ModePicker({ mode, onSelect }: { mode: Mode; onSelect: (mode: Mode) => void }) {
+type PickerProps = { mode: Mode; onSelect: (mode: Mode) => void; showOffer: boolean };
+type ModeChipProps = { label: string; value: Mode; mode: Mode; onSelect: (mode: Mode) => void };
+
+function ModePicker({ mode, onSelect, showOffer }: PickerProps) {
   return (
     <View className="flex-row gap-2">
-      <Chip label="Vidéo" active={mode === "video"} onPress={() => onSelect("video")} />
-      <Chip label="Texte" active={mode === "text"} onPress={() => onSelect("text")} />
+      <ModeChip label="Vidéo" value="video" mode={mode} onSelect={onSelect} />
+      <ModeChip label="Texte" value="text" mode={mode} onSelect={onSelect} />
+      {showOffer ? <ModeChip label="Offre" value="offer" mode={mode} onSelect={onSelect} /> : null}
     </View>
   );
 }
 
-function PublishBody({ mode, accountName, canPublish, onPublishText }: BodyProps) {
+function ModeChip({ label, value, mode, onSelect }: ModeChipProps) {
+  return <Chip label={label} active={mode === value} onPress={() => onSelect(value)} />;
+}
+
+function PublishBody(props: BodyProps) {
   return (
     <>
-      {canPublish ? null : <RoleWarning />}
-      {mode === "video" ? <VideoForm canPublish={canPublish} /> : null}
-      {mode === "text" ? <TextForm {...{ accountName, canPublish, onPublishText }} /> : null}
+      {publishBlocked(props) ? <RoleWarning /> : null}
+      <ModeContent {...props} />
     </>
+  );
+}
+
+function publishBlocked({ mode, canPublish, canPublishOffer }: BodyProps) {
+  return mode === "offer" ? !canPublishOffer : !canPublish;
+}
+
+function ModeContent(props: BodyProps) {
+  if (props.mode === "text") return <TextForm {...props} />;
+  if (props.mode === "offer") return <OfferSection {...props} />;
+  return <VideoForm canPublish={props.canPublish} />;
+}
+
+function OfferSection({ accountName, canPublishOffer, onPublishOffer }: BodyProps) {
+  if (!canPublishOffer) return <OfferLocked />;
+  return (
+    <OfferForm accountName={accountName} canPublish={canPublishOffer} onPublish={onPublishOffer} />
+  );
+}
+
+function OfferLocked() {
+  return (
+    <View className="rounded-[14px] bg-warm-soft p-3">
+      <Text className="text-[13px] leading-[19px] text-ink">
+        Ce rôle ne permet pas de publier une offre. Attribuez le rôle recruteur à cette page.
+      </Text>
+    </View>
   );
 }
 
@@ -197,22 +237,4 @@ function bodyInputProps({ body, setBody }: TextBodyProps) {
 function Notice({ message }: { message: string }) {
   if (message.length === 0) return null;
   return <Text className="text-[13px] font-semibold text-accent-ink">{message}</Text>;
-}
-
-function PublishButton({ label, disabled, onPress }: ButtonProps) {
-  return (
-    <Pressable {...publishPressProps(disabled, onPress)}>
-      <Text className="text-[14px] font-bold text-surface">{label}</Text>
-    </Pressable>
-  );
-}
-
-function publishPressProps(disabled: boolean, onPress?: () => void) {
-  return {
-    accessibilityRole: "button" as const,
-    accessibilityState: { disabled },
-    disabled,
-    onPress,
-    className: `items-center rounded-[14px] bg-accent py-4 ${disabled ? "opacity-40" : ""}`,
-  };
 }
