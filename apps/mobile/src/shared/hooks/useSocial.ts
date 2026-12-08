@@ -6,6 +6,7 @@ import {
   notifications as seedNotifications,
   videos as seedVideos,
 } from "../data";
+import { comments as seedComments } from "../data/comments";
 import {
   checkMessage,
   clockLabel,
@@ -66,7 +67,7 @@ function videoIds(videos: Video[]): string[] {
 }
 
 function useCommentStore(account: Account): CommentStore {
-  const [comments, setComments] = useState<Comment[]>([]);
+  const [comments, setComments] = useState<Comment[]>(seedComments);
   return {
     comments,
     addComment: commentAdder(comments, setComments, account),
