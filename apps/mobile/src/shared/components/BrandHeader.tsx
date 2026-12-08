@@ -130,7 +130,7 @@ function ActionSeparator({ onFeed }: { onFeed: boolean }) {
 
 function headerActionsProps(active: TabKey) {
   return {
-    className: "flex-row items-center gap-2 rounded-[22px] border border-line px-1",
+    className: "flex-row items-center gap-1.5 rounded-[22px] border border-line px-1",
     style: [squircle, actionsHeightStyle, active === "feed" ? feedActionsStyle : null],
   };
 }
