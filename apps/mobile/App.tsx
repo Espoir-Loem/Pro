@@ -5,23 +5,28 @@ import { AddSheet } from "./src/shared/components/AddSheet";
 import { BrandHeader } from "./src/shared/components/BrandHeader";
 import { TabBar } from "./src/shared/components/TabBar";
 import { useAccounts } from "./src/shared/hooks/useAccounts";
-import type { AccountsState } from "./src/shared/types/hooks/useAccounts";
-import { screenRegistry } from "./src/screenRegistry";
-import type { ShellNavigation } from "./src/shared/types/hooks/useShellNavigation";
 import { useShellNavigation } from "./src/shared/hooks/useShellNavigation";
+import { useSocial } from "./src/shared/hooks/useSocial";
+import { screenRegistry } from "./src/screenRegistry";
 import type { TabKey } from "./src/shared/types";
-import type { ShellContentProps } from "./src/shared/types/App";
+import type { ShellContentProps, ShellProps } from "./src/shared/types/App";
+import type { AccountsState } from "./src/shared/types/hooks/useAccounts";
+import type { SocialState } from "./src/shared/types/hooks/useSocial";
 
-function ScreenFor({ tab, accounts }: { tab: TabKey; accounts: AccountsState }) {
+function ScreenFor({
+  tab,
+  accounts,
+  social,
+}: { tab: TabKey } & Pick<ShellContentProps, "accounts" | "social">) {
   const Screen = screenRegistry[tab];
-  return <Screen accounts={accounts} />;
+  return <Screen accounts={accounts} social={social} />;
 }
 
-function Shell({ navigation, accounts }: { navigation: ShellNavigation; accounts: AccountsState }) {
+function Shell({ navigation, accounts, social }: ShellProps) {
   return (
     <View className="flex-1 items-center bg-backdrop">
       <View className="flex-1 w-full max-w-[430px] bg-canvas">
-        <ShellContent {...navigation} accounts={accounts} />
+        <ShellContent {...navigation} accounts={accounts} social={social} />
       </View>
     </View>
   );
@@ -36,22 +41,28 @@ function ShellContent(props: ShellContentProps) {
   );
 }
 
-function ShellHeader({ tab, addOpen, changeTab, accounts }: ShellContentProps) {
+function ShellHeader({ tab, addOpen, changeTab, accounts, social }: ShellContentProps) {
   return (
     <>
       <BrandHeader active={tab} onChange={changeTab} />
-      <ScreenFor tab={tab} accounts={accounts} />
+      <ScreenFor tab={tab} accounts={accounts} social={social} />
       <TabBar active={addOpen ? "add" : tab} onChange={changeTab} />
     </>
   );
 }
 
-function ShellAddSheet({ addOpen, closeAdd, accounts }: ShellContentProps) {
-  return <AddSheet {...addSheetProps(addOpen, closeAdd, accounts)} />;
+function ShellAddSheet({ addOpen, closeAdd, accounts, social }: ShellContentProps) {
+  return <AddSheet {...addSheetProps(addOpen, closeAdd, accounts, social)} />;
 }
 
-function addSheetProps(addOpen: boolean, closeAdd: () => void, accounts: AccountsState) {
-  return { visible: addOpen, onClose: closeAdd, ...accountSheetFields(accounts) };
+function addSheetProps(
+  addOpen: boolean,
+  closeAdd: () => void,
+  accounts: AccountsState,
+  social: SocialState,
+) {
+  const fields = { ...accountSheetFields(accounts), onPublishVideo: social.publishVideo };
+  return { visible: addOpen, onClose: closeAdd, ...fields };
 }
 
 function accountSheetFields(accounts: AccountsState) {
@@ -72,9 +83,10 @@ function activeAccountFields(accounts: AccountsState) {
 export default function App() {
   const navigation = useShellNavigation();
   const accounts = useAccounts();
+  const social = useSocial(accounts.activeAccount);
   return (
     <SafeAreaProvider>
-      <Shell navigation={navigation} accounts={accounts} />
+      <Shell navigation={navigation} accounts={accounts} social={social} />
     </SafeAreaProvider>
   );
 }
