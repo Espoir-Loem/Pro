@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
-import { checkAccountInput } from "../accounts";
-import { colors } from "../theme";
+import { checkAccountInput } from "../utils/accounts";
+import { colors } from "../utils/theme";
 import type { Account, AccountInput } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { Chip } from "./Chip";
