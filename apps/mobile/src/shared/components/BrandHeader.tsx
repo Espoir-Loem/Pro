@@ -2,7 +2,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
-  backButtonProps,
+  backPillProps,
   feedIconColor,
   headerActionsProps,
   iconProps,
@@ -75,12 +75,10 @@ function BarContent(props: Props) {
 
 function BackPill({ title, onPress }: { title: string; onPress: () => void }) {
   return (
-    <View {...headerActionsProps(false)}>
-      <Pressable {...backButtonProps(onPress)}>
-        <AppIcon name="chevron.left" size={20} tintColor={colors.accentInk} />
-      </Pressable>
-      <Text className="pr-3 text-[13px] font-bold text-ink">{title}</Text>
-    </View>
+    <Pressable {...backPillProps(onPress)}>
+      <AppIcon name="chevron.left" size={16} tintColor={colors.accentInk} />
+      <Text className="text-[13px] font-bold text-ink">{title}</Text>
+    </Pressable>
   );
 }
 
