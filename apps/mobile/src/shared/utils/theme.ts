@@ -13,6 +13,11 @@ export const colors = {
   backdrop: "#DCD8CE",
 };
 
+export const scrim = {
+  dark: ["rgba(0,0,0,0.1)", "rgba(0,0,0,0)"],
+  light: ["rgba(246,244,238,0.95)", "rgba(246,244,238,0)"],
+} as const;
+
 export const space = {
   xs: 4,
   sm: 8,
