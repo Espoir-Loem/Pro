@@ -37,5 +37,9 @@ const rootOptions = {
   gestureEnabled: false,
 };
 
-const tabsOptions = { animation: "fade" as const, animationDuration: 120 };
-const secondaryOptions = { animation: "fade" as const, animationDuration: 160 };
+const tabsOptions = { animation: "fade" as const, animationDuration: 120, gestureEnabled: false };
+const secondaryOptions = {
+  animation: "slide_from_right" as const,
+  animationDuration: 180,
+  gestureEnabled: true,
+};
