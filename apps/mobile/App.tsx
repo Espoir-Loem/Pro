@@ -56,8 +56,12 @@ function addSheetProps(addOpen: boolean, closeAdd: () => void, accounts: Account
 }
 
 function accountSheetFields(accounts: AccountsState) {
+  return { accountName: accounts.activeAccount.name, ...activeAccountFields(accounts) };
+}
+
+function activeAccountFields(accounts: AccountsState) {
   return {
-    accountName: accounts.activeAccount.name,
+    accountId: accounts.activeAccount.id,
     accountKind: accounts.activeAccount.kind,
     canPublish: accounts.canPublish,
     canPublishOffer: accounts.jobs.canPublishOffer,
