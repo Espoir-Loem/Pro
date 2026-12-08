@@ -1,7 +1,7 @@
 import { withAlpha } from "./color";
 
 export const colors = {
-  canvas: "#F6F4EE",
+  canvas: "#FFFFFF",
   surface: "#FFFFFF",
   ink: "#171A1F",
   muted: "#5F646D",
