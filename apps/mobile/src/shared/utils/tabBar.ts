@@ -51,7 +51,14 @@ export function tabIconColor(active: boolean, onFeed: boolean) {
   return active ? colors.accentInk : colors.muted;
 }
 
-export function tabBarStyle(progress: Animated.Value) {
-  const translateY = progress.interpolate({ inputRange: [0, 1], outputRange: [80, 0] });
-  return { opacity: progress, transform: [{ translateY }] };
+export function fullBarHeight(bottomInset: number): number {
+  return 54 + bottomInset;
+}
+
+export function tabBarStyle(progress: Animated.Value, height: number) {
+  return {
+    opacity: progress,
+    height: progress.interpolate({ inputRange: [0, 1], outputRange: [0, height] }),
+    overflow: "hidden" as const,
+  };
 }
