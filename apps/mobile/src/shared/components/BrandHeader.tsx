@@ -1,7 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { headerActionsHeight, headerIconSize, headerZIndex } from "../utils/headerLayout";
+import { headerActionsHeight, headerIconSize } from "../utils/headerLayout";
 import { feedScopes } from "../utils/feedScope";
 import { squircle } from "../utils/squircle";
 import { colors, scrim, space } from "../utils/theme";
@@ -39,9 +39,6 @@ const scrimProps = {
 
 const actionsHeightStyle = { height: headerActionsHeight };
 const iconSizeStyle = { minHeight: headerIconSize, minWidth: headerIconSize };
-const feedActionsStyle = { borderColor: "rgba(255,255,255,0.22)" };
-const onDark = "#FFFFFF";
-const onDarkMuted = "rgba(255,255,255,0.78)";
 
 export function BrandHeader(props: Props) {
   const insets = useSafeAreaInsets();
@@ -50,8 +47,8 @@ export function BrandHeader(props: Props) {
 
 function Bar({ topInset, ...props }: Props & { topInset: number }) {
   return (
-    <View className={barClass} style={barStyle(topInset)}>
-      <HeaderScrim active={props.active} />
+    <View className={barClass} style={{ paddingTop: topInset + space.md }}>
+      <HeaderScrim />
       <BarContent {...props} />
     </View>
   );
@@ -102,56 +99,46 @@ function scopeTabProps(
 
 function scopeTabClass(active: boolean) {
   return active
-    ? "text-[13px] font-extrabold text-white"
-    : "text-[13px] font-semibold text-white/60";
+    ? "text-[13px] font-extrabold text-accent-ink"
+    : "text-[13px] font-semibold text-muted";
 }
 
-function HeaderScrim({ active }: { active: TabKey }) {
-  const tone = active === "feed" ? scrim.dark : scrim.light;
-  return <LinearGradient {...scrimProps} colors={tone} pointerEvents="none" />;
+function HeaderScrim() {
+  return <LinearGradient {...scrimProps} colors={scrim.light} pointerEvents="none" />;
 }
 
-const barClass = "absolute top-0 right-0 left-0 flex-row items-center justify-between px-4 pb-2";
-
-function barStyle(topInset: number) {
-  return { paddingTop: topInset + space.md, zIndex: headerZIndex };
-}
+const barClass = "flex-row items-center justify-between border-b border-line px-4 pb-2";
 
 function HeaderActions({ active, onChange }: { active: TabKey; onChange: (tab: TabKey) => void }) {
   return (
-    <View {...headerActionsProps(active)}>
+    <View {...headerActionsProps()}>
       <HeaderIcon item={chatItem} active={active} onChange={onChange} />
-      <ActionSeparator onFeed={active === "feed"} />
+      <ActionSeparator />
       <HeaderIcon item={notificationsItem} active={active} onChange={onChange} />
     </View>
   );
 }
 
-function ActionSeparator({ onFeed }: { onFeed: boolean }) {
-  return <View className={`h-4 w-px ${onFeed ? "bg-white/25" : "bg-line"}`} />;
+function ActionSeparator() {
+  return <View className="h-4 w-px bg-line" />;
 }
 
-function headerActionsProps(active: TabKey) {
+function headerActionsProps() {
   return {
     className: "flex-row items-center gap-1.5 rounded-[22px] border border-line px-1",
-    style: [squircle, actionsHeightStyle, active === "feed" ? feedActionsStyle : null],
+    style: [squircle, actionsHeightStyle],
   };
 }
 
 function HeaderIcon({ item, active, onChange }: IconProps) {
   const on = active === item.key;
-  const color = headerIconColor(on, active === "feed");
+  const color = on ? colors.accentInk : colors.muted;
   const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable hitSlop={8} {...iconProps(item, on, onChange)}>
       <AppIcon name={name} size={20} tintColor={color} />
     </Pressable>
   );
-}
-
-function headerIconColor(on: boolean, onFeed: boolean) {
-  if (onFeed) return on ? onDark : onDarkMuted;
-  return on ? colors.accentInk : colors.muted;
 }
 
 function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => void) {
