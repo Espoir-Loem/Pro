@@ -1,4 +1,4 @@
-import type { AccountKind, JobOfferInput } from "../index";
+import type { AccountKind, JobOfferInput, VideoInput } from "../index";
 import type { TextCounter } from "../utils/textPost";
 
 export type Props = {
@@ -8,6 +8,7 @@ export type Props = {
   canPublishOffer: boolean;
   onPublishText: (body: string) => boolean;
   onPublishOffer: (input: JobOfferInput) => boolean;
+  onPublishVideo: (input: VideoInput) => boolean;
 };
 
 export type Mode = "video" | "text" | "offer";
