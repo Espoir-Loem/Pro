@@ -1,4 +1,4 @@
-import type { TextPost } from "./types";
+import type { TextPost } from "../types";
 
 export const textPostLimit = 500;
 
