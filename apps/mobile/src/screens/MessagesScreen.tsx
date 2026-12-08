@@ -1,15 +1,16 @@
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { Avatar } from "../shared/components/Avatar";
 import { conversations } from "../shared/data";
 import type { Conversation } from "../shared/types";
 
 export function MessagesScreen() {
   return (
-    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="px-4 pb-8">
+    <ScreenScroll>
       <Text className="mt-3 text-[26px] font-extrabold text-ink">Chat</Text>
       <Text className="mt-[2px] text-[13px] text-muted">Vos échanges professionnels</Text>
       <ConversationList />
-    </ScrollView>
+    </ScreenScroll>
   );
 }
 
