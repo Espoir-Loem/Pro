@@ -73,12 +73,12 @@ function tabProps(tab: SheetTabDefinition, active: boolean, onSelect: (tab: Shee
     accessibilityState: { selected: active },
     accessibilityLabel: tab.label,
     onPress: () => onSelect(tab.key),
-    className: "min-h-[44px] items-center justify-center px-1",
+    className: "my-2 items-center justify-center px-1",
   };
 }
 
 function tabClass(active: boolean): string {
-  return active ? "text-[11px] font-extrabold text-ink" : "text-[11px] font-semibold text-muted";
+  return active ? "text-sm font-extrabold text-ink" : "text-sm font-semibold text-muted";
 }
 
 function SheetPanel({
@@ -92,7 +92,7 @@ function SheetPanel({
 }
 
 function DescriptionPanel({ video }: { video: Video }) {
-  return <Text className="min-h-[120px] text-[13px] leading-5 text-muted">{video.caption}</Text>;
+  return <Text className="min-h-[120px] text-base text-muted">{video.caption}</Text>;
 }
 
 function LikesPanel({ video }: { video: Video }) {
@@ -102,8 +102,8 @@ function LikesPanel({ video }: { video: Video }) {
 function EmptyPanel({ message, count }: { message: string; count: string }) {
   return (
     <View className="min-h-[120px] items-center justify-center px-4">
-      <Text className="mb-1 text-[14px] font-extrabold text-ink">{count}</Text>
-      <Text className="text-center text-[13px] leading-5 text-muted">{message}</Text>
+      <Text className="mb-1 text-base font-extrabold text-ink">{count}</Text>
+      <Text className="text-center text-base text-muted">{message}</Text>
     </View>
   );
 }
