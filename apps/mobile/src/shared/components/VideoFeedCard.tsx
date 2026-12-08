@@ -137,7 +137,7 @@ function Scrim() {
 function PlayButton({ playing, onPress }: { playing: boolean; onPress: () => void }) {
   return (
     <Pressable {...playProps(playing, onPress)}>
-      {playing ? null : <AppIcon name="play" size={52} tintColor="#FFFFFF" />}
+      {playing ? null : <AppIcon name="play" size={56} tintColor="#FFFFFF" />}
     </Pressable>
   );
 }
@@ -168,7 +168,7 @@ function CaptionName({ video, social }: { video: Video; social: SocialState }) {
   return (
     <View className="flex-row items-center gap-[6px]">
       <Pressable {...authorNameProps(video.author, onPress)}>
-        <Text className="flex-shrink text-[15px] font-extrabold text-white">{video.author}</Text>
+        <Text className="flex-shrink text-lg font-extrabold text-white">{video.author}</Text>
       </Pressable>
       <FollowButton following={following} onPress={() => social.toggleFollow(video.author)} />
     </View>
@@ -187,7 +187,7 @@ function CaptionDetails({ video, onOpenComments }: CaptionProps) {
 function CaptionDetailsTop({ video, onOpenComments }: CaptionProps) {
   return (
     <>
-      <Text className="mt-[3px] text-[12px] text-white/80">{video.trade}</Text>
+      <Text className="mt-[3px] text-sm text-white/80">{video.trade}</Text>
       <FeedDescription value={video.caption} onOpenComments={onOpenComments} />
     </>
   );
@@ -195,7 +195,7 @@ function CaptionDetailsTop({ video, onOpenComments }: CaptionProps) {
 
 function CaptionDetailsBottom({ video }: { video: Video }) {
   return (
-    <Text className="mt-[3px] text-[12px] text-white/80">
+    <Text className="mt-[3px] text-sm text-white/80">
       {formatDateAndCity(video.publishedAt, video.city)}
     </Text>
   );
@@ -216,9 +216,7 @@ function CreatorProfile({ video }: { video: Video }) {
 function FollowButton({ following, onPress }: { following: boolean; onPress: () => void }) {
   return (
     <Pressable hitSlop={8} {...followProps(following, onPress)}>
-      <Text className="text-[11px] font-extrabold text-white">
-        {following ? "Suivi" : "Suivre"}
-      </Text>
+      <Text className="text-sm font-extrabold text-white">{following ? "Suivi" : "Suivre"}</Text>
     </Pressable>
   );
 }
@@ -258,7 +256,7 @@ function SideActionList(props: SideActionListProps) {
 
 function ShareNotice({ message }: { message: string }) {
   if (message.length === 0) return null;
-  return <Text className="text-[10px] font-semibold text-white">{message}</Text>;
+  return <Text className="text-xs font-semibold text-white">{message}</Text>;
 }
 
 function renderSideAction(
@@ -274,10 +272,8 @@ function renderSideAction(
 function SideAction({ action, onPress }: SideActionProps) {
   return (
     <Pressable {...sideActionProps(action, onPress)}>
-      <AppIcon name={action.icon} size={30} tintColor="#FFFFFF" />
-      {action.value ? (
-        <Text className="text-[11px] font-bold text-white">{action.value}</Text>
-      ) : null}
+      <AppIcon name={action.icon} size={34} tintColor="#FFFFFF" />
+      {action.value ? <Text className="text-sm font-bold text-white">{action.value}</Text> : null}
     </Pressable>
   );
 }
@@ -287,7 +283,7 @@ function sideActionProps(action: FeedAction, onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
     accessibilityState: { selected: action.active },
-    className: "min-h-[44px] min-w-[44px] items-center justify-center gap-[3px]",
+    className: "my-2 items-center justify-center gap-[3px]",
     onPress,
   };
 }
