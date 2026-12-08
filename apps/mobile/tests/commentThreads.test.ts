@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   commentTree,
+  flattenReplies,
   replyPreview,
   replyTotal,
   toggleCommentDislike,
@@ -15,6 +16,7 @@ it("like un commentaire et retire le like", testToggleLike);
 it("dislike un commentaire et retire le dislike", testToggleDislike);
 it("rend le dislike incompatible avec le like", testLikeDislikeExclusion);
 it("affiche d'abord dix sous-commentaires", testReplyPreview);
+it("affiche les sous-commentaires dans une pile plate", testFlatReplies);
 
 function testNestedReplies() {
   const tree = commentTree(threadComments(), "v1");
@@ -67,6 +69,13 @@ function testReplyPreview() {
   expect(replyPreview(replies, true)).toHaveLength(12);
   expect(replyPreview(replies)[9]?.comment.id).toBe("c9");
   expect(replyPreview(replies)[10]?.comment.id).toBeUndefined();
+}
+
+function testFlatReplies() {
+  const tree = commentTree(threadComments(), "v1");
+  const root = tree.find((node) => node.comment.id === "c1");
+  const replies = flattenReplies(root?.replies ?? []);
+  expect(replies.map((node) => node.comment.id)).toEqual(["c2", "c3"]);
 }
 
 function threadComments(): Comment[] {
