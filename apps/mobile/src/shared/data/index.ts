@@ -72,6 +72,20 @@ export const videos: Video[] = [
     poster: "#24405C",
     posterDeep: "#16293D",
   },
+  {
+    id: "v5",
+    author: "Atelier Kongo",
+    initials: "AK",
+    trade: "Menuiserie et agencement",
+    city: "Brazzaville",
+    caption: "Une commande livrée en quatre jours : mesure, découpe et pose chez le client.",
+    duration: "1:12",
+    publishedAt: "2026-12-05T10:20:00",
+    likes: "96",
+    comments: "8",
+    poster: "#3A2E1F",
+    posterDeep: "#241C14",
+  },
 ];
 
 export const people: Person[] = [
