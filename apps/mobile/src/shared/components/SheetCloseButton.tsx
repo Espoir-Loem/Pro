@@ -3,7 +3,7 @@ import { Pressable, Text } from "react-native";
 export function SheetCloseButton({ onClose }: { onClose: () => void }) {
   return (
     <Pressable {...closeProps(onClose)}>
-      <Text className="text-[12px] font-bold text-muted">Fermer</Text>
+      <Text className="text-sm font-bold text-muted">Fermer</Text>
     </Pressable>
   );
 }
