@@ -1,6 +1,6 @@
 # Pro : roadmap produit
 
-**Statut** : version 5, 8 décembre 2026  
+**Statut** : version 6, 8 décembre 2026  
 **Documents liés** : [Vision](./vision.md), [PRD](./prd.md), [Décisions](./decisions.md), [Mesure](./mesure.md), [Définition de terminé, section 11 du PRD](./prd.md)
 
 Une phase se termine quand ses critères de sortie sont vrais et que les preuves sont archivées. Les phases ne sont pas définies par des durées : aucune date de lancement n'est arrêtée dans ce cadrage, selon A-05 arbitrée le 26 novembre 2026. La date de lancement est à nommer avant le planning. Le [modèle de décision](../../research_notes/Planning/decision-date-lancement.md) prépare cette écriture sans date préremplie et sans déclencher de planning. La revue de sortie associe quatre fonctions : produit, design, développement et modération, avec un responsable nommé par phase. Le [modèle de compte rendu](../../research_notes/Planning/revue-sortie-phase.md) prépare cette revue sans responsable ni date préremplis. Le porteur unique est intérimaire selon A-04 ; l'effectif du PRD reste une référence de planification, pas un engagement.
@@ -26,7 +26,7 @@ Une phase se termine quand ses critères de sortie sont vrais et que les preuves
 
 Le dénominateur de H4 est celui du registre UX, soit 10, alors que le plan de terrain prévoit 6 participants à J8. Le validateur nomme le dénominateur retenu avant J8 et écrit ce choix dans le registre des décisions. Le [modèle de décision H4](../../research_notes/Cycle-1/hypotheses/decision-denominateur-H4.md) prépare cette écriture sans nombre prérempli. Les conditions d'infirmation qualitatives de H2, H3 et H8 sont appliquées telles quelles et leur conversion en seuil numérique est tranchée par le validateur avant le test concerné. Le [modèle de décision des seuils qualitatifs](../../research_notes/Cycle-1/hypotheses/decision-seuils-qualitatifs-H2-H3-H8.md) prépare ces écritures, sans seuil prérempli.
 
-**Critères de sortie.** Chaque hypothèse H1 à H8 est confirmée ou infirmée selon les seuils ci-dessus. Les hypothèses infirmées sont nommées avec leur preuve. Une seule opportunité O1 à O5 est retenue par écrit, avec son identifiant, dans le compte rendu de J10. Aucune hypothèse n'est reportée au-delà du premier sprint sans décision écrite au registre, avec responsable et date. Aucune histoire FS-01 à FS-14 n'entre dans ce sprint sans identifiant O ou H, ou sans décision retenue qui l'autorise explicitement comme D-025. La [check-list de clôture](../../research_notes/Cycle-1/checklist-cloture-phase0.md) prépare la vérification de ces critères, sans case cochée à l'avance.
+**Critères de sortie.** Chaque hypothèse H1 à H8 est confirmée ou infirmée selon les seuils ci-dessus. Les hypothèses infirmées sont nommées avec leur preuve. Une seule opportunité O1 à O5 est retenue par écrit, avec son identifiant, dans le compte rendu de J10. Aucune hypothèse n'est reportée au-delà du premier sprint sans décision écrite au registre, avec responsable et date. Aucune histoire FS-01 à FS-15 n'entre dans ce sprint sans identifiant O ou H, ou sans décision retenue qui l'autorise explicitement comme D-025 ou D-026. La [check-list de clôture](../../research_notes/Cycle-1/checklist-cloture-phase0.md) prépare la vérification de ces critères, sans case cochée à l'avance.
 
 **Dépendance.** Recrutement possible dans les deux villes, déclenché par les critères de sortie et non par une date de lancement, selon A-05. Le terrain du cycle 1 se déroule en français, selon A-08.
 
@@ -40,7 +40,7 @@ Le dénominateur de H4 est celui du registre UX, soit 10, alors que le plan de t
 - `web` : site responsive dans un navigateur, utilisé sur ordinateur et tablette.
 - `desktop` : application exécutable installée sur Windows et macOS. Linux est différé et non spécifié en phase 1.
 
-**Périmètre.** Spécifications FS-01 à FS-11 du PRD, et première version mobile locale de FS-12 à FS-14 ouverte par D-025. Les clients `mobile`, `web` et `desktop` livrés ensemble, conformément à D-004, avec le client desktop exécutable Windows et macOS de D-023. Taxonomie métier et ville calibrée sur Brazzaville et Kinshasa, selon D-017. Vérification limitée à l'email vérifié, selon D-018. Sous-titres des vidéos avec son selon D-021. Les comptes multiples, les pages d'organisation et la publication texte restent un prototype mobile local, sans backend ni vérification réelle.
+**Périmètre.** Spécifications FS-01 à FS-11 du PRD, et première version mobile locale de FS-12 à FS-15 ouverte par D-025 et D-026. Les clients `mobile`, `web` et `desktop` livrés ensemble, conformément à D-004, avec le client desktop exécutable Windows et macOS de D-023. Taxonomie métier et ville calibrée sur Brazzaville et Kinshasa, selon D-017. Vérification limitée à l'email vérifié, selon D-018. Sous-titres des vidéos avec son selon D-021. Les comptes multiples, les pages d'organisation, la publication texte et les offres d'emploi restent un prototype mobile local, sans backend ni vérification réelle.
 
 **Dépendances.** Dépendance explicite à la sortie de la Phase 0 : opportunité retenue par écrit, seuils H1 à H8 tranchés, validateur nommé et preuves archivées. Stack retenue en D-009 et détaillée dans `../Technique/adr-001-stack.md`, service vidéo, service d'emails, file de modération assumée, dictionnaire de mesures publié dans `./mesure.md`. Porteur unique et intérimaire selon A-04, prestataires du client `desktop` à nommer avant le premier commit de code de stack. Jalons par critères de sortie selon A-05, sans date de lancement fixée. Cinq cibles de revue du client desktop arbitrées le 26 novembre 2026 par A-03 (D-023 et PRD, section 9.1), avec revue de performance prévue le 26 décembre 2026 et profil R2 décrit dans `../Technique/performance.md`. Le [dossier de préparation du sprint 1](../../research_notes/Sprint-1/README.md) rend les tâches, les contrats et les contrôles lisibles avant le premier commit, sans écrire de code applicatif.
 
@@ -48,9 +48,9 @@ Le dénominateur de H4 est celui du registre UX, soit 10, alors que le plan de t
 
 ## Phase 2 : emploi et pages d'organisation gratuites
 
-**Objectif.** Ouvrir les offres, les candidatures et la vérification réelle des organisations sans introduire de privilège payant.
+**Objectif.** Ouvrir les candidatures, la messagerie recruteur et la vérification réelle des organisations sans introduire de privilège payant.
 
-**Périmètre.** Section 14 du PRD. Une organisation vérifiée possède une page principale et autant de pages rattachées que nécessaire. Les rôles sont propres à chaque page. La première version mobile locale des pages, des comptes multiples et de la publication texte est livrée en Phase 1 par D-025 ; la Phase 2 ajoute la vérification réelle, les invitations par email, les offres d'emploi, les candidatures et la messagerie recruteur.
+**Périmètre.** Section 14 du PRD. Une organisation vérifiée possède une page principale et autant de pages rattachées que nécessaire. Les rôles sont propres à chaque page. La première version mobile locale des pages, des comptes multiples, de la publication texte et des offres d'emploi est livrée en Phase 1 par D-025 et D-026 ; la Phase 2 ajoute la vérification réelle, les invitations par email, les candidatures et la messagerie recruteur.
 
 **Dépendances.** D-010 retenue pour N2, capacité de vérification organisationnelle, modération des offres, procédure de contestation dans `../Operations/README.md`.
 
