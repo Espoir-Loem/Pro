@@ -31,7 +31,7 @@ function PosterCorners({ video }: { video: Video }) {
 
 function PosterTag({ video }: { video: Video }) {
   return (
-    <Text className="absolute top-3 left-3 text-[11px] font-bold tracking-[0.8px] text-play uppercase">
+    <Text className="absolute top-3 left-3 text-sm font-bold tracking-[0.8px] text-play uppercase">
       {video.trade}
     </Text>
   );
@@ -39,7 +39,7 @@ function PosterTag({ video }: { video: Video }) {
 
 function PosterDuration({ video }: { video: Video }) {
   return (
-    <Text className="absolute bottom-3 right-3 text-[12px] font-semibold text-play">
+    <Text className="absolute bottom-3 right-3 text-sm font-semibold text-play">
       {video.duration}
     </Text>
   );
