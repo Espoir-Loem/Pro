@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
+import { useNotice } from "../hooks/useNotice";
 import { copy } from "../utils/copy";
 import { textPostCounter, textPostLimit } from "../utils/textPost";
 import { colors } from "../utils/theme";
@@ -106,24 +107,67 @@ function RoleWarning() {
   );
 }
 
+type NoticeState = ReturnType<typeof useNotice>;
+
+const videoUnavailable = "La sélection de vidéo n'est pas disponible dans ce prototype local.";
+
 function VideoForm({ canPublish }: { canPublish: boolean }) {
+  const notice = useNotice();
+  return <VideoFormBody canPublish={canPublish} notice={notice} />;
+}
+
+function VideoFormBody({ canPublish, notice }: { canPublish: boolean; notice: NoticeState }) {
   return (
     <>
-      <DropZone />
-      <CaptionField />
-      <SubtitleNote />
-      <PublishButton label="Envoyer pour vérification" disabled={!canPublish} />
+      <VideoFields notice={notice} />
+      <VideoFooter canPublish={canPublish} notice={notice} />
     </>
   );
 }
 
-function DropZone() {
+function VideoFields({ notice }: { notice: NoticeState }) {
   return (
-    <View className="h-[170px] items-center justify-center gap-[6px] rounded-[22px] border border-dashed border-accent bg-accent-soft">
+    <>
+      <DropZone onPress={() => notice.show(videoUnavailable)} />
+      <CaptionField />
+      <SubtitleNote />
+    </>
+  );
+}
+
+function VideoFooter({ canPublish, notice }: { canPublish: boolean; notice: NoticeState }) {
+  return (
+    <>
+      <PublishButton {...videoPublishProps(canPublish, notice)} />
+      <Notice message={notice.message} />
+    </>
+  );
+}
+
+function videoPublishProps(canPublish: boolean, notice: NoticeState) {
+  return {
+    label: "Envoyer pour vérification",
+    disabled: !canPublish,
+    onPress: () => notice.show("Vidéo envoyée pour vérification."),
+  };
+}
+
+function DropZone({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable {...dropZoneProps(onPress)}>
       <Text className="text-[16px] font-bold text-accent-ink">Choisir une vidéo</Text>
       <Text className="text-[12px] text-accent-ink">60 secondes et 200 Mo au plus</Text>
-    </View>
+    </Pressable>
   );
+}
+
+function dropZoneProps(onPress: () => void) {
+  return {
+    accessibilityRole: "button" as const,
+    onPress,
+    className:
+      "h-[170px] items-center justify-center gap-[6px] rounded-[22px] border border-dashed border-accent bg-accent-soft",
+  };
 }
 
 function CaptionField() {
