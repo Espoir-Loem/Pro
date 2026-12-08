@@ -62,10 +62,10 @@ function VideoFeedScene(props: SceneProps) {
 }
 
 function VideoFeedOverlay(props: SceneProps & { commentCount: string }) {
-  const { video, actions, onOpenComments, commentCount } = props;
+  const { video, social, actions, onOpenComments, commentCount } = props;
   return (
     <>
-      <Caption video={video} onOpenComments={onOpenComments} />
+      <Caption video={video} social={social} onOpenComments={onOpenComments} />
       <SideActions {...{ video, actions, onOpenComments, commentCount }} />
     </>
   );
@@ -118,20 +118,21 @@ function playProps(playing: boolean, onPress: () => void) {
   };
 }
 
-function Caption({ video, onOpenComments }: CaptionProps) {
+function Caption({ video, social, onOpenComments }: CaptionProps & { social: SocialState }) {
   return (
     <View className="absolute bottom-6 left-4 right-[68px]">
-      <CaptionName video={video} />
+      <CaptionName video={video} social={social} />
       <CaptionDetails video={video} onOpenComments={onOpenComments} />
     </View>
   );
 }
 
-function CaptionName({ video }: { video: Video }) {
+function CaptionName({ video, social }: { video: Video; social: SocialState }) {
+  const following = social.following.includes(video.author);
   return (
     <View className="flex-row items-center gap-[6px]">
       <Text className="flex-shrink text-[15px] font-extrabold text-white">{video.author}</Text>
-      <FollowButton />
+      <FollowButton following={following} onPress={() => social.toggleFollow(video.author)} />
     </View>
   );
 }
@@ -170,12 +171,11 @@ function CreatorProfile({ video }: { video: Video }) {
   );
 }
 
-function FollowButton() {
-  const following = useToggle();
+function FollowButton({ following, onPress }: { following: boolean; onPress: () => void }) {
   return (
-    <Pressable hitSlop={8} {...followProps(following.value, following.toggle)}>
+    <Pressable hitSlop={8} {...followProps(following, onPress)}>
       <Text className="text-[11px] font-extrabold text-white">
-        {following.value ? "Suivi" : "Suivre"}
+        {following ? "Suivi" : "Suivre"}
       </Text>
     </Pressable>
   );
