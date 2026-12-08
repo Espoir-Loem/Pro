@@ -1,4 +1,4 @@
-import type { AnimalKind, Mascot } from "../types";
+import type { Account, AnimalKind, Mascot } from "../types";
 
 export const animalOptions: AnimalKind[] = [
   "chat",
@@ -30,6 +30,16 @@ const backgrounds: Record<AnimalKind, string> = {
 export function mascotOf(seed: string, chosen?: AnimalKind | null): Mascot {
   const animal = chosen ?? animalOptions[hash(seed) % animalOptions.length] ?? "renard";
   return { animal, background: backgrounds[animal] };
+}
+
+export function nextMascot(accounts: Account[]): AnimalKind {
+  const used = accounts.filter(isOrganization).map((account) => account.mascot);
+  const free = animalOptions.find((animal) => !used.includes(animal));
+  return free ?? animalOptions[accounts.length % animalOptions.length] ?? "renard";
+}
+
+function isOrganization(account: Account): boolean {
+  return account.kind === "organization";
 }
 
 function hash(value: string): number {
