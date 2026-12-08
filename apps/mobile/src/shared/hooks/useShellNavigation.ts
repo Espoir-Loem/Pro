@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
-import { initialTab } from "./initialTab";
-import type { TabKey } from "./types";
+import { initialTab } from "../utils/initialTab";
+import type { TabKey } from "../types";
 
 type SetTab = (tab: TabKey) => void;
 type SetAddOpen = (open: boolean) => void;
