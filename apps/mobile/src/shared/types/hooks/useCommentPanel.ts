@@ -9,6 +9,7 @@ export type CommentPanelModel = {
   reply: (comment: Comment) => void;
   cancelReply: () => void;
   like: (commentId: string) => void;
+  dislike: (commentId: string) => void;
 };
 
 export type CommentPanelInput = {
