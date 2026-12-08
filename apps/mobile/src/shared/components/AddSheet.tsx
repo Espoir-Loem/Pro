@@ -1,20 +1,8 @@
 import { ScrollView } from "react-native";
-import type { AccountKind, JobOfferInput } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { PublishForm } from "./PublishForm";
 import { SheetHeader } from "./SheetHeader";
-
-type Props = {
-  visible: boolean;
-  onClose: () => void;
-  accountId: string;
-  accountName: string;
-  accountKind: AccountKind;
-  canPublish: boolean;
-  canPublishOffer: boolean;
-  onPublishText: (body: string) => boolean;
-  onPublishOffer: (input: JobOfferInput) => boolean;
-};
+import type { Props } from "../types/components/AddSheet";
 
 export function AddSheet(props: Props) {
   return <AddSheetFrame {...props} />;
