@@ -27,7 +27,7 @@ export function CommentList({ comments, onReply, onLike, onDislike }: CommentLis
 function EmptyComments() {
   return (
     <View className="flex-1 items-center justify-center px-4 py-8">
-      <Text className="text-center text-[13px] text-muted">
+      <Text className="text-center text-base text-muted">
         Aucun commentaire affiché pour le moment.
       </Text>
     </View>
