@@ -185,7 +185,7 @@ function RoleNote({ canPublish }: { canPublish: boolean }) {
   return (
     <View className="mx-4 mt-4 rounded-[14px] bg-warm-soft p-3">
       <Text className="text-[13px] leading-[19px] text-ink">
-        Rôle membre : la publication est désactivée pour cette page.
+        La publication de vidéos et de textes est désactivée pour ce rôle.
       </Text>
     </View>
   );
