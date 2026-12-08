@@ -13,13 +13,9 @@ import type { ShellContentProps, ShellProps } from "./src/shared/types/App";
 import type { AccountsState } from "./src/shared/types/hooks/useAccounts";
 import type { SocialState } from "./src/shared/types/hooks/useSocial";
 
-function ScreenFor({
-  tab,
-  accounts,
-  social,
-}: { tab: TabKey } & Pick<ShellContentProps, "accounts" | "social">) {
-  const Screen = screenRegistry[tab];
-  return <Screen accounts={accounts} social={social} />;
+function ScreenFor(props: ShellContentProps & { tab: TabKey }) {
+  const Screen = screenRegistry[props.tab];
+  return <Screen accounts={props.accounts} social={props.social} scope={props.scope} />;
 }
 
 function Shell({ navigation, accounts, social }: ShellProps) {
@@ -41,11 +37,12 @@ function ShellContent(props: ShellContentProps) {
   );
 }
 
-function ShellHeader({ tab, addOpen, changeTab, accounts, social }: ShellContentProps) {
+function ShellHeader(props: ShellContentProps) {
+  const { tab, addOpen, changeTab, scope, changeScope } = props;
   return (
     <>
-      <BrandHeader active={tab} onChange={changeTab} />
-      <ScreenFor tab={tab} accounts={accounts} social={social} />
+      <BrandHeader active={tab} onChange={changeTab} scope={scope} onScopeChange={changeScope} />
+      <ScreenFor {...props} />
       <TabBar active={addOpen ? "add" : tab} onChange={changeTab} />
     </>
   );
