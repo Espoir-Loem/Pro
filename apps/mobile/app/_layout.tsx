@@ -1,7 +1,7 @@
 import "../global.css";
 import { useState } from "react";
 import { View } from "react-native";
-import { Slot, usePathname, useRouter } from "expo-router";
+import { Stack, usePathname, useRouter } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AddSheet } from "../src/shared/components/AddSheet";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
@@ -59,11 +59,29 @@ function ShellHeader({ active, addOpen, changeTab, pathname }: ShellHeaderProps)
         onBack={secondary ? back : undefined}
         backTitle={secondary ? secondaryTitle(pathname) : undefined}
       />
-      <Slot />
+      <ShellStack />
       {secondary ? null : <TabBar active={addOpen ? "add" : active} onChange={changeTab} />}
     </>
   );
 }
+
+function ShellStack() {
+  return (
+    <Stack screenOptions={stackOptions}>
+      <Stack.Screen name="search" options={slideOptions} />
+      <Stack.Screen name="chat" options={slideOptions} />
+      <Stack.Screen name="notifications" options={slideOptions} />
+    </Stack>
+  );
+}
+
+const stackOptions = {
+  headerShown: false,
+  animation: "fade" as const,
+  contentStyle: { backgroundColor: "transparent" },
+};
+
+const slideOptions = { animation: "slide_from_right" as const };
 
 function AddSheetRoute({ addOpen, onClose }: AddSheetRouteProps) {
   const { accounts, social } = useApp();
