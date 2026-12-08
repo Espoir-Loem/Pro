@@ -3,7 +3,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { squircle } from "../utils/squircle";
-import { colors, space } from "../utils/theme";
+import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
 
@@ -35,7 +35,6 @@ const headerTabs: HeaderTab[] = [
 ];
 
 const scrimProps = {
-  colors: ["rgba(0,0,0,0.1)", "rgba(0,0,0,0)"] as const,
   locations: [0, 1] as const,
   start: { x: 0, y: 0 },
   end: { x: 0, y: 1 },
@@ -53,7 +52,7 @@ export function BrandHeader(props: Props) {
 
 function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
   return (
-    <View className={barClass(active === "feed")} style={{ paddingTop: topInset + space.md }}>
+    <View className={barClass} style={{ paddingTop: topInset + space.md }}>
       <HeaderScrim active={active} />
       <BarContent active={active} onChange={onChange} />
     </View>
@@ -70,16 +69,12 @@ function BarContent({ active, onChange }: Props) {
 }
 
 function HeaderScrim({ active }: { active: TabKey }) {
-  if (active !== "feed") return null;
-  return <LinearGradient {...scrimProps} />;
+  const tone = active === "feed" ? scrim.dark : scrim.light;
+  return <LinearGradient {...scrimProps} colors={tone} />;
 }
 
-function barClass(onFeed: boolean) {
-  return [
-    "absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between border-t-0 px-4 pb-2",
-    onFeed ? "bg-transparent border-transparent" : "bg-surface border-line",
-  ].join(" ");
-}
+const barClass =
+  "absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between px-4 pb-2";
 
 function HeaderActions({ active, onChange }: Props) {
   return (
