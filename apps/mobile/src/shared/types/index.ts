@@ -96,3 +96,57 @@ export type JobOfferInput = {
   contract: JobContract;
   description: string;
 };
+
+export type TextStyleName = "plain" | "bold" | "italic" | "code";
+
+export type RichTextSegment = {
+  text: string;
+  style: TextStyleName;
+};
+
+export type Comment = {
+  id: string;
+  videoId: string;
+  author: string;
+  initials: string;
+  body: string;
+  publishedAt: string;
+};
+
+export type ChatMessage = {
+  id: string;
+  conversationId: string;
+  author: "me" | "them";
+  body: string;
+  sentAt: string;
+};
+
+export type NotificationKind = "comment" | "like" | "follow" | "job";
+
+export type AppNotification = {
+  id: string;
+  kind: NotificationKind;
+  title: string;
+  body: string;
+  createdAt: string;
+  read: boolean;
+};
+
+export type VideoPoster = {
+  id: string;
+  poster: string;
+  posterDeep: string;
+};
+
+export type VideoInput = {
+  caption: string;
+  poster: string;
+  posterDeep: string;
+};
+
+export type CommentCheck = { ok: true; body: string } | { ok: false; reason: "empty" | "too_long" };
+
+export type MessageCheck = { ok: true; body: string } | { ok: false; reason: "empty" | "too_long" };
+
+export type CaptionCheck =
+  { ok: true; caption: string } | { ok: false; reason: "empty" | "too_long" };
