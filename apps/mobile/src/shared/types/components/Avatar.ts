@@ -1,5 +1,4 @@
 export type Props = {
-  initials: string;
+  seed: string;
   size?: number;
-  tone?: "cool" | "warm";
 };
