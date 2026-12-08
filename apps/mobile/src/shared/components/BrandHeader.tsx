@@ -2,7 +2,7 @@ import type { SymbolViewProps } from "expo-symbols";
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { headerActionsHeight } from "../utils/headerLayout";
+import { headerActionsHeight, headerIconSize } from "../utils/headerLayout";
 import { squircle } from "../utils/squircle";
 import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
@@ -43,6 +43,7 @@ const scrimProps = {
 };
 
 const actionsHeightStyle = { height: headerActionsHeight };
+const iconSizeStyle = { minHeight: headerIconSize, minWidth: headerIconSize };
 const feedActionsStyle = { borderColor: "rgba(255,255,255,0.22)" };
 const onDark = "#FFFFFF";
 const onDarkMuted = "rgba(255,255,255,0.78)";
@@ -117,7 +118,7 @@ function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => 
     accessibilityLabel: item.label,
     accessibilityState: { selected: active },
     onPress: () => onChange(item.key),
-    className: "min-h-[44px] min-w-[44px] items-center justify-center",
-    style: squircle,
+    className: "items-center justify-center",
+    style: [squircle, iconSizeStyle],
   };
 }
