@@ -1,8 +1,8 @@
 import { expect, it } from "vitest";
 import { personalAccount } from "../src/shared/utils/accounts";
 import { accounts, jobOffers } from "../src/shared/data";
+import { canPublishOffer } from "../src/shared/utils/permissions";
 import {
-  canPublishOffer,
   checkJobOffer,
   jobDescriptionCounter,
   jobDescriptionLimit,
