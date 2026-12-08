@@ -6,8 +6,16 @@ import type { SocialState } from "../../src/shared/types/hooks/useSocial";
 import { personalAccount } from "../../src/shared/utils/accounts";
 import { renderHook } from "./renderHook";
 
+it("fournit des exemples de commentaires et de sous-commentaires", testSeedComments);
 it("ajoute une réponse à une réponse", testReplyToReply);
 it("like un commentaire et retire le like", testLike);
+
+function testSeedComments() {
+  const hooks = renderSocial();
+  const comments = hooks.value.commentsFor("v1");
+  expect(comments.length).toBeGreaterThan(0);
+  expect(comments.some((comment) => comment.parentId !== null)).toBe(true);
+}
 
 function testReplyToReply() {
   const hooks = renderSocial();
