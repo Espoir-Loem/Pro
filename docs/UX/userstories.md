@@ -1,9 +1,9 @@
 # Pro : histoires utilisateur
 
-**Statut** : version 3, 8 décembre 2026  
+**Statut** : version 4, 8 décembre 2026  
 **Documents liés** : [PRD](../Product/prd.md), [Décisions](../Product/decisions.md), [Parcours](./userflow.md), [Recherche UX](./ux-research.md), [Mesure](../Product/mesure.md)
 
-Ce fichier sert de backlog lisible. Les critères d'acceptation détaillés restent dans le [PRD](../Product/prd.md). Aucune histoire FS-01 à FS-14 n'entre dans un sprint sans identifiant O1 à O5 ou H1 à H9, ou sans décision retenue qui l'autorise explicitement comme D-025.
+Ce fichier sert de backlog lisible. Les critères d'acceptation détaillés restent dans le [PRD](../Product/prd.md). Aucune histoire FS-01 à FS-15 n'entre dans un sprint sans identifiant O1 à O5 ou H1 à H9, ou sans décision retenue qui l'autorise explicitement comme D-025 ou D-026.
 
 **Priorités.** P0 : obligatoire pour le MVP. P1 : phase suivante, à préparer hors sprint MVP. Une histoire liée à une décision ouverte n'a pas de priorité tant que la décision n'est pas retenue.
 
@@ -28,7 +28,7 @@ US-17 concerne l'application exécutable Windows et macOS ; FS-01 définit le fi
 
 US-06 ne promet pas de fil personnalisé : la sauvegarde est un geste volontaire du membre, limité à la session pour le visiteur, et aucune recommandation n'utilise un historique conservé au MVP. La règle de sous-titres D-021 est écrite dans le [parcours B](./userflow.md), à la préparation de la vidéo et à la modération.
 
-## Phase 1, extension mobile par D-025
+## Phase 1, extension mobile par D-025 et D-026
 
 | Identifiant | Histoire | Pourquoi | Priorité | Opportunité ou hypothèse | Lien PRD |
 |---|---|---|---|---|---|
@@ -37,14 +37,15 @@ US-06 ne promet pas de fil personnalisé : la sauvegarde est un geste volontaire
 | US-14 | En tant que propriétaire, je veux nommer un administrateur, afin de répartir la gestion sans partager de mot de passe | Les rôles sont propres à chaque page | P0, prototype mobile | D-025 | FS-13 |
 | US-18 | En tant que membre, je veux passer d'un compte personnel à un compte d'organisation, afin de publier au bon nom | Le compte actif détermine le profil et les publications | P0, prototype mobile | D-025 | FS-12 |
 | US-19 | En tant qu'éditeur, je veux publier un texte, afin de partager une idée ou une annonce sans vidéo | La publication texte complète le geste de publication | P0, prototype mobile | D-025 | FS-14 |
+| US-20 | En tant que recruteur de page, je veux publier une offre au nom de la page, afin d'atteindre les personnes qui ont vu son travail | Le rôle recruteur est propre à chaque page | P0, prototype mobile | D-026 | FS-15 |
 
-Le prototype mobile ne traite ni vérification réelle, ni backend, ni offre d'emploi, ni candidature. Les critères d'acceptation détaillés sont dans les FS-12 à FS-14 du [PRD](../Product/prd.md).
+Le prototype mobile ne traite ni vérification réelle, ni backend, ni candidature. Les offres restent locales et la messagerie recruteur est absente. Les critères d'acceptation détaillés sont dans les FS-12 à FS-15 du [PRD](../Product/prd.md).
 
 ## Phase 2, emploi et vérification réelle
 
 | Identifiant | Histoire | Pourquoi | Priorité | Opportunité ou hypothèse | Lien PRD |
 |---|---|---|---|---|---|
-| US-15 | En tant que recruteur, je veux publier une offre au nom d'une page, afin d'atteindre les personnes qui ont vu le travail de l'équipe | Les offres arrivent avec la phase emploi | P1, hors sprint MVP | O4, H5 | Section 14 |
+| US-15 | En tant que recruteur vérifié, je veux publier une offre au nom d'une page, afin d'atteindre les personnes qui ont vu le travail de l'équipe | Les offres vérifiées et les candidatures arrivent avec la phase emploi | P1, hors sprint MVP | O4, H5 | Section 14 |
 | US-16 | En tant que membre vérifié, je veux postuler avec un dossier, afin que l'employeur sache qui je suis | La règle N2 est cadrée par D-010 | Non priorisée, D-010 retenue | O4, H5, selon D-010 | Section 13 |
 
 US-16 reste sans priorité dans le MVP, D-010 étant retenue au [registre](../Product/decisions.md). Le recruteur et les candidatures sont hors MVP. La vérification réelle des organisations et les invitations par email restent en Phase 2.
@@ -53,7 +54,7 @@ US-16 reste sans priorité dans le MVP, D-010 étant retenue au [registre](../Pr
 
 1. Commencer par « En tant que », puis préciser le rôle réel, pas un personnage fictif.
 2. Dire l'action, puis le bénéfice observable.
-3. Renseigner la colonne Opportunité ou hypothèse avec O1 à O5, H1 à H9 ou une décision retenue qui autorise explicitement l'histoire, comme D-025. Une histoire sans identifiant n'entre pas dans un sprint.
+3. Renseigner la colonne Opportunité ou hypothèse avec O1 à O5, H1 à H9 ou une décision retenue qui autorise explicitement l'histoire, comme D-025 ou D-026. Une histoire sans identifiant n'entre pas dans un sprint.
 4. Vérifier la limite du dénominateur associé dans [ux-research.md](./ux-research.md) avant d'écrire un seuil.
 5. Ajouter les critères d'acceptation dans le PRD, pas ici, pour garder une seule source de vérité.
-6. Ne pas transformer une décision retenue en priorité : D-010 et D-011 restent hors sprint ; D-009 est retenue et n'entre pas dans une histoire sans FS rattachée. D-025 autorise seulement le prototype mobile local des comptes multiples, des pages d'organisation et de la publication texte.
+6. Ne pas transformer une décision retenue en priorité : D-010 et D-011 restent hors sprint ; D-009 est retenue et n'entre pas dans une histoire sans FS rattachée. D-025 autorise seulement le prototype mobile local des comptes multiples, des pages d'organisation et de la publication texte. D-026 autorise seulement le prototype mobile local des offres d'emploi et du rôle recruteur.
