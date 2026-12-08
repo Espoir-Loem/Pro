@@ -4,7 +4,7 @@ import type { Props } from "../types/components/PublishButton";
 export function PublishButton({ label, disabled, onPress }: Props) {
   return (
     <Pressable {...publishPressProps(disabled, onPress)}>
-      <Text className="text-[14px] font-bold text-surface">{label}</Text>
+      <Text className="text-base font-bold text-surface">{label}</Text>
     </Pressable>
   );
 }
