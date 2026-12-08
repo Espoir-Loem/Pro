@@ -17,10 +17,18 @@ import type {
 
 const searchItem: HeaderTab = { key: "search", label: "Search", icon: "magnifyingglass" };
 
-const headerTabs: HeaderTab[] = [
-  { key: "chat", label: "Chat", icon: "message", activeIcon: "message.fill" },
-  { key: "notifications", label: "Notifications", icon: "bell", activeIcon: "bell.fill" },
-];
+const chatItem: HeaderTab = {
+  key: "chat",
+  label: "Chat",
+  icon: "message",
+  activeIcon: "message.fill",
+};
+const notificationsItem: HeaderTab = {
+  key: "notifications",
+  label: "Notifications",
+  icon: "bell",
+  activeIcon: "bell.fill",
+};
 
 const scrimProps = {
   locations: [0, 1] as const,
@@ -109,11 +117,15 @@ const barClass =
 function HeaderActions({ active, onChange }: { active: TabKey; onChange: (tab: TabKey) => void }) {
   return (
     <View {...headerActionsProps(active)}>
-      {headerTabs.map((item) => (
-        <HeaderIcon key={item.key} item={item} active={active} onChange={onChange} />
-      ))}
+      <HeaderIcon item={chatItem} active={active} onChange={onChange} />
+      <ActionSeparator onFeed={active === "feed"} />
+      <HeaderIcon item={notificationsItem} active={active} onChange={onChange} />
     </View>
   );
+}
+
+function ActionSeparator({ onFeed }: { onFeed: boolean }) {
+  return <View className={`h-4 w-px ${onFeed ? "bg-white/25" : "bg-line"}`} />;
 }
 
 function headerActionsProps(active: TabKey) {
