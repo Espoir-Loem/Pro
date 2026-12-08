@@ -60,7 +60,7 @@ function metrics() {
 }
 
 function counters() {
-  return { followers: "0", views: "0", videoCount: 0 };
+  return { followers: "0", views: "0", videoCount: 0, mascot: null };
 }
 
 function required<T>(value: T | undefined): T {
