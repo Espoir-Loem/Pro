@@ -1,5 +1,6 @@
 import type { Account, JobContract, JobOffer, JobOfferInput } from "../types";
 import { canPublishOffer } from "./permissions";
+import type { JobFailureReason, JobCheck, OfferFields } from "../types/utils/jobs";
 
 export const jobTitleMin = 3;
 export const jobTitleLimit = 80;
@@ -14,11 +15,6 @@ const contractSet: Record<JobContract, true> = {
 };
 
 export const contracts = Object.keys(contractSet) as JobContract[];
-
-export type JobFailureReason = "title" | "description" | "place" | "contract";
-
-export type JobCheck =
-  { ok: true; title: string; description: string } | { ok: false; reason: JobFailureReason };
 
 export function checkJobOffer(input: JobOfferInput): JobCheck {
   const title = input.title.trim();
@@ -64,14 +60,6 @@ export function makeJobOffer(
   if (!check.ok) return null;
   return buildOffer({ input, accountId, id, publishedAt, check });
 }
-
-type OfferFields = {
-  input: JobOfferInput;
-  accountId: string;
-  id: string;
-  publishedAt: string;
-  check: Extract<JobCheck, { ok: true }>;
-};
 
 function buildOffer(fields: OfferFields): JobOffer {
   return {
