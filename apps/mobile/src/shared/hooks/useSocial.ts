@@ -14,6 +14,7 @@ import {
 } from "../utils/chat";
 import { checkComment, commentsFor, makeComment } from "../utils/comments";
 import { nextId } from "../utils/identity";
+import { toggleItem } from "../utils/list";
 import { markAllRead, markRead, unreadCount } from "../utils/notifications";
 import { checkVideoCaption, makeVideo } from "../utils/videoPost";
 import type { Account, ChatMessage, Comment, Conversation, Video } from "../types";
@@ -22,6 +23,7 @@ import type {
   ChatTools,
   CommentDraft,
   CommentStore,
+  FollowStore,
   NotificationStore,
   SocialState,
   VideoDraft,
@@ -33,8 +35,9 @@ export function useSocial(account: Account): SocialState {
   const comments = useCommentStore(account);
   const chat = useChatStore();
   const notices = useNotificationStore();
+  const follows = useFollowStore();
   const unread = unreadCount(notices.notifications);
-  return { ...videos, ...comments, ...chat, ...notices, unreadNotifications: unread };
+  return { ...videos, ...comments, ...chat, ...notices, ...follows, unreadNotifications: unread };
 }
 
 function useVideoStore(account: Account): VideoStore {
@@ -125,6 +128,12 @@ function useNotificationStore(): NotificationStore {
     markNotificationRead: (id) => setNotifications((current) => markRead(current, id)),
     markAllNotificationsRead: () => setNotifications(markAllRead),
   };
+}
+
+function useFollowStore(): FollowStore {
+  const [following, setFollowing] = useState<string[]>([]);
+  const toggleFollow = (author: string) => setFollowing((current) => toggleItem(current, author));
+  return { following, toggleFollow };
 }
 
 function now(): string {
