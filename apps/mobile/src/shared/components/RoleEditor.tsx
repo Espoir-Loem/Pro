@@ -8,7 +8,7 @@ export function RoleEditor({ account, canManage, onChange }: Props) {
   if (account.kind !== "organization" || !canManage) return null;
   return (
     <View className="mx-4 mt-4 gap-2 rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[14px] font-extrabold text-ink">Rôle sur cette page</Text>
+      <Text className="text-base font-extrabold text-ink">Rôle sur cette page</Text>
       <RoleChoices account={account} onChange={onChange} />
     </View>
   );
