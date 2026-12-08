@@ -1,7 +1,7 @@
 import { SymbolView } from "expo-symbols";
 import type { SymbolViewProps } from "expo-symbols";
 import type { ComponentType } from "react";
-import { squircle } from "../squircle";
+import { squircle } from "../utils/squircle";
 import {
   ChatActiveIcon,
   ChatIcon,
