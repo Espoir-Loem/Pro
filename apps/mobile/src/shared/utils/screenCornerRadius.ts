@@ -1,9 +1,7 @@
 import { requireOptionalNativeModule } from "expo";
 import { useEffect, useState } from "react";
 import { Dimensions } from "react-native";
-
-type CornerRadii = { topLeft: number; topRight: number; bottomLeft: number; bottomRight: number };
-type ScreenCornerRadiusModule = { getCornerRadiiSync: () => CornerRadii | null };
+import type { ScreenCornerRadiusModule } from "../types/utils/screenCornerRadius";
 
 const screenCornerRadiusModule =
   requireOptionalNativeModule<ScreenCornerRadiusModule>("ExpoScreenCornerRadius");
