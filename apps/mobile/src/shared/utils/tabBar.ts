@@ -1,4 +1,3 @@
-import type { Animated } from "react-native";
 import { squircle } from "./squircle";
 import { colors } from "./theme";
 import type { TabKey } from "../types";
@@ -49,16 +48,4 @@ function tabProps(tab: TabDefinition, active: boolean) {
 export function tabIconColor(active: boolean, onFeed: boolean) {
   if (onFeed) return active ? onDark : onDarkMuted;
   return active ? colors.accentInk : colors.muted;
-}
-
-export function fullBarHeight(bottomInset: number): number {
-  return 54 + bottomInset;
-}
-
-export function tabBarStyle(progress: Animated.Value, height: number) {
-  return {
-    opacity: progress,
-    height: progress.interpolate({ inputRange: [0, 1], outputRange: [0, height] }),
-    overflow: "hidden" as const,
-  };
 }
