@@ -7,4 +7,7 @@ export type AppState = {
   social: SocialState;
   scope: FeedScope;
   changeScope: (scope: FeedScope) => void;
+  addOpen: boolean;
+  openAdd: () => void;
+  closeAdd: () => void;
 };
