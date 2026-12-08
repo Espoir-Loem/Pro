@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { View } from "react-native";
-import { sheetHeaderClass } from "../sheet";
+import { sheetHeaderClass } from "../utils/sheet";
 import { SheetCloseButton } from "./SheetCloseButton";
 
 type Props = { children?: ReactNode; onClose: () => void };
