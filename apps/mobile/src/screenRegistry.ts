@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { AccountsState } from "./hooks/useAccounts";
+import type { AccountsState } from "./shared/hooks/useAccounts";
 import { EventScreen } from "./screens/EventScreen";
 import { FeedScreen } from "./screens/FeedScreen";
 import { JobScreen } from "./screens/JobScreen";
@@ -7,7 +7,7 @@ import { MessagesScreen } from "./screens/MessagesScreen";
 import { NotificationScreen } from "./screens/NotificationScreen";
 import { ProfileScreen } from "./screens/ProfileScreen";
 import { SearchScreen } from "./screens/SearchScreen";
-import type { TabKey } from "./types";
+import type { TabKey } from "./shared/types";
 
 export type ScreenProps = { accounts: AccountsState };
 
