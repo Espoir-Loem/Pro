@@ -2,8 +2,8 @@ import type { SymbolViewProps } from "expo-symbols";
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { squircle } from "../squircle";
-import { colors, space } from "../theme";
+import { squircle } from "../utils/squircle";
+import { colors, space } from "../utils/theme";
 import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
 
