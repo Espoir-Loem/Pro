@@ -1,1 +1,1 @@
-export { MessagesScreen as default } from "../src/screens/MessagesScreen";
+export { MessagesScreen as default } from "../../src/screens/MessagesScreen";
