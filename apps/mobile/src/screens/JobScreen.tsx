@@ -30,8 +30,8 @@ function JobView({ accounts, selectedId, onSelect }: ViewProps) {
 function JobHeader({ count }: { count: number }) {
   return (
     <>
-      <Text className="mt-3 text-[26px] font-extrabold text-ink">Job</Text>
-      <Text className="mt-1 text-[13px] text-muted">
+      <Text className="mt-3 text-3xl font-extrabold text-ink">Job</Text>
+      <Text className="mt-1 text-base text-muted">
         {count} offre{count === 1 ? "" : "s"} locale{count === 1 ? "" : "s"} dans ce prototype.
       </Text>
     </>
