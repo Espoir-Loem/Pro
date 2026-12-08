@@ -1,6 +1,10 @@
 export type TabKey =
   "feed" | "job" | "add" | "chat" | "event" | "search" | "notifications" | "profile";
 
+export type FeedScope = "for-you" | "following" | "company";
+
+export type FeedScopeOption = { key: FeedScope; label: string };
+
 export type Video = {
   id: string;
   author: string;
