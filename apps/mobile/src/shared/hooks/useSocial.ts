@@ -12,7 +12,7 @@ import {
   messagesFor,
   updateConversation,
 } from "../utils/chat";
-import { checkComment, commentsFor, makeComment } from "../utils/comments";
+import { checkComment, commentsFor, makeComment, toggleCommentLike } from "../utils/comments";
 import { nextId } from "../utils/identity";
 import { toggleItem } from "../utils/list";
 import { markAllRead, markRead, unreadCount } from "../utils/notifications";
@@ -60,18 +60,33 @@ function videoIds(videos: Video[]): string[] {
 
 function useCommentStore(account: Account): CommentStore {
   const [comments, setComments] = useState<Comment[]>([]);
-  const addComment = (videoId: string, raw: string) =>
-    appendComment({ videoId, raw, account, comments, setComments });
-  return { comments, addComment, commentsFor: (videoId) => commentsFor(comments, videoId) };
+  return {
+    comments,
+    addComment: (videoId: string, raw: string, parentId: string | null = null) =>
+      appendComment({ videoId, raw, account, comments, setComments, parentId }),
+    commentsFor: (videoId) => commentsFor(comments, videoId),
+    toggleCommentLike: (id) => setComments((current) => toggleCommentLike(current, id)),
+  };
 }
 
-function appendComment({ videoId, raw, account, comments, setComments }: CommentDraft): boolean {
-  const check = checkComment(raw);
+function appendComment(draft: CommentDraft): boolean {
+  const check = checkComment(draft.raw);
   if (!check.ok) return false;
-  const id = nextId("c", commentIds(comments));
-  const comment = makeComment(check.body, videoId, account, { id, publishedAt: now() });
-  setComments((current) => [comment, ...current]);
+  if (!hasValidParent(draft.comments, draft.videoId, draft.parentId)) return false;
+  return insertComment(draft, check.body);
+}
+
+function insertComment(draft: CommentDraft, body: string): boolean {
+  const id = nextId("c", commentIds(draft.comments));
+  const meta = { id, publishedAt: now() };
+  const comment = makeComment(body, draft.videoId, draft.account, meta, draft.parentId);
+  draft.setComments((current) => [comment, ...current]);
   return true;
+}
+
+function hasValidParent(comments: Comment[], videoId: string, parentId: string | null): boolean {
+  if (parentId === null) return true;
+  return comments.some((comment) => comment.id === parentId && comment.videoId === videoId);
 }
 
 function commentIds(comments: Comment[]): string[] {
