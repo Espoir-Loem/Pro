@@ -6,7 +6,7 @@ export function Chip({ label, active = false, onPress }: Props) {
   const text = active ? "text-surface" : "text-muted";
   return (
     <Pressable {...chipProps(active, onPress, frame)}>
-      <Text className={`text-[12px] font-semibold ${text}`}>{label}</Text>
+      <Text className={`text-sm font-semibold ${text}`}>{label}</Text>
     </Pressable>
   );
 }
