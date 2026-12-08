@@ -11,6 +11,20 @@ export const routes: RouteEntry[] = [
   { tab: "notifications", path: "/notifications" },
 ];
 
+const secondaryTitles: Record<string, string> = {
+  "/search": "Recherche",
+  "/chat": "Chat",
+  "/notifications": "Notifications",
+};
+
+export function isSecondaryPath(pathname: string): boolean {
+  return pathname in secondaryTitles;
+}
+
+export function secondaryTitle(pathname: string): string {
+  return secondaryTitles[pathname] ?? "";
+}
+
 export function pathOfTab(tab: TabKey): string {
   return routes.find((route) => route.tab === tab)?.path ?? "/";
 }
