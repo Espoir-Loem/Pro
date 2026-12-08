@@ -50,7 +50,7 @@ export function BrandHeader(props: Props) {
 
 function Bar({ topInset, ...props }: Props & { topInset: number }) {
   return (
-    <View className={barClass} pointerEvents="box-none" style={barStyle(topInset)}>
+    <View className={barClass} style={barStyle(topInset)}>
       <HeaderScrim active={props.active} />
       <BarContent {...props} />
     </View>
@@ -60,7 +60,7 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
 function BarContent({ active, onChange, scope, onScopeChange }: Props) {
   return (
     <>
-      <View className="flex-1 flex-row items-center gap-3" pointerEvents="box-none">
+      <View className="flex-1 flex-row items-center gap-3">
         <HeaderIcon item={searchItem} active={active} onChange={onChange} />
         {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
       </View>
