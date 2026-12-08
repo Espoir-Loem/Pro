@@ -19,7 +19,7 @@ export function JobOfferSheet({ offer, pageName, onClose }: Props) {
 function OfferHeader({ onClose }: { onClose: () => void }) {
   return (
     <SheetHeader onClose={onClose}>
-      <Text className="text-[18px] font-extrabold text-ink">Offre</Text>
+      <Text className="text-xl font-extrabold text-ink">Offre</Text>
     </SheetHeader>
   );
 }
@@ -37,8 +37,8 @@ function OfferScroll({ offer, pageName }: { offer: JobOffer; pageName: string })
 function OfferIdentity({ offer }: { offer: JobOffer }) {
   return (
     <>
-      <Text className="text-[20px] font-extrabold text-ink">{offer.title}</Text>
-      <Text className="text-[13px] font-semibold text-accent-ink">{offer.trade}</Text>
+      <Text className="text-2xl font-extrabold text-ink">{offer.title}</Text>
+      <Text className="text-base font-semibold text-accent-ink">{offer.trade}</Text>
     </>
   );
 }
@@ -46,7 +46,7 @@ function OfferIdentity({ offer }: { offer: JobOffer }) {
 function OfferMeta({ offer, pageName }: { offer: JobOffer; pageName: string }) {
   return (
     <View className="gap-1 rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[13px] font-semibold text-ink">{pageName}</Text>
+      <Text className="text-base font-semibold text-ink">{pageName}</Text>
       <OfferPlace offer={offer} />
       <OfferDate publishedAt={offer.publishedAt} />
     </View>
@@ -55,16 +55,16 @@ function OfferMeta({ offer, pageName }: { offer: JobOffer; pageName: string }) {
 
 function OfferPlace({ offer }: { offer: JobOffer }) {
   return (
-    <Text className="text-[12px] text-muted">
+    <Text className="text-sm text-muted">
       {offer.city} · {offer.contract}
     </Text>
   );
 }
 
 function OfferDate({ publishedAt }: { publishedAt: string }) {
-  return <Text className="text-[12px] text-muted">Publiée le {formatFeedDate(publishedAt)}</Text>;
+  return <Text className="text-sm text-muted">Publiée le {formatFeedDate(publishedAt)}</Text>;
 }
 
 function OfferBody({ offer }: { offer: JobOffer }) {
-  return <RichText value={offer.description} className="text-[14px] leading-[21px] text-ink" />;
+  return <RichText value={offer.description} className="text-base text-ink" />;
 }
