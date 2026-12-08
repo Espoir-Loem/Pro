@@ -1,5 +1,5 @@
 import { useCallback, useRef } from "react";
-import { Animated } from "react-native";
+import { AccessibilityInfo, Animated } from "react-native";
 import type { TransitionBlurState } from "../types/hooks/useTransitionBlur";
 
 export function useTransitionBlur(): TransitionBlurState {
@@ -9,6 +9,13 @@ export function useTransitionBlur(): TransitionBlurState {
 }
 
 function runPulse(opacity: Animated.Value) {
+  void AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
+    if (reduced) return;
+    startPulse(opacity);
+  });
+}
+
+function startPulse(opacity: Animated.Value) {
   opacity.stopAnimation();
   Animated.sequence([
     Animated.timing(opacity, timing(1, 120)),
