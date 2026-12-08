@@ -1,15 +1,15 @@
 import "./global.css";
 import { View } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { AddSheet } from "./src/components/AddSheet";
-import { BrandHeader } from "./src/components/BrandHeader";
-import { TabBar } from "./src/components/TabBar";
-import { useAccounts } from "./src/hooks/useAccounts";
-import type { AccountsState } from "./src/hooks/useAccounts";
+import { AddSheet } from "./src/shared/components/AddSheet";
+import { BrandHeader } from "./src/shared/components/BrandHeader";
+import { TabBar } from "./src/shared/components/TabBar";
+import { useAccounts } from "./src/shared/hooks/useAccounts";
+import type { AccountsState } from "./src/shared/hooks/useAccounts";
 import { screenRegistry } from "./src/screenRegistry";
-import type { ShellNavigation } from "./src/useShellNavigation";
-import { useShellNavigation } from "./src/useShellNavigation";
-import type { TabKey } from "./src/types";
+import type { ShellNavigation } from "./src/shared/hooks/useShellNavigation";
+import { useShellNavigation } from "./src/shared/hooks/useShellNavigation";
+import type { TabKey } from "./src/shared/types";
 
 function ScreenFor({ tab, accounts }: { tab: TabKey; accounts: AccountsState }) {
   const Screen = screenRegistry[tab];
@@ -52,12 +52,17 @@ function ShellAddSheet({ addOpen, closeAdd, accounts }: ShellContentProps) {
 }
 
 function addSheetProps(addOpen: boolean, closeAdd: () => void, accounts: AccountsState) {
+  return { visible: addOpen, onClose: closeAdd, ...accountSheetFields(accounts) };
+}
+
+function accountSheetFields(accounts: AccountsState) {
   return {
-    visible: addOpen,
-    onClose: closeAdd,
     accountName: accounts.activeAccount.name,
+    accountKind: accounts.activeAccount.kind,
     canPublish: accounts.canPublish,
+    canPublishOffer: accounts.jobs.canPublishOffer,
     onPublishText: accounts.publishText,
+    onPublishOffer: accounts.jobs.publishOffer,
   };
 }
 
