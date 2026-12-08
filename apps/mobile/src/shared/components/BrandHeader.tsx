@@ -81,8 +81,8 @@ function SearchEntry({ active, onChange }: { active: TabKey; onChange: (tab: Tab
 function SearchPill({ onPress }: { onPress: () => void }) {
   return (
     <Pressable {...searchPillProps(onPress)}>
-      <AppIcon name="magnifyingglass" size={15} tintColor={colors.accentInk} />
-      <Text className="text-[13px] font-bold text-ink">Search</Text>
+      <AppIcon name="magnifyingglass" size={19} tintColor={colors.accentInk} />
+      <Text className="text-base font-bold text-ink">Search</Text>
     </Pressable>
   );
 }
@@ -136,7 +136,7 @@ function HeaderIcon({ item, active, onChange }: IconProps) {
   const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable hitSlop={8} {...iconProps(item, on, onChange)}>
-      <AppIcon name={name} size={20} tintColor={color} />
+      <AppIcon name={name} size={24} tintColor={color} />
     </Pressable>
   );
 }
