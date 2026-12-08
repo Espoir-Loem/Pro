@@ -122,11 +122,7 @@ function Identity({ account }: { account: Account }) {
 }
 
 function avatarProps(account: Account) {
-  return {
-    initials: account.initials,
-    size: 64,
-    tone: account.kind === "personal" ? ("warm" as const) : ("cool" as const),
-  };
+  return { seed: account.initials, size: 64 };
 }
 
 function IdentityName({ account }: { account: Account }) {
