@@ -1,3 +1,4 @@
 import type { AccountsState } from "./hooks/useAccounts";
+import type { SocialState } from "./hooks/useSocial";
 
-export type ScreenProps = { accounts: AccountsState };
+export type ScreenProps = { accounts: AccountsState; social: SocialState };
