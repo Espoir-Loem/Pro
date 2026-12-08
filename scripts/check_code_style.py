@@ -94,6 +94,28 @@ def type_failures(text, filename):
     ]
 
 
+THEME_PATH = "apps/mobile/src/shared/utils/theme.ts"
+CSS_PATH = "apps/mobile/global.css"
+THEME_COLOR = re.compile(r'(\w+):\s*"(#[0-9A-Fa-f]{6})"')
+CSS_COLOR = re.compile(r"--color-([a-z-]+):\s*(#[0-9a-fA-F]{6});")
+
+
+def kebab(name):
+    return re.sub(r"([A-Z])", lambda match: "-" + match.group(1).lower(), name)
+
+
+def theme_color_failures(root):
+    theme = (root / THEME_PATH).read_text(encoding="utf-8")
+    css = (root / CSS_PATH).read_text(encoding="utf-8")
+    css_colors = {name: value.lower() for name, value in CSS_COLOR.findall(css)}
+    failures = []
+    for name, value in THEME_COLOR.findall(theme):
+        token = kebab(name)
+        if css_colors.get(token) != value.lower():
+            failures.append(THEME_PATH + ": couleur " + token + " désynchronisée de global.css")
+    return failures
+
+
 def check_text(text, filename):
     return (
         comment_failures(text, filename)
@@ -117,6 +139,7 @@ def run_checks(root):
     for path in files:
         text = path.read_text(encoding="utf-8", errors="replace")
         failures += check_text(text, str(path.relative_to(root)))
+    failures += theme_color_failures(root)
     return Report(failures, len(files))
 
 
