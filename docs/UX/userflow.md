@@ -1,15 +1,15 @@
 # Pro : parcours utilisateur
 
-**Statut** : version 2, 25 novembre 2026  
+**Statut** : version 3, 8 décembre 2026  
 **Documents liés** : [PRD](../Product/prd.md), [Décisions](../Product/decisions.md), [Mesure](../Product/mesure.md), [Recherche UX](./ux-research.md), [Carte de parcours](./journey-map.md), [Principes de design](./design-principles.md), [Grille de relecture](../Redaction/ia-defauts-et-tips.md)
 
 Un parcours décrit un chemin et ses embranchements. Les critères d'acceptation détaillés restent dans le [PRD](../Product/prd.md). Ce fichier sert à placer les décisions, les états et les moments d'identification. Aucune règle nouvelle n'est créée ici : une règle absente du PRD est marquée comme hypothèse avec un identifiant H.
 
 **Langues.** Français d'abord. Le français est la seule langue des phases 0, 1 et 2 selon A-08, arbitrée le 26 novembre 2026. Toute langue ajoutée à partir de la Phase 3 est inscrite au registre avec date, responsable et marché avant le premier contenu dans cette langue. Les langues suivantes sont validées marché par marché, avec date et responsable inscrits au registre. Aucune autre langue n'est datée dans ce cadrage.
 
-**Plateformes.** La dimension `plateforme` prend les valeurs `mobile`, `web` et `desktop` définies dans la [recherche UX](./ux-research.md). Les quatre parcours sont décrits pour application mobile, site web ou application desktop.
+**Plateformes.** La dimension `plateforme` prend les valeurs `mobile`, `web` et `desktop` définies dans la [recherche UX](./ux-research.md). Les cinq parcours sont décrits pour application mobile, site web ou application desktop.
 
-**Accessibilité commune aux quatre parcours.** Le site web vise WCAG 2.2 niveau AA, avec des cibles d'au moins 24 sur 24 CSS px comme minimum et 44 pixels comme objectif au delà du minimum. L'application desktop suit les directives natives de Windows et macOS : WCAG n'est pas présenté comme une règle directe pour une application native. Chaque parcours précise ensuite le lecteur d'écran, l'ordre de focus, le contraste, le mouvement réduit et la taille de cible, avec une ligne propre au desktop.
+**Accessibilité commune aux cinq parcours.** Le site web vise WCAG 2.2 niveau AA, avec des cibles d'au moins 24 sur 24 CSS px comme minimum et 44 pixels comme objectif au delà du minimum. L'application desktop suit les directives natives de Windows et macOS : WCAG n'est pas présenté comme une règle directe pour une application native. Chaque parcours précise ensuite le lecteur d'écran, l'ordre de focus, le contraste, le mouvement réduit et la taille de cible, avec une ligne propre au desktop.
 
 ## Parcours A : du visiteur au membre
 
@@ -120,30 +120,6 @@ flowchart TD
 
 **Accessibilité desktop du parcours B.** API natives Windows et macOS pour le lecteur d'écran et le sélecteur de fichier ; ordre de focus clavier et souris de la sélection à la publication, avec focus conservé après « Réessayer » ; contraste des limites et des motifs selon les directives natives ; mouvement réduit appliqué à l'aperçu ; taille de cible de « Réessayer » et de « Corriger les sous-titres » conforme aux directives natives Windows et macOS.
 
-## Parcours D : compte multiple et publication texte sur mobile
-
-**Entrée.** Prototype mobile local ouvert par D-025. Aucun backend, aucun compte réel et aucune vérification réelle.
-
-1. Le membre ouvre le sélecteur de compte depuis son profil.
-2. Il choisit un compte personnel ou une page d'organisation.
-3. Le profil, les publications et le nom de publication suivent le compte actif.
-4. Il peut créer un compte personnel, une organisation ou une page rattachée.
-5. Une page rattachée hérite de l'organisation et affiche son rôle.
-6. Il ouvre la feuille Add, choisit « Texte » et écrit entre 1 et 500 caractères.
-7. La publication texte apparaît sur le profil du compte actif.
-8. Les offres d'emploi, les candidatures et la vérification réelle restent hors de ce parcours.
-
-**Embranchements.**
-
-- Compte sans rôle de publication : le bouton de publication est absent.
-- Texte vide ou supérieur à 500 caractères : publication refusée avec un message court.
-- Changement de compte : les publications de l'ancien compte ne restent pas visibles.
-- Page non vérifiée : elle reste locale et n'est pas présentée comme publique.
-
-**Sortie.** Compte actif sélectionné et publication texte visible sur son profil.
-
-**Accessibilité du parcours D sur le web.** Le parcours n'est pas livré sur le web dans cette réouverture. Les règles d'accessibilité du client mobile s'appliquent au prototype, avec des cibles de 24 sur 24 pixels CSS au minimum et un contraste AA.
-
 ## Parcours C : contact entre deux membres
 
 **Entrée.** Profil public ou vidéo ouverte par un membre. Un visiteur qui touche « Message » reçoit la phrase FS-05 sur l'identité nécessaire, sans formulaire complet.
@@ -236,3 +212,34 @@ flowchart TD
 **Accessibilité du parcours D sur le web.** Lecteur d'écran : motif lu avec son intitulé complet, distinction explicite entre « autre » et « aucun motif sélectionné », décision et voie de contestation annoncées. Ordre de focus : motif, précision, envoi du signalement, puis décision et contestation pour le modérateur. Contraste : motifs, états de ticket et motifs de refus vérifiés AA. Mouvement réduit : aucun clignotement sur l'arrivée d'un ticket. Taille de cible : chaque motif au moins 24 sur 24 CSS px, objectif 44 px.
 
 **Accessibilité desktop du parcours D.** API natives Windows et macOS pour le lecteur d'écran et l'annonce de la décision ; ordre de focus clavier et souris du motif à la contestation, y compris dans la file du modérateur ; contraste des motifs et des états de ticket selon les directives natives ; mouvement réduit sans clignotement à l'arrivée d'un ticket ; taille de cible de chaque motif conforme aux directives natives Windows et macOS.
+
+## Parcours E : comptes, textes et offres sur mobile
+
+**Entrée.** Prototype mobile local ouvert par D-025 et D-026. Aucun backend, aucun compte réel et aucune vérification réelle.
+
+1. Le membre ouvre le sélecteur de compte depuis son profil.
+2. Il choisit un compte personnel ou une page d'organisation.
+3. Le profil, les publications et le nom de publication suivent le compte actif.
+4. Il peut créer un compte personnel, une organisation ou une page rattachée.
+5. Une page rattachée hérite de l'organisation et affiche son rôle.
+6. Il ouvre la feuille Add, choisit « Texte » et écrit entre 1 et 500 caractères.
+7. La publication texte apparaît sur le profil du compte actif.
+8. Il ouvre l'onglet Job et consulte les offres locales.
+9. Une page dont le rôle actif est recruteur ouvre la feuille Add, choisit « Offre » et remplit le titre, le métier, la ville, le contrat et la description.
+10. L'offre apparaît immédiatement dans l'onglet Job et son détail s'ouvre dans une feuille.
+
+**Embranchements.**
+
+- Compte sans rôle de publication : l'onglet Add refuse la vidéo et le texte avec un message court.
+- Texte vide ou supérieur à 500 caractères : publication refusée avec un message court.
+- Changement de compte : les publications de l'ancien compte ne restent pas visibles.
+- Page non vérifiée : elle reste locale et n'est pas présentée comme publique.
+- Page sans rôle recruteur : le formulaire d'offre est désactivé avec un message court.
+- Compte personnel : aucun formulaire d'offre n'est proposé.
+- Titre hors de 3 à 80 caractères ou description hors de 20 à 800 caractères : publication d'offre refusée, compteur à l'appui.
+- Candidature : absente de ce parcours, réservée à la Phase 2.
+
+**Sortie.** Compte actif sélectionné, publication texte visible sur son profil et offre visible dans l'onglet Job.
+
+**Accessibilité du parcours E sur le web.** Le parcours n'est pas livré sur le web dans ces réouvertures. Les règles d'accessibilité du client mobile s'appliquent au prototype, avec des cibles de 24 sur 24 pixels CSS au minimum et un contraste AA.
+
