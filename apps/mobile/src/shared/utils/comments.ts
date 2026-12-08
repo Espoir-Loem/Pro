@@ -20,7 +20,14 @@ export function makeComment(
 }
 
 function commentFields(account: Account, parentId: string | null) {
-  return { ...commentIdentity(account), parentId, likeCount: 0, liked: false };
+  return {
+    ...commentIdentity(account),
+    parentId,
+    likeCount: 0,
+    liked: false,
+    dislikeCount: 0,
+    disliked: false,
+  };
 }
 
 function commentIdentity(account: Account) {
@@ -45,6 +52,10 @@ export function toggleCommentLike(comments: Comment[], id: string): Comment[] {
   return comments.map((comment) => (comment.id === id ? withLike(comment) : comment));
 }
 
+export function toggleCommentDislike(comments: Comment[], id: string): Comment[] {
+  return comments.map((comment) => (comment.id === id ? withDislike(comment) : comment));
+}
+
 export function commentCount(base: string, added: number): string {
   const count = Number(base);
   return String((Number.isFinite(count) ? count : 0) + added);
@@ -64,7 +75,31 @@ function childReplies(comments: Comment[], parentId: string): CommentNode[] {
 }
 
 function withLike(comment: Comment): Comment {
-  const liked = !comment.liked;
-  const likeCount = liked ? comment.likeCount + 1 : Math.max(0, comment.likeCount - 1);
-  return { ...comment, liked, likeCount };
+  return withLikeState(comment, !comment.liked);
+}
+
+function withLikeState(comment: Comment, liked: boolean): Comment {
+  return {
+    ...comment,
+    liked,
+    likeCount: reactionCount(comment.likeCount, liked),
+    disliked: liked ? false : comment.disliked,
+    dislikeCount:
+      comment.disliked && liked ? Math.max(0, comment.dislikeCount - 1) : comment.dislikeCount,
+  };
+}
+
+function withDislike(comment: Comment): Comment {
+  const disliked = !comment.disliked;
+  return {
+    ...comment,
+    disliked,
+    dislikeCount: reactionCount(comment.dislikeCount, disliked),
+    liked: disliked ? false : comment.liked,
+    likeCount: comment.liked && disliked ? Math.max(0, comment.likeCount - 1) : comment.likeCount,
+  };
+}
+
+function reactionCount(count: number, active: boolean): number {
+  return active ? count + 1 : Math.max(0, count - 1);
 }
