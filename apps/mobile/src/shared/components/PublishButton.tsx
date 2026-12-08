@@ -1,6 +1,5 @@
 import { Pressable, Text } from "react-native";
-
-type Props = { label: string; disabled: boolean; onPress?: () => void };
+import type { Props } from "../types/components/PublishButton";
 
 export function PublishButton({ label, disabled, onPress }: Props) {
   return (
