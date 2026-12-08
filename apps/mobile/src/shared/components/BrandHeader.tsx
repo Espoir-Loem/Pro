@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { Pressable, Text, View } from "react-native";
+import { Animated, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   backPillProps,
@@ -10,6 +10,7 @@ import {
 } from "../utils/brandHeader";
 import { feedScopes } from "../utils/feedScope";
 import { headerZIndex } from "../utils/headerLayout";
+import { useHeaderMotion } from "../hooks/useHeaderMotion";
 import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
@@ -61,15 +62,22 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
 
 function BarContent(props: Props) {
   const { active, onChange, scope, onScopeChange, onBack, backTitle } = props;
-  if (onBack !== undefined) return <BackPill title={backTitle ?? ""} onPress={onBack} />;
+  const progress = useHeaderMotion(onBack !== undefined);
+  const main = progress.interpolate(mainRange);
+  const back = progress.interpolate(backRange);
   return (
-    <>
-      <View className="flex-1 flex-row items-center gap-3">
-        <HeaderIcon item={searchItem} active={active} onChange={onChange} />
-        {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
-      </View>
-      <HeaderActions active={active} onChange={onChange} />
-    </>
+    <View className="flex-1">
+      <Animated.View {...mainLayerProps(main, onBack !== undefined)}>
+        <View className="flex-1 flex-row items-center gap-3">
+          <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+          {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
+        </View>
+        <HeaderActions active={active} onChange={onChange} />
+      </Animated.View>
+      <Animated.View {...backLayerProps(back, onBack)}>
+        <BackPill title={backTitle ?? ""} onPress={() => onBack?.()} />
+      </Animated.View>
+    </View>
   );
 }
 
@@ -134,4 +142,32 @@ function HeaderIcon({ item, active, onChange }: IconProps) {
       <AppIcon name={name} size={20} tintColor={color} />
     </Pressable>
   );
+}
+
+const mainRange = { inputRange: [0, 1], outputRange: [1, 0] };
+const backRange = { inputRange: [0, 1], outputRange: [0, 1] };
+const backLayerStyle = {
+  position: "absolute" as const,
+  top: 0,
+  bottom: 0,
+  left: 0,
+  justifyContent: "center" as const,
+};
+
+function mainLayerProps(opacity: Animated.AnimatedInterpolation<number>, secondary: boolean) {
+  return {
+    style: { opacity },
+    pointerEvents: secondary ? ("none" as const) : ("auto" as const),
+    className: "flex-row items-center justify-between",
+  };
+}
+
+function backLayerProps(
+  opacity: Animated.AnimatedInterpolation<number>,
+  onBack: (() => void) | undefined,
+) {
+  return {
+    style: [backLayerStyle, { opacity }],
+    pointerEvents: onBack === undefined ? ("none" as const) : ("auto" as const),
+  };
 }
