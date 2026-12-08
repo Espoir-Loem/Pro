@@ -11,6 +11,7 @@ import { canManagePages } from "../shared/utils/permissions";
 import { AccountFormSheet } from "../shared/components/AccountFormSheet";
 import type { AccountFormMode } from "../shared/types/components/AccountFormSheet";
 import { AccountSwitcher } from "../shared/components/AccountSwitcher";
+import { MascotEditor } from "../shared/components/MascotEditor";
 import { Avatar } from "../shared/components/Avatar";
 import { RoleEditor } from "../shared/components/RoleEditor";
 import { TextPostList } from "../shared/components/TextPostList";
@@ -46,6 +47,10 @@ function ProfilePanels({ state }: { state: AccountsState }) {
     <>
       <ProfileSummary state={state} />
       <ProfileRole state={state} />
+      <MascotEditor
+        value={state.activeAccount.mascot}
+        onChange={(animal) => state.changeMascot(state.activeAccount.id, animal)}
+      />
       <RoleNote canPublish={state.canPublish} />
       <TextPostList posts={state.activePosts} />
     </>
@@ -122,7 +127,7 @@ function Identity({ account }: { account: Account }) {
 }
 
 function avatarProps(account: Account) {
-  return { seed: account.initials, size: 64 };
+  return { seed: account.name, animal: account.mascot, size: 64 };
 }
 
 function IdentityName({ account }: { account: Account }) {
