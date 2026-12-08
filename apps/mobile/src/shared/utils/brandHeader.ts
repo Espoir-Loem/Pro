@@ -17,6 +17,16 @@ export function headerActionsProps(onFeed: boolean) {
   };
 }
 
+export function searchPillProps(onPress: () => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: "Rechercher",
+    onPress,
+    className: "flex-row items-center gap-1 rounded-[22px] border border-line px-3",
+    style: actionsHeightStyle,
+  };
+}
+
 export function backPillProps(onPress: () => void) {
   return {
     accessibilityRole: "button" as const,
