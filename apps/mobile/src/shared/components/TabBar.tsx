@@ -14,8 +14,8 @@ import type {
 
 const tabs: TabDefinition[] = [
   { key: "feed", label: "Feed", icon: "house", activeIcon: "house.fill" },
-  { key: "add", label: "Add", icon: "plus.circle", activeIcon: "plus.circle.fill" },
   { key: "event", label: "Event", icon: "calendar", activeIcon: "calendar" },
+  { key: "add", label: "Add", icon: "plus.circle", activeIcon: "plus.circle.fill" },
   { key: "job", label: "Job", icon: "briefcase", activeIcon: "briefcase.fill" },
   { key: "profile", label: "Profile", icon: "person", activeIcon: "person.fill" },
 ];
