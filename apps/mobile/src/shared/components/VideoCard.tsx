@@ -1,4 +1,4 @@
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import type { Video } from "../types";
 import { Avatar } from "./Avatar";
 import { VideoPoster } from "./VideoPoster";
@@ -64,9 +64,9 @@ function Actions({ actions }: { actions: Action[] }) {
 
 function Action({ action }: { action: Action }) {
   return (
-    <Pressable className="flex-row items-center gap-[5px]">
+    <View className="flex-row items-center gap-[5px]">
       <Text className="text-[12px] font-semibold text-muted">{action.label}</Text>
       {action.value ? <Text className="text-[12px] font-bold text-ink">{action.value}</Text> : null}
-    </Pressable>
+    </View>
   );
 }
