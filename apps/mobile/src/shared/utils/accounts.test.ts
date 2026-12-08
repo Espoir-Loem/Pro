@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { accounts, textPosts } from "./data";
+import { accounts, textPosts } from "../data";
 import {
   accountPosts,
   accountStats,
@@ -12,7 +12,7 @@ import {
   pageAccount,
   personalAccount,
 } from "./accounts";
-import type { Account } from "./types";
+import type { Account } from "../types";
 
 it("autorise la publication selon le type de compte et le rôle", testCanPublish);
 it("déduit les initiales d'un nom", testInitials);
@@ -24,12 +24,25 @@ it("filtre les publications du compte actif", testAccountPosts);
 it("compte les vidéos et les textes dans les statistiques", testAccountStats);
 it("liste les organisations où une page peut être créée", testCreatableOrganizations);
 it("attribue un rôle à une page sans toucher aux autres", testAssignRole);
+it("attribue le rôle recruteur à une page", testAssignRecruiter);
 
 function testAssignRole() {
   const updated = assignRole(accounts, "a-atelier-bzv", "member");
   expect(roleOf(updated, "a-atelier-bzv")).toBe("member");
   expect(roleOf(updated, "a-atelier")).toBe("owner");
   expect(roleOf(accounts, "a-atelier-bzv")).toBe("admin");
+}
+
+function testAssignRecruiter() {
+  const updated = assignRole(accounts, "a-atelier-pnr", "recruiter");
+  expect(roleOf(updated, "a-atelier-pnr")).toBe("recruiter");
+  expect(canPublish(accountIn(updated, "a-atelier-pnr"))).toBe(false);
+}
+
+function accountIn(list: Account[], id: string): Account {
+  const found = list.find((account) => account.id === id);
+  if (!found) throw new Error("Compte de test absent");
+  return found;
 }
 
 function roleOf(list: Account[], id: string) {
@@ -40,6 +53,7 @@ function testCanPublish() {
   expect(canPublish(accountOf("a-espoir"))).toBe(true);
   expect(canPublish(accountOf("a-atelier"))).toBe(true);
   expect(canPublish(accountOf("a-atelier-bzv"))).toBe(true);
+  expect(canPublish(accountOf("a-atelier-recrutement"))).toBe(false);
   expect(canPublish(accountOf("a-atelier-pnr"))).toBe(false);
 }
 
