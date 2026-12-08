@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { ScreenScroll } from "../shared/components/ScreenScroll";
 import {
   accountKindLabel,
   accountStats,
@@ -23,11 +24,11 @@ type FormProps = { mode: AccountFormMode | null; state: AccountsState; onClose: 
 export function ProfileScreen({ accounts: state }: Props) {
   const [formMode, setFormMode] = useState<AccountFormMode | null>(null);
   return (
-    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="pb-8">
+    <ScreenScroll padded={false}>
       <View className="h-[92px] bg-accent-ink" />
       <ProfileBody state={state} onCreate={setFormMode} />
       <ProfileForm mode={formMode} state={state} onClose={() => setFormMode(null)} />
-    </ScrollView>
+    </ScreenScroll>
   );
 }
 
