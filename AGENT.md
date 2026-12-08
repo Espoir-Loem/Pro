@@ -131,7 +131,7 @@ docs/
 reports/
 ```
 
-Le dossier canonique du client mobile est `apps/mobile`. Chaque application garde ses tests locaux. Dans le client mobile, les types vont dans `apps/mobile/src/shared/types`, les hooks dans `apps/mobile/src/shared/hooks`, les composants dans `apps/mobile/src/shared/components`, les utilitaires dans `apps/mobile/src/shared/utils` et les données locales dans `apps/mobile/src/shared/data`. Les règles partagées et les contrats typés entre clients restent dans `packages/domain`. Les scripts déterministes restent dans `scripts/`.
+Le dossier canonique du client mobile est `apps/mobile`. Chaque application garde ses tests locaux : dans le client mobile, ils vivent sous `apps/mobile/tests` en fichiers `*.test.ts` ou `*.test.tsx`. Dans le client mobile, les types vont dans `apps/mobile/src/shared/types`, les hooks dans `apps/mobile/src/shared/hooks`, les composants dans `apps/mobile/src/shared/components`, les utilitaires dans `apps/mobile/src/shared/utils` et les données locales dans `apps/mobile/src/shared/data`. Les règles partagées et les contrats typés entre clients restent dans `packages/domain`. Les scripts déterministes restent dans `scripts/`.
 
 ## 10. Git, branches, commits et releases
 
