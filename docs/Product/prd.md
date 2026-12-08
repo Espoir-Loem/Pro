@@ -455,7 +455,7 @@ Le [modèle de décision de l'ajout des avertissements arnaque](../../research_n
 
 ### FS-15 : offres d'emploi
 
-**Histoire.** En tant que recruteur, je veux publier une offre au nom d'une page, afin d'atteindre les personnes qui ont vu le travail de l'équipe.
+**Histoire.** US-20 : en tant que recruteur de page, je veux publier une offre au nom de la page, afin d'atteindre les personnes qui ont vu son travail. US-15 reste la référence de la phase 2 pour les offres vérifiées et les candidatures.
 
 **Règles.**
 
