@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { sheetTabs } from "../sheetTabs";
-import type { SheetTab, SheetTabDefinition } from "../sheetTabs";
+import { sheetTabs } from "../utils/sheetTabs";
+import type { SheetTab, SheetTabDefinition } from "../utils/sheetTabs";
 import type { Video } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { SheetHeader } from "./SheetHeader";
