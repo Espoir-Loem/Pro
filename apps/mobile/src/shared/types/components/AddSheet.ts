@@ -1,4 +1,4 @@
-import type { AccountKind, JobOfferInput } from "../index";
+import type { AccountKind, JobOfferInput, VideoInput } from "../index";
 
 export type Props = {
   visible: boolean;
@@ -10,4 +10,5 @@ export type Props = {
   canPublishOffer: boolean;
   onPublishText: (body: string) => boolean;
   onPublishOffer: (input: JobOfferInput) => boolean;
+  onPublishVideo: (input: VideoInput) => boolean;
 };
