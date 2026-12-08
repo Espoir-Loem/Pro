@@ -2,12 +2,13 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Avatar } from "../shared/components/Avatar";
 import { ConversationSheet } from "../shared/components/ConversationSheet";
+import { useApp } from "../shared/hooks/useApp";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import type { Conversation } from "../shared/types";
-import type { ScreenProps } from "../shared/types/screenRegistry";
 import type { SocialState } from "../shared/types/hooks/useSocial";
 
-export function MessagesScreen({ social }: ScreenProps) {
+export function MessagesScreen() {
+  const { social } = useApp();
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = social.conversations.find((item) => item.id === selectedId) ?? null;
   const onOpen = (id: string) => open(id, social, setSelectedId);
