@@ -82,7 +82,7 @@ function TabContent({ tab, active, onFeed }: TabContentProps) {
 function TabLabel({ label, active, onFeed }: { label: string; active: boolean; onFeed: boolean }) {
   return (
     <Text
-      className="mt-[1px] text-[11px] font-semibold"
+      className="mt-[1px] text-sm font-semibold"
       style={{ color: tabIconColor(active, onFeed) }}
     >
       {label}
@@ -95,7 +95,7 @@ function TabVisual({ icon, activeIcon, active, onFeed }: VisualProps) {
   const name = active ? (activeIcon ?? icon) : icon;
   return (
     <View className="h-[28px] min-w-[56px] items-center justify-center">
-      <AppIcon name={name} size={24} tintColor={color} />
+      <AppIcon name={name} size={28} tintColor={color} />
     </View>
   );
 }
