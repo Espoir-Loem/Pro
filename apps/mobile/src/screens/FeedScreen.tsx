@@ -1,18 +1,47 @@
 import { useState } from "react";
-import { FlatList, View } from "react-native";
+import { FlatList, Text, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
-import type { Video } from "../shared/types";
+import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
+import type { FeedScope, Video } from "../shared/types";
 import type { ScreenProps } from "../shared/types/screenRegistry";
 import type { VideoPagesProps, FeedLayoutProps } from "../shared/types/screens/FeedScreen";
 import type { SocialState } from "../shared/types/hooks/useSocial";
 
-export function FeedScreen({ social }: ScreenProps) {
+export function FeedScreen({ social, accounts, scope }: ScreenProps) {
+  const organizations = organizationNames(accounts.accounts);
+  const source = scopeVideos(social.videos, scope, social.following, organizations);
+  return <ScopedFeed key={scope} source={source} social={social} scope={scope} />;
+}
+
+function ScopedFeed({
+  source,
+  social,
+  scope,
+}: {
+  source: Video[];
+  social: SocialState;
+  scope: FeedScope;
+}) {
   const [pageHeight, setPageHeight] = useState(1);
-  const feed = useInfiniteFeed(social.videos);
+  const feed = useInfiniteFeed(source);
   const onLayout = (event: LayoutChangeEvent) => setPageHeight(event.nativeEvent.layout.height);
+  if (source.length === 0) return <FeedEmpty scope={scope} />;
   return <FeedLayout {...{ pageHeight, onLayout, feed, social }} />;
+}
+
+function FeedEmpty({ scope }: { scope: FeedScope }) {
+  return (
+    <View className="flex-1 items-center justify-center bg-[#111318] px-8">
+      <Text className="text-center text-[15px] leading-6 text-white/80">{emptyMessage(scope)}</Text>
+    </View>
+  );
+}
+
+function emptyMessage(scope: FeedScope) {
+  if (scope === "following") return "Suivez un créateur depuis le fil pour voir ses vidéos ici.";
+  return "Aucune vidéo d'entreprise pour le moment. Publiez depuis une page d'organisation.";
 }
 
 function FeedLayout(props: FeedLayoutProps) {
