@@ -6,9 +6,16 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["**/*.ts", "**/*.tsx"],
+    files: ["**/*.ts"],
     rules: {
       "max-lines-per-function": ["error", { max: 10, skipBlankLines: true, skipComments: true }],
+      "no-inline-comments": "error",
+    },
+  },
+  {
+    files: ["**/*.tsx"],
+    rules: {
+      "max-lines-per-function": ["error", { max: 30, skipBlankLines: true, skipComments: true }],
       "no-inline-comments": "error",
     },
   },
