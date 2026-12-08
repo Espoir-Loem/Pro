@@ -7,29 +7,14 @@ import { BottomSheet } from "./BottomSheet";
 import { Chip } from "./Chip";
 import { FieldLabel } from "./FieldLabel";
 import { SheetHeader } from "./SheetHeader";
-
-export type AccountFormMode = "personal" | "organization" | "page";
-
-type Props = {
-  mode: AccountFormMode;
-  organizations: Account[];
-  onClose: () => void;
-  onSubmit: (input: AccountInput, parentId: string | null) => void;
-};
-
-type DraftState = { name: string; trade: string; city: string; parentId: string };
-type ContentProps = Props & {
-  fields: DraftState;
-  setFields: (next: DraftState) => void;
-  error: string;
-  setError: (message: string) => void;
-};
-type FieldName = "name" | "trade" | "city";
-type ChipProps = {
-  organization: Account;
-  fields: DraftState;
-  setFields: (next: DraftState) => void;
-};
+import type {
+  AccountFormMode,
+  Props,
+  DraftState,
+  ContentProps,
+  ChipProps,
+  FieldProps,
+} from "../types/components/AccountFormSheet";
 
 const inputClass =
   "rounded-[12px] border border-line bg-surface px-3 py-[10px] text-[14px] text-ink";
@@ -86,14 +71,6 @@ function DraftFields({ fields, setFields }: ContentProps) {
     </>
   );
 }
-
-type FieldProps = {
-  name: FieldName;
-  label: string;
-  placeholder: string;
-  fields: DraftState;
-  setFields: (next: DraftState) => void;
-};
 
 function Field({ name, label, placeholder, fields, setFields }: FieldProps) {
   return (
