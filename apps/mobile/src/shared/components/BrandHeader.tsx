@@ -1,4 +1,3 @@
-import type { SymbolViewProps } from "expo-symbols";
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -7,26 +6,7 @@ import { squircle } from "../utils/squircle";
 import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
-
-type SymbolName = SymbolViewProps["name"];
-
-type Props = {
-  active: TabKey;
-  onChange: (tab: TabKey) => void;
-};
-
-type HeaderTab = {
-  key: TabKey;
-  label: string;
-  icon: SymbolName;
-  activeIcon?: SymbolName;
-};
-
-type IconProps = {
-  item: HeaderTab;
-  active: TabKey;
-  onChange: (tab: TabKey) => void;
-};
+import type { Props, HeaderTab, IconProps } from "../types/components/BrandHeader";
 
 const searchItem: HeaderTab = { key: "search", label: "Search", icon: "magnifyingglass" };
 
