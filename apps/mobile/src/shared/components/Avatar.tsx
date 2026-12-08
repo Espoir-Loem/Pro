@@ -1,11 +1,6 @@
 import { Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
-
-type Props = {
-  initials: string;
-  size?: number;
-  tone?: "cool" | "warm";
-};
+import type { Props } from "../types/components/Avatar";
 
 export function Avatar({ initials, size = 40, tone = "cool" }: Props) {
   const skin = tone === "warm" ? "bg-warm-soft" : "bg-accent-soft";
