@@ -90,7 +90,7 @@ function PersonRow({ person }: { person: Person }) {
   const onPress = () => router.push(personPath(person.name));
   return (
     <Pressable {...personRowProps(onPress)}>
-      <Avatar seed={person.initials} size={44} />
+      <Avatar seed={person.name} size={44} />
       <PersonInfo person={person} />
     </Pressable>
   );
