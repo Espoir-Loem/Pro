@@ -6,8 +6,8 @@ import { events } from "../shared/data";
 export function EventScreen() {
   return (
     <ScreenScroll>
-      <Text className="mt-3 text-[26px] font-extrabold text-ink">Event</Text>
-      <Text className="mt-1 text-[13px] text-muted">
+      <Text className="mt-3 text-3xl font-extrabold text-ink">Event</Text>
+      <Text className="mt-1 text-base text-muted">
         Les rendez-vous professionnels près de vous.
       </Text>
       <View className="mt-3 gap-2">
