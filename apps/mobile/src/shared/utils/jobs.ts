@@ -92,7 +92,17 @@ function bodyFields({ input, check }: OfferFields) {
 }
 
 export function sortOffers(offers: JobOffer[]): JobOffer[] {
-  return [...offers].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  return [...offers].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+}
+
+export function nextOffer(
+  input: JobOfferInput,
+  account: Account,
+  id: string,
+  publishedAt: string,
+): JobOffer | null {
+  if (!canPublishOffer(account)) return null;
+  return makeJobOffer(input, account.id, id, publishedAt);
 }
 
 export function offerPageName(accounts: Account[], accountId: string): string {
