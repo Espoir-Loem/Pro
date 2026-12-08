@@ -9,17 +9,14 @@ import {
 } from "../shared/utils/accounts";
 import { canManagePages } from "../shared/utils/permissions";
 import { AccountFormSheet } from "../shared/components/AccountFormSheet";
-import type { AccountFormMode } from "../shared/components/AccountFormSheet";
+import type { AccountFormMode } from "../shared/types/components/AccountFormSheet";
 import { AccountSwitcher } from "../shared/components/AccountSwitcher";
 import { Avatar } from "../shared/components/Avatar";
 import { RoleEditor } from "../shared/components/RoleEditor";
 import { TextPostList } from "../shared/components/TextPostList";
-import type { AccountsState } from "../shared/hooks/useAccounts";
+import type { AccountsState } from "../shared/types/hooks/useAccounts";
 import type { Account, AccountInput, Stat } from "../shared/types";
-
-type Props = { accounts: AccountsState };
-type BodyProps = { state: AccountsState; onCreate: (mode: AccountFormMode) => void };
-type FormProps = { mode: AccountFormMode | null; state: AccountsState; onClose: () => void };
+import type { Props, BodyProps, FormProps } from "../shared/types/screens/ProfileScreen";
 
 export function ProfileScreen({ accounts: state }: Props) {
   const [formMode, setFormMode] = useState<AccountFormMode | null>(null);
