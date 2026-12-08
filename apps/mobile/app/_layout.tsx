@@ -1,19 +1,25 @@
 import "../global.css";
 import { useState } from "react";
-import { View } from "react-native";
+import { Animated, View } from "react-native";
 import { Stack, usePathname, useRouter } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AddSheet } from "../src/shared/components/AddSheet";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
 import { BrandHeader } from "../src/shared/components/BrandHeader";
 import { TabBar } from "../src/shared/components/TabBar";
+import { useTabBarMotion } from "../src/shared/hooks/useTabBarMotion";
+import { tabBarStyle } from "../src/shared/utils/tabBar";
 import { TransitionBlur } from "../src/shared/components/TransitionBlur";
 import { useApp } from "../src/shared/hooks/useApp";
 import { useTransitionBlur } from "../src/shared/hooks/useTransitionBlur";
 import { addSheetProps } from "../src/shared/utils/addSheet";
 import { isSecondaryPath, pathOfTab, secondaryTitle, tabOfPath } from "../src/shared/utils/routes";
 import type { TabKey } from "../src/shared/types";
-import type { AddSheetRouteProps, ShellHeaderProps } from "../src/shared/types/app/layout";
+import type {
+  AddSheetRouteProps,
+  ShellHeaderProps,
+  ShellTabBarProps,
+} from "../src/shared/types/app/layout";
 
 export default function RootLayout() {
   return (
@@ -70,8 +76,18 @@ function ShellHeader({ active, addOpen, changeTab, back, pathname, blur }: Shell
         <ShellStack />
         <TransitionBlur opacity={blur.opacity} />
       </View>
-      {secondary ? null : <TabBar active={addOpen ? "add" : active} onChange={changeTab} />}
+      <ShellTabBar {...{ active, addOpen, changeTab, secondary }} />
     </>
+  );
+}
+
+function ShellTabBar({ active, addOpen, changeTab, secondary }: ShellTabBarProps) {
+  const { progress, shown } = useTabBarMotion(!secondary);
+  if (!shown) return null;
+  return (
+    <Animated.View pointerEvents={secondary ? "none" : "auto"} style={tabBarStyle(progress)}>
+      <TabBar active={addOpen ? "add" : active} onChange={changeTab} />
+    </Animated.View>
   );
 }
 
@@ -88,11 +104,11 @@ function ShellStack() {
 const stackOptions = {
   headerShown: false,
   animation: "fade" as const,
-  animationDuration: 220,
+  animationDuration: 200,
   contentStyle: { backgroundColor: "transparent" },
 };
 
-const slideOptions = { animation: "slide_from_right" as const, animationDuration: 220 };
+const slideOptions = { animation: "slide_from_right" as const, animationDuration: 200 };
 
 function AddSheetRoute({ addOpen, onClose }: AddSheetRouteProps) {
   const { accounts, social } = useApp();
