@@ -3,7 +3,7 @@ import {
   collapsedDescriptionLines,
   isDescriptionToggleVisible,
   isDescriptionTruncated,
-} from "./description";
+} from "../src/shared/utils/description";
 
 it("affiche le contrôle quand la description dépasse les lignes repliées", testTruncated);
 it("masque le contrôle quand la description tient", testNotTruncated);
