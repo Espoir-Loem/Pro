@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { Modal, Pressable, View } from "react-native";
 import { useScreenCornerRadius } from "../utils/screenCornerRadius";
 import { sheetCornerStyle } from "../utils/sheet";
-
-type Props = { visible: boolean; onClose: () => void; children: ReactNode };
+import type { Props } from "../types/components/BottomSheet";
 
 export function BottomSheet({ visible, onClose, children }: Props) {
   return (
