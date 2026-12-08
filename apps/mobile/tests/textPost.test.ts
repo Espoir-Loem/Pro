@@ -1,5 +1,10 @@
 import { expect, it } from "vitest";
-import { checkTextPost, makeTextPost, textPostCounter, textPostLimit } from "./textPost";
+import {
+  checkTextPost,
+  makeTextPost,
+  textPostCounter,
+  textPostLimit,
+} from "../src/shared/utils/textPost";
 
 it("accepte un texte entre 1 et 500 caractères", testValidText);
 it("refuse un texte vide", testEmptyText);
