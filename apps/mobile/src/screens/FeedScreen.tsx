@@ -2,6 +2,7 @@ import { useState } from "react";
 import { FlatList, Text, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
+import { useHeaderPadding } from "../shared/hooks/useHeaderPadding";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
 import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
 import type { FeedScope, Video } from "../shared/types";
@@ -45,9 +46,12 @@ function emptyMessage(scope: FeedScope) {
 }
 
 function FeedLayout(props: FeedLayoutProps) {
+  const paddingTop = useHeaderPadding();
   return (
-    <View className="flex-1 bg-[#111318]" onLayout={props.onLayout}>
-      <VideoPages {...videoPagesProps(props)} />
+    <View className="flex-1 bg-[#111318]" style={{ paddingTop }}>
+      <View className="flex-1" onLayout={props.onLayout}>
+        <VideoPages {...videoPagesProps(props)} />
+      </View>
     </View>
   );
 }
