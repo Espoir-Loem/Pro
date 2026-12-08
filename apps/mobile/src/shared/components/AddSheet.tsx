@@ -16,6 +16,7 @@ function publishProps(props: Props) {
     canPublishOffer: props.canPublishOffer,
     onPublishText: props.onPublishText,
     onPublishOffer: props.onPublishOffer,
+    onPublishVideo: props.onPublishVideo,
   };
 }
 
