@@ -1,12 +1,14 @@
 import { expect, it } from "vitest";
 import { videos } from "../src/shared/data";
-import { appendPage } from "../src/shared/utils/feedPagination";
+import { appendPage, mergeNew } from "../src/shared/utils/feedPagination";
 import type { Video } from "../src/shared/types";
 
 it("ajoute une page complète sans modifier les entrées", testNoMutation);
 it("conserve l'ordre cyclique de la source", testCyclicOrder);
 it("crée des identifiants uniques sans perdre les champs", testUniqueIds);
 it("retourne l'état courant quand la source est vide", testEmptySource);
+it("ajoute en tête les vidéos nouvelles", testMergeNew);
+it("garde la même liste sans nouveauté", testMergeStable);
 
 function testNoMutation() {
   const source = videos.slice(0, 2).map((video) => ({ ...video }));
@@ -50,4 +52,21 @@ function required<T>(value: T | undefined): T {
 
 function stripSuffix(id: string) {
   return id.slice(0, id.lastIndexOf("-"));
+}
+
+function testMergeNew() {
+  const current = videos.slice(0, 2).map((video) => ({ ...video }));
+  const fresh = { ...required(videos[0]), id: "v-new" };
+  const merged = mergeNew([fresh, ...videos], current);
+  expect(merged.map((video) => video.id)).toEqual(["v-new", ...current.map((video) => video.id)]);
+}
+
+function testMergeStable() {
+  const current = videos.slice(0, 2).map((video) => ({ ...video }));
+  expect(mergeNew(videos, current)).toBe(current);
+  expect(mergeNew([required(videos[0]), freshVideo(), ...videos], current)).toBe(current);
+}
+
+function freshVideo() {
+  return { ...required(videos[0]), id: "v-later" };
 }
