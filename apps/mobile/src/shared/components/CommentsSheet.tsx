@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { sheetTabs } from "../utils/sheetTabs";
-import type { SheetTab, SheetTabDefinition } from "../utils/sheetTabs";
+import type { SheetTab, SheetTabDefinition } from "../types/utils/sheetTabs";
 import type { Video } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { SheetHeader } from "./SheetHeader";
-
-type Props = { video: Video; visible: boolean; onClose: () => void };
-type ContentProps = Props & { activeTab: SheetTab; onSelect: (tab: SheetTab) => void };
-type TabProps = { tab: SheetTabDefinition; active: boolean; onSelect: (tab: SheetTab) => void };
+import type { Props, ContentProps, TabProps } from "../types/components/CommentsSheet";
 
 export function CommentsSheet({ video, visible, onClose }: Props) {
   const [activeTab, setActiveTab] = useState<SheetTab>("comments");
