@@ -8,6 +8,7 @@ export type Props = {
   onChange: (tab: TabKey) => void;
   scope: FeedScope;
   onScopeChange: (scope: FeedScope) => void;
+  onBack?: (() => void) | undefined;
 };
 
 export type FeedScopeTabsProps = {
