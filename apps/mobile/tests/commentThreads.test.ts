@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   commentTree,
+  replyPreview,
   replyTotal,
   toggleCommentDislike,
   toggleCommentLike,
@@ -13,6 +14,7 @@ it("compte toutes les réponses d'un fil", testReplyTotal);
 it("like un commentaire et retire le like", testToggleLike);
 it("dislike un commentaire et retire le dislike", testToggleDislike);
 it("rend le dislike incompatible avec le like", testLikeDislikeExclusion);
+it("affiche d'abord dix sous-commentaires", testReplyPreview);
 
 function testNestedReplies() {
   const tree = commentTree(threadComments(), "v1");
@@ -54,6 +56,17 @@ function testLikeDislikeExclusion() {
   expect(disliked.find((comment) => comment.id === "c2")?.liked).toBe(false);
   expect(disliked.find((comment) => comment.id === "c2")?.likeCount).toBe(0);
   expect(disliked.find((comment) => comment.id === "c2")?.disliked).toBe(true);
+}
+
+function testReplyPreview() {
+  const replies = Array.from({ length: 12 }, (_, index) => ({
+    comment: comment(`c${index}`, "c1"),
+    replies: [],
+  }));
+  expect(replyPreview(replies)).toHaveLength(10);
+  expect(replyPreview(replies, true)).toHaveLength(12);
+  expect(replyPreview(replies)[9]?.comment.id).toBe("c9");
+  expect(replyPreview(replies)[10]?.comment.id).toBeUndefined();
 }
 
 function threadComments(): Comment[] {
