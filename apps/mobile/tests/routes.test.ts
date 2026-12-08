@@ -22,4 +22,8 @@ function testSecondary() {
   expect(isSecondaryPath("/job")).toBe(false);
   expect(secondaryTitle("/chat")).toBe("Chat");
   expect(secondaryTitle("/job")).toBe("");
+  expect(isSecondaryPath("/person/Aline%20Mabiala")).toBe(true);
+  expect(secondaryTitle("/person/Aline%20Mabiala")).toBe("Aline Mabiala");
+  expect(isSecondaryPath("/company/Atelier%20Kongo")).toBe(true);
+  expect(secondaryTitle("/company/Atelier%20Kongo")).toBe("Atelier Kongo");
 }
