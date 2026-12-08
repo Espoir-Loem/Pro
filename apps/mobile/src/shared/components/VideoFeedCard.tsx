@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
-import { feedActionPress, feedActions } from "../feedActions";
-import type { FeedAction } from "../feedActions";
-import { formatDateAndCity } from "../feedDate";
-import { squircle } from "../squircle";
+import { feedActionPress, feedActions } from "../utils/feedActions";
+import type { FeedAction } from "../utils/feedActions";
+import { formatDateAndCity } from "../utils/feedDate";
+import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
