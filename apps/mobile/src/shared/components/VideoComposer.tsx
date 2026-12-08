@@ -26,7 +26,7 @@ export function VideoComposer({ accountName, canPublish, onPublish }: Props) {
     <>
       <PosterPicker value={posterId} onChange={setPosterId} />
       <CaptionField value={caption} onChange={change} />
-      <Text className="text-[12px] text-muted">Publication attribuée à {accountName}.</Text>
+      <Text className="text-sm text-muted">Publication attribuée à {accountName}.</Text>
       <PublishButton {...publishProps(canPublish, caption, publish)} />
       <Notice message={notice} />
     </>
@@ -85,15 +85,15 @@ function inputProps(value: string, onChange: (value: string) => void) {
     placeholderTextColor: colors.muted,
     multiline: true,
     textAlignVertical: "top" as const,
-    className: "min-h-[88px] rounded-[14px] border border-line bg-surface p-3 text-[14px] text-ink",
+    className: "min-h-[88px] rounded-[14px] border border-line bg-surface p-3 text-base text-ink",
   };
 }
 
 function counterClass(over: boolean) {
-  return over ? "text-[12px] font-semibold text-warm" : "text-[12px] text-muted";
+  return over ? "text-sm font-semibold text-warm" : "text-sm text-muted";
 }
 
 function Notice({ message }: { message: string }) {
   if (message.length === 0) return null;
-  return <Text className="text-[13px] font-semibold text-accent-ink">{message}</Text>;
+  return <Text className="text-base font-semibold text-accent-ink">{message}</Text>;
 }
