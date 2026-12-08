@@ -166,3 +166,12 @@ export type Mascot = {
   animal: AnimalKind;
   background: string;
 };
+
+export type Event = {
+  id: string;
+  title: string;
+  host: string;
+  place: string;
+  startsAt: string;
+  trade: string;
+};
