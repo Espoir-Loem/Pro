@@ -1,0 +1,19 @@
+import { expect, it } from "vitest";
+import { sheetCornerStyle, sheetHeaderClass } from "./sheet";
+
+it("reprend le rayon fourni par l'écran", testScreenRadius);
+it("retombe sur le rayon par défaut", testFallbackRadius);
+it("aligne l'en-tête selon la présence d'onglets", testHeaderClass);
+
+function testScreenRadius() {
+  expect(sheetCornerStyle(34)).toEqual({ borderTopLeftRadius: 34, borderTopRightRadius: 34 });
+}
+
+function testFallbackRadius() {
+  expect(sheetCornerStyle(null)).toEqual({ borderTopLeftRadius: 22, borderTopRightRadius: 22 });
+}
+
+function testHeaderClass() {
+  expect(sheetHeaderClass(true)).toContain("justify-between");
+  expect(sheetHeaderClass(false)).toContain("justify-end");
+}
