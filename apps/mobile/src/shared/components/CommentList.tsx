@@ -7,7 +7,7 @@ export function CommentList({ comments, onReply, onLike, onDislike }: CommentLis
   return (
     <ScrollView
       className="flex-1"
-      contentContainerClassName="gap-[18px] py-3"
+      contentContainerClassName="gap-[8px] py-3"
       keyboardShouldPersistTaps="handled"
       automaticallyAdjustKeyboardInsets
     >
