@@ -17,14 +17,13 @@ export function headerActionsProps(onFeed: boolean) {
   };
 }
 
-export function backButtonProps(onPress: () => void) {
+export function backPillProps(onPress: () => void) {
   return {
     accessibilityRole: "button" as const,
     accessibilityLabel: "Retour",
-    hitSlop: 8,
     onPress,
-    className: "items-center justify-center",
-    style: [squircle, iconSizeStyle],
+    className: "flex-row items-center gap-1 rounded-[22px] border border-line px-3",
+    style: actionsHeightStyle,
   };
 }
 
