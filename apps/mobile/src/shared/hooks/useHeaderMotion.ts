@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Animated } from "react-native";
 
-const duration = 200;
+const duration = 30;
 
 export function useHeaderMotion(secondary: boolean): Animated.Value {
   const progress = useRef(new Animated.Value(secondary ? 1 : 0)).current;
