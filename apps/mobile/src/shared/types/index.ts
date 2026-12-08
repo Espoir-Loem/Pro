@@ -116,6 +116,15 @@ export type Comment = {
   initials: string;
   body: string;
   publishedAt: string;
+  parentId: string | null;
+  likeCount: number;
+  liked: boolean;
+  mascot: AnimalKind | null;
+};
+
+export type CommentNode = {
+  comment: Comment;
+  replies: CommentNode[];
 };
 
 export type ChatMessage = {
