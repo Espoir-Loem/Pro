@@ -1,7 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
-import { Avatar } from "../components/Avatar";
-import { conversations } from "../data";
-import type { Conversation } from "../types";
+import { Avatar } from "../shared/components/Avatar";
+import { conversations } from "../shared/data";
+import type { Conversation } from "../shared/types";
 
 export function MessagesScreen() {
   return (
