@@ -8,7 +8,12 @@ export function CommentPanel({ video, social }: Props) {
   const panel = useCommentPanel({ videoId: video.id, social });
   return (
     <KeyboardAvoidingView className="flex-1" behavior="padding">
-      <CommentList comments={panel.comments} onReply={panel.reply} onLike={panel.like} />
+      <CommentList
+        comments={panel.comments}
+        onReply={panel.reply}
+        onLike={panel.like}
+        onDislike={panel.dislike}
+      />
       <CommentComposer
         composer={panel.composer}
         replyTo={panel.replyTo}
