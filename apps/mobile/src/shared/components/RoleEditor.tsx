@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import { roleLabels, roleOptions } from "../accounts";
+import { roleLabels, roleOptions } from "../utils/accounts";
 import type { Account, AccountRole } from "../types";
 import { Chip } from "./Chip";
 
