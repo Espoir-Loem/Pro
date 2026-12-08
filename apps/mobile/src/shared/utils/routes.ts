@@ -12,7 +12,7 @@ export const routes: RouteEntry[] = [
 ];
 
 const secondaryTitles: Record<string, string> = {
-  "/search": "Recherche",
+  "/search": "Search",
   "/chat": "Chat",
   "/notifications": "Notifications",
 };
