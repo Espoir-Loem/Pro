@@ -30,9 +30,19 @@ function likeAction(video: Video, state: FeedActionState): FeedAction {
     key: "like",
     icon: state.liked ? "heart.fill" : "heart",
     label: "J'aime",
-    value: video.likes,
+    value: countPlus(video.likes, state.liked ? 1 : 0),
     active: state.liked,
   };
+}
+
+export function countPlus(value: string, delta: number): string {
+  const digits = Number(value.replace(/\D/g, ""));
+  const total = (Number.isFinite(digits) ? digits : 0) + delta;
+  return formatCount(Math.max(0, total));
+}
+
+function formatCount(value: number): string {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
 function saveAction(state: FeedActionState): FeedAction {
