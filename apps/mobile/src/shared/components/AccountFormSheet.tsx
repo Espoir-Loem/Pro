@@ -16,8 +16,7 @@ import type {
   FieldProps,
 } from "../types/components/AccountFormSheet";
 
-const inputClass =
-  "rounded-[12px] border border-line bg-surface px-3 py-[10px] text-[14px] text-ink";
+const inputClass = "rounded-[12px] border border-line bg-surface px-3 py-[10px] text-base text-ink";
 
 export function AccountFormSheet(props: Props) {
   const form = useDraftForm(props.organizations);
@@ -46,7 +45,7 @@ function AccountFormContent(props: ContentProps) {
 function FormHead({ mode, onClose }: { mode: AccountFormMode; onClose: () => void }) {
   return (
     <SheetHeader onClose={onClose}>
-      <Text className="text-[17px] font-extrabold text-ink">{formTitle(mode)}</Text>
+      <Text className="text-xl font-extrabold text-ink">{formTitle(mode)}</Text>
     </SheetHeader>
   );
 }
@@ -99,7 +98,7 @@ function OrganizationPicker(props: ContentProps) {
 }
 
 function PickerEmpty() {
-  return <Text className="text-[13px] text-muted">Aucune organisation disponible.</Text>;
+  return <Text className="text-base text-muted">Aucune organisation disponible.</Text>;
 }
 
 function OrganizationChips({ organizations, fields, setFields }: ContentProps) {
@@ -125,13 +124,13 @@ function OrganizationChip({ organization, fields, setFields }: ChipProps) {
 
 function ErrorNote({ message }: { message: string }) {
   if (message.length === 0) return null;
-  return <Text className="text-[13px] font-semibold text-warm">{message}</Text>;
+  return <Text className="text-base font-semibold text-warm">{message}</Text>;
 }
 
 function SubmitButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable {...submitPressProps(onPress)}>
-      <Text className="text-[14px] font-bold text-surface">{label}</Text>
+      <Text className="text-base font-bold text-surface">{label}</Text>
     </Pressable>
   );
 }
