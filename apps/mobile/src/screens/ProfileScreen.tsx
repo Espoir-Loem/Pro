@@ -131,13 +131,13 @@ function avatarProps(account: Account) {
 }
 
 function IdentityName({ account }: { account: Account }) {
-  return <Text className="mt-2 text-[20px] font-extrabold text-ink">{account.name}</Text>;
+  return <Text className="mt-2 text-2xl font-extrabold text-ink">{account.name}</Text>;
 }
 
 function IdentityKind({ account }: { account: Account }) {
   const label = accountKindLabel(account) + " · " + roleLabels[account.role];
   return (
-    <Text className="text-[11px] font-extrabold tracking-[0.6px] text-accent-ink uppercase">
+    <Text className="text-sm font-extrabold tracking-[0.6px] text-accent-ink uppercase">
       {label}
     </Text>
   );
@@ -145,7 +145,7 @@ function IdentityKind({ account }: { account: Account }) {
 
 function IdentityPlace({ account }: { account: Account }) {
   return (
-    <Text className="text-[13px] text-muted">
+    <Text className="text-base text-muted">
       {account.trade}, {account.city}
     </Text>
   );
@@ -164,8 +164,8 @@ function StatsRow({ stats }: { stats: Stat[] }) {
 function StatCell({ stat }: { stat: Stat }) {
   return (
     <View className="flex-1 items-center gap-[2px]">
-      <Text className="text-[17px] font-extrabold text-ink">{stat.value}</Text>
-      <Text className="text-[11px] tracking-[0.6px] text-muted uppercase">{stat.label}</Text>
+      <Text className="text-xl font-extrabold text-ink">{stat.value}</Text>
+      <Text className="text-sm tracking-[0.6px] text-muted uppercase">{stat.label}</Text>
     </View>
   );
 }
@@ -174,8 +174,8 @@ function AboutCard({ account }: { account: Account }) {
   const bio = account.bio.length > 0 ? account.bio : "Aucune présentation pour ce compte.";
   return (
     <View className="mx-4 mt-4 gap-[6px] rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[14px] font-extrabold text-ink">À propos</Text>
-      <Text className="text-[13px] leading-[19px] text-muted">{bio}</Text>
+      <Text className="text-base font-extrabold text-ink">À propos</Text>
+      <Text className="text-base text-muted">{bio}</Text>
     </View>
   );
 }
@@ -184,7 +184,7 @@ function RoleNote({ canPublish }: { canPublish: boolean }) {
   if (canPublish) return null;
   return (
     <View className="mx-4 mt-4 rounded-[14px] bg-warm-soft p-3">
-      <Text className="text-[13px] leading-[19px] text-ink">
+      <Text className="text-base text-ink">
         La publication de vidéos et de textes est désactivée pour ce rôle.
       </Text>
     </View>
