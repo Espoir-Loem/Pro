@@ -3,7 +3,7 @@ import { Slot, usePathname, useRouter } from "expo-router";
 import { BrandHeader } from "../../src/shared/components/BrandHeader";
 import { TabBar } from "../../src/shared/components/TabBar";
 import { useApp } from "../../src/shared/hooks/useApp";
-import { pathOfTab, tabOfPath } from "../../src/shared/utils/routes";
+import { isSecondaryTab, pathOfTab, tabOfPath } from "../../src/shared/utils/routes";
 import type { TabKey } from "../../src/shared/types";
 
 export default function TabsLayout() {
@@ -13,6 +13,7 @@ export default function TabsLayout() {
   const active = tabOfPath(pathname);
   const changeTab = (tab: TabKey) => {
     if (tab === "add") return openAdd();
+    if (isSecondaryTab(tab)) return router.push(pathOfTab(tab));
     router.replace(pathOfTab(tab));
   };
   return (
