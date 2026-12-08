@@ -8,14 +8,14 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
     <Pressable {...cardProps(onPress)}>
       <OfferTitles offer={offer} pageName={pageName} />
       <OfferPlace offer={offer} />
-      <Text className="text-[11px] text-muted">{formatFeedDate(offer.publishedAt)}</Text>
+      <Text className="text-sm text-muted">{formatFeedDate(offer.publishedAt)}</Text>
     </Pressable>
   );
 }
 
 function OfferPlace({ offer }: { offer: JobOffer }) {
   return (
-    <Text className="text-[12px] text-muted">
+    <Text className="text-sm text-muted">
       {offer.trade} · {offer.city} · {offer.contract}
     </Text>
   );
@@ -24,8 +24,8 @@ function OfferPlace({ offer }: { offer: JobOffer }) {
 function OfferTitles({ offer, pageName }: Omit<Props, "onPress">) {
   return (
     <>
-      <Text className="text-[15px] font-extrabold text-ink">{offer.title}</Text>
-      <Text className="text-[12px] font-semibold text-accent-ink">{pageName}</Text>
+      <Text className="text-lg font-extrabold text-ink">{offer.title}</Text>
+      <Text className="text-sm font-semibold text-accent-ink">{pageName}</Text>
     </>
   );
 }
@@ -41,7 +41,7 @@ function cardProps(onPress: () => void) {
 export function JobOfferEmpty() {
   return (
     <View className="rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[13px] text-muted">Aucune offre affichée pour le moment.</Text>
+      <Text className="text-base text-muted">Aucune offre affichée pour le moment.</Text>
     </View>
   );
 }
