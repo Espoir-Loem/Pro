@@ -1,16 +1,7 @@
 import { useCallback, useState } from "react";
 import { initialTab } from "../utils/initialTab";
 import type { TabKey } from "../types";
-
-type SetTab = (tab: TabKey) => void;
-type SetAddOpen = (open: boolean) => void;
-
-export type ShellNavigation = {
-  tab: TabKey;
-  addOpen: boolean;
-  changeTab: (tab: TabKey) => void;
-  closeAdd: () => void;
-};
+import type { SetTab, SetAddOpen, ShellNavigation } from "../types/hooks/useShellNavigation";
 
 export function useShellNavigation(): ShellNavigation {
   const [tab, setTab] = useState<TabKey>(initialTab);
