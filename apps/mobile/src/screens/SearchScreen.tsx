@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { ScrollView, Text, TextInput, View } from "react-native";
-import { Avatar } from "../components/Avatar";
-import { FilterRow } from "../components/FilterRow";
-import { copy } from "../copy";
-import { people, trades } from "../data";
-import { colors } from "../theme";
-import type { Person } from "../types";
+import { Avatar } from "../shared/components/Avatar";
+import { FilterRow } from "../shared/components/FilterRow";
+import { copy } from "../shared/utils/copy";
+import { people, trades } from "../shared/data";
+import { colors } from "../shared/utils/theme";
+import type { Person } from "../shared/types";
 
 export function SearchScreen() {
   const [query, setQuery] = useState("");
