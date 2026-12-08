@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { sheetTabs } from "./sheetTabs";
+import { sheetTabs } from "../src/shared/utils/sheetTabs";
 
 it("ordonne les trois onglets info, commentaires et likes", testSheetTabs);
 
