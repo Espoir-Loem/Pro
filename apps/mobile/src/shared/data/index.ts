@@ -1,4 +1,14 @@
-import type { Account, Conversation, JobOffer, Person, TextPost, Video } from "../types";
+import type {
+  Account,
+  AppNotification,
+  ChatMessage,
+  Conversation,
+  JobOffer,
+  Person,
+  TextPost,
+  Video,
+  VideoPoster,
+} from "../types";
 
 export const cities = ["Brazzaville", "Kinshasa", "Pointe-Noire"];
 
@@ -264,5 +274,78 @@ export const jobOffers: JobOffer[] = [
     description:
       "Une mission de six semaines pour conduire une équipe de trois poseurs sur un chantier d'agencement. Le chef d'équipe organise le planning, contrôle les finitions et rend compte au responsable d'atelier.",
     publishedAt: "2026-12-04T14:20:00",
+  },
+];
+
+export const videoPosters: [VideoPoster, ...VideoPoster[]] = [
+  { id: "atelier", poster: "#1F3A33", posterDeep: "#14241F" },
+  { id: "chantier", poster: "#3A2E1F", posterDeep: "#241C14" },
+  { id: "bureau", poster: "#1F2A3A", posterDeep: "#141C24" },
+  { id: "couture", poster: "#3A1F2E", posterDeep: "#241420" },
+];
+
+export const chatMessages: ChatMessage[] = [
+  {
+    id: "m1",
+    conversationId: "c1",
+    author: "them",
+    body: "Bonjour, je peux passer voir l'atelier jeudi matin ?",
+    sentAt: "2026-12-08T09:30:00",
+  },
+  {
+    id: "m2",
+    conversationId: "c1",
+    author: "me",
+    body: "Oui, jeudi à 9 h. L'atelier est à Bacongo.",
+    sentAt: "2026-12-08T09:35:00",
+  },
+  {
+    id: "m3",
+    conversationId: "c1",
+    author: "them",
+    body: "Parfait, à jeudi.",
+    sentAt: "2026-12-08T09:42:00",
+  },
+  {
+    id: "m4",
+    conversationId: "c2",
+    author: "them",
+    body: "Le prototype est prêt, je t'envoie le lien.",
+    sentAt: "2026-12-07T17:10:00",
+  },
+];
+
+export const notifications: AppNotification[] = [
+  {
+    id: "n1",
+    kind: "comment",
+    title: "Nouveau commentaire",
+    body: "Serge Kimbembé a commenté votre vidéo sur l'agencement.",
+    createdAt: "2026-12-08T09:40:00",
+    read: false,
+  },
+  {
+    id: "n2",
+    kind: "like",
+    title: "J'aime reçu",
+    body: "Aline Mabiala a aimé votre publication sur le prototype.",
+    createdAt: "2026-12-08T08:12:00",
+    read: false,
+  },
+  {
+    id: "n3",
+    kind: "job",
+    title: "Offre publiée",
+    body: "Votre offre de menuisier est visible dans l'onglet Job.",
+    createdAt: "2026-12-07T16:05:00",
+    read: true,
+  },
+  {
+    id: "n4",
+    kind: "follow",
+    title: "Nouvel abonné",
+    body: "Rachel Nkodia suit Atelier Kongo.",
+    createdAt: "2026-12-06T11:20:00",
+    read: true,
   },
 ];
