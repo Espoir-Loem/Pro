@@ -14,6 +14,10 @@ function testFallbackRadius() {
 }
 
 function testHeaderClass() {
-  expect(sheetHeaderClass(true)).toContain("justify-between");
-  expect(sheetHeaderClass(false)).toContain("justify-end");
+  const withTabs = sheetHeaderClass(true);
+  const withoutTabs = sheetHeaderClass(false);
+  expect(withTabs).toContain("justify-between");
+  expect(withTabs).not.toContain("justify-end");
+  expect(withoutTabs).toContain("justify-end");
+  expect(withoutTabs).not.toContain("justify-between");
 }
