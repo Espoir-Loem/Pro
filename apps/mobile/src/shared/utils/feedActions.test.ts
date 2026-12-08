@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { videos } from "./data";
+import { videos } from "../data";
 import { feedActionPress, feedActions } from "./feedActions";
 
 it("liste les actions du fil dans l'ordre", testActions);
