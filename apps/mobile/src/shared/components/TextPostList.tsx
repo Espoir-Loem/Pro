@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import { formatFeedDate } from "../feedDate";
+import { formatFeedDate } from "../utils/feedDate";
 import type { TextPost } from "../types";
 
 type Props = { posts: TextPost[] };
