@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Animated } from "react-native";
 
-const duration = 200;
+const duration = 30;
 
 export function useTabBarMotion(visible: boolean) {
   const progress = useRef(new Animated.Value(visible ? 1 : 0)).current;
