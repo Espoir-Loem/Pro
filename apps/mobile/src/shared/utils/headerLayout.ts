@@ -1,6 +1,8 @@
 import { space } from "./theme";
 
-export const headerActionsHeight = 56;
+export const headerIconSize = 44;
+export const headerActionsPadding = 6;
+export const headerActionsHeight = headerIconSize + headerActionsPadding * 2;
 
 export function headerBarHeight(): number {
   return space.md + headerActionsHeight + space.sm;
