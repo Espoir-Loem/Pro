@@ -1,5 +1,5 @@
 import { Pressable, Text, View } from "react-native";
-import { formatFeedDate } from "../utils/feedDate";
+import { formatCommentDate } from "../utils/feedDate";
 import { colors } from "../utils/theme";
 import type { Comment } from "../types";
 import type { CommentRowProps, ReactionButtonProps } from "../types/components/CommentRow";
@@ -24,8 +24,8 @@ function CommentBody({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
     <View className="flex-1 gap-[8px]">
       <View>
-        <Text className="text-[12px] font-bold text-ink">{comment.author}</Text>
-        <RichText value={comment.body} className="text-[14px] leading-[19px] text-ink" />
+        <Text className="text-sm font-bold text-muted">{comment.author}</Text>
+        <RichText value={comment.body} className="text-base text-ink" />
       </View>
       <CommentActions comment={comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
     </View>
@@ -36,7 +36,8 @@ function CommentActions({ comment, onReply, onLike, onDislike }: CommentRowProps
   return (
     <View className="flex-row items-center justify-between gap-[8px]">
       <View className="flex-row items-center gap-[8px]">
-        <Text className="text-[11px] text-muted">{formatFeedDate(comment.publishedAt)}</Text>
+        <Text className="text-sm text-muted">{formatCommentDate(comment.publishedAt)}</Text>
+        <Text className="text-sm text-muted">|</Text>
         <ReplyButton comment={comment} onReply={onReply} />
       </View>
       <View className="flex-row items-center gap-[8px]">
@@ -81,10 +82,10 @@ function ReactionButton(props: ReactionButtonProps) {
     <Pressable {...reactionProps(props)}>
       <AppIcon
         name={props.active ? props.activeIcon : props.icon}
-        size={18}
+        size={22}
         tintColor={props.tintColor}
       />
-      <Text className="text-[11px] font-semibold text-muted">{props.count}</Text>
+      <Text className="text-sm font-semibold text-muted">{props.count}</Text>
     </Pressable>
   );
 }
@@ -95,14 +96,14 @@ function reactionProps(props: ReactionButtonProps) {
     accessibilityState: { selected: props.active },
     accessibilityLabel: props.active ? props.activeLabel : props.label,
     onPress: props.onPress,
-    className: "min-h-[44px] min-w-[44px] flex-row items-center justify-center gap-1 px-1",
+    className: "my-2 flex-row items-center justify-center gap-1 px-1",
   };
 }
 
 function ReplyButton({ comment, onReply }: Pick<CommentRowProps, "comment" | "onReply">) {
   return (
     <Pressable {...replyProps(comment, onReply)}>
-      <Text className="text-[12px] font-bold text-muted">Répondre</Text>
+      <Text className="text-sm font-bold text-muted">Répondre</Text>
     </Pressable>
   );
 }
@@ -112,6 +113,6 @@ function replyProps(comment: Comment, onReply: (comment: Comment) => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: `Répondre à ${comment.author}`,
     onPress: () => onReply(comment),
-    className: "min-h-[44px] items-center justify-center",
+    className: "my-2 items-center justify-center",
   };
 }
