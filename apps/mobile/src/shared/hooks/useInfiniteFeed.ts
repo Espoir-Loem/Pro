@@ -1,11 +1,9 @@
 import { useCallback, useRef, useState } from "react";
-import type { Dispatch, SetStateAction } from "react";
 import { appendPage } from "../utils/feedPagination";
 import type { Video } from "../types";
+import type { SetItems, InfiniteFeed } from "../types/hooks/useInfiniteFeed";
 
-type SetItems = Dispatch<SetStateAction<Video[]>>;
-
-export function useInfiniteFeed(source: Video[]) {
+export function useInfiniteFeed(source: Video[]): InfiniteFeed {
   const [items, setItems] = useState(source);
   const loadMore = useFeedPager(source, setItems);
   return { items, hasMore: source.length > 0, loadMore };
