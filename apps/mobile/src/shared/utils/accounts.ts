@@ -1,4 +1,4 @@
-import type { Account, AccountInput, AccountRole, Stat, TextPost } from "../types";
+import type { Account, AccountInput, AccountRole, AnimalKind, Stat, TextPost } from "../types";
 import { canManagePages } from "./permissions";
 import type { AccountCheck, BaseFields } from "../types/utils/accounts";
 
@@ -14,6 +14,14 @@ export const roleOptions: AccountRole[] = ["owner", "admin", "editor", "recruite
 
 export function assignRole(accounts: Account[], accountId: string, role: AccountRole): Account[] {
   return accounts.map((account) => (account.id === accountId ? { ...account, role } : account));
+}
+
+export function assignMascot(
+  accounts: Account[],
+  accountId: string,
+  mascot: AnimalKind,
+): Account[] {
+  return accounts.map((account) => (account.id === accountId ? { ...account, mascot } : account));
 }
 
 export function creatableOrganizations(accounts: Account[]): Account[] {
@@ -64,6 +72,7 @@ function baseAccount({ input, id, kind, role }: BaseFields): Account {
     bio: "",
     organizationId: null,
     parentId: input.parentId,
+    mascot: null,
   };
 }
 
