@@ -1,14 +1,12 @@
 import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
-import { useNotice } from "../hooks/useNotice";
-import type { NoticeState } from "../types/hooks/useNotice";
-import { copy } from "../utils/copy";
+import { Text, TextInput, View } from "react-native";
 import { textPostCounter, textPostLimit } from "../utils/textPost";
 import type { TextCounter } from "../types/utils/textPost";
 import { colors } from "../utils/theme";
 import { Chip } from "./Chip";
 import { OfferForm } from "./OfferForm";
 import { PublishButton } from "./PublishButton";
+import { VideoComposer } from "./VideoComposer";
 import type {
   Props,
   Mode,
@@ -63,7 +61,13 @@ function publishBlocked({ mode, canPublish, canPublishOffer }: BodyProps) {
 function ModeContent(props: BodyProps) {
   if (props.mode === "text") return <TextForm {...props} />;
   if (props.mode === "offer") return <OfferSection {...props} />;
-  return <VideoForm canPublish={props.canPublish} />;
+  return (
+    <VideoComposer
+      accountName={props.accountName}
+      canPublish={props.canPublish}
+      onPublish={props.onPublishVideo}
+    />
+  );
 }
 
 function OfferSection({ accountName, canPublishOffer, onPublishOffer }: BodyProps) {
@@ -89,90 +93,6 @@ function RoleWarning() {
       <Text className="text-[13px] leading-[19px] text-ink">
         Ce rôle ne permet pas de publier sur ce compte.
       </Text>
-    </View>
-  );
-}
-
-const videoUnavailable = "La sélection de vidéo n'est pas disponible dans ce prototype local.";
-
-function VideoForm({ canPublish }: { canPublish: boolean }) {
-  const notice = useNotice();
-  return <VideoFormBody canPublish={canPublish} notice={notice} />;
-}
-
-function VideoFormBody({ canPublish, notice }: { canPublish: boolean; notice: NoticeState }) {
-  return (
-    <>
-      <VideoFields notice={notice} />
-      <VideoFooter canPublish={canPublish} notice={notice} />
-    </>
-  );
-}
-
-function VideoFields({ notice }: { notice: NoticeState }) {
-  return (
-    <>
-      <DropZone onPress={() => notice.show(videoUnavailable)} />
-      <CaptionField />
-      <SubtitleNote />
-    </>
-  );
-}
-
-function VideoFooter({ canPublish, notice }: { canPublish: boolean; notice: NoticeState }) {
-  return (
-    <>
-      <PublishButton {...videoPublishProps(canPublish, notice)} />
-      <Notice message={notice.message} />
-    </>
-  );
-}
-
-function videoPublishProps(canPublish: boolean, notice: NoticeState) {
-  return {
-    label: "Envoyer pour vérification",
-    disabled: !canPublish,
-    onPress: () => notice.show("Vidéo envoyée pour vérification."),
-  };
-}
-
-function DropZone({ onPress }: { onPress: () => void }) {
-  return (
-    <Pressable {...dropZoneProps(onPress)}>
-      <Text className="text-[16px] font-bold text-accent-ink">Choisir une vidéo</Text>
-      <Text className="text-[12px] text-accent-ink">60 secondes et 200 Mo au plus</Text>
-    </Pressable>
-  );
-}
-
-function dropZoneProps(onPress: () => void) {
-  return {
-    accessibilityRole: "button" as const,
-    onPress,
-    className:
-      "h-[170px] items-center justify-center gap-[6px] rounded-[22px] border border-dashed border-accent bg-accent-soft",
-  };
-}
-
-function CaptionField() {
-  return <TextInput {...captionProps} />;
-}
-
-const captionProps = {
-  placeholder: copy.publishCaption,
-  placeholderTextColor: colors.muted,
-  multiline: true,
-  textAlignVertical: "top" as const,
-  className: "min-h-[88px] rounded-[14px] border border-line bg-surface p-3 text-[14px] text-ink",
-};
-
-function SubtitleNote() {
-  return (
-    <View className="gap-1 rounded-[14px] bg-warm-soft p-3">
-      <Text className="text-[12px] font-extrabold tracking-[0.6px] text-warm uppercase">
-        Sous-titres
-      </Text>
-      <Text className="text-[13px] leading-[19px] text-ink">{copy.subtitles}</Text>
     </View>
   );
 }
