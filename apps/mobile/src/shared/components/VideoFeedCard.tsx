@@ -6,9 +6,11 @@ import { useShareCaption } from "../hooks/useShareCaption";
 import { useToggle } from "../hooks/useToggle";
 import { feedActionPress, feedActions } from "../utils/feedActions";
 import type { FeedAction } from "../types/utils/feedActions";
+import { commentCount } from "../utils/comments";
 import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
+import type { SocialState } from "../types/hooks/useSocial";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { CommentsSheet } from "./CommentsSheet";
@@ -23,52 +25,56 @@ import type {
   SideActionProps,
 } from "../types/components/VideoFeedCard";
 
-export function VideoFeedCard({ video, height }: Props) {
+export function VideoFeedCard({ video, height, social }: Props) {
   return (
     <View
       className="w-full overflow-hidden bg-[#111318]"
       style={{ height, backgroundColor: video.posterDeep }}
     >
-      <VideoFeedContent video={video} />
+      <VideoFeedContent video={video} social={social} />
     </View>
   );
 }
 
-function VideoFeedContent({ video }: { video: Video }) {
+function VideoFeedContent({ video, social }: { video: Video; social: SocialState }) {
   const [commentsOpen, setCommentsOpen] = useState(false);
   const actions = useFeedActionState();
-  return <VideoFeedBody {...{ video, commentsOpen, setCommentsOpen, actions }} />;
+  return <VideoFeedBody {...{ video, social, commentsOpen, setCommentsOpen, actions }} />;
 }
 
-function VideoFeedBody({ video, commentsOpen, setCommentsOpen, actions }: VideoFeedBodyProps) {
+function VideoFeedBody(props: VideoFeedBodyProps) {
+  const { commentsOpen, setCommentsOpen } = props;
   const onOpenComments = () => setCommentsOpen(true);
   const onCloseComments = () => setCommentsOpen(false);
-  return <VideoFeedScene {...{ video, commentsOpen, onOpenComments, onCloseComments, actions }} />;
+  const scene = { ...props, commentsOpen, onOpenComments, onCloseComments };
+  return <VideoFeedScene {...scene} />;
 }
 
 function VideoFeedScene(props: SceneProps) {
+  const count = commentCount(props.video.comments, props.social.commentsFor(props.video.id).length);
   return (
     <>
       <Media video={props.video} />
-      <VideoFeedOverlay {...props} />
+      <VideoFeedOverlay {...props} commentCount={count} />
       <CommentsSheet {...commentsProps(props)} />
     </>
   );
 }
 
-function VideoFeedOverlay(props: SceneProps) {
-  const { video, actions, onOpenComments } = props;
+function VideoFeedOverlay(props: SceneProps & { commentCount: string }) {
+  const { video, actions, onOpenComments, commentCount } = props;
   return (
     <>
       <Caption video={video} onOpenComments={onOpenComments} />
-      <SideActions video={video} actions={actions} onOpenComments={onOpenComments} />
+      <SideActions {...{ video, actions, onOpenComments, commentCount }} />
     </>
   );
 }
 
 function commentsProps(props: SceneProps) {
   const visible = props.commentsOpen;
-  return { video: props.video, visible, onClose: props.onCloseComments };
+  const { video, social, onCloseComments } = props;
+  return { video, social, visible, onClose: onCloseComments };
 }
 
 function Media({ video }: { video: Video }) {
@@ -197,10 +203,11 @@ function SideActions(props: SideActionsProps) {
   );
 }
 
-function SideActionList({ video, actions, onOpenComments, onShare }: SideActionListProps) {
+function SideActionList(props: SideActionListProps) {
+  const { video, actions, onOpenComments, onShare, commentCount } = props;
   return (
     <>
-      {feedActions(video, actions.state).map((action) =>
+      {feedActions(video, actions.state, commentCount).map((action) =>
         renderSideAction(action, actions, onOpenComments, onShare),
       )}
     </>
