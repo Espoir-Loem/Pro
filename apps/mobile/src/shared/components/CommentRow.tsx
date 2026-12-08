@@ -112,6 +112,6 @@ function replyProps(comment: Comment, onReply: (comment: Comment) => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: `Répondre à ${comment.author}`,
     onPress: () => onReply(comment),
-    className: "min-h-[44px] self-start py-1",
+    className: "min-h-[44px] items-center justify-center",
   };
 }
