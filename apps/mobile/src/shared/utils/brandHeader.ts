@@ -49,9 +49,7 @@ export function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabK
 }
 
 export function scopeTabClass(active: boolean) {
-  return active
-    ? "text-[13px] font-extrabold text-white"
-    : "text-[13px] font-semibold text-white/60";
+  return active ? "text-base font-extrabold text-white" : "text-base font-semibold text-white/60";
 }
 
 export function feedIconColor(on: boolean, onFeed: boolean) {
