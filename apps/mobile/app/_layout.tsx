@@ -7,8 +7,9 @@ import { AddSheet } from "../src/shared/components/AddSheet";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
 import { BrandHeader } from "../src/shared/components/BrandHeader";
 import { TabBar } from "../src/shared/components/TabBar";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTabBarMotion } from "../src/shared/hooks/useTabBarMotion";
-import { tabBarStyle } from "../src/shared/utils/tabBar";
+import { fullBarHeight, tabBarStyle } from "../src/shared/utils/tabBar";
 import { TransitionBlur } from "../src/shared/components/TransitionBlur";
 import { useApp } from "../src/shared/hooks/useApp";
 import { useTransitionBlur } from "../src/shared/hooks/useTransitionBlur";
@@ -82,10 +83,13 @@ function ShellHeader({ active, addOpen, changeTab, back, pathname, blur }: Shell
 }
 
 function ShellTabBar({ active, addOpen, changeTab, secondary }: ShellTabBarProps) {
-  const { progress, shown } = useTabBarMotion(!secondary);
-  if (!shown) return null;
+  const insets = useSafeAreaInsets();
+  const progress = useTabBarMotion(!secondary);
   return (
-    <Animated.View pointerEvents={secondary ? "none" : "auto"} style={tabBarStyle(progress)}>
+    <Animated.View
+      pointerEvents={secondary ? "none" : "auto"}
+      style={tabBarStyle(progress, fullBarHeight(insets.bottom))}
+    >
       <TabBar active={addOpen ? "add" : active} onChange={changeTab} />
     </Animated.View>
   );
