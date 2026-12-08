@@ -5,12 +5,11 @@ import { Slot, usePathname, useRouter } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AddSheet } from "../src/shared/components/AddSheet";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
-import { BackHeader } from "../src/shared/components/BackHeader";
 import { BrandHeader } from "../src/shared/components/BrandHeader";
 import { TabBar } from "../src/shared/components/TabBar";
 import { useApp } from "../src/shared/hooks/useApp";
 import { addSheetProps } from "../src/shared/utils/addSheet";
-import { isSecondaryPath, pathOfTab, secondaryTitle, tabOfPath } from "../src/shared/utils/routes";
+import { isSecondaryPath, pathOfTab, tabOfPath } from "../src/shared/utils/routes";
 import type { TabKey } from "../src/shared/types";
 import type { AddSheetRouteProps, ShellHeaderProps } from "../src/shared/types/app/layout";
 
@@ -49,19 +48,18 @@ function ShellHeader({ active, addOpen, changeTab, pathname }: ShellHeaderProps)
   const { scope, changeScope } = useApp();
   const router = useRouter();
   const back = () => (router.canGoBack() ? router.back() : router.replace("/"));
-  if (isSecondaryPath(pathname)) {
-    return (
-      <>
-        <BackHeader title={secondaryTitle(pathname)} onBack={back} />
-        <Slot />
-      </>
-    );
-  }
+  const secondary = isSecondaryPath(pathname);
   return (
     <>
-      <BrandHeader active={active} onChange={changeTab} scope={scope} onScopeChange={changeScope} />
+      <BrandHeader
+        active={active}
+        onChange={changeTab}
+        scope={scope}
+        onScopeChange={changeScope}
+        onBack={secondary ? back : undefined}
+      />
       <Slot />
-      <TabBar active={addOpen ? "add" : active} onChange={changeTab} />
+      {secondary ? null : <TabBar active={addOpen ? "add" : active} onChange={changeTab} />}
     </>
   );
 }
