@@ -4,101 +4,37 @@ import { sheetTabs } from "../sheetTabs";
 import type { SheetTab, SheetTabDefinition } from "../sheetTabs";
 import type { Video } from "../types";
 import { BottomSheet } from "./BottomSheet";
+import { SheetHeader } from "./SheetHeader";
 
 type Props = { video: Video; visible: boolean; onClose: () => void };
-type HeaderProps = { onClose: () => void };
+type ContentProps = Props & { activeTab: SheetTab; onSelect: (tab: SheetTab) => void };
 type TabProps = { tab: SheetTabDefinition; active: boolean; onSelect: (tab: SheetTab) => void };
 
 export function CommentsSheet({ video, visible, onClose }: Props) {
-  return <CommentsSheetContent video={video} visible={visible} onClose={onClose} />;
-}
-
-function CommentsSheetContent({ video, visible, onClose }: Props) {
   const [activeTab, setActiveTab] = useState<SheetTab>("comments");
-  return <CommentsSheetBody {...{ video, visible, onClose, activeTab, setActiveTab }} />;
-}
-
-function CommentsSheetBody(props: CommentsSheetBodyProps) {
-  return <BottomSheet {...bottomSheetProps(props)}>{renderSheetCardSections(props)}</BottomSheet>;
-}
-
-function bottomSheetProps({ visible, onClose }: CommentsSheetBodyProps) {
-  return { visible, onClose };
-}
-
-function renderSheetCardSections(props: CommentsSheetBodyProps) {
-  return <SheetCardSections {...sheetCardSectionsProps(props)} />;
-}
-
-function sheetCardSectionsProps({
-  video,
-  activeTab,
-  onClose,
-  setActiveTab,
-}: CommentsSheetBodyProps) {
-  return { video, activeTab, onClose, onSelect: setActiveTab };
-}
-
-type CommentsSheetBodyProps = {
-  video: Video;
-  visible: boolean;
-  onClose: () => void;
-  activeTab: SheetTab;
-  setActiveTab: (tab: SheetTab) => void;
-};
-
-function SheetCardSections({ video, activeTab, onClose, onSelect }: SheetContentProps) {
   return (
-    <>
-      <SheetTop activeTab={activeTab} onSelect={onSelect} onClose={onClose} />
+    <CommentsSheetContent {...{ video, visible, onClose, activeTab, onSelect: setActiveTab }} />
+  );
+}
+
+function CommentsSheetContent({ video, visible, onClose, activeTab, onSelect }: ContentProps) {
+  return (
+    <BottomSheet visible={visible} onClose={onClose}>
+      <SheetHeader onClose={onClose}>
+        <SheetTabs activeTab={activeTab} onSelect={onSelect} />
+      </SheetHeader>
       <SheetPanel video={video} activeTab={activeTab} />
-    </>
+    </BottomSheet>
   );
 }
 
-function SheetTop({ activeTab, onSelect, onClose }: SheetTabsProps) {
-  return (
-    <View className="mb-3 flex-row items-center justify-between gap-[8px] border-b border-line">
-      <SheetTabs activeTab={activeTab} onSelect={onSelect} />
-      <CloseButton onClose={onClose} />
-    </View>
-  );
-}
-
-type SheetContentProps = {
-  video: Video;
-  activeTab: SheetTab;
-  onClose: () => void;
-  onSelect: (tab: SheetTab) => void;
-};
-
-function CloseButton({ onClose }: HeaderProps) {
-  return (
-    <Pressable {...closeProps(onClose)}>
-      <Text className="text-[12px] font-bold text-muted">Fermer</Text>
-    </Pressable>
-  );
-}
-
-function closeProps(onClose: () => void) {
-  return {
-    accessibilityRole: "button" as const,
-    accessibilityLabel: "Fermer",
-    onPress: onClose,
-    hitSlop: 8,
-  };
-}
-
-function SheetTabs({ activeTab, onSelect }: SheetTabsSelectionProps) {
+function SheetTabs({ activeTab, onSelect }: Omit<ContentProps, "video" | "visible" | "onClose">) {
   return (
     <View className="flex-row items-center justify-start gap-[8px] shrink">
       {sheetTabs.map((tab) => renderSheetTab(tab, activeTab, onSelect))}
     </View>
   );
 }
-
-type SheetTabsSelectionProps = { activeTab: SheetTab; onSelect: (tab: SheetTab) => void };
-type SheetTabsProps = SheetTabsSelectionProps & { onClose: () => void };
 
 function renderSheetTab(
   tab: SheetTabDefinition,
@@ -150,19 +86,11 @@ function LikesPanel({ video }: { video: Video }) {
   return <EmptyPanel message="Aucun like affiché pour le moment." count={video.likes} />;
 }
 
-function EmptyPanel({ message, count }: { message: string; count?: string }) {
+function EmptyPanel({ message, count }: { message: string; count: string }) {
   return (
     <View className="min-h-[120px] items-center justify-center px-4">
-      <EmptyPanelContent message={message} {...(count === undefined ? {} : { count })} />
-    </View>
-  );
-}
-
-function EmptyPanelContent({ message, count }: { message: string; count?: string }) {
-  return (
-    <>
-      {count ? <Text className="mb-1 text-[14px] font-extrabold text-ink">{count}</Text> : null}
+      <Text className="mb-1 text-[14px] font-extrabold text-ink">{count}</Text>
       <Text className="text-center text-[13px] leading-5 text-muted">{message}</Text>
-    </>
+    </View>
   );
 }
