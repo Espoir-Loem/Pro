@@ -162,6 +162,7 @@ export const accounts: [Account, ...Account[]] = [
     followers: "248",
     views: "3 140",
     videoCount: 12,
+    mascot: null,
   },
   {
     id: "a-atelier",
@@ -178,6 +179,7 @@ export const accounts: [Account, ...Account[]] = [
     followers: "1 204",
     views: "18 930",
     videoCount: 34,
+    mascot: null,
   },
   {
     id: "a-atelier-bzv",
@@ -194,6 +196,7 @@ export const accounts: [Account, ...Account[]] = [
     followers: "612",
     views: "7 240",
     videoCount: 8,
+    mascot: null,
   },
   {
     id: "a-atelier-pnr",
@@ -210,6 +213,7 @@ export const accounts: [Account, ...Account[]] = [
     followers: "184",
     views: "1 980",
     videoCount: 3,
+    mascot: null,
   },
   {
     id: "a-atelier-recrutement",
@@ -226,6 +230,7 @@ export const accounts: [Account, ...Account[]] = [
     followers: "96",
     views: "720",
     videoCount: 0,
+    mascot: null,
   },
 ];
 
