@@ -13,6 +13,8 @@ export type TabDefinition = {
   label: string;
   icon: SymbolName;
   activeIcon?: SymbolName | undefined;
+  action?: boolean | undefined;
+  showLabel?: boolean | undefined;
 };
 
 export type ItemProps = {
