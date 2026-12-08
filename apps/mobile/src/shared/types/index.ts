@@ -155,6 +155,11 @@ export type MessageCheck = { ok: true; body: string } | { ok: false; reason: "em
 export type CaptionCheck =
   { ok: true; caption: string } | { ok: false; reason: "empty" | "too_long" };
 
+export type CompanyItem =
+  | { kind: "video"; video: Video }
+  | { kind: "post"; post: TextPost }
+  | { kind: "offer"; offer: JobOffer };
+
 export type AnimalKind = "chat" | "renard" | "hibou" | "panda" | "grenouille" | "pieuvre";
 
 export type Mascot = {
