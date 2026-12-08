@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
-import { videos } from "./data";
+import { videos } from "../data";
 import { appendPage } from "./feedPagination";
-import type { Video } from "./types";
+import type { Video } from "../types";
 
 it("ajoute une page complète sans modifier les entrées", testNoMutation);
 it("conserve l'ordre cyclique de la source", testCyclicOrder);
