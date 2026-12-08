@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useFeedActionState } from "../hooks/useFeedActionState";
+import type { FeedActionControls } from "../types/hooks/useFeedActionState";
 import { useShareCaption } from "../hooks/useShareCaption";
 import { useToggle } from "../hooks/useToggle";
 import { feedActionPress, feedActions } from "../utils/feedActions";
-import type { FeedAction } from "../utils/feedActions";
+import type { FeedAction } from "../types/utils/feedActions";
 import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
@@ -12,8 +13,15 @@ import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { CommentsSheet } from "./CommentsSheet";
 import { FeedDescription } from "./FeedDescription";
-
-type Props = { video: Video; height: number };
+import type {
+  Props,
+  SceneProps,
+  VideoFeedBodyProps,
+  CaptionProps,
+  SideActionsProps,
+  SideActionListProps,
+  SideActionProps,
+} from "../types/components/VideoFeedCard";
 
 export function VideoFeedCard({ video, height }: Props) {
   return (
@@ -62,23 +70,6 @@ function commentsProps(props: SceneProps) {
   const visible = props.commentsOpen;
   return { video: props.video, visible, onClose: props.onCloseComments };
 }
-
-type SceneProps = {
-  video: Video;
-  commentsOpen: boolean;
-  onOpenComments: () => void;
-  onCloseComments: () => void;
-  actions: ActionState;
-};
-
-type ActionState = ReturnType<typeof useFeedActionState>;
-
-type VideoFeedBodyProps = {
-  video: Video;
-  commentsOpen: boolean;
-  setCommentsOpen: (open: boolean) => void;
-  actions: ActionState;
-};
 
 function Media({ video }: { video: Video }) {
   const playing = useToggle();
@@ -129,8 +120,6 @@ function Caption({ video, onOpenComments }: CaptionProps) {
     </View>
   );
 }
-
-type CaptionProps = { video: Video; onOpenComments: () => void };
 
 function CaptionName({ video }: { video: Video }) {
   return (
@@ -208,9 +197,6 @@ function SideActions(props: SideActionsProps) {
   );
 }
 
-type SideActionsProps = { video: Video; actions: ActionState; onOpenComments: () => void };
-type SideActionListProps = SideActionsProps & { onShare: () => void };
-
 function SideActionList({ video, actions, onOpenComments, onShare }: SideActionListProps) {
   return (
     <>
@@ -228,7 +214,7 @@ function ShareNotice({ message }: { message: string }) {
 
 function renderSideAction(
   action: FeedAction,
-  actions: ActionState,
+  actions: FeedActionControls,
   onOpenComments: () => void,
   onShare: () => void,
 ) {
@@ -246,8 +232,6 @@ function SideAction({ action, onPress }: SideActionProps) {
     </Pressable>
   );
 }
-
-type SideActionProps = { action: FeedAction; onPress: () => void };
 
 function sideActionProps(action: FeedAction, onPress: () => void) {
   return {
