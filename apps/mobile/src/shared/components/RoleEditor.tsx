@@ -2,12 +2,7 @@ import { Text, View } from "react-native";
 import { roleLabels, roleOptions } from "../utils/accounts";
 import type { Account, AccountRole } from "../types";
 import { Chip } from "./Chip";
-
-type Props = {
-  account: Account;
-  canManage: boolean;
-  onChange: (role: AccountRole) => void;
-};
+import type { Props, ChipProps } from "../types/components/RoleEditor";
 
 export function RoleEditor({ account, canManage, onChange }: Props) {
   if (account.kind !== "organization" || !canManage) return null;
@@ -32,8 +27,6 @@ function RoleChoices({ account, onChange }: Omit<Props, "canManage">) {
 function roleChipProps(role: AccountRole, account: Account, onChange: (role: AccountRole) => void) {
   return { label: roleLabels[role], active: role === account.role, onPress: () => onChange(role) };
 }
-
-type ChipProps = { label: string; active: boolean; onPress: () => void };
 
 function RoleChip({ label, active, onPress }: ChipProps) {
   return <Chip label={label} active={active} onPress={onPress} />;
