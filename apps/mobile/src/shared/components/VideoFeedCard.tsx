@@ -205,9 +205,10 @@ function CreatorProfile({ video }: { video: Video }) {
   const router = useRouter();
   const { accounts } = useApp();
   const path = profilePath(video.author, accounts.accounts);
+  const account = accounts.accounts.find((item) => item.name === video.author);
   return (
     <Pressable {...creatorProfileProps(video.author, () => router.push(path))}>
-      <Avatar seed={video.initials} size={44} />
+      <Avatar seed={video.author} animal={account?.mascot ?? null} size={44} />
     </Pressable>
   );
 }
