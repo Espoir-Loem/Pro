@@ -5,7 +5,7 @@ export const colors = {
   surface: "#FFFFFF",
   ink: "#171A1F",
   muted: "#5F646D",
-  line: "#E3DFD5",
+  line: "#DDDDDD",
   accent: "#0E5A4A",
   accentSoft: "#E2EFE9",
   accentInk: "#0A4337",
