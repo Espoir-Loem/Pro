@@ -6,15 +6,15 @@ import {
   canManagePages,
   creatableOrganizations,
   roleLabels,
-} from "../accounts";
-import { AccountFormSheet } from "../components/AccountFormSheet";
-import type { AccountFormMode } from "../components/AccountFormSheet";
-import { AccountSwitcher } from "../components/AccountSwitcher";
-import { Avatar } from "../components/Avatar";
-import { RoleEditor } from "../components/RoleEditor";
-import { TextPostList } from "../components/TextPostList";
-import type { AccountsState } from "../hooks/useAccounts";
-import type { Account, AccountInput, Stat } from "../types";
+} from "../shared/utils/accounts";
+import { AccountFormSheet } from "../shared/components/AccountFormSheet";
+import type { AccountFormMode } from "../shared/components/AccountFormSheet";
+import { AccountSwitcher } from "../shared/components/AccountSwitcher";
+import { Avatar } from "../shared/components/Avatar";
+import { RoleEditor } from "../shared/components/RoleEditor";
+import { TextPostList } from "../shared/components/TextPostList";
+import type { AccountsState } from "../shared/hooks/useAccounts";
+import type { Account, AccountInput, Stat } from "../shared/types";
 
 type Props = { accounts: AccountsState };
 type BodyProps = { state: AccountsState; onCreate: (mode: AccountFormMode) => void };
