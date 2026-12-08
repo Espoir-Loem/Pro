@@ -4,7 +4,7 @@ import {
   collapsedDescriptionLines,
   descriptionLayout,
   isDescriptionToggleVisible,
-} from "../description";
+} from "../utils/description";
 
 type Props = { value: string; onOpenComments: () => void };
 type ContentProps = Props & {
