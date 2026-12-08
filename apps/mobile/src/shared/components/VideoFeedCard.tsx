@@ -1,4 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useVideoPlayer, VideoView } from "expo-video";
+import type { VideoPlayer } from "expo-video";
+import { videoSources } from "../data/videoSources";
 import { Pressable, Text, View } from "react-native";
 import { useFeedActionState } from "../hooks/useFeedActionState";
 import type { FeedActionControls } from "../types/hooks/useFeedActionState";
@@ -78,15 +81,38 @@ function commentsProps(props: SceneProps) {
 }
 
 function Media({ video }: { video: Video }) {
+  const source = videoSources[video.id];
+  const player = useVideoPlayer(source ?? null, setupPlayer);
   const playing = useToggle(true);
+  const toggle = () => {
+    if (playing.value) player.pause();
+    else player.play();
+    playing.toggle();
+  };
+  useEffect(() => {
+    player.play();
+  }, [player]);
   return (
     <>
-      <Poster video={video} />
+      {source === undefined ? <Poster video={video} /> : <Player player={player} />}
       <Scrim />
-      <PlayButton playing={playing.value} onPress={playing.toggle} />
+      <PlayButton playing={playing.value} onPress={toggle} />
     </>
   );
 }
+
+function setupPlayer(player: VideoPlayer) {
+  player.loop = true;
+  player.muted = true;
+}
+
+function Player({ player }: { player: VideoPlayer }) {
+  return (
+    <VideoView player={player} style={playerStyle} contentFit="cover" nativeControls={false} />
+  );
+}
+
+const playerStyle = { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 };
 
 function Poster({ video }: { video: Video }) {
   return (
