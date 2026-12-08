@@ -119,6 +119,8 @@ export type Comment = {
   parentId: string | null;
   likeCount: number;
   liked: boolean;
+  dislikeCount: number;
+  disliked: boolean;
   mascot: AnimalKind | null;
 };
 
