@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { videos } from "../src/shared/data";
+import type { Video } from "../src/shared/types";
 import {
   feedActionPress,
   feedActions,
@@ -70,8 +70,30 @@ function noop() {
   return undefined;
 }
 
-function firstVideo() {
-  const video = videos[0];
-  if (!video) throw new Error("Vidéo absente");
-  return video;
+function firstVideo(): Video {
+  return { ...videoFields(), likes: "214", comments: "19" };
+}
+
+function videoFields(): Omit<Video, "likes" | "comments"> {
+  return { ...videoPlace(), ...videoMedia() };
+}
+
+function videoPlace() {
+  return {
+    id: "v-test",
+    author: "Aline",
+    initials: "AM",
+    trade: "Développement",
+    city: "Brazzaville",
+  };
+}
+
+function videoMedia() {
+  return {
+    caption: "Une démonstration",
+    duration: "0:48",
+    publishedAt: "2026-12-08T10:00:00",
+    poster: "#1F3A33",
+    posterDeep: "#14241F",
+  };
 }
