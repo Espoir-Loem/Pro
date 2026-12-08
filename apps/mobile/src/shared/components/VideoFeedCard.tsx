@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useRouter } from "expo-router";
 import { useVideoPlayer, VideoView } from "expo-video";
 import type { VideoPlayer } from "expo-video";
 import { videoSources } from "../data/videoSources";
 import { Pressable, Text, View } from "react-native";
+import { useApp } from "../hooks/useApp";
 import { useFeedActionState } from "../hooks/useFeedActionState";
 import type { FeedActionControls } from "../types/hooks/useFeedActionState";
 import { useShareCaption } from "../hooks/useShareCaption";
@@ -10,6 +12,8 @@ import { useToggle } from "../hooks/useToggle";
 import { feedActionPress, feedActions } from "../utils/feedActions";
 import type { FeedAction } from "../types/utils/feedActions";
 import { commentCount } from "../utils/comments";
+import { profilePath } from "../utils/companyProfile";
+import { creatorProfileProps } from "../utils/profileLink";
 import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
@@ -190,10 +194,13 @@ function CaptionDetailsBottom({ video }: { video: Video }) {
 }
 
 function CreatorProfile({ video }: { video: Video }) {
+  const router = useRouter();
+  const { accounts } = useApp();
+  const path = profilePath(video.author, accounts.accounts);
   return (
-    <View className="relative h-11 w-11 overflow-visible rounded-full border border-white/30">
+    <Pressable {...creatorProfileProps(video.author, () => router.push(path))}>
       <Avatar seed={video.initials} size={44} />
-    </View>
+    </Pressable>
   );
 }
 
