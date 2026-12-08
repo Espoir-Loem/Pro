@@ -2,6 +2,7 @@ import { expect, it } from "vitest";
 import {
   accountPosts,
   accountStats,
+  assignMascot,
   assignRole,
   checkAccountInput,
   creatableOrganizations,
@@ -33,6 +34,7 @@ it("compte les vidéos et les textes dans les statistiques", testAccountStats);
 it("liste les organisations où une page peut être créée", testCreatableOrganizations);
 it("attribue un rôle à une page sans toucher aux autres", testAssignRole);
 it("attribue le rôle recruteur à une page", testAssignRecruiter);
+it("attribue une mascotte au compte", testAssignMascot);
 
 function testCanPublish() {
   expect(canPublish(personal)).toBe(true);
@@ -156,4 +158,10 @@ function draft(name: string) {
     city: "Brazzaville",
     parentId: null,
   };
+}
+
+function testAssignMascot() {
+  const updated = assignMascot([personal], "a-personal", "panda");
+  expect(updated[0]?.mascot).toBe("panda");
+  expect(personal.mascot).toBeNull();
 }
