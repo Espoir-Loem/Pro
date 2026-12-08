@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import {
   accountPosts,
+  assignMascot,
   assignRole,
   checkAccountInput,
   organizationAccount,
@@ -10,7 +11,7 @@ import {
 import { canPublish } from "../utils/permissions";
 import { accounts as seedAccounts, textPosts as seedPosts } from "../data";
 import { checkTextPost, makeTextPost } from "../utils/textPost";
-import type { Account, AccountInput, AccountRole, TextPost } from "../types";
+import type { Account, AccountInput, AccountRole, AnimalKind, TextPost } from "../types";
 import { useJobOffers } from "./useJobOffers";
 import type { JobsState } from "../types/hooks/useJobOffers";
 import { nextId } from "../utils/identity";
@@ -40,7 +41,8 @@ function useAccountStore(): AccountStore {
   const switchAccount = useSwitch(accounts, activeId, setActiveId);
   const creators = useCreators(tools);
   const changeRole = useSetRole(setAccounts);
-  return { accounts, activeId, switchAccount, ...creators, changeRole };
+  const changeMascot = useSetMascot(setAccounts);
+  return { accounts, activeId, switchAccount, ...creators, changeRole, changeMascot };
 }
 
 function useCreators(tools: AccountTools) {
@@ -103,6 +105,14 @@ function useCreatePage(tools: AccountTools) {
   return useCallback(
     (parentId: string, input: AccountInput) => addPage(parentId, input, tools),
     [tools],
+  );
+}
+
+function useSetMascot(setAccounts: SetAccounts) {
+  return useCallback(
+    (accountId: string, mascot: AnimalKind) =>
+      setAccounts((current) => assignMascot(current, accountId, mascot)),
+    [setAccounts],
   );
 }
 
