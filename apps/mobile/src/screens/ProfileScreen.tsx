@@ -4,10 +4,10 @@ import { ScreenScroll } from "../shared/components/ScreenScroll";
 import {
   accountKindLabel,
   accountStats,
-  canManagePages,
   creatableOrganizations,
   roleLabels,
 } from "../shared/utils/accounts";
+import { canManagePages } from "../shared/utils/permissions";
 import { AccountFormSheet } from "../shared/components/AccountFormSheet";
 import type { AccountFormMode } from "../shared/components/AccountFormSheet";
 import { AccountSwitcher } from "../shared/components/AccountSwitcher";
