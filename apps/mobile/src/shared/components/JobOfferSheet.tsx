@@ -2,6 +2,7 @@ import { ScrollView, Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
 import type { JobOffer } from "../types";
 import { BottomSheet } from "./BottomSheet";
+import { RichText } from "./RichText";
 import { SheetHeader } from "./SheetHeader";
 import type { Props } from "../types/components/JobOfferSheet";
 
@@ -65,5 +66,5 @@ function OfferDate({ publishedAt }: { publishedAt: string }) {
 }
 
 function OfferBody({ offer }: { offer: JobOffer }) {
-  return <Text className="text-[14px] leading-[21px] text-ink">{offer.description}</Text>;
+  return <RichText value={offer.description} className="text-[14px] leading-[21px] text-ink" />;
 }
