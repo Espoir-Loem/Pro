@@ -1,12 +1,19 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { Pressable, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { headerActionsHeight, headerIconSize } from "../utils/headerLayout";
+import { feedScopes } from "../utils/feedScope";
 import { squircle } from "../utils/squircle";
 import { colors, scrim, space } from "../utils/theme";
-import type { TabKey } from "../types";
+import type { FeedScope, FeedScopeOption, TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
-import type { Props, HeaderTab, IconProps } from "../types/components/BrandHeader";
+import type {
+  Props,
+  HeaderTab,
+  IconProps,
+  FeedScopeTabsProps,
+  FeedScopeTabProps,
+} from "../types/components/BrandHeader";
 
 const searchItem: HeaderTab = { key: "search", label: "Search", icon: "magnifyingglass" };
 
@@ -33,22 +40,62 @@ export function BrandHeader(props: Props) {
   return <Bar {...props} topInset={insets.top} />;
 }
 
-function Bar({ active, onChange, topInset }: Props & { topInset: number }) {
+function Bar({ topInset, ...props }: Props & { topInset: number }) {
   return (
     <View className={barClass} style={{ paddingTop: topInset + space.md }}>
-      <HeaderScrim active={active} />
-      <BarContent active={active} onChange={onChange} />
+      <HeaderScrim active={props.active} />
+      <BarContent {...props} />
     </View>
   );
 }
 
-function BarContent({ active, onChange }: Props) {
+function BarContent({ active, onChange, scope, onScopeChange }: Props) {
   return (
     <>
-      <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+      <View className="flex-1 flex-row items-center gap-3">
+        <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+        {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
+      </View>
       <HeaderActions active={active} onChange={onChange} />
     </>
   );
+}
+
+function FeedScopeTabs({ scope, onScopeChange }: FeedScopeTabsProps) {
+  return (
+    <View className="flex-row items-center gap-3">
+      {feedScopes.map((item) => (
+        <FeedScopeTab key={item.key} item={item} scope={scope} onScopeChange={onScopeChange} />
+      ))}
+    </View>
+  );
+}
+
+function FeedScopeTab({ item, scope, onScopeChange }: FeedScopeTabProps) {
+  return (
+    <Pressable {...scopeTabProps(item, scope, onScopeChange)}>
+      <Text className={scopeTabClass(item.key === scope)}>{item.label}</Text>
+    </Pressable>
+  );
+}
+
+function scopeTabProps(
+  item: FeedScopeOption,
+  scope: FeedScope,
+  onScopeChange: (scope: FeedScope) => void,
+) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityState: { selected: item.key === scope },
+    onPress: () => onScopeChange(item.key),
+    hitSlop: 6,
+  };
+}
+
+function scopeTabClass(active: boolean) {
+  return active
+    ? "text-[13px] font-extrabold text-white"
+    : "text-[13px] font-semibold text-white/60";
 }
 
 function HeaderScrim({ active }: { active: TabKey }) {
@@ -59,7 +106,7 @@ function HeaderScrim({ active }: { active: TabKey }) {
 const barClass =
   "absolute top-0 right-0 left-0 z-10 flex-row items-center justify-between px-4 pb-2";
 
-function HeaderActions({ active, onChange }: Props) {
+function HeaderActions({ active, onChange }: { active: TabKey; onChange: (tab: TabKey) => void }) {
   return (
     <View {...headerActionsProps(active)}>
       {headerTabs.map((item) => (
