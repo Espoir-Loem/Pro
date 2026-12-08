@@ -1,8 +1,7 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { Animated, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
-  backPillProps,
   searchPillProps,
   feedIconColor,
   headerActionsProps,
@@ -11,7 +10,6 @@ import {
 } from "../utils/brandHeader";
 import { feedScopes } from "../utils/feedScope";
 import { headerZIndex } from "../utils/headerLayout";
-import { useHeaderMotion } from "../hooks/useHeaderMotion";
 import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
@@ -62,21 +60,15 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
 }
 
 function BarContent(props: Props) {
-  const { active, onChange, scope, onScopeChange, onBack, backTitle } = props;
-  const { main, back } = useHeaderMotion(onBack !== undefined);
+  const { active, onChange, scope, onScopeChange } = props;
   return (
-    <View className="flex-1">
-      <Animated.View {...mainLayerProps(main, onBack !== undefined)}>
-        <View className="flex-1 flex-row items-center gap-3">
-          <SearchEntry active={active} onChange={onChange} />
-          {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
-        </View>
-        <HeaderActions active={active} onChange={onChange} />
-      </Animated.View>
-      <Animated.View {...backLayerProps(back, onBack)}>
-        <BackPill title={backTitle ?? ""} onPress={() => onBack?.()} />
-      </Animated.View>
-    </View>
+    <>
+      <View className="flex-1 flex-row items-center gap-3">
+        <SearchEntry active={active} onChange={onChange} />
+        {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
+      </View>
+      <HeaderActions active={active} onChange={onChange} />
+    </>
   );
 }
 
@@ -91,15 +83,6 @@ function SearchPill({ onPress }: { onPress: () => void }) {
     <Pressable {...searchPillProps(onPress)}>
       <AppIcon name="magnifyingglass" size={15} tintColor={colors.accentInk} />
       <Text className="text-[13px] font-bold text-ink">Search</Text>
-    </Pressable>
-  );
-}
-
-function BackPill({ title, onPress }: { title: string; onPress: () => void }) {
-  return (
-    <Pressable {...backPillProps(onPress)}>
-      <AppIcon name="chevron.left" size={16} tintColor={colors.accentInk} />
-      <Text className="text-[13px] font-bold text-ink">{title}</Text>
     </Pressable>
   );
 }
@@ -156,27 +139,4 @@ function HeaderIcon({ item, active, onChange }: IconProps) {
       <AppIcon name={name} size={20} tintColor={color} />
     </Pressable>
   );
-}
-
-const backLayerStyle = {
-  position: "absolute" as const,
-  top: 0,
-  bottom: 0,
-  left: 0,
-  justifyContent: "center" as const,
-};
-
-function mainLayerProps(opacity: Animated.Value, secondary: boolean) {
-  return {
-    style: { opacity },
-    pointerEvents: secondary ? ("none" as const) : ("auto" as const),
-    className: "flex-row items-center justify-between",
-  };
-}
-
-function backLayerProps(opacity: Animated.Value, onBack: (() => void) | undefined) {
-  return {
-    style: [backLayerStyle, { opacity }],
-    pointerEvents: onBack === undefined ? ("none" as const) : ("auto" as const),
-  };
 }
