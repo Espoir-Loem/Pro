@@ -54,7 +54,7 @@ function descriptionPressProps(onOpenComments: () => void) {
 
 function descriptionTextProps(expanded: boolean, setTruncated: (value: boolean) => void) {
   return {
-    className: "mt-2 text-[14px] leading-5 text-white",
+    className: "mt-2 text-base text-white",
     numberOfLines: expanded ? undefined : collapsedDescriptionLines,
     onTextLayout: descriptionLayout(expanded, setTruncated),
   };
@@ -74,9 +74,7 @@ function DescriptionToggleButton({ expanded, onToggle }: ToggleButtonProps) {
 }
 
 function ToggleText({ expanded }: { expanded: boolean }) {
-  return (
-    <Text className="mt-1 text-[12px] font-extrabold text-white/80">{toggleLabel(expanded)}</Text>
-  );
+  return <Text className="mt-1 text-sm font-extrabold text-white/80">{toggleLabel(expanded)}</Text>;
 }
 
 function toggleLabel(expanded: boolean): string {
