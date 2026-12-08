@@ -1,15 +1,19 @@
 import { useState } from "react";
-import { ScrollView, Text, TextInput, View } from "react-native";
+import { Text, TextInput, View } from "react-native";
 import { Avatar } from "../shared/components/Avatar";
 import { FilterRow } from "../shared/components/FilterRow";
+import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { copy } from "../shared/utils/copy";
 import { people, trades } from "../shared/data";
+import { allTrades, filterPeople } from "../shared/utils/searchFilter";
 import { colors } from "../shared/utils/theme";
 import type { Person } from "../shared/types";
 
+const filterOptions = [allTrades, ...trades];
+
 export function SearchScreen() {
   const [query, setQuery] = useState("");
-  const [trade, setTrade] = useState<string>(trades[1] ?? "");
+  const [trade, setTrade] = useState<string>(allTrades);
   return <SearchBody {...{ query, setQuery, trade, setTrade }} />;
 }
 
@@ -22,9 +26,9 @@ type BodyProps = {
 
 function SearchBody(props: BodyProps) {
   return (
-    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="px-4 pb-8">
+    <ScreenScroll>
       <SearchContent {...props} />
-    </ScrollView>
+    </ScreenScroll>
   );
 }
 
@@ -33,8 +37,8 @@ function SearchContent(props: BodyProps) {
     <>
       <Text className="mt-3 text-[26px] font-extrabold text-ink">Chercher</Text>
       <SearchField value={props.query} onChange={props.setQuery} />
-      <FilterRow items={trades} active={props.trade} onSelect={props.setTrade} />
-      <PeopleList />
+      <FilterRow items={filterOptions} active={props.trade} onSelect={props.setTrade} />
+      <PeopleList people={filterPeople(people, props.query, props.trade)} />
     </>
   );
 }
@@ -53,13 +57,22 @@ function searchProps(value: string, onChange: (value: string) => void) {
   };
 }
 
-function PeopleList() {
+function PeopleList({ people: items }: { people: Person[] }) {
+  if (items.length === 0) return <EmptyPeople />;
   return (
     <View className="mt-3 gap-2">
-      {people.map((person) => (
+      {items.map((person) => (
         <PersonRow key={person.id} person={person} />
       ))}
     </View>
+  );
+}
+
+function EmptyPeople() {
+  return (
+    <Text className="mt-4 text-[13px] text-muted">
+      Aucun profil ne correspond à cette recherche.
+    </Text>
   );
 }
 
