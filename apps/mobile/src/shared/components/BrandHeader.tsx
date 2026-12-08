@@ -60,8 +60,8 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
 }
 
 function BarContent(props: Props) {
-  const { active, onChange, scope, onScopeChange, onBack } = props;
-  if (onBack !== undefined) return <BackPill onPress={onBack} />;
+  const { active, onChange, scope, onScopeChange, onBack, backTitle } = props;
+  if (onBack !== undefined) return <BackPill title={backTitle ?? ""} onPress={onBack} />;
   return (
     <>
       <View className="flex-1 flex-row items-center gap-3">
@@ -73,12 +73,13 @@ function BarContent(props: Props) {
   );
 }
 
-function BackPill({ onPress }: { onPress: () => void }) {
+function BackPill({ title, onPress }: { title: string; onPress: () => void }) {
   return (
     <View {...headerActionsProps(false)}>
       <Pressable {...backButtonProps(onPress)}>
         <AppIcon name="chevron.left" size={20} tintColor={colors.accentInk} />
       </Pressable>
+      <Text className="pr-3 text-[13px] font-bold text-ink">{title}</Text>
     </View>
   );
 }
