@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import type { Video } from "../src/shared/types";
 import {
+  countPlus,
   feedActionPress,
   feedActions,
   initialFeedActionState,
@@ -14,6 +15,7 @@ it("bascule seulement les actions like et save", testToggle);
 it("ouvre les commentaires depuis l'action commentaire", testCommentPress);
 it("partage depuis l'action partager", testSharePress);
 it("bascule depuis les autres actions", testTogglePress);
+it("incrémente le compteur de j'aime quand il est actif", testLikeCount);
 
 function testActions() {
   const actions = feedActions(firstVideo());
@@ -96,4 +98,12 @@ function videoMedia() {
     poster: "#1F3A33",
     posterDeep: "#14241F",
   };
+}
+
+function testLikeCount() {
+  const active = feedActions(firstVideo(), { liked: true, saved: false });
+  const like = active.find((action) => action.key === "like");
+  expect(like?.value).toBe("215");
+  expect(countPlus("1 204", -1)).toBe("1 203");
+  expect(countPlus("abc", 1)).toBe("1");
 }
