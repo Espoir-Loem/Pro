@@ -1,20 +1,23 @@
-import type { Account, AccountInput, AccountRole, Stat, TextPost } from "./types";
+import type { Account, AccountInput, AccountRole, Stat, TextPost } from "../types";
 
 export const roleLabels: Record<AccountRole, string> = {
   owner: "Propriétaire",
   admin: "Administrateur",
   editor: "Éditeur",
+  recruiter: "Recruteur",
   member: "Membre",
 };
 
-export const roleOptions: AccountRole[] = ["owner", "admin", "editor", "member"];
+export const roleOptions: AccountRole[] = ["owner", "admin", "editor", "recruiter", "member"];
 
 export function assignRole(accounts: Account[], accountId: string, role: AccountRole): Account[] {
   return accounts.map((account) => (account.id === accountId ? { ...account, role } : account));
 }
 
+const publishingRoles: AccountRole[] = ["owner", "admin", "editor"];
+
 export function canPublish(account: Account): boolean {
-  return account.kind === "personal" || account.role !== "member";
+  return account.kind === "personal" || publishingRoles.includes(account.role);
 }
 
 export function canManagePages(account: Account): boolean {
