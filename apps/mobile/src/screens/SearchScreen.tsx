@@ -73,7 +73,7 @@ function EmptyPeople() {
 function PersonRow({ person }: { person: Person }) {
   return (
     <View className="flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
-      <Avatar initials={person.initials} size={44} tone="warm" />
+      <Avatar seed={person.initials} size={44} />
       <PersonInfo person={person} />
     </View>
   );
