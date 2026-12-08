@@ -7,7 +7,9 @@ import { AddSheet } from "../src/shared/components/AddSheet";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
 import { BrandHeader } from "../src/shared/components/BrandHeader";
 import { TabBar } from "../src/shared/components/TabBar";
+import { TransitionBlur } from "../src/shared/components/TransitionBlur";
 import { useApp } from "../src/shared/hooks/useApp";
+import { useTransitionBlur } from "../src/shared/hooks/useTransitionBlur";
 import { addSheetProps } from "../src/shared/utils/addSheet";
 import { isSecondaryPath, pathOfTab, secondaryTitle, tabOfPath } from "../src/shared/utils/routes";
 import type { TabKey } from "../src/shared/types";
@@ -27,27 +29,32 @@ function Shell() {
   const router = useRouter();
   const pathname = usePathname();
   const [addOpen, setAddOpen] = useState(false);
+  const blur = useTransitionBlur();
   const changeTab = (tab: TabKey) => {
+    blur.pulse();
     if (tab === "add") return setAddOpen(true);
     const path = pathOfTab(tab);
     if (isSecondaryPath(path)) return router.push(path);
     router.replace(path);
   };
+  const back = () => {
+    blur.pulse();
+    if (router.canGoBack()) return router.back();
+    router.replace("/");
+  };
   const active = tabOfPath(pathname);
   return (
     <View className="flex-1 items-center bg-backdrop">
       <View className="flex-1 w-full max-w-[430px] bg-canvas">
-        <ShellHeader {...{ active, addOpen, changeTab, pathname }} />
+        <ShellHeader {...{ active, addOpen, changeTab, back, pathname, blur }} />
         <AddSheetRoute addOpen={addOpen} onClose={() => setAddOpen(false)} />
       </View>
     </View>
   );
 }
 
-function ShellHeader({ active, addOpen, changeTab, pathname }: ShellHeaderProps) {
+function ShellHeader({ active, addOpen, changeTab, back, pathname, blur }: ShellHeaderProps) {
   const { scope, changeScope } = useApp();
-  const router = useRouter();
-  const back = () => (router.canGoBack() ? router.back() : router.replace("/"));
   const secondary = isSecondaryPath(pathname);
   return (
     <>
@@ -59,7 +66,10 @@ function ShellHeader({ active, addOpen, changeTab, pathname }: ShellHeaderProps)
         onBack={secondary ? back : undefined}
         backTitle={secondary ? secondaryTitle(pathname) : undefined}
       />
-      <ShellStack />
+      <View className="flex-1">
+        <ShellStack />
+        <TransitionBlur opacity={blur.opacity} />
+      </View>
       {secondary ? null : <TabBar active={addOpen ? "add" : active} onChange={changeTab} />}
     </>
   );
@@ -78,10 +88,11 @@ function ShellStack() {
 const stackOptions = {
   headerShown: false,
   animation: "fade" as const,
+  animationDuration: 220,
   contentStyle: { backgroundColor: "transparent" },
 };
 
-const slideOptions = { animation: "slide_from_right" as const };
+const slideOptions = { animation: "slide_from_right" as const, animationDuration: 220 };
 
 function AddSheetRoute({ addOpen, onClose }: AddSheetRouteProps) {
   const { accounts, social } = useApp();
