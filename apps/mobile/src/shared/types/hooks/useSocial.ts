@@ -40,10 +40,16 @@ export type NotificationStore = {
   markAllNotificationsRead: () => void;
 };
 
+export type FollowStore = {
+  following: string[];
+  toggleFollow: (author: string) => void;
+};
+
 export type SocialState = VideoStore &
   CommentStore &
   ChatStore &
-  NotificationStore & { unreadNotifications: number };
+  NotificationStore &
+  FollowStore & { unreadNotifications: number };
 
 export type VideoDraft = {
   input: VideoInput;
