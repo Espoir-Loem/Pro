@@ -1,5 +1,6 @@
 import type {
   Account,
+  Event,
   AppNotification,
   ChatMessage,
   Conversation,
@@ -361,5 +362,40 @@ export const notifications: AppNotification[] = [
     body: "Rachel Nkodia suit Atelier Kongo.",
     createdAt: "2026-12-06T11:20:00",
     read: true,
+  },
+];
+
+export const events: Event[] = [
+  {
+    id: "e1",
+    title: "Forum des métiers du bois",
+    host: "Atelier Kongo",
+    place: "Brazzaville",
+    startsAt: "2026-12-12T09:00:00",
+    trade: "Menuiserie",
+  },
+  {
+    id: "e2",
+    title: "Atelier CV et entretien",
+    host: "Pro",
+    place: "Kinshasa",
+    startsAt: "2026-12-15T14:00:00",
+    trade: "Développement",
+  },
+  {
+    id: "e3",
+    title: "Rencontre des couturières",
+    host: "Rachel Nkodia",
+    place: "Pointe-Noire",
+    startsAt: "2026-12-18T10:00:00",
+    trade: "Couture",
+  },
+  {
+    id: "e4",
+    title: "Salon de l'emploi logistique",
+    host: "Pro",
+    place: "Brazzaville",
+    startsAt: "2027-01-09T08:30:00",
+    trade: "Logistique",
   },
 ];
