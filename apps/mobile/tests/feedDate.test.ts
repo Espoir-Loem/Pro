@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { formatDateAndCity, formatFeedDate } from "./feedDate";
+import { formatDateAndCity, formatFeedDate } from "../src/shared/utils/feedDate";
 
 const now = new Date(2026, 11, 11, 14, 35);
 
