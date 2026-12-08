@@ -1,5 +1,4 @@
 import { SymbolView } from "expo-symbols";
-import type { SymbolViewProps } from "expo-symbols";
 import type { ComponentType } from "react";
 import { squircle } from "../utils/squircle";
 import {
@@ -12,16 +11,7 @@ import {
   NotificationIcon,
   SearchIcon,
 } from "./ProvidedIcons";
-
-export type SymbolName = SymbolViewProps["name"];
-
-type Props = {
-  name: SymbolName;
-  size?: number;
-  tintColor?: string;
-};
-
-type RenderProps = { size?: number; color?: string };
+import type { SymbolName, Props, RenderProps } from "../types/components/AppIcon";
 
 const customIcons: Partial<Record<string, ComponentType<RenderProps>>> = {
   house: FeedIcon,
