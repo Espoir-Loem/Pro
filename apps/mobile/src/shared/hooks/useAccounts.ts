@@ -70,6 +70,7 @@ function accountPanels(postStore: PostStore, jobs: JobsState, activeAccount: Acc
   return {
     jobs,
     activePosts: accountPosts(postStore.posts, activeAccount.id),
+    postsFor: (accountId: string) => accountPosts(postStore.posts, accountId),
     canPublish: canPublish(activeAccount),
     publishText: postStore.publishText,
   };
