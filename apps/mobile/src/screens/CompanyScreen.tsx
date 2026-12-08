@@ -33,7 +33,7 @@ export function CompanyScreen({ name }: CompanyProfileProps) {
 function Identity({ account }: { account: Account }) {
   return (
     <View className="mt-3 items-center gap-1">
-      <Avatar seed={account.initials} size={72} />
+      <Avatar seed={account.name} animal={account.mascot} size={72} />
       <Text className="text-[20px] font-extrabold text-ink">{account.name}</Text>
       <Text className="text-[11px] font-extrabold tracking-[0.6px] text-accent-ink uppercase">
         Page entreprise
