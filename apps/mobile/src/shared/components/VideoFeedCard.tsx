@@ -166,7 +166,7 @@ function CaptionDetailsBottom({ video }: { video: Video }) {
 function CreatorProfile({ video }: { video: Video }) {
   return (
     <View className="relative h-11 w-11 overflow-visible rounded-full border border-white/30">
-      <Avatar initials={video.initials} size={44} tone="warm" />
+      <Avatar seed={video.initials} size={44} />
     </View>
   );
 }
