@@ -1,23 +1,12 @@
 import { Pressable, ScrollView, Text, View } from "react-native";
 import type { Account } from "../types";
 import { Chip } from "./Chip";
-
-type Props = {
-  accounts: Account[];
-  activeId: string;
-  canCreatePage: boolean;
-  onSelect: (id: string) => void;
-  onCreateAccount: () => void;
-  onCreateOrganization: () => void;
-  onCreatePage: () => void;
-};
-
-type ActionProps = { label: string; disabled?: boolean; onPress: () => void };
-type ActionsProps = Pick<
+import type {
   Props,
-  "canCreatePage" | "onCreateAccount" | "onCreateOrganization" | "onCreatePage"
->;
-type ChipProps = { account: Account; active: boolean; onPress: () => void };
+  ActionProps,
+  ActionsProps,
+  ChipProps,
+} from "../types/components/AccountSwitcher";
 
 const scrollProps = {
   horizontal: true,
