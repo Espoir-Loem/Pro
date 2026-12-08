@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { sheetCornerStyle, sheetHeaderClass } from "./sheet";
+import { sheetCornerStyle, sheetHeaderClass } from "../src/shared/utils/sheet";
 
 it("reprend le rayon fourni par l'écran", testScreenRadius);
 it("retombe sur le rayon par défaut", testFallbackRadius);
