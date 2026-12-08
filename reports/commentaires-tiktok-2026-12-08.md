@@ -2,7 +2,7 @@
 
 **Date.** 8 décembre 2026.
 **Portée.** Client mobile, sheet des commentaires FS-06.
-**Conclusion.** La zone de saisie est en bas du sheet. Les commentaires affichent l'avatar, l'auteur, le texte, la date, le like, le dislike, la réponse et les réponses. Le like et le dislike sont réversibles et mutuellement exclusifs. Le like, le dislike et **Répondre** sont sur une même ligne, le like et le dislike avant **Répondre**. Les espacements des commentaires sont de 16 pixels. Une réponse peut viser un commentaire ou une réponse. Les sous-commentaires se déplient dans une pile récursive avec le nombre total de réponses.
+**Conclusion.** La zone de saisie est en bas du sheet. Les commentaires affichent l'avatar, l'auteur, le texte, la date, le like, le dislike, la réponse et les réponses. Le like et le dislike sont réversibles et mutuellement exclusifs. Le like, le dislike et **Répondre** sont sur une même ligne, le like et le dislike avant **Répondre**. Aucun espace ne sépare le nom de l'auteur de son message. Les commentaires et sous-commentaires sont contenus dans un `ScrollView`. La saisie utilise `KeyboardAvoidingView`, et le `ScrollView` accepte les taps pendant que le clavier est ouvert. La séparation entre commentaires et sous-commentaires est de 18 pixels, les espacements internes de 8 pixels. **Voir** ou **Masquer les réponses** est placé après la liste. Au premier dépliage, dix sous-commentaires sont affichés, avec un accès **Voir plus** si nécessaire. Une réponse peut viser un commentaire ou une réponse. Les sous-commentaires se déplient dans une pile récursive avec le nombre total de réponses.
 
 ## Fichiers modifiés
 
@@ -33,7 +33,7 @@
 
 ## Contrôles
 
-- `npm run check` : passe, 29 fichiers de test, 140 tests, lint, typecheck, typographie, documents, KPI et style.
+- `npm run check` : passe, 29 fichiers de test, 141 tests, lint, typecheck, typographie, documents, KPI et style.
 - `pre-commit run --all-files` : non exécuté, outil absent.
 - `python3 -m pre_commit run --all-files` : non exécuté, module absent.
 - Vérification visuelle sur appareil réel : non exécutée.
