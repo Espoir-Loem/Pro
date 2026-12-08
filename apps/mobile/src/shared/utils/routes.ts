@@ -26,6 +26,12 @@ export function secondaryTitle(pathname: string): string {
   return secondaryTitles[pathname] ?? "";
 }
 
+const secondaryTabs: TabKey[] = ["search", "chat", "notifications"];
+
+export function isSecondaryTab(tab: TabKey): boolean {
+  return secondaryTabs.includes(tab);
+}
+
 export function pathOfTab(tab: TabKey): string {
   return routes.find((route) => route.tab === tab)?.path ?? "/";
 }
