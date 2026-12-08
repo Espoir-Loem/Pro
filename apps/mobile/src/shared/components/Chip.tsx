@@ -1,10 +1,5 @@
 import { Pressable, Text } from "react-native";
-
-type Props = {
-  label: string;
-  active?: boolean;
-  onPress?: () => void;
-};
+import type { Props } from "../types/components/Chip";
 
 export function Chip({ label, active = false, onPress }: Props) {
   const frame = active ? "bg-accent border-accent" : "bg-surface border-line";
