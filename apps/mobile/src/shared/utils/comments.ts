@@ -54,6 +54,10 @@ export function replyPreview(replies: CommentNode[], showAll = false): CommentNo
   return showAll ? replies : replies.slice(0, replyPreviewCount);
 }
 
+export function flattenReplies(replies: CommentNode[]): CommentNode[] {
+  return replies.flatMap((reply) => [reply, ...flattenReplies(reply.replies)]);
+}
+
 export function toggleCommentLike(comments: Comment[], id: string): Comment[] {
   return comments.map((comment) => (comment.id === id ? withLike(comment) : comment));
 }
