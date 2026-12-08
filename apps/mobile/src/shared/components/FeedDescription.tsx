@@ -5,6 +5,7 @@ import {
   descriptionLayout,
   isDescriptionToggleVisible,
 } from "../utils/description";
+import { RichText } from "./RichText";
 import type {
   Props,
   ContentProps,
@@ -38,7 +39,7 @@ function DescriptionTextSection({ expanded, value, setTruncated, onOpenComments 
 function DescriptionText({ expanded, value, setTruncated, onOpenComments }: DescriptionTextProps) {
   return (
     <Pressable {...descriptionPressProps(onOpenComments)}>
-      <Text {...descriptionTextProps(expanded, setTruncated)}>{value}</Text>
+      <RichText value={value} {...descriptionTextProps(expanded, setTruncated)} />
     </Pressable>
   );
 }
