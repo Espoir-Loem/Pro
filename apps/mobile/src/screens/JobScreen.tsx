@@ -3,14 +3,15 @@ import { Text, View } from "react-native";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { JobOfferCard, JobOfferEmpty } from "../shared/components/JobOfferCard";
 import { JobOfferSheet } from "../shared/components/JobOfferSheet";
-import type { AccountsState } from "../shared/hooks/useAccounts";
+import type { AccountsState } from "../shared/types/hooks/useAccounts";
 import { offerPageName, sortOffers } from "../shared/utils/jobs";
-import type { Account, JobOffer } from "../shared/types";
-
-type Props = { accounts: AccountsState };
-type ViewProps = Props & { selectedId: string | null; onSelect: (id: string | null) => void };
-type ListProps = { offers: JobOffer[]; pages: Account[]; onOpen: (id: string) => void };
-type SheetProps = { offer: JobOffer | null; pageName: string; onClose: () => void };
+import type {
+  Props,
+  ViewProps,
+  ListProps,
+  SheetProps,
+  RowProps,
+} from "../shared/types/screens/JobScreen";
 
 export function JobScreen({ accounts }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -51,8 +52,6 @@ function OfferList({ offers, pages, onOpen }: ListProps) {
     </View>
   );
 }
-
-type RowProps = { offer: JobOffer; pages: Account[]; onOpen: (id: string) => void };
 
 function OfferRow({ offer, pages, onOpen }: RowProps) {
   const pageName = offerPageName(pages, offer.accountId);
