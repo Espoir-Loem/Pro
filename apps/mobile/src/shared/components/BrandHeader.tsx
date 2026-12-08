@@ -118,7 +118,7 @@ function HeaderActions({ active, onChange }: { active: TabKey; onChange: (tab: T
 
 function headerActionsProps(active: TabKey) {
   return {
-    className: "flex-row items-center gap-3 rounded-[22px] border border-line px-1.5",
+    className: "flex-row items-center gap-2 rounded-[22px] border border-line px-1",
     style: [squircle, actionsHeightStyle, active === "feed" ? feedActionsStyle : null],
   };
 }
