@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { Pressable, Share, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { useFeedActionState } from "../hooks/useFeedActionState";
+import { useShareCaption } from "../hooks/useShareCaption";
 import { useToggle } from "../hooks/useToggle";
 import { feedActionPress, feedActions } from "../utils/feedActions";
 import type { FeedAction } from "../utils/feedActions";
@@ -196,19 +197,21 @@ function followProps(following: boolean, onPress: () => void) {
   };
 }
 
-function SideActions({ video, actions, onOpenComments }: SideActionsProps) {
+function SideActions(props: SideActionsProps) {
+  const sharing = useShareCaption();
   return (
     <View className="absolute bottom-[30px] right-3 items-center gap-[12px]">
-      <CreatorProfile video={video} />
-      <SideActionList video={video} actions={actions} onOpenComments={onOpenComments} />
+      <CreatorProfile video={props.video} />
+      <SideActionList {...props} onShare={() => sharing.share(props.video.caption)} />
+      <ShareNotice message={sharing.notice} />
     </View>
   );
 }
 
 type SideActionsProps = { video: Video; actions: ActionState; onOpenComments: () => void };
+type SideActionListProps = SideActionsProps & { onShare: () => void };
 
-function SideActionList({ video, actions, onOpenComments }: SideActionsProps) {
-  const onShare = () => shareCaption(video.caption);
+function SideActionList({ video, actions, onOpenComments, onShare }: SideActionListProps) {
   return (
     <>
       {feedActions(video, actions.state).map((action) =>
@@ -218,8 +221,9 @@ function SideActionList({ video, actions, onOpenComments }: SideActionsProps) {
   );
 }
 
-function shareCaption(caption: string) {
-  void Share.share({ message: caption });
+function ShareNotice({ message }: { message: string }) {
+  if (message.length === 0) return null;
+  return <Text className="text-[10px] font-semibold text-white">{message}</Text>;
 }
 
 function renderSideAction(
