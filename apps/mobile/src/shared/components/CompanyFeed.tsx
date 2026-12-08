@@ -9,7 +9,7 @@ export function CompanyFeed({ items }: Props) {
   if (items.length === 0) return <EmptyFeed />;
   return (
     <View className="mt-4 gap-2">
-      <Text className="text-[14px] font-extrabold text-ink">Publications</Text>
+      <Text className="text-base font-extrabold text-ink">Publications</Text>
       {items.map((item, index) => (
         <CompanyRow key={index} item={item} />
       ))}
@@ -26,7 +26,7 @@ function CompanyRow({ item }: { item: CompanyItem }) {
 function Card({ label, children }: { label: string; children: ReactNode }) {
   return (
     <View className="gap-1 rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[11px] font-extrabold tracking-[0.6px] text-accent-ink uppercase">
+      <Text className="text-sm font-extrabold tracking-[0.6px] text-accent-ink uppercase">
         {label}
       </Text>
       {children}
@@ -37,8 +37,8 @@ function Card({ label, children }: { label: string; children: ReactNode }) {
 function VideoRow({ video }: { video: Video }) {
   return (
     <Card label="Vidéo">
-      <Text className="text-[13px] leading-[18px] text-ink">{video.caption}</Text>
-      <Text className="text-[11px] text-muted">{formatFeedDate(video.publishedAt)}</Text>
+      <Text className="text-base text-ink">{video.caption}</Text>
+      <Text className="text-sm text-muted">{formatFeedDate(video.publishedAt)}</Text>
     </Card>
   );
 }
@@ -46,8 +46,8 @@ function VideoRow({ video }: { video: Video }) {
 function PostRow({ post }: { post: TextPost }) {
   return (
     <Card label="Texte">
-      <RichText value={post.body} className="text-[13px] leading-[18px] text-ink" />
-      <Text className="text-[11px] text-muted">{formatFeedDate(post.publishedAt)}</Text>
+      <RichText value={post.body} className="text-base text-ink" />
+      <Text className="text-sm text-muted">{formatFeedDate(post.publishedAt)}</Text>
     </Card>
   );
 }
@@ -55,8 +55,8 @@ function PostRow({ post }: { post: TextPost }) {
 function OfferRow({ offer }: { offer: JobOffer }) {
   return (
     <Card label="Offre">
-      <Text className="text-[13px] font-bold text-ink">{offer.title}</Text>
-      <Text className="text-[12px] text-muted">
+      <Text className="text-base font-bold text-ink">{offer.title}</Text>
+      <Text className="text-sm text-muted">
         {offer.trade} · {offer.city} · {offer.contract}
       </Text>
     </Card>
@@ -64,5 +64,5 @@ function OfferRow({ offer }: { offer: JobOffer }) {
 }
 
 function EmptyFeed() {
-  return <Text className="mt-4 text-[13px] text-muted">Aucune publication pour cette page.</Text>;
+  return <Text className="mt-4 text-base text-muted">Aucune publication pour cette page.</Text>;
 }
