@@ -34,14 +34,8 @@ function testMake() {
 }
 
 function commentShape() {
-  return {
-    id: "c-new",
-    publishedAt: "2026-12-08T10:00:00",
-    videoId: "v1",
-    author: "Page test",
-    initials: "PT",
-    body: "Bravo",
-  };
+  const base = comment("c-new", "v1");
+  return { ...base, author: "Page test", initials: "PT", body: "Bravo" };
 }
 
 function testFilter() {
@@ -55,14 +49,8 @@ function testCount() {
 }
 
 function comment(id: string, videoId: string): Comment {
-  return {
-    id,
-    videoId,
-    author: "Test",
-    initials: "T",
-    body: "Texte",
-    publishedAt: "2026-12-08T10:00:00",
-  };
+  const meta = { id, publishedAt: "2026-12-08T10:00:00" };
+  return makeComment("Texte", videoId, account(), meta);
 }
 
 function account(): Account {
