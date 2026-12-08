@@ -3,8 +3,7 @@ import { formatFeedDate } from "../utils/feedDate";
 import type { JobOffer } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { SheetHeader } from "./SheetHeader";
-
-type Props = { offer: JobOffer | null; pageName: string; onClose: () => void };
+import type { Props } from "../types/components/JobOfferSheet";
 
 export function JobOfferSheet({ offer, pageName, onClose }: Props) {
   if (offer === null) return null;
