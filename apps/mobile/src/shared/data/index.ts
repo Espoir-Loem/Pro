@@ -1,4 +1,4 @@
-import type { Account, Conversation, Person, TextPost, Video } from "./types";
+import type { Account, Conversation, JobOffer, Person, TextPost, Video } from "../types";
 
 export const cities = ["Brazzaville", "Kinshasa", "Pointe-Noire"];
 
@@ -186,6 +186,22 @@ export const accounts: [Account, ...Account[]] = [
     views: "1 980",
     videoCount: 3,
   },
+  {
+    id: "a-atelier-recrutement",
+    kind: "organization",
+    name: "Atelier Kongo Recrutement",
+    initials: "AR",
+    trade: "Menuiserie et agencement",
+    city: "Brazzaville",
+    bio: "La page qui publie les offres de l'atelier et suit les candidatures.",
+    verified: false,
+    role: "recruiter",
+    organizationId: "a-atelier",
+    parentId: "a-atelier",
+    followers: "96",
+    views: "720",
+    videoCount: 0,
+  },
 ];
 
 export const textPosts: TextPost[] = [
@@ -212,5 +228,41 @@ export const textPosts: TextPost[] = [
     publishedAt: "2026-12-07T11:05:00",
     likes: "58",
     comments: "12",
+  },
+];
+
+export const jobOffers: JobOffer[] = [
+  {
+    id: "j1",
+    accountId: "a-atelier-recrutement",
+    title: "Menuisier agenceur",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    contract: "CDI",
+    description:
+      "Nous cherchons un menuisier capable de lire un plan, de préparer le bois et de poser un agencement chez le client. Le poste commence en janvier, avec un accompagnement sur les finitions.",
+    publishedAt: "2026-12-08T08:30:00",
+  },
+  {
+    id: "j2",
+    accountId: "a-atelier-recrutement",
+    title: "Apprenti ébéniste",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    contract: "CDD",
+    description:
+      "Deux places d'apprentissage en ébénisterie pour des personnes motivées, disponibles quatre jours par semaine. L'atelier fournit les outils et le suivi d'un compagnon expérimenté.",
+    publishedAt: "2026-12-06T09:15:00",
+  },
+  {
+    id: "j3",
+    accountId: "a-atelier-recrutement",
+    title: "Chef d'équipe pose",
+    trade: "Agencement",
+    city: "Pointe-Noire",
+    contract: "Mission",
+    description:
+      "Une mission de six semaines pour conduire une équipe de trois poseurs sur un chantier d'agencement. Le chef d'équipe organise le planning, contrôle les finitions et rend compte au responsable d'atelier.",
+    publishedAt: "2026-12-04T14:20:00",
   },
 ];
