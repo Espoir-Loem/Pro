@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { FlatList, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
-import { VideoFeedCard } from "../components/VideoFeedCard";
-import { videos } from "../data";
-import { useInfiniteFeed } from "../hooks/useInfiniteFeed";
-import type { Video } from "../types";
+import { VideoFeedCard } from "../shared/components/VideoFeedCard";
+import { videos } from "../shared/data";
+import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
+import type { Video } from "../shared/types";
 
 type VideoPagesProps = {
   pageHeight: number;
