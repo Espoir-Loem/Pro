@@ -25,7 +25,7 @@ const customIcons: Partial<Record<string, ComponentType<RenderProps>>> = {
   "bell.fill": NotificationIcon,
 };
 
-export function AppIcon({ name, size = 24, tintColor }: Props) {
+export function AppIcon({ name, size = 28, tintColor }: Props) {
   const color = tintColor ?? "currentColor";
   const CustomIcon = typeof name === "string" ? customIcons[name] : undefined;
   if (CustomIcon) return <CustomIcon size={size} color={color} />;
