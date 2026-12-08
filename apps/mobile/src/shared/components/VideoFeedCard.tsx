@@ -78,7 +78,7 @@ function commentsProps(props: SceneProps) {
 }
 
 function Media({ video }: { video: Video }) {
-  const playing = useToggle();
+  const playing = useToggle(true);
   return (
     <>
       <Poster video={video} />
@@ -104,7 +104,7 @@ function Scrim() {
 function PlayButton({ playing, onPress }: { playing: boolean; onPress: () => void }) {
   return (
     <Pressable {...playProps(playing, onPress)}>
-      <AppIcon name={playing ? "pause" : "play"} size={52} tintColor="#FFFFFF" />
+      {playing ? null : <AppIcon name="play" size={52} tintColor="#FFFFFF" />}
     </Pressable>
   );
 }
