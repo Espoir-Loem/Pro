@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { jobOffers as seedOffers } from "../data";
-import { canPublishOffer, makeJobOffer } from "../utils/jobs";
+import { canPublishOffer, nextOffer } from "../utils/jobs";
 import type { Account, JobOffer, JobOfferInput } from "../types";
 import { useSequence } from "./useSequence";
 
@@ -31,8 +31,7 @@ type OfferDraft = {
 };
 
 function addOffer({ input, account, nextId, setOffers }: OfferDraft): boolean {
-  if (!canPublishOffer(account)) return false;
-  const offer = makeJobOffer(input, account.id, nextId("j"), new Date().toISOString());
+  const offer = nextOffer(input, account, nextId("j"), new Date().toISOString());
   if (!offer) return false;
   setOffers((current) => [offer, ...current]);
   return true;
