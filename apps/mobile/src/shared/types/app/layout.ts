@@ -11,3 +11,10 @@ export type ShellHeaderProps = {
 };
 
 export type AddSheetRouteProps = { addOpen: boolean; onClose: () => void };
+
+export type ShellTabBarProps = {
+  active: TabKey;
+  addOpen: boolean;
+  changeTab: (tab: TabKey) => void;
+  secondary: boolean;
+};
