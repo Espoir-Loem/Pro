@@ -1,6 +1,4 @@
-import type { ViewStyle } from "react-native";
-
-export type SquircleStyle = ViewStyle & { cornerShape?: "squircle" };
+import type { SquircleStyle } from "../types/utils/squircle";
 
 export const squircle: SquircleStyle = {
   borderCurve: "continuous",
