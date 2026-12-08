@@ -1,37 +1,90 @@
-import { Text, View } from "react-native";
-import { ScreenScroll } from "../shared/components/ScreenScroll";
+import { useState } from "react";
+import { Pressable, Text, View } from "react-native";
 import { Avatar } from "../shared/components/Avatar";
-import { conversations } from "../shared/data";
+import { ConversationSheet } from "../shared/components/ConversationSheet";
+import { ScreenScroll } from "../shared/components/ScreenScroll";
 import type { Conversation } from "../shared/types";
+import type { ScreenProps } from "../shared/types/screenRegistry";
+import type { SocialState } from "../shared/types/hooks/useSocial";
 
-export function MessagesScreen() {
+export function MessagesScreen({ social }: ScreenProps) {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const selected = social.conversations.find((item) => item.id === selectedId) ?? null;
+  const onOpen = (id: string) => open(id, social, setSelectedId);
+  return (
+    <>
+      <ChatScroll conversations={social.conversations} onOpen={onOpen} />
+      <ConversationSheet {...sheetProps(selected, social, () => setSelectedId(null))} />
+    </>
+  );
+}
+
+function open(id: string, social: SocialState, setSelectedId: (id: string) => void) {
+  social.markConversationRead(id);
+  setSelectedId(id);
+}
+
+function sheetProps(selected: Conversation | null, social: SocialState, onClose: () => void) {
+  const messages = selected === null ? [] : social.messagesFor(selected.id);
+  const onSend = (body: string) => selected !== null && social.sendMessage(selected.id, body);
+  return { conversation: selected, messages, onSend, onClose };
+}
+
+function ChatScroll({
+  conversations,
+  onOpen,
+}: {
+  conversations: Conversation[];
+  onOpen: (id: string) => void;
+}) {
   return (
     <ScreenScroll>
       <Text className="mt-3 text-[26px] font-extrabold text-ink">Chat</Text>
       <Text className="mt-[2px] text-[13px] text-muted">Vos échanges professionnels</Text>
-      <ConversationList />
+      <ConversationList conversations={conversations} onOpen={onOpen} />
     </ScreenScroll>
   );
 }
 
-function ConversationList() {
+function ConversationList({
+  conversations,
+  onOpen,
+}: {
+  conversations: Conversation[];
+  onOpen: (id: string) => void;
+}) {
   return (
     <View className="mt-4 gap-2">
       {conversations.map((conversation) => (
-        <ConversationRow key={conversation.id} conversation={conversation} />
+        <ConversationRow key={conversation.id} conversation={conversation} onOpen={onOpen} />
       ))}
     </View>
   );
 }
 
-function ConversationRow({ conversation }: { conversation: Conversation }) {
+function ConversationRow({
+  conversation,
+  onOpen,
+}: {
+  conversation: Conversation;
+  onOpen: (id: string) => void;
+}) {
   return (
-    <View className="flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
+    <Pressable {...rowProps(conversation, onOpen)}>
       <Avatar initials={conversation.initials} size={44} />
       <Who conversation={conversation} />
       <Side conversation={conversation} />
-    </View>
+    </Pressable>
   );
+}
+
+function rowProps(conversation: Conversation, onOpen: (id: string) => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: "Ouvrir la conversation avec " + conversation.name,
+    onPress: () => onOpen(conversation.id),
+    className: "flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3",
+  };
 }
 
 function Who({ conversation }: { conversation: Conversation }) {
