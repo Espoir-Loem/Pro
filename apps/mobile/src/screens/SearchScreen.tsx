@@ -8,6 +8,7 @@ import { people, trades } from "../shared/data";
 import { allTrades, filterPeople } from "../shared/utils/searchFilter";
 import { colors } from "../shared/utils/theme";
 import type { Person } from "../shared/types";
+import type { BodyProps } from "../shared/types/screens/SearchScreen";
 
 const filterOptions = [allTrades, ...trades];
 
@@ -16,13 +17,6 @@ export function SearchScreen() {
   const [trade, setTrade] = useState<string>(allTrades);
   return <SearchBody {...{ query, setQuery, trade, setTrade }} />;
 }
-
-type BodyProps = {
-  query: string;
-  setQuery: (value: string) => void;
-  trade: string;
-  setTrade: (value: string) => void;
-};
 
 function SearchBody(props: BodyProps) {
   return (
