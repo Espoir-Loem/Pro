@@ -6,6 +6,7 @@ export type AccountsState = {
   activeId: string;
   activeAccount: Account;
   activePosts: TextPost[];
+  postsFor: (accountId: string) => TextPost[];
   switchAccount: (id: string) => void;
   createAccount: (input: AccountInput) => Account | null;
   createPage: (parentId: string, input: AccountInput) => Account | null;
