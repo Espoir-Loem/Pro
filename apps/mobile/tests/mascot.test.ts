@@ -10,7 +10,9 @@ function testStable() {
 }
 
 function testVariety() {
-  const animals = new Set(["EL", "AK", "SK", "AM", "RN", "AP"].map((seed) => mascotOf(seed).animal));
+  const animals = new Set(
+    ["EL", "AK", "SK", "AM", "RN", "AP"].map((seed) => mascotOf(seed).animal),
+  );
   expect(animals.size).toBeGreaterThan(1);
 }
 
