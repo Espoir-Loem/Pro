@@ -1,15 +1,15 @@
 import { Pressable, Text, View } from "react-native";
-import { useToggle } from "../hooks/useToggle";
+import { useAnimatedToggle } from "../hooks/useAnimatedToggle";
 import { replyTotal } from "../utils/comments";
 import type { CommentThreadProps, RepliesToggleProps } from "../types/components/CommentThread";
 import { CommentRow } from "./CommentRow";
 import { ReplyStack } from "./ReplyStack";
 
 export function CommentThread({ node, onReply, onLike, onDislike }: CommentThreadProps) {
-  const expanded = useToggle(false);
+  const expanded = useAnimatedToggle(false);
   const count = replyTotal(node);
   return (
-    <View className="gap-[18px]">
+    <View className="gap-[8px]">
       <CommentRow comment={node.comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
       {expanded.value ? (
         <ReplyStack node={node} onReply={onReply} onLike={onLike} onDislike={onDislike} />
@@ -36,7 +36,7 @@ function repliesProps(expanded: boolean, count: number, onPress: () => void) {
     accessibilityState: { expanded },
     accessibilityLabel: repliesLabel(expanded, count),
     onPress,
-    className: "ml-[48px] min-h-[44px] flex-row items-center gap-[8px] py-1",
+    className: "min-h-[44px] flex-row items-center gap-[8px] py-1",
   };
 }
 
