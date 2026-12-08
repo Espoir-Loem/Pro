@@ -1,9 +1,6 @@
-import type { ReactNode } from "react";
 import Svg, { Path } from "react-native-svg";
 import { squircle } from "../utils/squircle";
-
-type Props = { size?: number; color?: string };
-type ShellProps = Props & { children: ReactNode };
+import type { Props, ShellProps } from "../types/components/ProvidedIcons";
 
 export function FeedIcon(props: Props) {
   return (
