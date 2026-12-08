@@ -24,7 +24,7 @@ function CommentBody({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
     <View className="flex-1 gap-[8px]">
       <View>
-        <Text className="text-xs font-semibold text-line">{comment.author}</Text>
+        <Text className="text-xs font-semibold text-ink/40">{comment.author}</Text>
         <RichText value={comment.body} className="text-base text-ink" />
       </View>
       <CommentActions comment={comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
