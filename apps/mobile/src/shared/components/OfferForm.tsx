@@ -28,14 +28,6 @@ type FooterProps = Props & {
   setNotice: (notice: string) => void;
 };
 
-const emptyDraft: JobOfferInput = {
-  title: "",
-  trade: "",
-  city: "",
-  contract: "CDI",
-  description: "",
-};
-
 const inputClass = "rounded-[12px] border border-line bg-surface p-3 text-[14px] text-ink";
 const descriptionClass =
   "min-h-[120px] rounded-[12px] border border-line bg-surface p-3 text-[14px] text-ink";
@@ -47,18 +39,21 @@ const descriptionBase = {
   className: descriptionClass,
 };
 
-export function OfferForm(props: Props) {
-  const [draft, setDraft] = useState<JobOfferInput>(emptyDraft);
-  const [notice, setNotice] = useState("");
-  return <OfferBody {...props} {...{ draft, setDraft, notice, setNotice }} />;
+function newDraft(): JobOfferInput {
+  return { title: "", trade: "", city: "", contract: "CDI", description: "" };
 }
 
-function OfferBody(props: FooterProps) {
-  const change = (patch: Partial<JobOfferInput>) => props.setDraft({ ...props.draft, ...patch });
+export function OfferForm(props: Props) {
+  const [draft, setDraft] = useState<JobOfferInput>(newDraft);
+  const [notice, setNotice] = useState("");
+  const change = (patch: Partial<JobOfferInput>) => {
+    setDraft((current) => ({ ...current, ...patch }));
+    setNotice("");
+  };
   return (
     <>
-      <OfferFields draft={props.draft} change={change} />
-      <OfferFooter {...props} />
+      <OfferFields draft={draft} change={change} />
+      <OfferFooter {...props} {...{ draft, setDraft, notice, setNotice }} />
     </>
   );
 }
@@ -66,74 +61,39 @@ function OfferBody(props: FooterProps) {
 function OfferFields({ draft, change }: FieldProps) {
   return (
     <>
-      <TitleField draft={draft} change={change} />
+      <OfferInput
+        label="Titre"
+        value={draft.title}
+        placeholder="Menuisier agenceur"
+        onChange={(title) => change({ title })}
+      />
       <PlaceFields draft={draft} change={change} />
-      <ContractPicker value={draft.contract} onChange={contractChange(change)} />
-      <DescriptionField value={draft.description} onChange={descriptionChange(change)} />
+      <ContractPicker value={draft.contract} onChange={(contract) => change({ contract })} />
+      <DescriptionField
+        value={draft.description}
+        onChange={(description) => change({ description })}
+      />
     </>
   );
-}
-
-function TitleField({ draft, change }: FieldProps) {
-  return (
-    <OfferInput
-      label="Titre"
-      value={draft.title}
-      placeholder="Menuisier agenceur"
-      onChange={titleChange(change)}
-    />
-  );
-}
-
-function titleChange(change: Change) {
-  return (title: string) => change({ title });
 }
 
 function PlaceFields({ draft, change }: FieldProps) {
   return (
     <View className="flex-row gap-2">
-      <TradeField draft={draft} change={change} />
-      <CityField draft={draft} change={change} />
+      <OfferInput
+        label="Métier"
+        value={draft.trade}
+        placeholder="Menuiserie"
+        onChange={(trade) => change({ trade })}
+      />
+      <OfferInput
+        label="Ville"
+        value={draft.city}
+        placeholder="Brazzaville"
+        onChange={(city) => change({ city })}
+      />
     </View>
   );
-}
-
-function TradeField({ draft, change }: FieldProps) {
-  return (
-    <OfferInput
-      label="Métier"
-      value={draft.trade}
-      placeholder="Menuiserie"
-      onChange={tradeChange(change)}
-    />
-  );
-}
-
-function CityField({ draft, change }: FieldProps) {
-  return (
-    <OfferInput
-      label="Ville"
-      value={draft.city}
-      placeholder="Brazzaville"
-      onChange={cityChange(change)}
-    />
-  );
-}
-
-function tradeChange(change: Change) {
-  return (trade: string) => change({ trade });
-}
-
-function cityChange(change: Change) {
-  return (city: string) => change({ city });
-}
-
-function contractChange(change: Change) {
-  return (contract: JobContract) => change({ contract });
-}
-
-function descriptionChange(change: Change) {
-  return (description: string) => change({ description });
 }
 
 type InputProps = {
@@ -169,51 +129,30 @@ function ContractPicker({ value, onChange }: ContractProps) {
   return (
     <View className="gap-1">
       <FieldLabel label="Contrat" />
-      <ContractChips value={value} onChange={onChange} />
+      <View className="flex-row flex-wrap gap-2">
+        {contracts.map((contract) => (
+          <Chip
+            key={contract}
+            label={contract}
+            active={contract === value}
+            onPress={() => onChange(contract)}
+          />
+        ))}
+      </View>
     </View>
   );
-}
-
-function ContractChips({ value, onChange }: ContractProps) {
-  return (
-    <View className="flex-row flex-wrap gap-2">
-      {contracts.map((contract) => (
-        <ContractChip key={contract} contract={contract} value={value} onChange={onChange} />
-      ))}
-    </View>
-  );
-}
-
-type ChipArgs = {
-  contract: JobContract;
-  value: JobContract;
-  onChange: (value: JobContract) => void;
-};
-
-function ContractChip({ contract, value, onChange }: ChipArgs) {
-  return <Chip label={contract} active={contract === value} onPress={() => onChange(contract)} />;
 }
 
 function DescriptionField({ value, onChange }: TextFieldProps) {
+  const counter = jobDescriptionCounter(value);
   return (
     <View className="gap-1">
       <FieldLabel label="Description" />
-      <DescriptionInput value={value} onChange={onChange} />
-      <DescriptionCounter value={value} />
+      <TextInput value={value} onChangeText={onChange} {...descriptionBase} />
+      <Text className={counterClass(counter.over)}>
+        {counter.length}/{jobDescriptionLimit} caractères
+      </Text>
     </View>
-  );
-}
-
-function DescriptionInput({ value, onChange }: TextFieldProps) {
-  return <TextInput value={value} onChangeText={onChange} {...descriptionBase} />;
-}
-
-function DescriptionCounter({ value }: { value: string }) {
-  const counter = jobDescriptionCounter(value);
-  return (
-    <Text className={counterClass(counter.over)}>
-      {counter.length}/{jobDescriptionLimit} caractères
-    </Text>
   );
 }
 
@@ -248,7 +187,7 @@ function submit(props: FooterProps) {
 }
 
 function published(props: FooterProps) {
-  props.setDraft(emptyDraft);
+  props.setDraft(newDraft());
   props.setNotice("Offre publiée. Elle apparaît dans l'onglet Job.");
 }
 
