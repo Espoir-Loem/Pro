@@ -21,9 +21,9 @@ import type {
   TextFieldProps,
 } from "../types/components/OfferForm";
 
-const inputClass = "rounded-[12px] border border-line bg-surface p-3 text-[14px] text-ink";
+const inputClass = "rounded-[12px] border border-line bg-surface p-3 text-base text-ink";
 const descriptionClass =
-  "min-h-[120px] rounded-[12px] border border-line bg-surface p-3 text-[14px] text-ink";
+  "min-h-[120px] rounded-[12px] border border-line bg-surface p-3 text-base text-ink";
 const descriptionBase = {
   placeholder: "Décrivez le poste, les tâches et les conditions.",
   placeholderTextColor: colors.muted,
@@ -140,7 +140,7 @@ function DescriptionField({ value, onChange }: TextFieldProps) {
 }
 
 function counterClass(over: boolean) {
-  return over ? "text-[12px] font-semibold text-warm" : "text-[12px] text-muted";
+  return over ? "text-sm font-semibold text-warm" : "text-sm text-muted";
 }
 
 function OfferFooter(props: FooterProps) {
@@ -159,7 +159,7 @@ function offerButtonProps(props: FooterProps, disabled: boolean) {
 }
 
 function OfferAttribution({ accountName }: { accountName: string }) {
-  return <Text className="text-[12px] text-muted">Publication attribuée à {accountName}.</Text>;
+  return <Text className="text-sm text-muted">Publication attribuée à {accountName}.</Text>;
 }
 
 function submit(props: FooterProps) {
@@ -176,5 +176,5 @@ function published(props: FooterProps) {
 
 function OfferNotice({ message }: { message: string }) {
   if (message.length === 0) return null;
-  return <Text className="text-[13px] font-semibold text-accent-ink">{message}</Text>;
+  return <Text className="text-base font-semibold text-accent-ink">{message}</Text>;
 }
