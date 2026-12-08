@@ -15,6 +15,7 @@ import type { Account, AccountInput, AccountRole, AnimalKind, TextPost } from ".
 import { useJobOffers } from "./useJobOffers";
 import type { JobsState } from "../types/hooks/useJobOffers";
 import { nextId } from "../utils/identity";
+import { nextMascot } from "../utils/mascot";
 import type {
   AccountsState,
   AccountStore,
@@ -124,12 +125,11 @@ function useSetRole(setAccounts: SetAccounts) {
   );
 }
 
-function addAccount(
-  input: AccountInput,
-  { accounts, setAccounts, setActiveId }: AccountTools,
-): Account | null {
+function addAccount(input: AccountInput, tools: AccountTools): Account | null {
+  const { accounts, setAccounts, setActiveId } = tools;
   if (!checkAccountInput(input).ok) return null;
-  const account = buildAccount(input, nextId("a", accountIds(accounts)));
+  const id = nextId("a", accountIds(accounts));
+  const account = withOrganizationMascot(buildAccount(input, id), accounts);
   setAccounts((current) => [...current, account]);
   setActiveId(account.id);
   return account;
@@ -137,6 +137,11 @@ function addAccount(
 
 function accountIds(accounts: Account[]): string[] {
   return accounts.map((account) => account.id);
+}
+
+function withOrganizationMascot(account: Account, accounts: Account[]): Account {
+  if (account.kind !== "organization") return account;
+  return { ...account, mascot: nextMascot(accounts) };
 }
 
 function buildAccount(input: AccountInput, id: string) {
@@ -148,7 +153,8 @@ function addPage(parentId: string, input: AccountInput, tools: AccountTools): Ac
   const { accounts, setAccounts, setActiveId } = tools;
   const parent = accounts.find((account) => account.id === parentId);
   if (!parent || !checkAccountInput(input).ok) return null;
-  const page = pageAccount(parent, input, nextId("a", accountIds(accounts)));
+  const id = nextId("a", accountIds(accounts));
+  const page = withOrganizationMascot(pageAccount(parent, input, id), accounts);
   setAccounts((current) => [...current, page]);
   setActiveId(page.id);
   return page;
