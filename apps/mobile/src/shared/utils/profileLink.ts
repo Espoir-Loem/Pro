@@ -1,0 +1,8 @@
+export function creatorProfileProps(author: string, onPress: () => void) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: "Voir le profil de " + author,
+    onPress,
+    className: "rounded-full",
+  };
+}
