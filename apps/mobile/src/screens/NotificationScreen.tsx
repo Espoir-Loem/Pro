@@ -8,7 +8,7 @@ export function NotificationScreen() {
   const unread = social.unreadNotifications;
   return (
     <ScreenScroll>
-      <Text className="mt-3 text-[26px] font-extrabold text-ink">Notifications</Text>
+      <Text className="mt-3 text-3xl font-extrabold text-ink">Notifications</Text>
       <NotificationHeader unread={unread} onReadAll={social.markAllNotificationsRead} />
       <NotificationList notifications={social.notifications} onRead={social.markNotificationRead} />
     </ScreenScroll>
@@ -18,7 +18,7 @@ export function NotificationScreen() {
 function NotificationHeader({ unread, onReadAll }: { unread: number; onReadAll: () => void }) {
   return (
     <View className="mt-1 flex-row items-center justify-between">
-      <Text className="text-[13px] text-muted">
+      <Text className="text-base text-muted">
         {unread} non lue{unread === 1 ? "" : "s"}
       </Text>
       {unread > 0 ? <ReadAllButton onPress={onReadAll} /> : null}
@@ -29,7 +29,7 @@ function NotificationHeader({ unread, onReadAll }: { unread: number; onReadAll: 
 function ReadAllButton({ onPress }: { onPress: () => void }) {
   return (
     <Pressable onPress={onPress} accessibilityRole="button">
-      <Text className="text-[12px] font-bold text-accent-ink">Tout marquer comme lu</Text>
+      <Text className="text-sm font-bold text-accent-ink">Tout marquer comme lu</Text>
     </Pressable>
   );
 }
