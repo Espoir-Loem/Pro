@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { JobOfferCard, JobOfferEmpty } from "../shared/components/JobOfferCard";
 import { JobOfferSheet } from "../shared/components/JobOfferSheet";
 import type { AccountsState } from "../shared/hooks/useAccounts";
@@ -19,11 +20,11 @@ export function JobScreen({ accounts }: Props) {
 function JobView({ accounts, selectedId, onSelect }: ViewProps) {
   const offers = sortOffers(accounts.jobs.offers);
   return (
-    <ScrollView className="flex-1 bg-canvas" contentContainerClassName="px-4 pb-8">
+    <ScreenScroll>
       <JobHeader count={offers.length} />
       <OfferList {...{ offers, onOpen: onSelect, pages: accounts.accounts }} />
       <JobSheet {...sheetProps(accounts, selectedId, onSelect)} />
-    </ScrollView>
+    </ScreenScroll>
   );
 }
 
