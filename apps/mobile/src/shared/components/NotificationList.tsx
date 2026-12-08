@@ -25,9 +25,9 @@ function NotificationRow({
     <Pressable {...rowProps(notification, onRead)}>
       <UnreadDot read={notification.read} />
       <View className="flex-1 gap-[2px]">
-        <Text className="text-[14px] font-bold text-ink">{notification.title}</Text>
-        <Text className="text-[12px] leading-[17px] text-muted">{notification.body}</Text>
-        <Text className="text-[10px] text-muted">{formatFeedDate(notification.createdAt)}</Text>
+        <Text className="text-base font-bold text-ink">{notification.title}</Text>
+        <Text className="text-sm text-muted">{notification.body}</Text>
+        <Text className="text-xs text-muted">{formatFeedDate(notification.createdAt)}</Text>
       </View>
     </Pressable>
   );
@@ -50,9 +50,5 @@ function UnreadDot({ read }: { read: boolean }) {
 }
 
 function EmptyNotifications() {
-  return (
-    <Text className="mt-4 text-[14px] leading-5 text-muted">
-      Aucune notification pour le moment.
-    </Text>
-  );
+  return <Text className="mt-4 text-base text-muted">Aucune notification pour le moment.</Text>;
 }
