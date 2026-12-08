@@ -7,6 +7,16 @@ export function formatFeedDate(value: string, now: Date = new Date()): string {
   return absoluteDate(date, now.getFullYear());
 }
 
+export function formatCommentDate(value: string, now: Date = new Date()): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  if (sameDay(date, now)) return formatTime(date);
+  const time = formatTime(date);
+  if (sameDay(date, yesterday(now))) return `Hier, ${time}`;
+  if (withinCurrentWeek(date, now)) return `${weekday(date)}, ${time}`;
+  return `${absoluteDate(date, now.getFullYear())}, ${time}`;
+}
+
 export function formatDateAndCity(
   publishedAt: string,
   city: string,
