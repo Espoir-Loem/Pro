@@ -1,4 +1,5 @@
 import { ScrollView } from "react-native";
+import type { AccountKind, JobOfferInput } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { PublishForm } from "./PublishForm";
 import { SheetHeader } from "./SheetHeader";
@@ -7,16 +8,23 @@ type Props = {
   visible: boolean;
   onClose: () => void;
   accountName: string;
+  accountKind: AccountKind;
   canPublish: boolean;
+  canPublishOffer: boolean;
   onPublishText: (body: string) => boolean;
+  onPublishOffer: (input: JobOfferInput) => boolean;
 };
 
-export function AddSheet({ visible, onClose, accountName, canPublish, onPublishText }: Props) {
+export function AddSheet(props: Props) {
+  return <AddSheetFrame {...props} />;
+}
+
+function AddSheetFrame(props: Props) {
   return (
-    <BottomSheet visible={visible} onClose={onClose}>
-      <SheetHeader onClose={onClose} />
+    <BottomSheet visible={props.visible} onClose={props.onClose}>
+      <SheetHeader onClose={props.onClose} />
       <ScrollView className="flex-1" contentContainerClassName="gap-3 pb-8">
-        <PublishForm {...{ accountName, canPublish, onPublishText }} />
+        <PublishForm {...props} />
       </ScrollView>
     </BottomSheet>
   );
