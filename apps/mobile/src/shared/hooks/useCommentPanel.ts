@@ -7,6 +7,7 @@ export function useCommentPanel({ videoId, social }: CommentPanelInput): Comment
   return {
     comments: commentTree(social.commentsFor(videoId), videoId),
     like: social.toggleCommentLike,
+    dislike: social.toggleCommentDislike,
     ...composer,
   };
 }
