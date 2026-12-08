@@ -2,6 +2,14 @@ import { copy } from "./copy";
 import { colors } from "./theme";
 import type { FiltersSheetProps, SearchViewProps } from "../types/screens/SearchScreen";
 
+export function personRowProps(onPress: () => void) {
+  return {
+    accessibilityRole: "button" as const,
+    onPress,
+    className: "flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3",
+  };
+}
+
 export function searchFabProps(onPress: () => void) {
   return {
     accessibilityRole: "button" as const,
