@@ -9,7 +9,7 @@ import { RichText } from "./RichText";
 
 export function CommentRow({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
-    <View className="flex-row gap-[16px]">
+    <View className="flex-row gap-[8px]">
       <UserAvatar comment={comment} />
       <CommentBody comment={comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
     </View>
@@ -22,12 +22,14 @@ function UserAvatar({ comment }: { comment: Comment }) {
 
 function CommentBody({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
-    <View className="flex-1 gap-[16px]">
-      <View className="flex-row items-center gap-[16px]">
-        <Text className="flex-shrink text-[12px] font-bold text-ink">{comment.author}</Text>
-        <Text className="text-[11px] text-muted">{formatFeedDate(comment.publishedAt)}</Text>
+    <View className="flex-1 gap-[8px]">
+      <View>
+        <View className="flex-row items-center gap-[8px]">
+          <Text className="flex-shrink text-[12px] font-bold text-ink">{comment.author}</Text>
+          <Text className="text-[11px] text-muted">{formatFeedDate(comment.publishedAt)}</Text>
+        </View>
+        <RichText value={comment.body} className="text-[14px] leading-[19px] text-ink" />
       </View>
-      <RichText value={comment.body} className="text-[14px] leading-[19px] text-ink" />
       <CommentActions comment={comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
     </View>
   );
@@ -35,7 +37,7 @@ function CommentBody({ comment, onReply, onLike, onDislike }: CommentRowProps) {
 
 function CommentActions({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
-    <View className="flex-row items-center gap-[16px]">
+    <View className="flex-row items-center gap-[8px]">
       <ReactionButton {...likeReaction(comment, onLike)} />
       <ReactionButton {...dislikeReaction(comment, onDislike)} />
       <ReplyButton comment={comment} onReply={onReply} />
