@@ -18,8 +18,8 @@ function runPulse(opacity: Animated.Value) {
 function startPulse(opacity: Animated.Value) {
   opacity.stopAnimation();
   Animated.sequence([
-    Animated.timing(opacity, timing(1, 10)),
-    Animated.timing(opacity, timing(0, 20)),
+    Animated.timing(opacity, timing(1, 48)),
+    Animated.timing(opacity, timing(0, 72)),
   ]).start();
 }
 
