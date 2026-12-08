@@ -36,7 +36,7 @@ function repliesProps(expanded: boolean, count: number, onPress: () => void) {
     accessibilityState: { expanded },
     accessibilityLabel: repliesLabel(expanded, count),
     onPress,
-    className: "my-2 flex-row items-center gap-[8px] py-1",
+    className: "my-2 ml-2 flex-row items-center gap-[8px] py-1",
   };
 }
 
