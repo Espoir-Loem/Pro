@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
-import { personalAccount } from "./accounts";
-import { accounts, jobOffers } from "../data";
+import { personalAccount } from "../src/shared/utils/accounts";
+import { accounts, jobOffers } from "../src/shared/data";
 import {
   canPublishOffer,
   checkJobOffer,
@@ -8,8 +8,8 @@ import {
   jobDescriptionLimit,
   makeJobOffer,
   sortOffers,
-} from "./jobs";
-import type { Account, AccountKind, AccountRole, JobOfferInput } from "../types";
+} from "../src/shared/utils/jobs";
+import type { Account, AccountKind, AccountRole, JobOfferInput } from "../src/shared/types";
 
 it("accepte une offre valide et nettoie les espaces", testValidOffer);
 it("refuse un titre hors de 3 à 80 caractères", testTitle);
