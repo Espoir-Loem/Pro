@@ -1,44 +1,16 @@
 import { AppIcon } from "./AppIcon";
-import type { SymbolViewProps } from "expo-symbols";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { squircle } from "../utils/squircle";
 import { colors } from "../utils/theme";
 import type { TabKey } from "../types";
-
-type SymbolName = SymbolViewProps["name"];
-
-type Props = {
-  active: TabKey;
-  onChange: (tab: TabKey) => void;
-};
-
-type TabDefinition = {
-  key: TabKey;
-  label: string;
-  icon: SymbolName;
-  activeIcon?: SymbolName | undefined;
-};
-
-type ItemProps = {
-  tab: TabDefinition;
-  active: boolean;
-  onFeed: boolean;
-  onChange: (tab: TabKey) => void;
-};
-
-type TabContentProps = {
-  tab: TabDefinition;
-  active: boolean;
-  onFeed: boolean;
-};
-
-type VisualProps = {
-  icon: SymbolName;
-  activeIcon?: SymbolName | undefined;
-  active: boolean;
-  onFeed: boolean;
-};
+import type {
+  Props,
+  TabDefinition,
+  ItemProps,
+  TabContentProps,
+  VisualProps,
+} from "../types/components/TabBar";
 
 const tabs: TabDefinition[] = [
   { key: "feed", label: "Feed", icon: "house", activeIcon: "house.fill" },
