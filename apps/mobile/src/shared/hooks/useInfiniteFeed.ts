@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
-import { appendPage } from "../feedPagination";
+import { appendPage } from "../utils/feedPagination";
 import type { Video } from "../types";
 
 type SetItems = Dispatch<SetStateAction<Video[]>>;
