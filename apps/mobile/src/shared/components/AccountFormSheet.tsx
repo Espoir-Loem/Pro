@@ -5,6 +5,7 @@ import { colors } from "../utils/theme";
 import type { Account, AccountInput } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { Chip } from "./Chip";
+import { FieldLabel } from "./FieldLabel";
 import { SheetHeader } from "./SheetHeader";
 
 export type AccountFormMode = "personal" | "organization" | "page";
@@ -98,57 +99,30 @@ function Field({ name, label, placeholder, fields, setFields }: FieldProps) {
   return (
     <View className="gap-1">
       <FieldLabel label={label} />
-      <FieldInput name={name} placeholder={placeholder} {...{ fields, setFields }} />
+      <TextInput
+        value={fields[name]}
+        onChangeText={(value) => setFields({ ...fields, [name]: value })}
+        placeholder={placeholder}
+        placeholderTextColor={colors.muted}
+        className={inputClass}
+      />
     </View>
   );
-}
-
-function FieldLabel({ label }: { label: string }) {
-  return (
-    <Text className="text-[11px] font-extrabold tracking-[0.6px] text-muted uppercase">
-      {label}
-    </Text>
-  );
-}
-
-type FieldInputProps = {
-  name: FieldName;
-  placeholder: string;
-  fields: DraftState;
-  setFields: (next: DraftState) => void;
-};
-
-function FieldInput({ name, placeholder, fields, setFields }: FieldInputProps) {
-  return <TextInput {...fieldInputProps({ name, placeholder, fields, setFields })} />;
-}
-
-function fieldInputProps({ name, placeholder, fields, setFields }: FieldInputProps) {
-  return {
-    value: fields[name],
-    onChangeText: (value: string) => setFields({ ...fields, [name]: value }),
-    placeholder,
-    placeholderTextColor: colors.muted,
-    className: inputClass,
-  };
 }
 
 function OrganizationPicker(props: ContentProps) {
   if (props.mode !== "page") return null;
   if (props.organizations.length === 0) return <PickerEmpty />;
-  return <PickerBody {...props} />;
-}
-
-function PickerEmpty() {
-  return <Text className="text-[13px] text-muted">Aucune organisation disponible.</Text>;
-}
-
-function PickerBody(props: ContentProps) {
   return (
     <View className="gap-1">
       <FieldLabel label="Organisation" />
       <OrganizationChips {...props} />
     </View>
   );
+}
+
+function PickerEmpty() {
+  return <Text className="text-[13px] text-muted">Aucune organisation disponible.</Text>;
 }
 
 function OrganizationChips({ organizations, fields, setFields }: ContentProps) {
