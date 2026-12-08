@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { accounts, textPosts } from "../data";
+import { accounts, textPosts } from "../src/shared/data";
 import {
   accountPosts,
   accountStats,
@@ -11,8 +11,8 @@ import {
   organizationAccount,
   pageAccount,
   personalAccount,
-} from "./accounts";
-import type { Account } from "../types";
+} from "../src/shared/utils/accounts";
+import type { Account } from "../src/shared/types";
 
 it("autorise la publication selon le type de compte et le rôle", testCanPublish);
 it("déduit les initiales d'un nom", testInitials);
