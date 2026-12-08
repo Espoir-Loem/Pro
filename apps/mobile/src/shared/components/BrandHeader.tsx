@@ -57,15 +57,34 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
   );
 }
 
-function BarContent({ active, onChange, scope, onScopeChange }: Props) {
+function BarContent({ active, onChange, scope, onScopeChange, onBack }: Props) {
   return (
     <>
       <View className="flex-1 flex-row items-center gap-3">
-        <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+        {onBack === undefined ? (
+          <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+        ) : (
+          <BackIcon onPress={onBack} />
+        )}
         {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
       </View>
       <HeaderActions active={active} onChange={onChange} />
     </>
+  );
+}
+
+function BackIcon({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Retour"
+      hitSlop={8}
+      onPress={onPress}
+      className="items-center justify-center"
+      style={[squircle, iconSizeStyle]}
+    >
+      <AppIcon name="chevron.left" size={20} tintColor={colors.accentInk} />
+    </Pressable>
   );
 }
 
