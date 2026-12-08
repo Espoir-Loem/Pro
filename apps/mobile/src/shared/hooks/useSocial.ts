@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { Dispatch, SetStateAction } from "react";
 import {
   chatMessages as seedMessages,
   conversations as seedConversations,
@@ -12,7 +13,13 @@ import {
   messagesFor,
   updateConversation,
 } from "../utils/chat";
-import { checkComment, commentsFor, makeComment, toggleCommentLike } from "../utils/comments";
+import {
+  checkComment,
+  commentsFor,
+  makeComment,
+  toggleCommentDislike,
+  toggleCommentLike,
+} from "../utils/comments";
 import { nextId } from "../utils/identity";
 import { toggleItem } from "../utils/list";
 import { markAllRead, markRead, unreadCount } from "../utils/notifications";
@@ -62,11 +69,20 @@ function useCommentStore(account: Account): CommentStore {
   const [comments, setComments] = useState<Comment[]>([]);
   return {
     comments,
-    addComment: (videoId: string, raw: string, parentId: string | null = null) =>
-      appendComment({ videoId, raw, account, comments, setComments, parentId }),
+    addComment: commentAdder(comments, setComments, account),
     commentsFor: (videoId) => commentsFor(comments, videoId),
     toggleCommentLike: (id) => setComments((current) => toggleCommentLike(current, id)),
+    toggleCommentDislike: (id) => setComments((current) => toggleCommentDislike(current, id)),
   };
+}
+
+function commentAdder(
+  comments: Comment[],
+  setComments: Dispatch<SetStateAction<Comment[]>>,
+  account: Account,
+): CommentStore["addComment"] {
+  return (videoId, raw, parentId = null) =>
+    appendComment({ videoId, raw, account, comments, setComments, parentId });
 }
 
 function appendComment(draft: CommentDraft): boolean {
