@@ -10,8 +10,8 @@ export function BackHeader({ title, onBack }: Props) {
   return (
     <View className="flex-row items-center px-4 pb-2" style={{ paddingTop: insets.top + space.md }}>
       <Pressable {...backPillProps(onBack)}>
-        <AppIcon name="chevron.left" size={16} tintColor={colors.accentInk} />
-        <Text className="text-[13px] font-bold text-ink">{title}</Text>
+        <AppIcon name="chevron.left" size={20} tintColor={colors.accentInk} />
+        <Text className="text-base font-bold text-ink">{title}</Text>
       </Pressable>
     </View>
   );
