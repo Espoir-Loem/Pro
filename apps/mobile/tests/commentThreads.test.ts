@@ -1,11 +1,18 @@
 import { expect, it } from "vitest";
-import { commentTree, replyTotal, toggleCommentLike } from "../src/shared/utils/comments";
+import {
+  commentTree,
+  replyTotal,
+  toggleCommentDislike,
+  toggleCommentLike,
+} from "../src/shared/utils/comments";
 import type { Comment } from "../src/shared/types";
 
 it("imbrique les réponses et les réponses aux réponses", testNestedReplies);
 it("ignore les commentaires d'une autre vidéo", testOtherVideo);
 it("compte toutes les réponses d'un fil", testReplyTotal);
 it("like un commentaire et retire le like", testToggleLike);
+it("dislike un commentaire et retire le dislike", testToggleDislike);
+it("rend le dislike incompatible avec le like", testLikeDislikeExclusion);
 
 function testNestedReplies() {
   const tree = commentTree(threadComments(), "v1");
@@ -32,6 +39,23 @@ function testToggleLike() {
   expect(unliked.find((comment) => comment.id === "c2")?.likeCount).toBe(0);
 }
 
+function testToggleDislike() {
+  const disliked = toggleCommentDislike(threadComments(), "c2");
+  expect(disliked.find((comment) => comment.id === "c2")?.disliked).toBe(true);
+  expect(disliked.find((comment) => comment.id === "c2")?.dislikeCount).toBe(1);
+  const restored = toggleCommentDislike(disliked, "c2");
+  expect(restored.find((comment) => comment.id === "c2")?.disliked).toBe(false);
+  expect(restored.find((comment) => comment.id === "c2")?.dislikeCount).toBe(0);
+}
+
+function testLikeDislikeExclusion() {
+  const liked = toggleCommentLike(threadComments(), "c2");
+  const disliked = toggleCommentDislike(liked, "c2");
+  expect(disliked.find((comment) => comment.id === "c2")?.liked).toBe(false);
+  expect(disliked.find((comment) => comment.id === "c2")?.likeCount).toBe(0);
+  expect(disliked.find((comment) => comment.id === "c2")?.disliked).toBe(true);
+}
+
 function threadComments(): Comment[] {
   return [comment("c1", null), comment("c2", "c1"), comment("c3", "c2"), comment("c4", null, "v2")];
 }
@@ -43,6 +67,8 @@ const baseComment = {
   publishedAt: "2026-12-08T10:00:00",
   likeCount: 0,
   liked: false,
+  dislikeCount: 0,
+  disliked: false,
   mascot: null,
 };
 
