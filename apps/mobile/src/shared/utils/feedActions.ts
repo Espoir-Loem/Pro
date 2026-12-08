@@ -1,17 +1,5 @@
-import type { SymbolName } from "../components/AppIcon";
 import type { Video } from "../types";
-
-export type FeedActionKey = "like" | "comment" | "save" | "share";
-
-export type FeedActionState = { liked: boolean; saved: boolean };
-
-export type FeedAction = {
-  key: FeedActionKey;
-  icon: SymbolName;
-  label: string;
-  value: string;
-  active: boolean;
-};
+import type { FeedActionKey, FeedActionState, FeedAction } from "../types/utils/feedActions";
 
 export const initialFeedActionState: FeedActionState = { liked: false, saved: false };
 
