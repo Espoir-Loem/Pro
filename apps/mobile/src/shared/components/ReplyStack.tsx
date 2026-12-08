@@ -1,19 +1,20 @@
 import { Pressable, Text, View } from "react-native";
-import { useToggle } from "../hooks/useToggle";
-import { replyPreview, replyPreviewCount } from "../utils/comments";
+import { useAnimatedToggle } from "../hooks/useAnimatedToggle";
+import { flattenReplies, replyPreview, replyPreviewCount } from "../utils/comments";
 import type { ReplyStackProps, ShowMoreRepliesProps } from "../types/components/ReplyStack";
-import { CommentThread } from "./CommentThread";
+import { CommentRow } from "./CommentRow";
 
 export function ReplyStack({ node, onReply, onLike, onDislike }: ReplyStackProps) {
-  const shown = useToggle(false);
-  const replies = replyPreview(node.replies, shown.value);
-  const hasMore = node.replies.length > replyPreviewCount && !shown.value;
+  const shown = useAnimatedToggle(false);
+  const allReplies = flattenReplies(node.replies);
+  const replies = replyPreview(allReplies, shown.value);
+  const hasMore = allReplies.length > replyPreviewCount && !shown.value;
   return (
-    <View className="ml-[48px] gap-[18px] border-l border-line pl-3">
+    <View className="gap-[8px]">
       {replies.map((reply) => (
-        <CommentThread
+        <CommentRow
           key={reply.comment.id}
-          node={reply}
+          comment={reply.comment}
           onReply={onReply}
           onLike={onLike}
           onDislike={onDislike}
