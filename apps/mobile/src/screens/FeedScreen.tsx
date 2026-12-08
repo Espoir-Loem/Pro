@@ -35,7 +35,7 @@ function ScopedFeed({
 function FeedEmpty({ scope }: { scope: FeedScope }) {
   return (
     <View className="flex-1 items-center justify-center bg-[#111318] px-8">
-      <Text className="text-center text-[15px] leading-6 text-white/80">{emptyMessage(scope)}</Text>
+      <Text className="text-center text-lg text-white/80">{emptyMessage(scope)}</Text>
     </View>
   );
 }
