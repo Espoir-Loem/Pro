@@ -39,3 +39,40 @@ export type Stat = {
   label: string;
   value: string;
 };
+
+export type AccountKind = "personal" | "organization";
+export type AccountRole = "owner" | "admin" | "editor" | "member";
+
+export type Account = {
+  id: string;
+  kind: AccountKind;
+  name: string;
+  initials: string;
+  trade: string;
+  city: string;
+  bio: string;
+  verified: boolean;
+  role: AccountRole;
+  organizationId: string | null;
+  parentId: string | null;
+  followers: string;
+  views: string;
+  videoCount: number;
+};
+
+export type AccountInput = {
+  kind: AccountKind;
+  name: string;
+  trade: string;
+  city: string;
+  parentId: string | null;
+};
+
+export type TextPost = {
+  id: string;
+  accountId: string;
+  body: string;
+  publishedAt: string;
+  likes: string;
+  comments: string;
+};

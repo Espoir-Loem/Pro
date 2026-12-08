@@ -1,4 +1,4 @@
-import type { Conversation, Person, Stat, Video } from "./types";
+import type { Account, Conversation, Person, TextPost, Video } from "./types";
 
 export const cities = ["Brazzaville", "Kinshasa", "Pointe-Noire"];
 
@@ -121,8 +121,96 @@ export const conversations: Conversation[] = [
   },
 ];
 
-export const profileStats: Stat[] = [
-  { label: "Vidéos", value: "12" },
-  { label: "Abonnés", value: "248" },
-  { label: "Vues", value: "3 140" },
+export const accounts: [Account, ...Account[]] = [
+  {
+    id: "a-espoir",
+    kind: "personal",
+    name: "Espoir Loemba",
+    initials: "EL",
+    trade: "Chef de projet",
+    city: "Brazzaville",
+    bio: "Je construis Pro, un réseau professionnel vidéo pour les deux Congo. Ici, on montre son travail avant de parler.",
+    verified: false,
+    role: "owner",
+    organizationId: null,
+    parentId: null,
+    followers: "248",
+    views: "3 140",
+    videoCount: 12,
+  },
+  {
+    id: "a-atelier",
+    kind: "organization",
+    name: "Atelier Kongo",
+    initials: "AK",
+    trade: "Menuiserie et agencement",
+    city: "Brazzaville",
+    bio: "Un atelier qui forme et livre des meubles sur mesure dans les deux Congo.",
+    verified: false,
+    role: "owner",
+    organizationId: "a-atelier",
+    parentId: null,
+    followers: "1 204",
+    views: "18 930",
+    videoCount: 34,
+  },
+  {
+    id: "a-atelier-bzv",
+    kind: "organization",
+    name: "Atelier Kongo Brazzaville",
+    initials: "AB",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    bio: "L'équipe de Brazzaville, atelier et pose chez le client.",
+    verified: false,
+    role: "admin",
+    organizationId: "a-atelier",
+    parentId: "a-atelier",
+    followers: "612",
+    views: "7 240",
+    videoCount: 8,
+  },
+  {
+    id: "a-atelier-pnr",
+    kind: "organization",
+    name: "Atelier Kongo Pointe-Noire",
+    initials: "AP",
+    trade: "Menuiserie",
+    city: "Pointe-Noire",
+    bio: "L'antenne de Pointe-Noire, en attente d'un rôle de publication.",
+    verified: false,
+    role: "member",
+    organizationId: "a-atelier",
+    parentId: "a-atelier",
+    followers: "184",
+    views: "1 980",
+    videoCount: 3,
+  },
+];
+
+export const textPosts: TextPost[] = [
+  {
+    id: "t1",
+    accountId: "a-espoir",
+    body: "Le prototype mobile du fil est prêt. Je cherche trois menuisiers de Brazzaville pour tester la publication vidéo cette semaine.",
+    publishedAt: "2026-12-08T09:12:00",
+    likes: "24",
+    comments: "3",
+  },
+  {
+    id: "t2",
+    accountId: "a-espoir",
+    body: "Une bonne fiche métier dit ce qu'on fait, avec quels outils et dans quelles conditions. Pas seulement un diplôme.",
+    publishedAt: "2026-12-06T17:40:00",
+    likes: "41",
+    comments: "7",
+  },
+  {
+    id: "t3",
+    accountId: "a-atelier",
+    body: "Nous ouvrons une place d'apprenti en agencement à Brazzaville en janvier. Précision et ponctualité avant tout.",
+    publishedAt: "2026-12-07T11:05:00",
+    likes: "58",
+    comments: "12",
+  },
 ];
