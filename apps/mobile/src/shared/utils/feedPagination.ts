@@ -1,5 +1,12 @@
 import type { Video } from "../types";
 
+export function mergeNew(source: Video[], current: Video[]): Video[] {
+  const known = new Set(current.map((video) => video.id));
+  const head = source.findIndex((video) => known.has(video.id));
+  const fresh = head < 0 ? source : source.slice(0, head);
+  return fresh.length === 0 ? current : [...fresh, ...current];
+}
+
 export function appendPage(source: Video[], current: Video[]): Video[] {
   if (source.length === 0) return current;
   const additions = source.map((_, index) => clonedVideo(source, current, index));
