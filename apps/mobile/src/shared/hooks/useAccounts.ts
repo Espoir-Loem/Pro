@@ -12,18 +12,20 @@ import { accounts as seedAccounts, textPosts as seedPosts } from "../data";
 import { checkTextPost, makeTextPost } from "../utils/textPost";
 import type { Account, AccountInput, AccountRole, TextPost } from "../types";
 import { useJobOffers } from "./useJobOffers";
-import type { JobsState } from "./useJobOffers";
+import type { JobsState } from "../types/hooks/useJobOffers";
 import { nextId } from "../utils/identity";
+import type {
+  AccountsState,
+  AccountStore,
+  PostStore,
+  SetAccounts,
+  SetActiveId,
+  SetPosts,
+  AccountTools,
+  AccountStateInput,
+} from "../types/hooks/useAccounts";
 
-export type AccountsState = ReturnType<typeof useAccounts>;
-type AccountStore = ReturnType<typeof useAccountStore>;
-type PostStore = ReturnType<typeof usePostStore>;
-type SetAccounts = (update: (current: Account[]) => Account[]) => void;
-type SetActiveId = (id: string) => void;
-type SetPosts = (update: (current: TextPost[]) => TextPost[]) => void;
-type AccountTools = { accounts: Account[]; setAccounts: SetAccounts; setActiveId: SetActiveId };
-
-export function useAccounts() {
+export function useAccounts(): AccountsState {
   const store = useAccountStore();
   const postStore = usePostStore(store.activeId);
   const activeAccount = activeOf(store);
@@ -31,7 +33,7 @@ export function useAccounts() {
   return accountState({ store, postStore, jobs, activeAccount });
 }
 
-function useAccountStore() {
+function useAccountStore(): AccountStore {
   const [accounts, setAccounts] = useState<Account[]>(seedAccounts);
   const [activeId, setActiveId] = useState(seedAccounts[0].id);
   const tools = { accounts, setAccounts, setActiveId };
@@ -47,7 +49,7 @@ function useCreators(tools: AccountTools) {
   return { createAccount, createPage };
 }
 
-function usePostStore(activeId: string) {
+function usePostStore(activeId: string): PostStore {
   const [posts, setPosts] = useState<TextPost[]>(seedPosts);
   const publishText = useCallback(
     (raw: string) => addPost(raw, activeId, posts, setPosts),
@@ -55,13 +57,6 @@ function usePostStore(activeId: string) {
   );
   return { posts, publishText };
 }
-
-type AccountStateInput = {
-  store: AccountStore;
-  postStore: PostStore;
-  jobs: JobsState;
-  activeAccount: Account;
-};
 
 function accountState({ store, postStore, jobs, activeAccount }: AccountStateInput) {
   return {
