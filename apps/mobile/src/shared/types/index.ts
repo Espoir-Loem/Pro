@@ -63,6 +63,7 @@ export type Account = {
   followers: string;
   views: string;
   videoCount: number;
+  mascot: AnimalKind | null;
 };
 
 export type AccountInput = {
