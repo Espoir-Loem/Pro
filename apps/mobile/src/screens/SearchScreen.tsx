@@ -41,7 +41,7 @@ function SearchView(props: SearchViewProps) {
 function SearchBody({ query, trade }: { query: string; trade: string }) {
   return (
     <ScreenScroll>
-      <Text className="mt-3 text-[26px] font-extrabold text-ink">Chercher</Text>
+      <Text className="mt-3 text-3xl font-extrabold text-ink">Chercher</Text>
       <PeopleList people={filterPeople(people, query, trade)} />
     </ScreenScroll>
   );
@@ -50,7 +50,7 @@ function SearchBody({ query, trade }: { query: string; trade: string }) {
 function SearchFab({ onPress }: { onPress: () => void }) {
   return (
     <Pressable {...searchFabProps(onPress)}>
-      <AppIcon name="slider.horizontal.3" size={24} tintColor="#FFFFFF" />
+      <AppIcon name="slider.horizontal.3" size={28} tintColor="#FFFFFF" />
     </Pressable>
   );
 }
@@ -59,7 +59,7 @@ function FiltersSheet({ visible, query, trade, onQuery, onTrade, onClose }: Filt
   return (
     <BottomSheet visible={visible} onClose={onClose}>
       <SheetHeader onClose={onClose} />
-      <Text className="text-[17px] font-extrabold text-ink">Rechercher</Text>
+      <Text className="text-xl font-extrabold text-ink">Rechercher</Text>
       <TextInput {...searchInputProps(query, onQuery)} />
       <FilterRow items={filterOptions} active={trade} onSelect={onTrade} />
     </BottomSheet>
@@ -79,9 +79,7 @@ function PeopleList({ people: items }: { people: Person[] }) {
 
 function EmptyPeople() {
   return (
-    <Text className="mt-4 text-[13px] text-muted">
-      Aucun profil ne correspond à cette recherche.
-    </Text>
+    <Text className="mt-4 text-base text-muted">Aucun profil ne correspond à cette recherche.</Text>
   );
 }
 
@@ -100,9 +98,9 @@ function PersonInfo({ person }: { person: Person }) {
   const place = `${person.trade}, ${person.city}`;
   return (
     <View className="flex-1">
-      <Text className="text-[15px] font-bold text-ink">{person.name}</Text>
-      <Text className="mt-[2px] text-[12px] text-muted">{person.note}</Text>
-      <Text className="mt-1 text-[11px] font-semibold text-accent-ink">{place}</Text>
+      <Text className="text-lg font-bold text-ink">{person.name}</Text>
+      <Text className="mt-[2px] text-sm text-muted">{person.note}</Text>
+      <Text className="mt-1 text-sm font-semibold text-accent-ink">{place}</Text>
     </View>
   );
 }
