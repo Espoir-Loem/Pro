@@ -104,11 +104,11 @@ function ShellStack() {
 const stackOptions = {
   headerShown: false,
   animation: "fade" as const,
-  animationDuration: 200,
+  animationDuration: 30,
   contentStyle: { backgroundColor: "transparent" },
 };
 
-const slideOptions = { animation: "slide_from_right" as const, animationDuration: 200 };
+const slideOptions = { animation: "slide_from_right" as const, animationDuration: 30 };
 
 function AddSheetRoute({ addOpen, onClose }: AddSheetRouteProps) {
   const { accounts, social } = useApp();
