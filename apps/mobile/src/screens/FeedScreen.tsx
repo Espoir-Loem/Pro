@@ -5,12 +5,7 @@ import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { videos } from "../shared/data";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
 import type { Video } from "../shared/types";
-
-type VideoPagesProps = {
-  pageHeight: number;
-  items: Video[];
-  onEndReached: () => void;
-};
+import type { VideoPagesProps, FeedLayoutProps } from "../shared/types/screens/FeedScreen";
 
 export function FeedScreen() {
   const [pageHeight, setPageHeight] = useState(1);
@@ -34,14 +29,6 @@ function videoPagesProps(props: FeedLayoutProps): VideoPagesProps {
     onEndReached: props.feed.loadMore,
   };
 }
-
-type FeedLayoutProps = {
-  pageHeight: number;
-  onLayout: (event: LayoutChangeEvent) => void;
-  feed: Feed;
-};
-
-type Feed = ReturnType<typeof useInfiniteFeed>;
 
 function VideoPages({ pageHeight, items, onEndReached }: VideoPagesProps) {
   return (
