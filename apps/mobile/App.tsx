@@ -5,11 +5,12 @@ import { AddSheet } from "./src/shared/components/AddSheet";
 import { BrandHeader } from "./src/shared/components/BrandHeader";
 import { TabBar } from "./src/shared/components/TabBar";
 import { useAccounts } from "./src/shared/hooks/useAccounts";
-import type { AccountsState } from "./src/shared/hooks/useAccounts";
+import type { AccountsState } from "./src/shared/types/hooks/useAccounts";
 import { screenRegistry } from "./src/screenRegistry";
-import type { ShellNavigation } from "./src/shared/hooks/useShellNavigation";
+import type { ShellNavigation } from "./src/shared/types/hooks/useShellNavigation";
 import { useShellNavigation } from "./src/shared/hooks/useShellNavigation";
 import type { TabKey } from "./src/shared/types";
+import type { ShellContentProps } from "./src/shared/types/App";
 
 function ScreenFor({ tab, accounts }: { tab: TabKey; accounts: AccountsState }) {
   const Screen = screenRegistry[tab];
@@ -25,8 +26,6 @@ function Shell({ navigation, accounts }: { navigation: ShellNavigation; accounts
     </View>
   );
 }
-
-type ShellContentProps = ShellNavigation & { accounts: AccountsState };
 
 function ShellContent(props: ShellContentProps) {
   return (
