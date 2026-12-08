@@ -8,25 +8,18 @@ import {
   jobFailureMessage,
 } from "../utils/jobs";
 import { colors } from "../utils/theme";
-import type { JobContract, JobOfferInput } from "../types";
+import type { JobOfferInput } from "../types";
 import { Chip } from "./Chip";
 import { FieldLabel } from "./FieldLabel";
 import { PublishButton } from "./PublishButton";
-
-type Props = {
-  accountName: string;
-  canPublish: boolean;
-  onPublish: (input: JobOfferInput) => boolean;
-};
-
-type Change = (patch: Partial<JobOfferInput>) => void;
-type FieldProps = { draft: JobOfferInput; change: Change };
-type FooterProps = Props & {
-  draft: JobOfferInput;
-  setDraft: (draft: JobOfferInput) => void;
-  notice: string;
-  setNotice: (notice: string) => void;
-};
+import type {
+  Props,
+  FieldProps,
+  FooterProps,
+  InputProps,
+  ContractProps,
+  TextFieldProps,
+} from "../types/components/OfferForm";
 
 const inputClass = "rounded-[12px] border border-line bg-surface p-3 text-[14px] text-ink";
 const descriptionClass =
@@ -96,13 +89,6 @@ function PlaceFields({ draft, change }: FieldProps) {
   );
 }
 
-type InputProps = {
-  label: string;
-  value: string;
-  placeholder: string;
-  onChange: (value: string) => void;
-};
-
 function OfferInput({ label, value, placeholder, onChange }: InputProps) {
   return (
     <View className="flex-1 gap-1">
@@ -121,9 +107,6 @@ function inputProps(value: string, placeholder: string, onChange: (value: string
     className: inputClass,
   };
 }
-
-type ContractProps = { value: JobContract; onChange: (value: JobContract) => void };
-type TextFieldProps = { value: string; onChange: (value: string) => void };
 
 function ContractPicker({ value, onChange }: ContractProps) {
   return (
