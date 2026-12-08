@@ -1,19 +1,15 @@
 import type { AnimalKind, Mascot } from "../types";
 
-const animals: AnimalKind[] = ["chat", "renard", "hibou", "panda", "grenouille", "pieuvre"];
+const brandAnimal: AnimalKind = "renard";
 
-const backgrounds: Record<AnimalKind, string> = {
-  chat: "#F3E4DB",
-  renard: "#FBE7D8",
-  hibou: "#E2EFE9",
-  panda: "#EDEDED",
-  grenouille: "#E4F0DC",
-  pieuvre: "#E6E4F4",
-};
+const backgrounds = ["#FBE7D8", "#E2EFE9", "#EDEDED", "#E4F0DC", "#E6E4F4"];
 
 export function mascotOf(seed: string): Mascot {
-  const animal = animals[hash(seed) % animals.length] ?? "chat";
-  return { animal, background: backgrounds[animal] };
+  return { animal: brandAnimal, background: tintOf(seed) };
+}
+
+function tintOf(seed: string): string {
+  return backgrounds[hash(seed) % backgrounds.length] ?? "#FBE7D8";
 }
 
 function hash(value: string): number {
