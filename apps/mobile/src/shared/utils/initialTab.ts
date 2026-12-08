@@ -1,5 +1,5 @@
 import { Platform } from "react-native";
-import type { TabKey } from "./types";
+import type { TabKey } from "../types";
 
 const valid: TabKey[] = [
   "feed",
