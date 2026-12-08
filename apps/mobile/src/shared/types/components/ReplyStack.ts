@@ -4,4 +4,5 @@ export type ReplyStackProps = {
   node: CommentNode;
   onReply: (comment: Comment) => void;
   onLike: (commentId: string) => void;
+  onDislike: (commentId: string) => void;
 };
