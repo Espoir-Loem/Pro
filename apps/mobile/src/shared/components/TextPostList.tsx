@@ -7,7 +7,7 @@ import type { Props } from "../types/components/TextPostList";
 export function TextPostList({ posts }: Props) {
   return (
     <View className="mx-4 mt-4 gap-2">
-      <Text className="text-[14px] font-extrabold text-ink">Publications</Text>
+      <Text className="text-base font-extrabold text-ink">Publications</Text>
       <PostItems posts={posts} />
     </View>
   );
@@ -27,9 +27,7 @@ function PostItems({ posts }: Props) {
 function EmptyPosts() {
   return (
     <View className="rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-[13px] text-muted">
-        Aucune publication sur ce compte pour le moment.
-      </Text>
+      <Text className="text-base text-muted">Aucune publication sur ce compte pour le moment.</Text>
     </View>
   );
 }
@@ -37,8 +35,8 @@ function EmptyPosts() {
 function PostCard({ post }: { post: TextPost }) {
   return (
     <View className="gap-2 rounded-[14px] border border-line bg-surface p-3">
-      <RichText value={post.body} className="text-[14px] leading-[20px] text-ink" />
-      <Text className="text-[11px] text-muted">
+      <RichText value={post.body} className="text-base text-ink" />
+      <Text className="text-sm text-muted">
         {formatFeedDate(post.publishedAt)} · {post.likes} J'aime · {post.comments} commentaires
       </Text>
     </View>
