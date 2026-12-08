@@ -4,12 +4,9 @@ import { nextOffer } from "../utils/jobs";
 import { canPublishOffer } from "../utils/permissions";
 import type { Account, JobOffer, JobOfferInput } from "../types";
 import { nextId } from "../utils/identity";
+import type { JobsState, SetOffers, OfferDraft } from "../types/hooks/useJobOffers";
 
-export type JobsState = ReturnType<typeof useJobOffers>;
-
-type SetOffers = (update: (current: JobOffer[]) => JobOffer[]) => void;
-
-export function useJobOffers(account: Account) {
+export function useJobOffers(account: Account): JobsState {
   const [offers, setOffers] = useState<JobOffer[]>(seedOffers);
   const publishOffer = usePublishOffer(account, offers, setOffers);
   return { offers, publishOffer, canPublishOffer: canPublishOffer(account) };
@@ -21,13 +18,6 @@ function usePublishOffer(account: Account, offers: JobOffer[], setOffers: SetOff
     [account, offers, setOffers],
   );
 }
-
-type OfferDraft = {
-  input: JobOfferInput;
-  account: Account;
-  offers: JobOffer[];
-  setOffers: SetOffers;
-};
 
 function addOffer({ input, account, offers, setOffers }: OfferDraft): boolean {
   const id = nextId(
