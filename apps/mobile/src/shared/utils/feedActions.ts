@@ -1,5 +1,5 @@
-import type { SymbolName } from "./components/AppIcon";
-import type { Video } from "./types";
+import type { SymbolName } from "../components/AppIcon";
+import type { Video } from "../types";
 
 export type FeedActionKey = "like" | "comment" | "save" | "share";
 
