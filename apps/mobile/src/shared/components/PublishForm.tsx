@@ -17,7 +17,7 @@ import type {
 } from "../types/components/PublishForm";
 
 const bodyInputClass =
-  "min-h-[140px] rounded-[14px] border border-line bg-surface p-3 text-[14px] text-ink";
+  "min-h-[140px] rounded-[14px] border border-line bg-surface p-3 text-base text-ink";
 const bodyTextProps = { multiline: true, textAlignVertical: "top" as const };
 
 export function PublishForm(props: Props) {
@@ -80,7 +80,7 @@ function OfferSection({ accountName, canPublishOffer, onPublishOffer }: BodyProp
 function OfferLocked() {
   return (
     <View className="rounded-[14px] bg-warm-soft p-3">
-      <Text className="text-[13px] leading-[19px] text-ink">
+      <Text className="text-base text-ink">
         Ce rôle ne permet pas de publier une offre. Attribuez le rôle recruteur à cette page.
       </Text>
     </View>
@@ -90,9 +90,7 @@ function OfferLocked() {
 function RoleWarning() {
   return (
     <View className="rounded-[14px] bg-warm-soft p-3">
-      <Text className="text-[13px] leading-[19px] text-ink">
-        Ce rôle ne permet pas de publier sur ce compte.
-      </Text>
+      <Text className="text-base text-ink">Ce rôle ne permet pas de publier sur ce compte.</Text>
     </View>
   );
 }
@@ -146,11 +144,11 @@ function CounterLine({ counter }: { counter: TextCounter }) {
 }
 
 function counterClass(over: boolean) {
-  return over ? "text-[12px] font-semibold text-warm" : "text-[12px] text-muted";
+  return over ? "text-sm font-semibold text-warm" : "text-sm text-muted";
 }
 
 function AttributionNote({ accountName }: { accountName: string }) {
-  return <Text className="text-[12px] text-muted">Publication attribuée à {accountName}.</Text>;
+  return <Text className="text-sm text-muted">Publication attribuée à {accountName}.</Text>;
 }
 
 function TextPublishButton(props: TextBodyProps) {
@@ -188,5 +186,5 @@ function bodyInputProps({ body, setBody }: TextBodyProps) {
 
 function Notice({ message }: { message: string }) {
   if (message.length === 0) return null;
-  return <Text className="text-[13px] font-semibold text-accent-ink">{message}</Text>;
+  return <Text className="text-base font-semibold text-accent-ink">{message}</Text>;
 }
