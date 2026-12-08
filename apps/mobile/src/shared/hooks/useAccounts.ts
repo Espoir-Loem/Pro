@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   accountPosts,
   assignRole,
@@ -7,10 +7,13 @@ import {
   organizationAccount,
   pageAccount,
   personalAccount,
-} from "../accounts";
+} from "../utils/accounts";
 import { accounts as seedAccounts, textPosts as seedPosts } from "../data";
-import { checkTextPost, makeTextPost } from "../textPost";
+import { checkTextPost, makeTextPost } from "../utils/textPost";
 import type { Account, AccountInput, AccountRole, TextPost } from "../types";
+import { useJobOffers } from "./useJobOffers";
+import type { JobsState } from "./useJobOffers";
+import { useSequence } from "./useSequence";
 
 export type AccountsState = ReturnType<typeof useAccounts>;
 type AccountStore = ReturnType<typeof useAccountStore>;
@@ -24,7 +27,9 @@ type StoreTools = { nextId: NextId; setAccounts: SetAccounts; setActiveId: SetAc
 export function useAccounts() {
   const store = useAccountStore();
   const postStore = usePostStore(store.activeId);
-  return accountState(store, postStore);
+  const activeAccount = activeOf(store);
+  const jobs = useJobOffers(activeAccount);
+  return accountState({ store, postStore, jobs, activeAccount });
 }
 
 function useAccountStore() {
@@ -53,11 +58,24 @@ function usePostStore(activeId: string) {
   return { posts, publishText };
 }
 
-function accountState(store: AccountStore, postStore: PostStore) {
-  const activeAccount = activeOf(store);
+type AccountStateInput = {
+  store: AccountStore;
+  postStore: PostStore;
+  jobs: JobsState;
+  activeAccount: Account;
+};
+
+function accountState({ store, postStore, jobs, activeAccount }: AccountStateInput) {
   return {
     ...store,
+    ...accountPanels(postStore, jobs, activeAccount),
     activeAccount,
+  };
+}
+
+function accountPanels(postStore: PostStore, jobs: JobsState, activeAccount: Account) {
+  return {
+    jobs,
     activePosts: accountPosts(postStore.posts, activeAccount.id),
     canPublish: canPublish(activeAccount),
     publishText: postStore.publishText,
@@ -66,14 +84,6 @@ function accountState(store: AccountStore, postStore: PostStore) {
 
 function activeOf({ accounts, activeId }: AccountStore): Account {
   return accounts.find((account) => account.id === activeId) ?? seedAccounts[0];
-}
-
-function useSequence() {
-  const sequence = useRef(0);
-  return useCallback((prefix: string) => {
-    sequence.current += 1;
-    return prefix + "-" + sequence.current;
-  }, []);
 }
 
 function useSwitch(
