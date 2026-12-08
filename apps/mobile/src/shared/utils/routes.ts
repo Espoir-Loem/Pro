@@ -20,14 +20,6 @@ const secondaryTitles: Record<string, string> = {
   "/notifications": "Notifications",
 };
 
-export function isSecondaryPath(pathname: string): boolean {
-  return (
-    pathname.startsWith(personPrefix) ||
-    pathname.startsWith(companyPrefix) ||
-    pathname in secondaryTitles
-  );
-}
-
 export function secondaryTitle(pathname: string): string {
   const prefix = pathname.startsWith(personPrefix) ? personPrefix : companyPrefix;
   if (pathname.startsWith(prefix)) return decodeURIComponent(pathname.slice(prefix.length));
