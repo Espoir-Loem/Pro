@@ -1,11 +1,17 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { headerActionsHeight, headerIconSize, headerZIndex } from "../utils/headerLayout";
+import {
+  backButtonProps,
+  feedIconColor,
+  headerActionsProps,
+  iconProps,
+  scopeTabClass,
+} from "../utils/brandHeader";
 import { feedScopes } from "../utils/feedScope";
-import { squircle } from "../utils/squircle";
+import { headerZIndex } from "../utils/headerLayout";
 import { colors, scrim, space } from "../utils/theme";
-import type { FeedScope, FeedScopeOption, TabKey } from "../types";
+import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
 import type {
   Props,
@@ -37,11 +43,7 @@ const scrimProps = {
   style: { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 },
 };
 
-const actionsHeightStyle = { height: headerActionsHeight };
-const iconSizeStyle = { minHeight: headerIconSize, minWidth: headerIconSize };
-const feedActionsStyle = { borderColor: "rgba(255,255,255,0.22)" };
-const onDark = "#FFFFFF";
-const onDarkMuted = "rgba(255,255,255,0.78)";
+const barClass = "absolute top-0 right-0 left-0 flex-row items-center justify-between px-4 pb-2";
 
 export function BrandHeader(props: Props) {
   const insets = useSafeAreaInsets();
@@ -50,22 +52,20 @@ export function BrandHeader(props: Props) {
 
 function Bar({ topInset, ...props }: Props & { topInset: number }) {
   return (
-    <View className={barClass} style={barStyle(topInset)}>
+    <View className={barClass} style={{ paddingTop: topInset + space.md, zIndex: headerZIndex }}>
       <HeaderScrim active={props.active} />
       <BarContent {...props} />
     </View>
   );
 }
 
-function BarContent({ active, onChange, scope, onScopeChange, onBack }: Props) {
+function BarContent(props: Props) {
+  const { active, onChange, scope, onScopeChange, onBack } = props;
+  if (onBack !== undefined) return <BackPill onPress={onBack} />;
   return (
     <>
       <View className="flex-1 flex-row items-center gap-3">
-        {onBack === undefined ? (
-          <HeaderIcon item={searchItem} active={active} onChange={onChange} />
-        ) : (
-          <BackIcon onPress={onBack} />
-        )}
+        <HeaderIcon item={searchItem} active={active} onChange={onChange} />
         {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
       </View>
       <HeaderActions active={active} onChange={onChange} />
@@ -73,18 +73,13 @@ function BarContent({ active, onChange, scope, onScopeChange, onBack }: Props) {
   );
 }
 
-function BackIcon({ onPress }: { onPress: () => void }) {
+function BackPill({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel="Retour"
-      hitSlop={8}
-      onPress={onPress}
-      className="items-center justify-center"
-      style={[squircle, iconSizeStyle]}
-    >
-      <AppIcon name="chevron.left" size={20} tintColor={colors.accentInk} />
-    </Pressable>
+    <View {...headerActionsProps(false)}>
+      <Pressable {...backButtonProps(onPress)}>
+        <AppIcon name="chevron.left" size={20} tintColor={colors.accentInk} />
+      </Pressable>
+    </View>
   );
 }
 
@@ -99,30 +94,17 @@ function FeedScopeTabs({ scope, onScopeChange }: FeedScopeTabsProps) {
 }
 
 function FeedScopeTab({ item, scope, onScopeChange }: FeedScopeTabProps) {
+  const selected = item.key === scope;
   return (
-    <Pressable {...scopeTabProps(item, scope, onScopeChange)}>
-      <Text className={scopeTabClass(item.key === scope)}>{item.label}</Text>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      hitSlop={6}
+      onPress={() => onScopeChange(item.key)}
+    >
+      <Text className={scopeTabClass(selected)}>{item.label}</Text>
     </Pressable>
   );
-}
-
-function scopeTabProps(
-  item: FeedScopeOption,
-  scope: FeedScope,
-  onScopeChange: (scope: FeedScope) => void,
-) {
-  return {
-    accessibilityRole: "button" as const,
-    accessibilityState: { selected: item.key === scope },
-    onPress: () => onScopeChange(item.key),
-    hitSlop: 6,
-  };
-}
-
-function scopeTabClass(active: boolean) {
-  return active
-    ? "text-[13px] font-extrabold text-white"
-    : "text-[13px] font-semibold text-white/60";
 }
 
 function HeaderScrim({ active }: { active: TabKey }) {
@@ -130,15 +112,9 @@ function HeaderScrim({ active }: { active: TabKey }) {
   return <LinearGradient {...scrimProps} colors={tone} pointerEvents="none" />;
 }
 
-const barClass = "absolute top-0 right-0 left-0 flex-row items-center justify-between px-4 pb-2";
-
-function barStyle(topInset: number) {
-  return { paddingTop: topInset + space.md, zIndex: headerZIndex };
-}
-
 function HeaderActions({ active, onChange }: { active: TabKey; onChange: (tab: TabKey) => void }) {
   return (
-    <View {...headerActionsProps(active)}>
+    <View {...headerActionsProps(active === "feed")}>
       <HeaderIcon item={chatItem} active={active} onChange={onChange} />
       <ActionSeparator onFeed={active === "feed"} />
       <HeaderIcon item={notificationsItem} active={active} onChange={onChange} />
@@ -150,36 +126,13 @@ function ActionSeparator({ onFeed }: { onFeed: boolean }) {
   return <View className={`h-4 w-px ${onFeed ? "bg-white/25" : "bg-line"}`} />;
 }
 
-function headerActionsProps(active: TabKey) {
-  return {
-    className: "flex-row items-center gap-1.5 rounded-[22px] border border-line px-1",
-    style: [squircle, actionsHeightStyle, active === "feed" ? feedActionsStyle : null],
-  };
-}
-
 function HeaderIcon({ item, active, onChange }: IconProps) {
   const on = active === item.key;
-  const color = headerIconColor(on, active === "feed");
+  const color = feedIconColor(on, active === "feed");
   const name = on ? (item.activeIcon ?? item.icon) : item.icon;
   return (
     <Pressable hitSlop={8} {...iconProps(item, on, onChange)}>
       <AppIcon name={name} size={20} tintColor={color} />
     </Pressable>
   );
-}
-
-function headerIconColor(on: boolean, onFeed: boolean) {
-  if (onFeed) return on ? onDark : onDarkMuted;
-  return on ? colors.accentInk : colors.muted;
-}
-
-function iconProps(item: HeaderTab, active: boolean, onChange: (tab: TabKey) => void) {
-  return {
-    accessibilityRole: "button" as const,
-    accessibilityLabel: item.label,
-    accessibilityState: { selected: active },
-    onPress: () => onChange(item.key),
-    className: "items-center justify-center",
-    style: [squircle, iconSizeStyle],
-  };
 }
