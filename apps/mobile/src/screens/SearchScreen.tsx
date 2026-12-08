@@ -1,54 +1,62 @@
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { Pressable, Text, TextInput, View } from "react-native";
 import { Avatar } from "../shared/components/Avatar";
+import { BottomSheet } from "../shared/components/BottomSheet";
 import { FilterRow } from "../shared/components/FilterRow";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
-import { copy } from "../shared/utils/copy";
+import { SheetHeader } from "../shared/components/SheetHeader";
 import { people, trades } from "../shared/data";
 import { allTrades, filterPeople } from "../shared/utils/searchFilter";
-import { colors } from "../shared/utils/theme";
+import { filtersSheetProps, searchFabProps, searchInputProps } from "../shared/utils/searchScreen";
 import type { Person } from "../shared/types";
-import type { BodyProps } from "../shared/types/screens/SearchScreen";
+import type { FiltersSheetProps, SearchViewProps } from "../shared/types/screens/SearchScreen";
+import { AppIcon } from "../shared/components/AppIcon";
 
 const filterOptions = [allTrades, ...trades];
 
 export function SearchScreen() {
   const [query, setQuery] = useState("");
   const [trade, setTrade] = useState<string>(allTrades);
-  return <SearchBody {...{ query, setQuery, trade, setTrade }} />;
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  return <SearchView {...{ query, trade, filtersOpen, setQuery, setTrade, setFiltersOpen }} />;
 }
 
-function SearchBody(props: BodyProps) {
+function SearchView(props: SearchViewProps) {
+  return (
+    <View className="flex-1 bg-canvas">
+      <SearchBody query={props.query} trade={props.trade} />
+      <SearchFab onPress={() => props.setFiltersOpen(true)} />
+      <FiltersSheet {...filtersSheetProps(props)} />
+    </View>
+  );
+}
+
+function SearchBody({ query, trade }: { query: string; trade: string }) {
   return (
     <ScreenScroll>
-      <SearchContent {...props} />
+      <Text className="mt-3 text-[26px] font-extrabold text-ink">Chercher</Text>
+      <PeopleList people={filterPeople(people, query, trade)} />
     </ScreenScroll>
   );
 }
 
-function SearchContent(props: BodyProps) {
+function SearchFab({ onPress }: { onPress: () => void }) {
   return (
-    <>
-      <Text className="mt-3 text-[26px] font-extrabold text-ink">Chercher</Text>
-      <SearchField value={props.query} onChange={props.setQuery} />
-      <FilterRow items={filterOptions} active={props.trade} onSelect={props.setTrade} />
-      <PeopleList people={filterPeople(people, props.query, props.trade)} />
-    </>
+    <Pressable {...searchFabProps(onPress)}>
+      <AppIcon name="slider.horizontal.3" size={24} tintColor="#FFFFFF" />
+    </Pressable>
   );
 }
 
-function SearchField({ value, onChange }: { value: string; onChange: (value: string) => void }) {
-  return <TextInput {...searchProps(value, onChange)} />;
-}
-
-function searchProps(value: string, onChange: (value: string) => void) {
-  return {
-    value,
-    onChangeText: onChange,
-    placeholder: copy.searchPlaceholder,
-    placeholderTextColor: colors.muted,
-    className: "mt-3 rounded-[14px] border border-line bg-surface px-3 py-3 text-[14px] text-ink",
-  };
+function FiltersSheet({ visible, query, trade, onQuery, onTrade, onClose }: FiltersSheetProps) {
+  return (
+    <BottomSheet visible={visible} onClose={onClose}>
+      <SheetHeader onClose={onClose} />
+      <Text className="text-[17px] font-extrabold text-ink">Rechercher</Text>
+      <TextInput {...searchInputProps(query, onQuery)} />
+      <FilterRow items={filterOptions} active={trade} onSelect={onTrade} />
+    </BottomSheet>
+  );
 }
 
 function PeopleList({ people: items }: { people: Person[] }) {
