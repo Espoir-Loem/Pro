@@ -1,8 +1,7 @@
 import { Pressable, Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
 import type { JobOffer } from "../types";
-
-type Props = { offer: JobOffer; pageName: string; onPress: () => void };
+import type { Props } from "../types/components/JobOfferCard";
 
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
   return (
