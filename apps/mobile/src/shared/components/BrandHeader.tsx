@@ -3,6 +3,7 @@ import { Animated, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   backPillProps,
+  searchPillProps,
   feedIconColor,
   headerActionsProps,
   iconProps,
@@ -62,14 +63,12 @@ function Bar({ topInset, ...props }: Props & { topInset: number }) {
 
 function BarContent(props: Props) {
   const { active, onChange, scope, onScopeChange, onBack, backTitle } = props;
-  const progress = useHeaderMotion(onBack !== undefined);
-  const main = progress.interpolate(mainRange);
-  const back = progress.interpolate(backRange);
+  const { main, back } = useHeaderMotion(onBack !== undefined);
   return (
     <View className="flex-1">
       <Animated.View {...mainLayerProps(main, onBack !== undefined)}>
         <View className="flex-1 flex-row items-center gap-3">
-          <HeaderIcon item={searchItem} active={active} onChange={onChange} />
+          <SearchEntry active={active} onChange={onChange} />
           {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
         </View>
         <HeaderActions active={active} onChange={onChange} />
@@ -78,6 +77,21 @@ function BarContent(props: Props) {
         <BackPill title={backTitle ?? ""} onPress={() => onBack?.()} />
       </Animated.View>
     </View>
+  );
+}
+
+function SearchEntry({ active, onChange }: { active: TabKey; onChange: (tab: TabKey) => void }) {
+  if (active === "feed")
+    return <HeaderIcon item={searchItem} active={active} onChange={onChange} />;
+  return <SearchPill onPress={() => onChange("search")} />;
+}
+
+function SearchPill({ onPress }: { onPress: () => void }) {
+  return (
+    <Pressable {...searchPillProps(onPress)}>
+      <AppIcon name="magnifyingglass" size={15} tintColor={colors.accentInk} />
+      <Text className="text-[13px] font-bold text-ink">Search</Text>
+    </Pressable>
   );
 }
 
@@ -144,8 +158,6 @@ function HeaderIcon({ item, active, onChange }: IconProps) {
   );
 }
 
-const mainRange = { inputRange: [0, 1], outputRange: [1, 0] };
-const backRange = { inputRange: [0, 1], outputRange: [0, 1] };
 const backLayerStyle = {
   position: "absolute" as const,
   top: 0,
@@ -154,7 +166,7 @@ const backLayerStyle = {
   justifyContent: "center" as const,
 };
 
-function mainLayerProps(opacity: Animated.AnimatedInterpolation<number>, secondary: boolean) {
+function mainLayerProps(opacity: Animated.Value, secondary: boolean) {
   return {
     style: { opacity },
     pointerEvents: secondary ? ("none" as const) : ("auto" as const),
@@ -162,10 +174,7 @@ function mainLayerProps(opacity: Animated.AnimatedInterpolation<number>, seconda
   };
 }
 
-function backLayerProps(
-  opacity: Animated.AnimatedInterpolation<number>,
-  onBack: (() => void) | undefined,
-) {
+function backLayerProps(opacity: Animated.Value, onBack: (() => void) | undefined) {
   return {
     style: [backLayerStyle, { opacity }],
     pointerEvents: onBack === undefined ? ("none" as const) : ("auto" as const),
