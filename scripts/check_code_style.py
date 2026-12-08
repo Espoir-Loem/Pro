@@ -1,3 +1,4 @@
+import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -76,8 +77,29 @@ def map_failures(text, filename):
     return [filename + ": " + str(count) + " appels map, un seul autorise par fichier TSX"]
 
 
+TYPE_PATTERN = re.compile(r"^\s*(export\s+)?(type|interface)\s+[A-Za-z_]")
+MOBILE_PREFIX = "apps/mobile/"
+TYPES_DIR = "/shared/types/"
+
+
+def type_failures(text, filename):
+    if not filename.startswith(MOBILE_PREFIX) or TYPES_DIR in filename:
+        return []
+    if not (filename.endswith(".ts") or filename.endswith(".tsx")):
+        return []
+    return [
+        filename + ":" + str(number) + ": type ou interface hors de shared/types"
+        for number, line in enumerate(text.splitlines(), start=1)
+        if TYPE_PATTERN.match(line)
+    ]
+
+
 def check_text(text, filename):
-    return comment_failures(text, filename) + map_failures(text, filename)
+    return (
+        comment_failures(text, filename)
+        + map_failures(text, filename)
+        + type_failures(text, filename)
+    )
 
 
 def source_files(root):
