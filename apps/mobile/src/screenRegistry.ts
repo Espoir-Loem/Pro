@@ -1,5 +1,4 @@
 import type { ComponentType } from "react";
-import type { AccountsState } from "./shared/hooks/useAccounts";
 import { EventScreen } from "./screens/EventScreen";
 import { FeedScreen } from "./screens/FeedScreen";
 import { JobScreen } from "./screens/JobScreen";
@@ -8,8 +7,7 @@ import { NotificationScreen } from "./screens/NotificationScreen";
 import { ProfileScreen } from "./screens/ProfileScreen";
 import { SearchScreen } from "./screens/SearchScreen";
 import type { TabKey } from "./shared/types";
-
-export type ScreenProps = { accounts: AccountsState };
+import type { ScreenProps } from "./shared/types/screenRegistry";
 
 export const screenRegistry: Record<TabKey, ComponentType<ScreenProps>> = {
   feed: FeedScreen,
