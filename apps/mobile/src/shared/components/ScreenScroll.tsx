@@ -1,8 +1,6 @@
-import type { ReactNode } from "react";
 import { ScrollView } from "react-native";
 import { useHeaderPadding } from "../hooks/useHeaderPadding";
-
-type Props = { children: ReactNode; padded?: boolean };
+import type { Props } from "../types/components/ScreenScroll";
 
 export function ScreenScroll({ children, padded = true }: Props) {
   const paddingTop = useHeaderPadding();
