@@ -1,11 +1,6 @@
 import { ScrollView } from "react-native";
 import { Chip } from "./Chip";
-
-type Props = {
-  items: string[];
-  active: string;
-  onSelect: (value: string) => void;
-};
+import type { Props } from "../types/components/FilterRow";
 
 const scrollProps = {
   horizontal: true,
