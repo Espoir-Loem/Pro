@@ -1,23 +1,18 @@
-import { AppIcon } from "./AppIcon";
-import type { SymbolViewProps } from "expo-symbols";
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { feedActionPress, feedActions } from "../feedActions";
+import type { FeedAction } from "../feedActions";
 import { formatDateAndCity } from "../feedDate";
 import { squircle } from "../squircle";
 import type { Video } from "../types";
+import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { CommentsSheet } from "./CommentsSheet";
 import { FeedDescription } from "./FeedDescription";
 
 type Props = { video: Video; height: number };
-type SymbolName = SymbolViewProps["name"];
-type Action = { key: string; icon: SymbolName; label: string; value: string };
 
-export function VideoFeedCard(props: Props) {
-  return <VideoFeedPage {...props} />;
-}
-
-function VideoFeedPage({ video, height }: Props) {
+export function VideoFeedCard({ video, height }: Props) {
   return (
     <View
       className="w-full overflow-hidden bg-[#111318]"
@@ -30,27 +25,37 @@ function VideoFeedPage({ video, height }: Props) {
 
 function VideoFeedContent({ video }: { video: Video }) {
   const [commentsOpen, setCommentsOpen] = useState(false);
-  const openComments = () => setCommentsOpen(true);
-  const closeComments = () => setCommentsOpen(false);
-  return <VideoFeedBody {...{ video, commentsOpen, openComments, closeComments }} />;
+  return <VideoFeedBody {...{ video, commentsOpen, setCommentsOpen }} />;
 }
 
-function VideoFeedBody({ video, commentsOpen, openComments, closeComments }: VideoFeedBodyProps) {
+function VideoFeedBody({ video, commentsOpen, setCommentsOpen }: VideoFeedBodyProps) {
+  const onOpenComments = () => setCommentsOpen(true);
+  const onCloseComments = () => setCommentsOpen(false);
+  return <VideoFeedScene {...{ video, commentsOpen, onOpenComments, onCloseComments }} />;
+}
+
+function VideoFeedScene({ video, commentsOpen, onOpenComments, onCloseComments }: SceneProps) {
   return (
     <>
       <Media video={video} />
-      <Caption video={video} onOpenComments={openComments} />
-      <SideActions video={video} onOpenComments={openComments} />
-      <CommentsSheet video={video} visible={commentsOpen} onClose={closeComments} />
+      <Caption video={video} onOpenComments={onOpenComments} />
+      <SideActions video={video} onOpenComments={onOpenComments} />
+      <CommentsSheet video={video} visible={commentsOpen} onClose={onCloseComments} />
     </>
   );
 }
 
+type SceneProps = {
+  video: Video;
+  commentsOpen: boolean;
+  onOpenComments: () => void;
+  onCloseComments: () => void;
+};
+
 type VideoFeedBodyProps = {
   video: Video;
   commentsOpen: boolean;
-  openComments: () => void;
-  closeComments: () => void;
+  setCommentsOpen: (open: boolean) => void;
 };
 
 function Media({ video }: { video: Video }) {
@@ -136,23 +141,13 @@ function CaptionDetailsBottom({ video }: { video: Video }) {
   );
 }
 
-function CreatorActions({ video }: { video: Video }) {
-  return <CreatorProfile video={video} />;
-}
-
 function CreatorProfile({ video }: { video: Video }) {
   return (
     <View className="relative h-11 w-11 overflow-visible">
-      <CreatorProfileButton video={video} />
+      <Pressable {...creatorProfileProps}>
+        <Avatar initials={video.initials} size={44} tone="warm" />
+      </Pressable>
     </View>
-  );
-}
-
-function CreatorProfileButton({ video }: { video: Video }) {
-  return (
-    <Pressable {...creatorProfileProps}>
-      <Avatar initials={video.initials} size={44} tone="warm" />
-    </Pressable>
   );
 }
 
@@ -187,63 +182,46 @@ function followProps(following: boolean, setFollowing: (value: boolean) => void)
 function SideActions({ video, onOpenComments }: SideActionsProps) {
   return (
     <View className="absolute bottom-[30px] right-3 items-center gap-[12px]">
-      <CreatorActions video={video} />
-      {actions(video).map((action) => renderSideAction(action, onOpenComments))}
+      <CreatorProfile video={video} />
+      <SideActionList video={video} onOpenComments={onOpenComments} />
     </View>
   );
 }
 
 type SideActionsProps = { video: Video; onOpenComments: () => void };
 
-function renderSideAction(action: Action, onOpenComments: () => void) {
+function SideActionList({ video, onOpenComments }: SideActionsProps) {
+  return <>{feedActions(video).map((action) => renderSideAction(action, onOpenComments))}</>;
+}
+
+function renderSideAction(action: FeedAction, onOpenComments: () => void) {
   return (
     <SideAction
       key={action.key}
       action={action}
-      onPress={sideActionPress(action.key, onOpenComments)}
+      onPress={feedActionPress(action.key, onOpenComments)}
     />
   );
-}
-
-function sideActionPress(key: string, onOpenComments: () => void): (() => void) | undefined {
-  return key === "comment" ? onOpenComments : undefined;
-}
-
-function actions(video: Video): Action[] {
-  return [
-    { key: "like", icon: "heart", label: "J'aime", value: video.likes },
-    { key: "comment", icon: "message", label: "Commenter", value: video.comments },
-    { key: "save", icon: "bookmark", label: "Sauvegarder", value: "" },
-    { key: "share", icon: "square.and.arrow.up", label: "Partager", value: "" },
-  ];
 }
 
 function SideAction({ action, onPress }: SideActionProps) {
   return (
     <Pressable {...sideActionProps(action, onPress)}>
-      <SideContent action={action} />
+      <AppIcon name={action.icon} size={30} tintColor="#FFFFFF" />
+      {action.value ? (
+        <Text className="text-[11px] font-bold text-white">{action.value}</Text>
+      ) : null}
     </Pressable>
   );
 }
 
-type SideActionProps = { action: Action; onPress?: (() => void) | undefined };
+type SideActionProps = { action: FeedAction; onPress?: (() => void) | undefined };
 
-function sideActionProps(action: Action, onPress: (() => void) | undefined) {
+function sideActionProps(action: FeedAction, onPress: (() => void) | undefined) {
   return {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
     className: "min-h-[44px] min-w-[44px] items-center justify-center gap-[3px]",
     onPress,
   };
-}
-
-function SideContent({ action }: { action: Action }) {
-  return (
-    <>
-      <AppIcon name={action.icon} size={30} tintColor="#FFFFFF" />
-      {action.value ? (
-        <Text className="text-[11px] font-bold text-white">{action.value}</Text>
-      ) : null}
-    </>
-  );
 }
