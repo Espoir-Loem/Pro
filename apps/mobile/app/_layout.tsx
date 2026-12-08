@@ -9,7 +9,7 @@ import { BrandHeader } from "../src/shared/components/BrandHeader";
 import { TabBar } from "../src/shared/components/TabBar";
 import { useApp } from "../src/shared/hooks/useApp";
 import { addSheetProps } from "../src/shared/utils/addSheet";
-import { isSecondaryPath, pathOfTab, tabOfPath } from "../src/shared/utils/routes";
+import { isSecondaryPath, pathOfTab, secondaryTitle, tabOfPath } from "../src/shared/utils/routes";
 import type { TabKey } from "../src/shared/types";
 import type { AddSheetRouteProps, ShellHeaderProps } from "../src/shared/types/app/layout";
 
@@ -57,6 +57,7 @@ function ShellHeader({ active, addOpen, changeTab, pathname }: ShellHeaderProps)
         scope={scope}
         onScopeChange={changeScope}
         onBack={secondary ? back : undefined}
+        backTitle={secondary ? secondaryTitle(pathname) : undefined}
       />
       <Slot />
       {secondary ? null : <TabBar active={addOpen ? "add" : active} onChange={changeTab} />}
