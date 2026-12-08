@@ -196,7 +196,11 @@ function SubtitleNote() {
 function TextForm(props: Props) {
   const [body, setBody] = useState("");
   const [notice, setNotice] = useState("");
-  return <TextFormBody {...textBodyState(props, body, setBody, notice, setNotice)} />;
+  const changeBody = (value: string) => {
+    setBody(value);
+    setNotice("");
+  };
+  return <TextFormBody {...textBodyState(props, body, changeBody, notice, setNotice)} />;
 }
 
 function textBodyState(
