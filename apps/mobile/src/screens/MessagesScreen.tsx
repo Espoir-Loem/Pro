@@ -72,7 +72,7 @@ function ConversationRow({
 }) {
   return (
     <Pressable {...rowProps(conversation, onOpen)}>
-      <Avatar seed={conversation.initials} size={44} />
+      <Avatar seed={conversation.name} size={44} />
       <Who conversation={conversation} />
       <Side conversation={conversation} />
     </Pressable>
