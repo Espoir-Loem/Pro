@@ -1,11 +1,13 @@
 import type { Video } from "../index";
+import type { SocialState } from "../hooks/useSocial";
 import type { FeedActionControls } from "../hooks/useFeedActionState";
 import type { FeedAction } from "../utils/feedActions";
 
-export type Props = { video: Video; height: number };
+export type Props = { video: Video; height: number; social: SocialState };
 
 export type SceneProps = {
   video: Video;
+  social: SocialState;
   commentsOpen: boolean;
   onOpenComments: () => void;
   onCloseComments: () => void;
@@ -14,6 +16,7 @@ export type SceneProps = {
 
 export type VideoFeedBodyProps = {
   video: Video;
+  social: SocialState;
   commentsOpen: boolean;
   setCommentsOpen: (open: boolean) => void;
   actions: FeedActionControls;
@@ -25,6 +28,7 @@ export type SideActionsProps = {
   video: Video;
   actions: FeedActionControls;
   onOpenComments: () => void;
+  commentCount: string;
 };
 
 export type SideActionListProps = SideActionsProps & { onShare: () => void };
