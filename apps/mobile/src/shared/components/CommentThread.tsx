@@ -3,6 +3,7 @@ import { useAnimatedToggle } from "../hooks/useAnimatedToggle";
 import { replyTotal } from "../utils/comments";
 import type { CommentThreadProps, RepliesToggleProps } from "../types/components/CommentThread";
 import { CommentRow } from "./CommentRow";
+import { ReplyConnector } from "./ReplyConnector";
 import { ReplyStack } from "./ReplyStack";
 
 export function CommentThread({ node, onReply, onLike, onDislike }: CommentThreadProps) {
@@ -24,7 +25,7 @@ export function CommentThread({ node, onReply, onLike, onDislike }: CommentThrea
 function RepliesToggle({ expanded, count, onPress }: RepliesToggleProps) {
   return (
     <Pressable {...repliesProps(expanded, count, onPress)}>
-      <View className="h-[1px] w-8 bg-line" />
+      <ReplyConnector />
       <Text className="text-sm font-bold text-muted">{repliesLabel(expanded, count)}</Text>
     </Pressable>
   );
