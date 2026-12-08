@@ -1,33 +1,22 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { useNotice } from "../hooks/useNotice";
+import type { NoticeState } from "../types/hooks/useNotice";
 import { copy } from "../utils/copy";
 import { textPostCounter, textPostLimit } from "../utils/textPost";
+import type { TextCounter } from "../types/utils/textPost";
 import { colors } from "../utils/theme";
-import type { AccountKind, JobOfferInput } from "../types";
 import { Chip } from "./Chip";
 import { OfferForm } from "./OfferForm";
 import { PublishButton } from "./PublishButton";
-
-type Props = {
-  accountName: string;
-  accountKind: AccountKind;
-  canPublish: boolean;
-  canPublishOffer: boolean;
-  onPublishText: (body: string) => boolean;
-  onPublishOffer: (input: JobOfferInput) => boolean;
-};
-
-type Mode = "video" | "text" | "offer";
-type BodyProps = Props & { mode: Mode };
-type Counter = ReturnType<typeof textPostCounter>;
-type TextBodyProps = Props & {
-  body: string;
-  setBody: (value: string) => void;
-  notice: string;
-  setNotice: (value: string) => void;
-  counter: Counter;
-};
+import type {
+  Props,
+  Mode,
+  BodyProps,
+  TextBodyProps,
+  PickerProps,
+  ModeChipProps,
+} from "../types/components/PublishForm";
 
 const bodyInputClass =
   "min-h-[140px] rounded-[14px] border border-line bg-surface p-3 text-[14px] text-ink";
@@ -43,9 +32,6 @@ export function PublishForm(props: Props) {
     </>
   );
 }
-
-type PickerProps = { mode: Mode; onSelect: (mode: Mode) => void; showOffer: boolean };
-type ModeChipProps = { label: string; value: Mode; mode: Mode; onSelect: (mode: Mode) => void };
 
 function ModePicker({ mode, onSelect, showOffer }: PickerProps) {
   return (
@@ -106,8 +92,6 @@ function RoleWarning() {
     </View>
   );
 }
-
-type NoticeState = ReturnType<typeof useNotice>;
 
 const videoUnavailable = "La sélection de vidéo n'est pas disponible dans ce prototype local.";
 
@@ -233,7 +217,7 @@ function TextFormFooter(props: TextBodyProps) {
   );
 }
 
-function CounterLine({ counter }: { counter: Counter }) {
+function CounterLine({ counter }: { counter: TextCounter }) {
   return (
     <Text className={counterClass(counter.over)}>
       {counter.length}/{textPostLimit} caractères
