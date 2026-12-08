@@ -2,6 +2,7 @@ import type { SymbolViewProps } from "expo-symbols";
 import { LinearGradient } from "expo-linear-gradient";
 import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { headerActionsHeight } from "../utils/headerLayout";
 import { squircle } from "../utils/squircle";
 import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
@@ -41,6 +42,7 @@ const scrimProps = {
   style: { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 },
 };
 
+const actionsHeightStyle = { height: headerActionsHeight };
 const feedActionsStyle = { borderColor: "rgba(255,255,255,0.22)" };
 const onDark = "#FFFFFF";
 const onDarkMuted = "rgba(255,255,255,0.78)";
@@ -88,8 +90,8 @@ function HeaderActions({ active, onChange }: Props) {
 
 function headerActionsProps(active: TabKey) {
   return {
-    className: "flex-row items-center gap-3 rounded-[22px] border border-line p-1.5",
-    style: [squircle, active === "feed" ? feedActionsStyle : null],
+    className: "flex-row items-center gap-3 rounded-[22px] border border-line px-1.5",
+    style: [squircle, actionsHeightStyle, active === "feed" ? feedActionsStyle : null],
   };
 }
 
