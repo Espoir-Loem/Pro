@@ -1,4 +1,4 @@
-import Svg, { Path } from "react-native-svg";
+import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { squircle } from "../utils/squircle";
 import type { Props, ShellProps } from "../types/components/ProvidedIcons";
 
@@ -100,6 +100,19 @@ function FillSvg({ size = 24, color = "currentColor", children }: ShellProps) {
   return (
     <Svg {...svgSize(size)} fill={color} style={squircle}>
       {children}
+    </Svg>
+  );
+}
+
+export function AddActionIcon({ active }: { active: boolean }) {
+  const badge = active ? "#FFFFFF" : "#0E5A4A";
+  const mark = active ? "#0E5A4A" : "#FFFFFF";
+  return (
+    <Svg width={30} height={30} viewBox="0 0 30 30">
+      <Rect x="3" y="4" width="23" height="23" rx="8.5" fill={badge} />
+      <Rect x="13.5" y="10" width="2" height="11" rx="1" fill={mark} />
+      <Rect x="9" y="14.5" width="11" height="2" rx="1" fill={mark} />
+      <Circle cx="25.5" cy="5.5" r="2.5" fill={mark} />
     </Svg>
   );
 }
