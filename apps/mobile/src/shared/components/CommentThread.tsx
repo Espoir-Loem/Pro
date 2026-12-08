@@ -9,14 +9,14 @@ export function CommentThread({ node, onReply, onLike, onDislike }: CommentThrea
   const expanded = useToggle(false);
   const count = replyTotal(node);
   return (
-    <View className="gap-[16px]">
+    <View className="gap-[18px]">
       <CommentRow comment={node.comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
-      {count === 0 ? null : (
-        <RepliesToggle expanded={expanded.value} count={count} onPress={expanded.toggle} />
-      )}
       {expanded.value ? (
         <ReplyStack node={node} onReply={onReply} onLike={onLike} onDislike={onDislike} />
       ) : null}
+      {count === 0 ? null : (
+        <RepliesToggle expanded={expanded.value} count={count} onPress={expanded.toggle} />
+      )}
     </View>
   );
 }
@@ -36,7 +36,7 @@ function repliesProps(expanded: boolean, count: number, onPress: () => void) {
     accessibilityState: { expanded },
     accessibilityLabel: repliesLabel(expanded, count),
     onPress,
-    className: "ml-[48px] min-h-[44px] flex-row items-center gap-[16px] py-1",
+    className: "ml-[48px] min-h-[44px] flex-row items-center gap-[8px] py-1",
   };
 }
 
