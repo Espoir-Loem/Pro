@@ -14,11 +14,13 @@ import { AccountSwitcher } from "../shared/components/AccountSwitcher";
 import { Avatar } from "../shared/components/Avatar";
 import { RoleEditor } from "../shared/components/RoleEditor";
 import { TextPostList } from "../shared/components/TextPostList";
+import { useApp } from "../shared/hooks/useApp";
 import type { AccountsState } from "../shared/types/hooks/useAccounts";
 import type { Account, AccountInput, Stat } from "../shared/types";
-import type { Props, BodyProps, FormProps } from "../shared/types/screens/ProfileScreen";
+import type { BodyProps, FormProps } from "../shared/types/screens/ProfileScreen";
 
-export function ProfileScreen({ accounts: state }: Props) {
+export function ProfileScreen() {
+  const { accounts: state } = useApp();
   const [formMode, setFormMode] = useState<AccountFormMode | null>(null);
   return (
     <ScreenScroll padded={false}>
