@@ -1,1 +1,1 @@
-export { ProfileScreen as default } from "../src/screens/ProfileScreen";
+export { ProfileScreen as default } from "../../src/screens/ProfileScreen";
