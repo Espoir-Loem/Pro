@@ -25,7 +25,7 @@ function RepliesToggle({ expanded, count, onPress }: RepliesToggleProps) {
   return (
     <Pressable {...repliesProps(expanded, count, onPress)}>
       <View className="h-[1px] w-8 bg-line" />
-      <Text className="text-[12px] font-bold text-muted">{repliesLabel(expanded, count)}</Text>
+      <Text className="text-sm font-bold text-muted">{repliesLabel(expanded, count)}</Text>
     </Pressable>
   );
 }
@@ -36,7 +36,7 @@ function repliesProps(expanded: boolean, count: number, onPress: () => void) {
     accessibilityState: { expanded },
     accessibilityLabel: repliesLabel(expanded, count),
     onPress,
-    className: "min-h-[44px] flex-row items-center gap-[8px] py-1",
+    className: "my-2 flex-row items-center gap-[8px] py-1",
   };
 }
 
