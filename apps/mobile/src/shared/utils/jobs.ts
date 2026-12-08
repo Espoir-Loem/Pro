@@ -1,20 +1,24 @@
 import type { Account, JobContract, JobOffer, JobOfferInput } from "../types";
+import { canPublishOffer } from "./permissions";
 
 export const jobTitleMin = 3;
 export const jobTitleLimit = 80;
 export const jobDescriptionMin = 20;
 export const jobDescriptionLimit = 800;
 
-export const contracts: JobContract[] = ["CDI", "CDD", "Stage", "Mission"];
+const contractSet: Record<JobContract, true> = {
+  CDI: true,
+  CDD: true,
+  Stage: true,
+  Mission: true,
+};
+
+export const contracts = Object.keys(contractSet) as JobContract[];
 
 export type JobFailureReason = "title" | "description" | "place" | "contract";
 
 export type JobCheck =
   { ok: true; title: string; description: string } | { ok: false; reason: JobFailureReason };
-
-export function canPublishOffer(account: Account): boolean {
-  return account.kind === "organization" && account.role === "recruiter";
-}
 
 export function checkJobOffer(input: JobOfferInput): JobCheck {
   const title = input.title.trim();
