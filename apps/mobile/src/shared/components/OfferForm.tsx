@@ -177,7 +177,9 @@ function ContractPicker({ value, onChange }: ContractProps) {
 function ContractChips({ value, onChange }: ContractProps) {
   return (
     <View className="flex-row flex-wrap gap-2">
-      {contracts.map((contract) => contractChip({ contract, value, onChange }))}
+      {contracts.map((contract) => (
+        <ContractChip key={contract} contract={contract} value={value} onChange={onChange} />
+      ))}
     </View>
   );
 }
@@ -188,17 +190,8 @@ type ChipArgs = {
   onChange: (value: JobContract) => void;
 };
 
-function contractChip(args: ChipArgs) {
-  return <Chip {...contractChipProps(args)} />;
-}
-
-function contractChipProps({ contract, value, onChange }: ChipArgs) {
-  return {
-    key: contract,
-    label: contract,
-    active: contract === value,
-    onPress: () => onChange(contract),
-  };
+function ContractChip({ contract, value, onChange }: ChipArgs) {
+  return <Chip label={contract} active={contract === value} onPress={() => onChange(contract)} />;
 }
 
 function DescriptionField({ value, onChange }: TextFieldProps) {
