@@ -3,18 +3,14 @@ import { Text, View } from "react-native";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { JobOfferCard, JobOfferEmpty } from "../shared/components/JobOfferCard";
 import { JobOfferSheet } from "../shared/components/JobOfferSheet";
+import { useApp } from "../shared/hooks/useApp";
 import type { AccountsState } from "../shared/types/hooks/useAccounts";
 import { offerPageName, sortOffers } from "../shared/utils/jobs";
-import type {
-  Props,
-  ViewProps,
-  ListProps,
-  SheetProps,
-  RowProps,
-} from "../shared/types/screens/JobScreen";
+import type { ViewProps, ListProps, SheetProps, RowProps } from "../shared/types/screens/JobScreen";
 
-export function JobScreen({ accounts }: Props) {
+export function JobScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const { accounts } = useApp();
   return <JobView {...{ accounts, selectedId, onSelect: setSelectedId }} />;
 }
 
