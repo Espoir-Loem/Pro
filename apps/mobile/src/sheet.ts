@@ -1,0 +1,12 @@
+const fallbackSheetRadius = 22;
+
+export function sheetCornerStyle(screenCornerRadius: number | null) {
+  const radius = screenCornerRadius ?? fallbackSheetRadius;
+  return { borderTopLeftRadius: radius, borderTopRightRadius: radius };
+}
+
+export function sheetHeaderClass(hasTabs: boolean): string {
+  return hasTabs
+    ? "mb-3 flex-row items-center justify-between gap-[8px] border-b border-line"
+    : "mb-3 flex-row items-center justify-end border-b border-line";
+}
