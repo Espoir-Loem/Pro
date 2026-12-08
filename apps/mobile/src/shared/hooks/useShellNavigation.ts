@@ -1,17 +1,19 @@
 import { useCallback, useState } from "react";
 import { initialTab } from "../utils/initialTab";
-import type { TabKey } from "../types";
+import type { FeedScope, TabKey } from "../types";
 import type { SetTab, SetAddOpen, ShellNavigation } from "../types/hooks/useShellNavigation";
 
 export function useShellNavigation(): ShellNavigation {
   const [tab, setTab] = useState<TabKey>(initialTab);
   const [addOpen, setAddOpen] = useState(tab === "add");
-  return {
-    tab,
-    addOpen,
-    changeTab: useCallback((next: TabKey) => navigate(next, setTab, setAddOpen), []),
-    closeAdd: useCallback(() => closeAddSheet(tab, setTab, setAddOpen), [tab]),
-  };
+  const [scope, setScope] = useState<FeedScope>("for-you");
+  return { tab, addOpen, scope, changeScope: setScope, ...useTabActions(tab, setTab, setAddOpen) };
+}
+
+function useTabActions(tab: TabKey, setTab: SetTab, setAddOpen: SetAddOpen) {
+  const changeTab = useCallback((next: TabKey) => navigate(next, setTab, setAddOpen), []);
+  const closeAdd = useCallback(() => closeAddSheet(tab, setTab, setAddOpen), [tab]);
+  return { changeTab, closeAdd };
 }
 
 function navigate(nextTab: TabKey, setTab: SetTab, setAddOpen: SetAddOpen) {
