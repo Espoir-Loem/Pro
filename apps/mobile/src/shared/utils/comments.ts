@@ -48,6 +48,12 @@ export function replyTotal(node: CommentNode): number {
   return node.replies.reduce((total, reply) => total + 1 + replyTotal(reply), 0);
 }
 
+export const replyPreviewCount = 10;
+
+export function replyPreview(replies: CommentNode[], showAll = false): CommentNode[] {
+  return showAll ? replies : replies.slice(0, replyPreviewCount);
+}
+
 export function toggleCommentLike(comments: Comment[], id: string): Comment[] {
   return comments.map((comment) => (comment.id === id ? withLike(comment) : comment));
 }
