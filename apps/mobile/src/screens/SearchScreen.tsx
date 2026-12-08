@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
+import { useRouter } from "expo-router";
 import { Avatar } from "../shared/components/Avatar";
 import { BottomSheet } from "../shared/components/BottomSheet";
 import { FilterRow } from "../shared/components/FilterRow";
@@ -7,7 +8,13 @@ import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { SheetHeader } from "../shared/components/SheetHeader";
 import { people, trades } from "../shared/data";
 import { allTrades, filterPeople } from "../shared/utils/searchFilter";
-import { filtersSheetProps, searchFabProps, searchInputProps } from "../shared/utils/searchScreen";
+import { personPath } from "../shared/utils/personProfile";
+import {
+  filtersSheetProps,
+  personRowProps,
+  searchFabProps,
+  searchInputProps,
+} from "../shared/utils/searchScreen";
 import type { Person } from "../shared/types";
 import type { FiltersSheetProps, SearchViewProps } from "../shared/types/screens/SearchScreen";
 import { AppIcon } from "../shared/components/AppIcon";
@@ -79,11 +86,13 @@ function EmptyPeople() {
 }
 
 function PersonRow({ person }: { person: Person }) {
+  const router = useRouter();
+  const onPress = () => router.push(personPath(person.name));
   return (
-    <View className="flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3">
+    <Pressable {...personRowProps(onPress)}>
       <Avatar seed={person.initials} size={44} />
       <PersonInfo person={person} />
-    </View>
+    </Pressable>
   );
 }
 
