@@ -1,4 +1,4 @@
-import type { Video } from "./types";
+import type { Video } from "../types";
 
 export function appendPage(source: Video[], current: Video[]): Video[] {
   if (source.length === 0) return current;
