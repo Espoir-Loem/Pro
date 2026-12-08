@@ -6,14 +6,17 @@ import {
   checkJobOffer,
   jobDescriptionCounter,
   jobDescriptionLimit,
+  jobFailureMessage,
   makeJobOffer,
   nextOffer,
+  offerPageName,
   sortOffers,
 } from "../src/shared/utils/jobs";
 import type { Account, AccountKind, AccountRole, JobOfferInput } from "../src/shared/types";
 
 it("accepte une offre valide et nettoie les espaces", testValidOffer);
 it("refuse un titre hors de 3 à 80 caractères", testTitle);
+it("accepte les bornes du titre et de la description", testBoundaries);
 it("refuse une description de moins de 20 caractères", testShortDescription);
 it("refuse une description de plus de 800 caractères", testLongDescription);
 it("compte les caractères d’une description trop longue", testDescriptionCounter);
@@ -25,6 +28,8 @@ it("trie des dates avec des fuseaux différents", testSortOffsets);
 it("refuse une offre si le rôle actif n'est pas recruteur", testNextOffer);
 it("porte les offres de démonstration par des pages recruteur", testSeedPages);
 it("valide les offres de démonstration", testSeedOffers);
+it("retrouve le nom de la page d'une offre", testOfferPageName);
+it("explique chaque refus d'offre", testFailureMessages);
 
 function testValidOffer() {
   const check = checkJobOffer(draft({ title: "  Menuisier agenceur  " }));
@@ -37,6 +42,25 @@ function testTitle() {
     ok: false,
     reason: "title",
   });
+}
+
+function testBoundaries() {
+  expect(checkJobOffer(draft({ title: "abc" })).ok).toBe(true);
+  expect(checkJobOffer(draft({ title: "a".repeat(80) })).ok).toBe(true);
+  expect(checkJobOffer(draft({ description: "a".repeat(20) })).ok).toBe(true);
+  expect(checkJobOffer(draft({ description: "a".repeat(800) })).ok).toBe(true);
+}
+
+function testOfferPageName() {
+  expect(offerPageName([account("organization", "recruiter")], "a-test")).toBe("Page test");
+  expect(offerPageName([], "a-test")).toBe("Page inconnue");
+}
+
+function testFailureMessages() {
+  expect(jobFailureMessage("title")).toContain("titre");
+  expect(jobFailureMessage("description")).toContain("description");
+  expect(jobFailureMessage("place")).toContain("métier");
+  expect(jobFailureMessage("contract")).toContain("contrat");
 }
 
 function testShortDescription() {
