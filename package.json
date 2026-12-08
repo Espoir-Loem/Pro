@@ -10,7 +10,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc -p apps/mobile --noEmit",
     "test": "vitest run --passWithNoTests",
     "check:docs": "python3 scripts/check_docs.py",
     "check:kpi": "python3 scripts/check_kpi.py",
