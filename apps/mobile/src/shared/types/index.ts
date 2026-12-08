@@ -41,7 +41,8 @@ export type Stat = {
 };
 
 export type AccountKind = "personal" | "organization";
-export type AccountRole = "owner" | "admin" | "editor" | "member";
+export type AccountRole = "owner" | "admin" | "editor" | "recruiter" | "member";
+export type JobContract = "CDI" | "CDD" | "Stage" | "Mission";
 
 export type Account = {
   id: string;
@@ -75,4 +76,23 @@ export type TextPost = {
   publishedAt: string;
   likes: string;
   comments: string;
+};
+
+export type JobOffer = {
+  id: string;
+  accountId: string;
+  title: string;
+  trade: string;
+  city: string;
+  contract: JobContract;
+  description: string;
+  publishedAt: string;
+};
+
+export type JobOfferInput = {
+  title: string;
+  trade: string;
+  city: string;
+  contract: JobContract;
+  description: string;
 };
