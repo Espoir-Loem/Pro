@@ -62,7 +62,7 @@ function AccountActions(props: ActionsProps) {
 function ActionButton({ label, disabled = false, onPress }: ActionProps) {
   return (
     <Pressable {...actionPressProps(disabled, onPress)}>
-      <Text className="text-[12px] font-bold text-accent-ink">{label}</Text>
+      <Text className="text-sm font-bold text-accent-ink">{label}</Text>
     </Pressable>
   );
 }
