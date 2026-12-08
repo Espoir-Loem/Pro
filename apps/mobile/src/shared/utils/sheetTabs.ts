@@ -1,6 +1,4 @@
-export type SheetTab = "description" | "comments" | "likes";
-
-export type SheetTabDefinition = { key: SheetTab; label: string };
+import type { SheetTabDefinition } from "../types/utils/sheetTabs";
 
 export const sheetTabs: readonly SheetTabDefinition[] = [
   { key: "description", label: "Info" },
