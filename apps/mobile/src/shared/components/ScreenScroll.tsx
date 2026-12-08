@@ -10,7 +10,7 @@ export function ScreenScroll({ children, padded = true }: Props) {
 function scrollProps(paddingTop: number, padded: boolean) {
   return {
     className: "flex-1 bg-canvas",
-    contentContainerStyle: { paddingTop },
+    style: { marginTop: paddingTop },
     contentContainerClassName: padded ? "px-4 pb-8" : "pb-8",
   };
 }
