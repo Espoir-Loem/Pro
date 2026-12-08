@@ -40,8 +40,8 @@ function ChatScroll({
 }) {
   return (
     <ScreenScroll>
-      <Text className="mt-3 text-[26px] font-extrabold text-ink">Chat</Text>
-      <Text className="mt-[2px] text-[13px] text-muted">Vos échanges professionnels</Text>
+      <Text className="mt-3 text-3xl font-extrabold text-ink">Chat</Text>
+      <Text className="mt-[2px] text-base text-muted">Vos échanges professionnels</Text>
       <ConversationList conversations={conversations} onOpen={onOpen} />
     </ScreenScroll>
   );
@@ -91,8 +91,8 @@ function rowProps(conversation: Conversation, onOpen: (id: string) => void) {
 function Who({ conversation }: { conversation: Conversation }) {
   return (
     <View className="flex-1">
-      <Text className="text-[14px] font-bold text-ink">{conversation.name}</Text>
-      <Text className="mt-[3px] text-[12px] text-muted" numberOfLines={1}>
+      <Text className="text-base font-bold text-ink">{conversation.name}</Text>
+      <Text className="mt-[3px] text-sm text-muted" numberOfLines={1}>
         {conversation.preview}
       </Text>
     </View>
@@ -102,7 +102,7 @@ function Who({ conversation }: { conversation: Conversation }) {
 function Side({ conversation }: { conversation: Conversation }) {
   return (
     <View className="items-end gap-[6px]">
-      <Text className="text-[11px] text-muted">{conversation.time}</Text>
+      <Text className="text-sm text-muted">{conversation.time}</Text>
       <UnreadBadge conversation={conversation} />
     </View>
   );
@@ -111,7 +111,7 @@ function Side({ conversation }: { conversation: Conversation }) {
 function UnreadBadge({ conversation }: { conversation: Conversation }) {
   if (conversation.unread === 0) return null;
   return (
-    <Text className="min-w-[20px] overflow-hidden rounded-full bg-accent px-[6px] py-[2px] text-center text-[11px] font-bold text-surface">
+    <Text className="min-w-[20px] overflow-hidden rounded-full bg-accent px-[6px] py-[2px] text-center text-sm font-bold text-surface">
       {conversation.unread}
     </Text>
   );
