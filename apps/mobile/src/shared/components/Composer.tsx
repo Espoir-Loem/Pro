@@ -43,7 +43,7 @@ function sendProps(disabled: boolean, onPress: () => void) {
     accessibilityState: { disabled },
     disabled,
     onPress,
-    className: `rounded-full bg-accent px-3 py-[6px] ${disabled ? "opacity-40" : ""}`,
+    className: `min-h-[44px] justify-center rounded-full bg-accent px-3 py-[6px] ${disabled ? "opacity-40" : ""}`,
   };
 }
 
