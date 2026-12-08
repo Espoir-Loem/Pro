@@ -2,14 +2,15 @@ import { useState } from "react";
 import { FlatList, Text, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
+import { useApp } from "../shared/hooks/useApp";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
 import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
 import type { FeedScope, Video } from "../shared/types";
-import type { ScreenProps } from "../shared/types/screenRegistry";
 import type { VideoPagesProps, FeedLayoutProps } from "../shared/types/screens/FeedScreen";
 import type { SocialState } from "../shared/types/hooks/useSocial";
 
-export function FeedScreen({ social, accounts, scope }: ScreenProps) {
+export function FeedScreen() {
+  const { social, accounts, scope } = useApp();
   const organizations = organizationNames(accounts.accounts);
   const source = scopeVideos(social.videos, scope, social.following, organizations);
   return <ScopedFeed key={scope} source={source} social={social} scope={scope} />;
