@@ -1,9 +1,8 @@
 import type { AccountsState } from "../hooks/useAccounts";
 import type { Account, JobOffer } from "../index";
 
-export type Props = { accounts: AccountsState };
-
-export type ViewProps = Props & {
+export type ViewProps = {
+  accounts: AccountsState;
   selectedId: string | null;
   onSelect: (id: string | null) => void;
 };
