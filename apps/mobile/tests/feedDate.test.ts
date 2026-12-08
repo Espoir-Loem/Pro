@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { formatDateAndCity, formatFeedDate } from "../src/shared/utils/feedDate";
+import { formatCommentDate, formatDateAndCity, formatFeedDate } from "../src/shared/utils/feedDate";
 
 const now = new Date(2026, 11, 11, 14, 35);
 
@@ -11,6 +11,7 @@ it("accepte le 12 novembre 2026", testNovemberTwelfth);
 it("affiche l'année hors année courante", testPreviousYear);
 it("masque une date invalide", testInvalid);
 it("affiche la date et la ville avec un séparateur |", testDateAndCity);
+it("affiche la date et l'heure des commentaires avec une virgule", testCommentDate);
 it("affiche la ville seule quand la date est invalide", testCityWithoutDate);
 
 function testToday() {
@@ -40,6 +41,14 @@ function testPreviousYear() {
 
 function testInvalid() {
   expect(formatFeedDate("invalide", now)).toBe("");
+}
+
+function testCommentDate() {
+  expect(formatCommentDate("2026-12-11T14:35:00", now)).toBe("14:35");
+  expect(formatCommentDate("2026-12-10T18:20:00", now)).toBe("Hier, 18:20");
+  expect(formatCommentDate("2026-12-07T10:05:00", now)).toBe("Lundi, 10:05");
+  expect(formatCommentDate("2025-11-12T09:00:00", now)).toBe("12 nov. 2025, 09:00");
+  expect(formatCommentDate("invalide", now)).toBe("");
 }
 
 function testDateAndCity() {
