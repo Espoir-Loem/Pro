@@ -1,6 +1,6 @@
 # Pro : cahier des charges produit, MVP
 
-**Statut** : version 7, 8 décembre 2026  
+**Statut** : version 8, 8 décembre 2026  
 **Périmètre** : phase 1, MVP  
 **Documents liés** : [Vision](./vision.md), [Manifeste](./manifeste.md), [Décisions](./decisions.md), [Mesure](./mesure.md), [Expérimentation](./experimentation.md), [Tableau de bord](./tableau-de-bord.md), [Grille de relecture](../Redaction/ia-defauts-et-tips.md), [Parcours](../UX/userflow.md), [Histoires](../UX/userstories.md)
 
@@ -28,8 +28,9 @@ Ces lignes ne sont pas des hypothèses. Leur statut est celui du [registre des d
 
 | Décision | Identifiant | Portée | Effet sur le MVP |
 |---|---|---|---|
-| Périmètre fil, profils, publication, chat, recherche, modération de base | D-003 | Phase 1, extension mobile par D-025 | FS-01 à FS-14 |
+| Périmètre fil, profils, publication, chat, recherche, modération de base | D-003 | Phase 1, extension mobile par D-025 et D-026 | FS-01 à FS-15 |
 | Comptes multiples, pages d'organisation et publication texte sur mobile | D-025 | Phase 1 mobile, prototype local | FS-12, FS-13, FS-14 |
+| Offres d'emploi et rôle recruteur sur mobile | D-026 | Phase 1 mobile, prototype local | FS-15 |
 | Les clients `mobile`, `web` et `desktop` livrés ensemble | D-004 | Phase 1 | Chaque FS est validée sur les trois plateformes |
 | Client desktop exécutable Windows et macOS, léger et rapide, sans attente perceptible | D-023 | Phase 1 | Cinq cibles de revue arbitrées le 26 novembre 2026 par A-03, section 9.1 |
 | Gratuité des phases 1 à 4, niveau payant en phase 5 | D-005 | Phases 1 à 4 | Aucun privilège payant dans le MVP |
@@ -66,6 +67,7 @@ Les trois clients, `mobile`, `web` et `desktop`, sont livrés ensemble en Phase 
 - Profil public simple pour les membres.
 - Publication de vidéos avec compression et modération asynchrone.
 - Sur le client mobile, un prototype local de comptes multiples, de pages d'organisation et de publication texte, selon D-025.
+- Sur le client mobile, un prototype local d'offres d'emploi publiées par une page d'organisation avec un rôle recruteur, selon D-026.
 - Sous-titres des vidéos avec son, générés puis corrigés avant publication, selon D-021.
 - Like, commentaire, suivi et sauvegarde.
 - Chat 1:1 entre membres.
@@ -78,7 +80,7 @@ Les trois clients, `mobile`, `web` et `desktop`, sont livrés ensemble en Phase 
 
 - Client desktop pour Linux. Linux est différé et non spécifié en phase 1, selon la définition de `desktop` en section 2.
 - Lives.
-- Offres d'emploi, candidatures, messagerie recruteur et vérification réelle des organisations. Le modèle de pages et de rôles est spécifié en section 14. Une première version mobile des pages d'organisation, des comptes multiples et de la publication texte est ouverte par D-025, dans un prototype local et sans backend.
+- Candidatures, messagerie recruteur et vérification réelle des organisations. Le modèle de pages et de rôles est spécifié en section 14. Une première version mobile des pages d'organisation, des comptes multiples et de la publication texte est ouverte par D-025, et une première version mobile des offres d'emploi est ouverte par D-026, dans un prototype local et sans backend.
 - Candidatures, messagerie recruteur, badge N2 et comportement propre aux niveaux N2 et N3.
 - Monétisation et publicité. Le niveau organisations payant relève de la Phase 5, avec le nom et les privilèges définis par D-011, retenue le 26 novembre 2026.
 - Recommandations personnalisées à partir d'un historique conservé.
@@ -102,8 +104,9 @@ Le MVP a besoin de quatre services extérieurs : stockage d'objets, CDN avec tra
 | Propriétaire d'organisation | Créer et faire vérifier une organisation, nommer les rôles | Prototype mobile en Phase 1 par D-025, vérification réelle en phase 2 |
 | Administrateur de page | Gérer une page au nom de l'organisation | Prototype mobile en Phase 1 par D-025 |
 | Éditeur de contenu | Publier des vidéos et des textes au nom de la page | Prototype mobile en Phase 1 par D-025 |
+| Recruteur de page | Publier une offre au nom de la page | Prototype mobile en Phase 1 par D-026, candidatures en phase 2 |
 
-Le recruteur et l'entreprise sont des rôles de la phase 2. Leurs besoins sont documentés dans la vision, mais aucune fonctionnalité ne leur est destinée dans le MVP. Les rôles internes à une organisation sont détaillés en section 14. Le propriétaire, l'administrateur et l'éditeur disposent d'une première version mobile locale par D-025, sans vérification réelle ni offres d'emploi.
+Le recruteur et l'entreprise restent des rôles de la phase 2 pour les candidatures, la vérification et la messagerie. Le prototype mobile de D-026 ouvre seulement la publication et la consultation locale d'offres. Les rôles internes à une organisation sont détaillés en section 14. Le propriétaire, l'administrateur et l'éditeur disposent d'une première version mobile locale par D-025, et le recruteur d'une première version locale par D-026, sans vérification réelle.
 
 ## 5. Matrice des droits par action
 
@@ -120,10 +123,10 @@ Le recruteur et l'entreprise sont des rôles de la phase 2. Leurs besoins sont d
 | Envoyer un message | Non | Oui | Oui | Oui |
 | Recevoir des notifications | Non | Oui | Oui | Oui |
 | Postuler à une offre | Non | Non | Phase 2, après D-010 | Phase 2 |
-| Publier une offre | Non | Non | Non | Phase 2 |
+| Publier une offre | Non | Non | Non | Oui, page avec rôle recruteur dans le prototype mobile par D-026 |
 | Voir les statistiques d’audience | Non | Non | Non | Phase 2 |
 
-Le profil vérifié et l'organisation n'ont pas de comportement propre dans le MVP, sauf la première version mobile locale ouverte par D-025. Ils figurent dans le tableau pour éviter une contradiction avec la vision. Leur activation complète arrive avec les offres d'emploi, et les rôles internes sont décrits en section 14.
+Le profil vérifié et l'organisation n'ont pas de comportement propre dans le MVP, sauf les premières versions mobiles locales ouvertes par D-025 et D-026. Ils figurent dans le tableau pour éviter une contradiction avec la vision. La publication d'offres arrive dans le prototype mobile de D-026, puis les candidatures et la vérification réelle en Phase 2. Les rôles internes sont décrits en section 14.
 
 ## 6. Parcours principaux
 
@@ -450,6 +453,30 @@ Le [modèle de décision de l'ajout des avertissements arnaque](../../research_n
 - Soit un texte valide, quand la personne publie, alors il apparaît sur le profil du compte actif.
 - Soit un changement de compte, quand il survient, alors seules les publications du nouveau compte restent visibles.
 
+### FS-15 : offres d'emploi
+
+**Histoire.** En tant que recruteur, je veux publier une offre au nom d'une page, afin d'atteindre les personnes qui ont vu le travail de l'équipe.
+
+**Règles.**
+
+- Une offre est portée par une page d'organisation dont le rôle actif est recruteur.
+- Un propriétaire ou un administrateur attribue le rôle recruteur à une page.
+- Une offre porte un titre, un métier, une ville, un contrat et une description.
+- Le titre fait de 3 à 80 caractères, la description de 20 à 800 caractères.
+- Le contrat prend une valeur parmi CDI, CDD, stage et mission.
+- L'état local est `published` et aucune modération réelle n'est exécutée.
+- La liste et le détail sont locaux au prototype mobile.
+- Aucune candidature, aucune vérification réelle et aucune messagerie recruteur ne sont traitées.
+
+**Critères d’acceptation.**
+
+- Soit une page sans rôle recruteur, quand une personne tente de publier une offre, alors la publication est refusée avec un message court.
+- Soit un compte personnel, quand il ouvre la feuille Add, alors aucun formulaire d'offre ne lui est proposé.
+- Soit une offre valide, quand le recruteur publie, alors elle apparaît immédiatement dans la liste Job avec son détail.
+- Soit un titre vide ou une description de moins de 20 caractères, quand la personne tente de publier, alors la publication est refusée.
+- Soit une description de plus de 800 caractères, quand la personne tente de publier, alors le compteur indique la limite et la publication reste désactivée.
+- Soit une offre ouverte, quand la personne consulte le détail, alors le titre, la page, le métier, la ville, le contrat, la date et la description sont affichés.
+
 ## 8. Modèle de données minimal
 
 | Table | Champs principaux |
@@ -460,6 +487,7 @@ Le [modèle de décision de l'ajout des avertissements arnaque](../../research_n
 | `organization` | identifiant, nom, état de vérification, propriétaire, création |
 | `page` | identifiant, organisation, page mère, nom, rôle, état de vérification, création |
 | `post` | identifiant, auteur, type vidéo ou texte, corps, état, création |
+| `job_offer` | identifiant, page, titre, métier, ville, contrat, description, état, création |
 | `video` | identifiant, auteur, clé d'objet, état, légende, durée, création |
 | `interaction` | identifiant, compte, vidéo, type, création |
 | `comment` | identifiant, vidéo, compte, corps, état de livraison, état de modération, création |
@@ -581,10 +609,11 @@ Aucune question ouverte ne reste au registre au 26 novembre 2026. Les décisions
 
 | Sujet | Identifiant | Phase | Traitement |
 |---|---|---|---|
-| Règle N2 pour les candidatures, vérification à la demande de l'employeur | D-010 retenue le 26 novembre 2026 | Phase 2, hors MVP | Avant l'ouverture des offres |
+| Règle N2 pour les candidatures, vérification à la demande de l'employeur | D-010 retenue le 26 novembre 2026 | Phase 2, hors MVP | Avant l'ouverture des candidatures |
 | Niveau organisations payant `Organisation Avancée`, privilèges définis | D-011 retenue le 26 novembre 2026 | Phase 5 | Avant la conception du niveau payant |
 | Budget CDN et modération, 1 000 USD par mois et 0,001 USD par vue | D-022 retenue le 26 novembre 2026 | Phase 1, avant FS-02 | Inscrite avant `video.md` et la montée en charge |
 | Comptes multiples, pages d'organisation et publication texte sur mobile | D-025 retenue le 8 décembre 2026 | Phase 1 mobile, prototype local | Avenant de réouverture mobile, FS-12 à FS-14 |
+| Offres d'emploi et rôle recruteur sur mobile | D-026 retenue le 8 décembre 2026 | Phase 1 mobile, prototype local | Avenant emploi mobile, FS-15 |
 | Équipe intérimaire et outils IA, jamais auteurs, prestataires `desktop` à nommer | A-04 arbitrée le 26 novembre 2026 | Avant le premier commit de code de stack | Porteur unique et intérimaire ; effectif du PRD comme référence de planification, pas comme engagement |
 | Jalons par critères de sortie, sans date de lancement fixée | A-05 arbitrée le 26 novembre 2026 | Toutes les phases | Date de lancement à nommer avant le planning ; recrutement et astreinte déclenchés par les critères |
 | Français seul jusqu'à la Phase 3, langues suivantes inscrites au registre | A-08 arbitrée le 26 novembre 2026, D-008 | Phases 0 à 5 | Date, responsable et marché inscrits avant le premier contenu dans une nouvelle langue |
@@ -599,16 +628,16 @@ La question de l'ordre de lecture des fichiers est tranchée dans `docs/README.m
 
 ## 14. Phase 2 : organisations, entreprises et pages
 
-Une organisation vérifiée peut posséder plusieurs pages. Toutes les pages utilisent le même modèle, avec les mêmes capacités. Une page parle au nom de l'organisation, jamais au nom d'une personne. Les actions réalisées depuis une page sont attribuées à un compte identifié et journalisées. Cette section ne modifie pas le périmètre du MVP défini en section 3, sauf la première version mobile locale ouverte par D-025.
+Une organisation vérifiée peut posséder plusieurs pages. Toutes les pages utilisent le même modèle, avec les mêmes capacités. Une page parle au nom de l'organisation, jamais au nom d'une personne. Les actions réalisées depuis une page sont attribuées à un compte identifié et journalisées. Cette section ne modifie pas le périmètre du MVP défini en section 3, sauf les premières versions mobiles locales ouvertes par D-025 et D-026.
 
 ### 14.1 Pages et rattachement
 
 - Une organisation possède une page principale, puis autant de pages rattachées que nécessaire : département, marque, antenne ou équipe.
 - Les pages rattachées portent un nom et un rattachement différents, mais elles disposent des mêmes fonctions que la page principale.
 - Aucune catégorie de page n'est réservée à un usage particulier dans le modèle. Une page peut publier, modérer et afficher des personnes dès sa création.
-- Les offres d'emploi arriveront avec la phase emploi et seront disponibles sur toutes les pages, sans créer un type de page distinct.
+- Les offres d'emploi sont disponibles sur toutes les pages, sans créer un type de page distinct. Le prototype mobile de D-026 les ouvre localement ; les offres vérifiées et les candidatures arrivent avec la phase emploi.
 
-Une page commence à l'état `unverified`. Elle ne devient publique qu'après vérification de l'entité mère. Une personne peut appartenir à plusieurs organisations avec des rôles différents, mais un rôle s'applique toujours à une page précise, jamais à l'ensemble du réseau. Dans le prototype mobile de D-025, l'état de vérification reste local et ne remplace pas cette règle.
+Une page commence à l'état `unverified`. Elle ne devient publique qu'après vérification de l'entité mère. Une personne peut appartenir à plusieurs organisations avec des rôles différents, mais un rôle s'applique toujours à une page précise, jamais à l'ensemble du réseau. Dans les prototypes mobiles de D-025 et D-026, l'état de vérification reste local et ne remplace pas cette règle.
 
 ### 14.2 Rôles dans une organisation
 
@@ -617,7 +646,7 @@ Une page commence à l'état `unverified`. Elle ne devient publique qu'après v�
 | Propriétaire | Créer l'organisation, demander la vérification, nommer et révoquer les administrateurs, supprimer la page | Publier une offre sans disposer du rôle recruteur | Compte N3, domaine ou document légal vérifié |
 | Administrateur | Modifier les paramètres de la page, inviter des personnes, nommer les éditeurs, recruteurs, analystes et modérateurs | Supprimer la page, changer le propriétaire | Nommé par le propriétaire, invitation acceptée |
 | Éditeur de contenu | Publier des vidéos et des textes au nom de la page, programmer une publication, répondre aux commentaires | Modifier les rôles, publier des offres | Compte N1 au minimum, invitation acceptée |
-| Recruteur | Publier des offres, consulter les candidatures, répondre aux candidats | Modifier les paramètres de la page, nommer d'autres rôles | Compte N2 au minimum, rôle activé en phase emploi après D-010 |
+| Recruteur | Publier des offres, consulter les candidatures, répondre aux candidats | Modifier les paramètres de la page, nommer d'autres rôles | Compte N2 au minimum en phase 2 ; prototype mobile local par D-026, sans vérification N2 réelle |
 | Analyste | Consulter les statistiques et exporter des rapports | Publier, modérer, modifier les paramètres | Nommé par un administrateur |
 | Modérateur de page | Masquer les commentaires, traiter les signalements sur le contenu de la page | Retirer la page, suspendre un compte | Nommé par un administrateur |
 | Membre de l'organisation | Être rattaché à l'organisation, apparaître dans la liste des personnes, être mentionné | Gérer la page par défaut | Invitation acceptée, email vérifié |
@@ -637,7 +666,7 @@ Une organisation peut être refusée ou suspendue. Dans ce cas, ses pages cessen
 
 ### 14.4 Ce que cela change pour le MVP
 
-D-025 ouvre sur le client mobile une première version locale des comptes multiples, des pages d'organisation et de la publication texte. Cette version ne traite ni vérification réelle, ni backend, ni offres d'emploi, ni candidatures. Le reste de cette section sert de spécification pour la phase 2 et évite de devoir réécrire la matrice des droits plus tard. Les écrans, les endpoints et les tests associés seront détaillés dans un cahier des charges de phase 2 ou dans un fichier `docs/pages-organisation.md` si le sujet devient plus dense.
+D-025 ouvre sur le client mobile une première version locale des comptes multiples, des pages d'organisation et de la publication texte. D-026 y ajoute une première version locale des offres d'emploi et du rôle recruteur. Ces versions ne traitent ni vérification réelle, ni backend, ni candidatures, ni messagerie recruteur. Le reste de cette section sert de spécification pour la phase 2 et évite de devoir réécrire la matrice des droits plus tard. Les écrans, les endpoints et les tests associés seront détaillés dans un cahier des charges de phase 2 ou dans un fichier `docs/pages-organisation.md` si le sujet devient plus dense.
 
 ### 14.5 Gratuité des phases 1 à 4 et niveau payant de la phase 5
 
