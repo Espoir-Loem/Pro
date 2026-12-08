@@ -1,5 +1,5 @@
 import { Text, View } from "react-native";
-import { squircle } from "../squircle";
+import { squircle } from "../utils/squircle";
 
 type Props = {
   initials: string;
