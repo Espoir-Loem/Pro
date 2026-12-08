@@ -2,15 +2,19 @@ import { ScrollView, Text, View } from "react-native";
 import type { CommentListProps } from "../types/components/CommentList";
 import { CommentThread } from "./CommentThread";
 
-export function CommentList({ comments, onReply, onLike }: CommentListProps) {
+export function CommentList({ comments, onReply, onLike, onDislike }: CommentListProps) {
   if (comments.length === 0) return <EmptyComments />;
   return (
-    <ScrollView className="flex-1" contentContainerClassName="gap-1 py-3">
-      <View className="gap-4">
-        {comments.map((node) => (
-          <CommentThread key={node.comment.id} node={node} onReply={onReply} onLike={onLike} />
-        ))}
-      </View>
+    <ScrollView className="flex-1" contentContainerClassName="gap-[16px] py-3">
+      {comments.map((node) => (
+        <CommentThread
+          key={node.comment.id}
+          node={node}
+          onReply={onReply}
+          onLike={onLike}
+          onDislike={onDislike}
+        />
+      ))}
     </ScrollView>
   );
 }
