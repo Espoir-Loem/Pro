@@ -1,5 +1,6 @@
 import type { Account, AccountInput, AccountRole, Stat, TextPost } from "../types";
 import { canManagePages } from "./permissions";
+import type { AccountCheck, BaseFields } from "../types/utils/accounts";
 
 export const roleLabels: Record<AccountRole, string> = {
   owner: "Propriétaire",
@@ -33,8 +34,6 @@ export function accountKindLabel(account: Account): string {
   return account.parentId === null ? "Organisation" : "Page rattachée";
 }
 
-export type AccountCheck = { ok: true } | { ok: false; message: string };
-
 export function checkAccountInput(input: AccountInput): AccountCheck {
   if (input.name.trim().length === 0) return { ok: false, message: "Donnez un nom au compte." };
   if (input.trade.trim().length === 0) return { ok: false, message: "Indiquez un métier." };
@@ -57,13 +56,6 @@ export function pageAccount(parent: Account, input: AccountInput, id: string): A
     parentId: parent.parentId ?? parent.id,
   };
 }
-
-type BaseFields = {
-  input: AccountInput;
-  id: string;
-  kind: Account["kind"];
-  role: AccountRole;
-};
 
 function baseAccount({ input, id, kind, role }: BaseFields): Account {
   return {
