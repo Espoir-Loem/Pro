@@ -9,7 +9,7 @@
     "web": {
       "bundler": "metro"
     },
-    "plugins": ["expo-status-bar", "expo-font", "expo-router"],
+    "plugins": ["expo-status-bar", "expo-font", "expo-router", "expo-video"],
     "scheme": "pro"
   }
 }
