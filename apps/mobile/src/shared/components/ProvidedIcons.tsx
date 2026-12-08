@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Svg, { Path } from "react-native-svg";
-import { squircle } from "../squircle";
+import { squircle } from "../utils/squircle";
 
 type Props = { size?: number; color?: string };
 type ShellProps = Props & { children: ReactNode };
