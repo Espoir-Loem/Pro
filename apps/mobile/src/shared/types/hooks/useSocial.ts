@@ -15,8 +15,9 @@ export type VideoStore = {
 
 export type CommentStore = {
   comments: Comment[];
-  addComment: (videoId: string, body: string) => boolean;
+  addComment: (videoId: string, body: string, parentId?: string | null) => boolean;
   commentsFor: (videoId: string) => Comment[];
+  toggleCommentLike: (commentId: string) => void;
 };
 
 export type ChatTools = {
@@ -64,4 +65,5 @@ export type CommentDraft = {
   account: Account;
   comments: Comment[];
   setComments: (update: (current: Comment[]) => Comment[]) => void;
+  parentId: string | null;
 };
