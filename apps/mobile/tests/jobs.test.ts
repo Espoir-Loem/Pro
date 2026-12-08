@@ -7,6 +7,7 @@ import {
   jobDescriptionCounter,
   jobDescriptionLimit,
   makeJobOffer,
+  nextOffer,
   sortOffers,
 } from "../src/shared/utils/jobs";
 import type { Account, AccountKind, AccountRole, JobOfferInput } from "../src/shared/types";
@@ -20,6 +21,8 @@ it("refuse un métier, une ville ou un contrat absent", testPlaceAndContract);
 it("réserve la publication d'offre au rôle recruteur d'une page", testCanPublishOffer);
 it("construit une offre publiée par une page", testMakeOffer);
 it("trie les offres de la plus récente à la plus ancienne", testSortOffers);
+it("trie des dates avec des fuseaux différents", testSortOffsets);
+it("refuse une offre si le rôle actif n'est pas recruteur", testNextOffer);
 it("porte les offres de démonstration par des pages recruteur", testSeedPages);
 it("valide les offres de démonstration", testSeedOffers);
 
@@ -78,6 +81,23 @@ function testMakeOffer() {
   const offer = makeJobOffer(draft(), "a-page", "j-new", "2026-12-08T10:00:00");
   expect(offer).toEqual(offerShape());
   expect(makeJobOffer(draft({ title: "" }), "a-page", "j-bad", "2026-12-08T10:00:00")).toBeNull();
+}
+
+function testSortOffsets() {
+  const recent = makeJobOffer(draft(), "a-page", "j-a", "2026-12-08T08:30:00+01:00");
+  const older = makeJobOffer(draft(), "a-page", "j-b", "2026-12-08T07:20:00Z");
+  if (!recent || !older) throw new Error("Offre de test absente");
+  expect(sortOffers([older, recent]).map((offer) => offer.id)).toEqual(["j-a", "j-b"]);
+}
+
+function testNextOffer() {
+  const now = "2026-12-08T10:00:00";
+  const recruiter = account("organization", "recruiter");
+  expect(nextOffer(draft(), recruiter, "j-9", now)).toMatchObject({
+    id: "j-9",
+    accountId: "a-test",
+  });
+  expect(nextOffer(draft(), account("organization", "editor"), "j-9", now)).toBeNull();
 }
 
 function testSortOffers() {
