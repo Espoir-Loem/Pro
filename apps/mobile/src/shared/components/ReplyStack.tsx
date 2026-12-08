@@ -4,6 +4,7 @@ import { flattenReplies, replyPreview, replyPreviewCount } from "../utils/commen
 import type { CommentRowProps } from "../types/components/CommentRow";
 import type { ReplyStackProps, ShowMoreRepliesProps } from "../types/components/ReplyStack";
 import { CommentRow } from "./CommentRow";
+import { ReplyConnector } from "./ReplyConnector";
 
 export function ReplyStack({ node, onReply, onLike, onDislike }: ReplyStackProps) {
   const shown = useAnimatedToggle(false);
@@ -34,12 +35,6 @@ function ReplyItem(props: CommentRowProps) {
         <CommentRow {...props} />
       </View>
     </View>
-  );
-}
-
-function ReplyConnector() {
-  return (
-    <View className="mt-[16px] h-[24px] w-[24px] rounded-bl-[24px] border-b border-l border-line" />
   );
 }
 
