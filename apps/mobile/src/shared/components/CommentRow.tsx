@@ -17,14 +17,14 @@ export function CommentRow({ comment, onReply, onLike, onDislike }: CommentRowPr
 }
 
 function UserAvatar({ comment }: { comment: Comment }) {
-  return <Avatar seed={comment.author} animal={comment.mascot} size={36} />;
+  return <Avatar seed={comment.author} animal={comment.mascot} size={40} />;
 }
 
 function CommentBody({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
     <View className="flex-1 gap-[8px]">
       <View>
-        <Text className="text-sm font-bold text-muted">{comment.author}</Text>
+        <Text className="text-xs font-semibold text-line">{comment.author}</Text>
         <RichText value={comment.body} className="text-base text-ink" />
       </View>
       <CommentActions comment={comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
@@ -85,7 +85,7 @@ function ReactionButton(props: ReactionButtonProps) {
         size={22}
         tintColor={props.tintColor}
       />
-      <Text className="text-sm font-semibold text-muted">{props.count}</Text>
+      <Text className="text-xs font-semibold text-muted">{props.count}</Text>
     </Pressable>
   );
 }
