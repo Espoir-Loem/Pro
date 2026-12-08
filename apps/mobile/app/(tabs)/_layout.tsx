@@ -1,0 +1,32 @@
+import { View } from "react-native";
+import { Slot, usePathname, useRouter } from "expo-router";
+import { BrandHeader } from "../../src/shared/components/BrandHeader";
+import { TabBar } from "../../src/shared/components/TabBar";
+import { useApp } from "../../src/shared/hooks/useApp";
+import { pathOfTab, tabOfPath } from "../../src/shared/utils/routes";
+import type { TabKey } from "../../src/shared/types";
+
+export default function TabsLayout() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const { scope, changeScope, addOpen, openAdd } = useApp();
+  const active = tabOfPath(pathname);
+  const changeTab = (tab: TabKey) => {
+    if (tab === "add") return openAdd();
+    router.replace(pathOfTab(tab));
+  };
+  return (
+    <View className="flex-1 items-center bg-backdrop">
+      <View className="flex-1 w-full max-w-[430px] bg-canvas">
+        <BrandHeader
+          active={active}
+          onChange={changeTab}
+          scope={scope}
+          onScopeChange={changeScope}
+        />
+        <Slot />
+        <TabBar active={addOpen ? "add" : active} onChange={changeTab} />
+      </View>
+    </View>
+  );
+}
