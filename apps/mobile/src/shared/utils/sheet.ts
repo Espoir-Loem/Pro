@@ -1,4 +1,6 @@
-const fallbackSheetRadius = 22;
+import { radius } from "./theme";
+
+const fallbackSheetRadius = radius.lg;
 
 export function sheetCornerStyle(screenCornerRadius: number | null) {
   const radius = screenCornerRadius ?? fallbackSheetRadius;
