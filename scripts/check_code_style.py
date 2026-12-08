@@ -4,6 +4,7 @@ from pathlib import Path
 
 SOURCE_SUFFIXES = {".ts", ".tsx", ".rs"}
 IGNORED_PARTS = {".git", "node_modules", "target", "dist", ".tmp"}
+IGNORED_NAMES = {"uniwind-types.d.ts"}
 
 
 @dataclass
@@ -83,7 +84,7 @@ def source_files(root):
     for path in root.rglob("*"):
         if not path.is_file() or path.suffix not in SOURCE_SUFFIXES:
             continue
-        if any(part in IGNORED_PARTS for part in path.parts):
+        if any(part in IGNORED_PARTS for part in path.parts) or path.name in IGNORED_NAMES:
             continue
         yield path
 
