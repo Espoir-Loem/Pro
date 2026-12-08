@@ -20,11 +20,13 @@ export function JobScreen({ accounts }: Props) {
 function JobView({ accounts, selectedId, onSelect }: ViewProps) {
   const offers = sortOffers(accounts.jobs.offers);
   return (
-    <ScreenScroll>
-      <JobHeader count={offers.length} />
-      <OfferList {...{ offers, onOpen: onSelect, pages: accounts.accounts }} />
+    <>
+      <ScreenScroll>
+        <JobHeader count={offers.length} />
+        <OfferList {...{ offers, onOpen: onSelect, pages: accounts.accounts }} />
+      </ScreenScroll>
       <JobSheet {...sheetProps(accounts, selectedId, onSelect)} />
-    </ScreenScroll>
+    </>
   );
 }
 
