@@ -2,7 +2,7 @@ import { Pressable, Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
 import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
-import { deadlineChipClass, offerTint, saveButtonClass } from "../utils/jobCard";
+import { deadlineChipClass, offerTags, offerTint, saveButtonClass } from "../utils/jobCard";
 import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import { salaryLabel } from "../utils/jobSalary";
 import { colors } from "../utils/theme";
@@ -56,8 +56,9 @@ function OfferPanel({ offer }: OfferPanelProps) {
         {offer.description}
       </Text>
       <View className="mt-5 flex-row flex-wrap gap-2">
-        <OfferTag label={offer.contract} />
-        <OfferTag label={offer.trade} />
+        {offerTags(offer).map((tag) => (
+          <OfferTag key={tag} label={tag} />
+        ))}
       </View>
     </View>
   );
