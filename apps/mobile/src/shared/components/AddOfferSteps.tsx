@@ -3,6 +3,7 @@ import { addCounter } from "../utils/addFlow";
 import { contracts, jobDescriptionLimit } from "../utils/jobs";
 import type { AddPlaceStepProps } from "../types/components/AddFlow";
 import { AddDeadlinePicker } from "./AddDeadlinePicker";
+import { AddSalaryFields } from "./AddSalaryFields";
 import { AddTextField } from "./AddTextField";
 import { Chip } from "./Chip";
 import { FieldLabel } from "./FieldLabel";
@@ -22,13 +23,7 @@ export function AddRoleStep({ offer, onChange }: AddPlaceStepProps) {
         placeholder="Menuiserie"
         onChange={(trade) => onChange({ trade })}
       />
-      <AddTextField
-        label="Salaire mensuel en FCFA"
-        value={offer.salary}
-        placeholder="250000, ou vide si à négocier"
-        onChange={(salary) => onChange({ salary })}
-        numeric
-      />
+      <AddSalaryFields offer={offer} onChange={onChange} />
     </>
   );
 }
