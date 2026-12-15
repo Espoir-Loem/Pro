@@ -1,6 +1,6 @@
 import type { JobOfferInput } from "../index";
 
-export type JobFailureReason = "title" | "description" | "place" | "contract";
+export type JobFailureReason = "title" | "description" | "place" | "contract" | "deadline";
 
 export type JobCheck =
   { ok: true; title: string; description: string } | { ok: false; reason: JobFailureReason };
