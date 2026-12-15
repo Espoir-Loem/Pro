@@ -67,7 +67,7 @@ function OfferPanel({ offer }: OfferPanelProps) {
 function SalaryChip({ salary }: { salary: SalaryRange }) {
   if (!salaryLabel(salary)) return null;
   return (
-    <View className="rounded-full border border-ink/20 px-3.5 py-2">
+    <View className="rounded-full bg-ink/[0.07] px-3.5 py-2">
       <Text className="text-[15px] font-extrabold tracking-[-0.2px] text-ink">
         {salaryLabel(salary)}
       </Text>
