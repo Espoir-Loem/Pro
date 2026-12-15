@@ -10,7 +10,11 @@ export type AddChoiceListProps = {
   onChoose: (kind: AddKind) => void;
 };
 
-export type AddChoiceCardProps = { choice: AddChoice; onChoose: (kind: AddKind) => void };
+export type AddChoiceCardProps = {
+  choice: AddChoice;
+  divider: string;
+  onChoose: (kind: AddKind) => void;
+};
 
 export type AddWizardProps = { flow: AddFlow & { kind: AddKind }; accountName: string };
 
