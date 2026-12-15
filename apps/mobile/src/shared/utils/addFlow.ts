@@ -1,8 +1,9 @@
 import { videoPosters } from "../data";
+import { deadlineDate, parseDeadline } from "./jobDeadline";
 import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
 import { checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
-import type { VideoInput } from "../types";
+import type { JobOfferInput, VideoInput } from "../types";
 import type {
   AddChoice,
   AddChoiceInput,
@@ -24,7 +25,11 @@ export const addSteps: Record<AddKind, AddStep[]> = {
   text: [{ key: "body", title: "Écrivez votre texte", hint: "500 caractères au plus." }],
   offer: [
     { key: "role", title: "Le poste", hint: "Le titre est la première chose lue." },
-    { key: "place", title: "Lieu et contrat", hint: "Où, et sous quel contrat." },
+    {
+      key: "place",
+      title: "Lieu, contrat, échéance",
+      hint: "Où, sous quel contrat, et jusqu'à quand.",
+    },
     { key: "description", title: "Description", hint: "Les tâches et les conditions." },
   ],
 };
@@ -63,9 +68,17 @@ function choiceLocked(kind: AddKind, input: AddChoiceInput): boolean {
 
 /** Fresh draft shared by every flow. */
 export function emptyAddDraft(): AddDraft {
-  const offer = { title: "", trade: "", city: "", contract: "CDI" as const, description: "" };
-  return { posterId: videoPosters[0].id, caption: "", body: "", offer };
+  return { posterId: videoPosters[0].id, caption: "", body: "", offer: { ...emptyOffer } };
 }
+
+const emptyOffer: JobOfferInput = {
+  title: "",
+  trade: "",
+  city: "",
+  contract: "CDI",
+  description: "",
+  deadline: "",
+};
 
 /** Whether the index points past the last step, on the recap. */
 export function isAddRecap(kind: AddKind, index: number): boolean {
@@ -94,7 +107,8 @@ const stepChecks: Record<AddStepKey, (draft: AddDraft) => boolean> = {
   caption: (draft) => checkVideoCaption(draft.caption).ok,
   body: (draft) => checkTextPost(draft.body).ok,
   role: (draft) => titleReady(draft.offer.title) && draft.offer.trade.trim().length > 0,
-  place: (draft) => draft.offer.city.trim().length > 0,
+  place: (draft) =>
+    draft.offer.city.trim().length > 0 && parseDeadline(draft.offer.deadline) !== null,
   description: (draft) => checkJobOffer(draft.offer).ok,
 };
 
@@ -121,6 +135,7 @@ const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
     { label: "Métier", value: offer.trade.trim(), step: 0 },
     { label: "Ville", value: offer.city.trim(), step: 1 },
     { label: "Contrat", value: offer.contract, step: 1 },
+    { label: "Échéance", value: deadlineDate(offer.deadline), step: 1 },
     { label: "Description", value: offer.description.trim(), step: 2 },
   ],
 };
