@@ -31,7 +31,7 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 4. Job
 
-Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à la rangée des filtres choisis. Chaque filtre choisi garde un simple contour et porte à droite une croix sur pastille sombre qui le retire de la liste. En bout de rangée, « + Ajouter » ouvre un panneau qui liste les filtres par famille (temps de travail, lieu de travail, contrat) ; la sélection n'est appliquée qu'avec « Valider », et fermer le panneau l'abandonne. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
+Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à la rangée des filtres choisis. Chaque filtre choisi garde un simple contour et porte à droite une croix sur pastille sombre qui le retire de la liste. En tête de rangée, « + Ajouter » reste fixe et toujours visible pendant que les filtres choisis défilent ; il ouvre un panneau qui liste les filtres par famille (temps de travail, lieu de travail, contrat), au même design : « + » à gauche pour un filtre à ajouter, croix à droite pour un filtre choisi ; la sélection n'est appliquée qu'avec « Valider », et fermer le panneau l'abandonne. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
 
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
@@ -100,4 +100,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (214 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (215 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
