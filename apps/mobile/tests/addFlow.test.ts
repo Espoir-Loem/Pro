@@ -26,6 +26,7 @@ it("annonce l'étape puis le récapitulatif", testProgress);
 it("avance jusqu'au récapitulatif et pas au-delà", testNext);
 it("revient à la liste depuis la première étape", testPrevious);
 it("bloque l'étape tant que le champ est invalide", testStepReady);
+it("refuse un salaire illisible à l'étape du poste", testSalaryStep);
 it("exige une échéance avant de quitter l'étape du lieu", testDeadlineStep);
 it("récapitule l'offre avec l'étape à modifier", testRecap);
 it("prépare la vidéo avec les couleurs du visuel choisi", testVideoInput);
@@ -41,6 +42,7 @@ const offer: JobOfferInput = {
   contract: "CDI",
   description: "Pose de cuisines et agencement sur mesure en atelier.",
   deadline: "2026-12-31",
+  salary: "250000",
 };
 
 function offerDraft(): AddDraft {
@@ -105,6 +107,11 @@ function testStepReady() {
   expect(stepReady("offer", 2, offerDraft())).toBe(true);
 }
 
+function testSalaryStep() {
+  const badSalary = { ...offer, salary: "beaucoup" };
+  expect(stepReady("offer", 0, { ...offerDraft(), offer: badSalary })).toBe(false);
+}
+
 function testDeadlineStep() {
   const noDeadline = { ...offer, deadline: "" };
   expect(stepReady("offer", 1, { ...offerDraft(), offer: noDeadline })).toBe(false);
@@ -117,6 +124,7 @@ function testRecap() {
   expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
   expect(items.find((item) => item.label === "Échéance")?.value).toBe("31 déc. 2026");
   expect(items[0]?.label).toBe("Poste");
+  expect(items.find((item) => item.label === "Salaire")?.value).toBe("250 000 FCFA / mois");
 }
 
 function testVideoInput() {
