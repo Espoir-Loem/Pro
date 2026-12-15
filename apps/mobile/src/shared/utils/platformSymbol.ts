@@ -36,5 +36,5 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
 export function platformSymbol(name: SymbolName): PlatformName {
   if (typeof name !== "string") return name;
   const android = androidSymbols[name];
-  return android === undefined ? { ios: name } : { ios: name, android };
+  return android === undefined ? { ios: name } : { ios: name, android, web: android };
 }
