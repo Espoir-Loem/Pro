@@ -31,7 +31,7 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 4. Job
 
-Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à une rangée de filtres défilante : « Toutes », puis temps de travail, lieu de travail et contrat. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
+Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à une rangée de filtres défilante : temps de travail, lieu de travail et contrat. Chaque filtre se présente comme un élément à ajouter : un « + » à gauche, sans fond. Un filtre ajouté passe en tête de la rangée, garde un simple contour et porte à droite une croix sur pastille sombre pour le fermer. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
 
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
@@ -100,4 +100,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (212 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (214 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
