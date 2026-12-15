@@ -31,7 +31,7 @@ function ExperienceRow({ experience }: ExperienceRowProps) {
         <Text className="text-sm text-muted">{experience.period}</Text>
       </View>
       {experience.current ? (
-        <Text className="self-start rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-ink">
+        <Text className="self-start overflow-hidden rounded-full bg-accent-soft px-2.5 py-1 text-xs font-bold text-accent-ink">
           En cours
         </Text>
       ) : null}
