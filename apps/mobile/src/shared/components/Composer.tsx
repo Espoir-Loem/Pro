@@ -1,18 +1,26 @@
 import { Pressable, Text, TextInput, View } from "react-native";
+import { composerCounter, composerHasText } from "../utils/composer";
 import { colors } from "../utils/theme";
-import type { Props } from "../types/components/Composer";
+import type { Props, SendButtonProps } from "../types/components/Composer";
+import { AppIcon } from "./AppIcon";
 
-export function Composer({ value, notice, limit, valid, placeholder, onChange, onSend }: Props) {
+export function Composer(props: Props) {
   return (
     <View className="mt-3 gap-1">
-      <TextInput {...inputProps(value, placeholder, onChange)} />
-      <View className="flex-row items-center justify-between">
-        <Text className="text-sm text-muted">
-          {value.trim().length}/{limit} caractères
-        </Text>
-        <SendButton disabled={!valid} onPress={onSend} />
+      <View className="flex-row items-end gap-2">
+        {props.leading}
+        <ComposerPill {...props} />
       </View>
-      <Notice message={notice} />
+      <ComposerFooter {...props} />
+    </View>
+  );
+}
+
+function ComposerPill({ value, valid, placeholder, onChange, onSend }: Props) {
+  return (
+    <View className="min-h-11 flex-1 flex-row items-end rounded-[22px] bg-canvas py-1 pr-1 pl-4">
+      <TextInput {...inputProps(value, placeholder, onChange)} />
+      {composerHasText(value) ? <SendButton disabled={!valid} onPress={onSend} /> : null}
     </View>
   );
 }
@@ -23,16 +31,17 @@ function inputProps(value: string, placeholder: string, onChange: (value: string
     onChangeText: onChange,
     placeholder,
     placeholderTextColor: colors.muted,
+    accessibilityLabel: placeholder,
     multiline: true,
-    textAlignVertical: "top" as const,
-    className: "max-h-[90px] rounded-[12px] border border-line bg-surface p-2 text-base text-ink",
+    textAlignVertical: "center" as const,
+    className: "max-h-[90px] min-h-9 flex-1 py-2 text-base text-ink",
   };
 }
 
-function SendButton({ disabled, onPress }: { disabled: boolean; onPress: () => void }) {
+function SendButton({ disabled, onPress }: SendButtonProps) {
   return (
     <Pressable {...sendProps(disabled, onPress)}>
-      <Text className="text-sm font-bold text-surface">Envoyer</Text>
+      <AppIcon name="arrow.up" size={18} tintColor={colors.surface} />
     </Pressable>
   );
 }
@@ -40,14 +49,25 @@ function SendButton({ disabled, onPress }: { disabled: boolean; onPress: () => v
 function sendProps(disabled: boolean, onPress: () => void) {
   return {
     accessibilityRole: "button" as const,
+    accessibilityLabel: "Envoyer",
     accessibilityState: { disabled },
     disabled,
     onPress,
-    className: `my-2 justify-center rounded-full bg-accent px-3 py-[6px] ${disabled ? "opacity-40" : ""}`,
+    className: `h-9 w-9 items-center justify-center rounded-full bg-accent ${disabled ? "opacity-40" : ""}`,
   };
 }
 
+function ComposerFooter({ value, limit, notice }: Props) {
+  const counter = composerCounter(value.trim().length, limit);
+  return (
+    <View className="flex-row justify-between px-4">
+      <Notice message={notice} />
+      {counter === null ? null : <Text className="text-sm text-muted">{counter}</Text>}
+    </View>
+  );
+}
+
 function Notice({ message }: { message: string }) {
-  if (message.length === 0) return null;
-  return <Text className="text-sm font-semibold text-accent-ink">{message}</Text>;
+  if (message.length === 0) return <View />;
+  return <Text className="flex-1 text-sm font-semibold text-accent-ink">{message}</Text>;
 }
