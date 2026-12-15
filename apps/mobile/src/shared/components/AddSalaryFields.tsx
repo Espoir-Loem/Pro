@@ -7,7 +7,7 @@ export function AddSalaryFields({ offer, onChange }: AddPlaceStepProps) {
     <View className="flex-row gap-3">
       <View className="flex-1">
         <AddTextField
-          label="Salaire min. (FCFA / mois)"
+          label="Salaire min. (FCFA/mois)"
           value={offer.salaryMin}
           placeholder="200000"
           onChange={(salaryMin) => onChange({ salaryMin })}
@@ -16,7 +16,7 @@ export function AddSalaryFields({ offer, onChange }: AddPlaceStepProps) {
       </View>
       <View className="flex-1">
         <AddTextField
-          label="Salaire max. (FCFA / mois)"
+          label="Salaire max. (FCFA/mois)"
           value={offer.salaryMax}
           placeholder="300000"
           onChange={(salaryMax) => onChange({ salaryMax })}
