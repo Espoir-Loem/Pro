@@ -1,22 +1,33 @@
 import { ScrollView, View } from "react-native";
-import type { Props } from "../types/components/JobFilterBar";
+import type { ChosenProps, Props } from "../types/components/JobFilterBar";
 import { JobFilterAdd, JobFilterTag } from "./JobFilterChip";
 
+/** Scroll area as wide as its tags, shrinking only when the row runs out of room. */
+const hugContent = { flexGrow: 0, flexShrink: 1 } as const;
+
+/** Chosen filters on the left; Add follows them, then stays pinned at the right edge. */
 export function JobFilterBar({ filters }: Props) {
   return (
-    <View className="-mr-4 mt-3 flex-row items-center gap-2">
+    <View className="mt-3 flex-row items-center gap-2">
+      <ChosenFilters selected={filters.selected} onRemove={filters.remove} />
       <JobFilterAdd onPress={filters.picker.show} />
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        className="flex-1"
-        contentContainerClassName="gap-2 pr-4"
-        accessibilityLabel="Filtres choisis"
-      >
-        {filters.selected.map((value) => (
-          <JobFilterTag key={value} label={value} active onPress={() => filters.remove(value)} />
-        ))}
-      </ScrollView>
     </View>
+  );
+}
+
+function ChosenFilters({ selected, onRemove }: ChosenProps) {
+  if (selected.length === 0) return null;
+  return (
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      style={hugContent}
+      contentContainerClassName="gap-2"
+      accessibilityLabel="Filtres choisis"
+    >
+      {selected.map((value) => (
+        <JobFilterTag key={value} label={value} active onPress={() => onRemove(value)} />
+      ))}
+    </ScrollView>
   );
 }
