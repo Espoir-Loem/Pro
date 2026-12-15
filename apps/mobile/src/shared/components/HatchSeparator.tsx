@@ -6,7 +6,7 @@ const strokes = hatchOffsets(420, 7);
 export function HatchSeparator() {
   return (
     <View
-      className="h-2 w-[90%] self-center overflow-hidden border-x border-line bg-canvas"
+      className="h-1.5 w-[90%] self-center overflow-hidden border-x border-line bg-canvas"
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
     >
