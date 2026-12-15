@@ -1,24 +1,26 @@
 import { Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
 import { colors } from "../utils/theme";
 import type { ExperienceListProps, ExperienceRowProps } from "../types/components/Profile";
 import { AppIcon } from "./AppIcon";
+import { SquircleView } from "./SquircleView";
 
 export function ExperienceList({ experiences }: ExperienceListProps) {
   if (experiences.length === 0) return null;
   return (
     <View className="mx-4 mt-8 gap-3">
       <Text className="text-xl font-extrabold text-ink">Parcours</Text>
-      <View
-        className="overflow-hidden rounded-[18px] border border-line bg-surface px-4"
-        style={squircle}
+      <SquircleView
+        radius={18}
+        fill={colors.surface}
+        stroke={colors.line}
+        className="overflow-hidden px-4"
       >
         <View className="-mt-px">
           {experiences.map((experience) => (
             <ExperienceRow key={experience.id} experience={experience} />
           ))}
         </View>
-      </View>
+      </SquircleView>
     </View>
   );
 }
@@ -26,12 +28,13 @@ export function ExperienceList({ experiences }: ExperienceListProps) {
 function ExperienceRow({ experience }: ExperienceRowProps) {
   return (
     <View className="flex-row gap-3 border-t border-line py-4">
-      <View
-        className="h-11 w-11 items-center justify-center rounded-[12px] bg-accent-soft"
-        style={squircle}
+      <SquircleView
+        radius={12}
+        fill={colors.accentSoft}
+        className="h-11 w-11 items-center justify-center"
       >
         <AppIcon name="briefcase" size={20} tintColor={colors.accentInk} />
-      </View>
+      </SquircleView>
       <View className="flex-1 gap-0.5">
         <Text className="text-base font-extrabold text-ink">{experience.role}</Text>
         <Text className="text-base text-ink">{experience.organization}</Text>
