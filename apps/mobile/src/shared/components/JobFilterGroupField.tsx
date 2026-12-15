@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import type { GroupProps } from "../types/components/JobFilterSheet";
-import { Chip } from "./Chip";
+import { JobFilterTag } from "./JobFilterChip";
 import { FieldLabel } from "./FieldLabel";
 
 export function JobFilterGroupField({ group, draft, onToggle }: GroupProps) {
@@ -9,7 +9,7 @@ export function JobFilterGroupField({ group, draft, onToggle }: GroupProps) {
       <FieldLabel label={group.title} />
       <View className="flex-row flex-wrap gap-2">
         {group.values.map((value) => (
-          <Chip
+          <JobFilterTag
             key={value}
             label={value}
             active={draft.includes(value)}
