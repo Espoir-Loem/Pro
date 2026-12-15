@@ -1,3 +1,5 @@
+import type { ChatAttachment } from "./utils/chatAttachment";
+import type { VoiceNote } from "./utils/voiceNote";
 import type { FilterId } from "./utils/filters";
 export type TabKey =
   "feed" | "job" | "add" | "chat" | "event" | "search" | "notifications" | "profile";
@@ -160,6 +162,7 @@ export type Comment = {
   dislikeCount: number;
   disliked: boolean;
   mascot: AnimalKind | null;
+  voice?: VoiceNote;
 };
 
 export type CommentNode = {
@@ -173,6 +176,7 @@ export type ChatMessage = {
   author: "me" | "them";
   body: string;
   sentAt: string;
+  attachment?: ChatAttachment;
 };
 
 export type NotificationKind = "comment" | "like" | "follow" | "job";
