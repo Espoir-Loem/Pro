@@ -1,5 +1,14 @@
+export type JobFilterPicker = {
+  open: boolean;
+  draft: string[];
+  show: () => void;
+  toggle: (value: string) => void;
+  apply: () => void;
+  close: () => void;
+};
+
 export type JobFilters = {
   selected: string[];
-  toggle: (value: string) => void;
-  clear: () => void;
+  remove: (value: string) => void;
+  picker: JobFilterPicker;
 };
