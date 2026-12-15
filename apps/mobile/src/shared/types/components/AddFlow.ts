@@ -1,20 +1,8 @@
-import type { JobContract, JobOfferInput, VideoPoster } from "../index";
-import type { AddFlow } from "../hooks/useAddFlow";
-import type { AddKind, AddProgress, AddStep, RecapItem } from "../utils/addFlow";
+import type { JobContract, JobOfferInput } from "../index";
+import type { DraftEditor } from "../hooks/useCreateFlow";
+import type { EditorStep } from "../utils/createFlow";
 
-export type AddWizardProps = { flow: AddFlow & { kind: AddKind }; accountName: string };
-
-export type AddWizardTopProps = { progress: AddProgress; onBack: () => void };
-
-export type AddStepBodyProps = { step: AddStep; flow: AddFlow };
-
-export type AddRecapProps = {
-  items: RecapItem[];
-  accountName: string;
-  onEdit: (step: number) => void;
-};
-
-export type AddRecapRowProps = { item: RecapItem; onEdit: (step: number) => void };
+export type AddStepBodyProps = { step: EditorStep; flow: DraftEditor };
 
 export type AddTextFieldProps = {
   label: string;
@@ -37,12 +25,6 @@ export type AddContractChipProps = {
   contract: JobContract;
   active: boolean;
   onPress: () => void;
-};
-
-export type PosterTileProps = {
-  poster: VideoPoster;
-  active: boolean;
-  onChange: (posterId: string) => void;
 };
 
 export type AddDeadlinePickerProps = { value: string; onChange: (deadline: string) => void };
