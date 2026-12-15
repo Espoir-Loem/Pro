@@ -1,4 +1,11 @@
-import type { Account, JobContract, JobOffer, JobOfferInput } from "../types";
+import type {
+  Account,
+  JobContract,
+  JobOffer,
+  JobOfferInput,
+  JobSchedule,
+  JobWorkplace,
+} from "../types";
 import { parseDeadline } from "./jobDeadline";
 import { salaryRange } from "./jobSalary";
 import { canPublishOffer } from "./permissions";
@@ -18,6 +25,12 @@ const contractSet: Record<JobContract, true> = {
 
 export const contracts = Object.keys(contractSet) as JobContract[];
 
+/** Working time options of an offer. */
+export const schedules: JobSchedule[] = ["Temps plein", "Temps partiel"];
+
+/** Workplace options of an offer. */
+export const workplaces: JobWorkplace[] = ["Sur place", "Hybride", "À distance"];
+
 export function checkJobOffer(input: JobOfferInput): JobCheck {
   const title = input.title.trim();
   const description = input.description.trim();
@@ -31,6 +44,8 @@ export function checkJobOffer(input: JobOfferInput): JobCheck {
 
 function termsFailure(input: JobOfferInput): JobFailureReason | null {
   if (!contracts.includes(input.contract)) return "contract";
+  if (!schedules.includes(input.schedule)) return "schedule";
+  if (!workplaces.includes(input.workplace)) return "workplace";
   if (!parseDeadline(input.deadline)) return "deadline";
   return salaryRange(input.salaryMin, input.salaryMax) ? null : "salary";
 }
@@ -56,6 +71,8 @@ export function jobFailureMessage(reason: JobFailureReason): string {
   if (reason === "title") return "Le titre doit faire de 3 à 80 caractères.";
   if (reason === "description") return "La description doit faire de 20 à 800 caractères.";
   if (reason === "contract") return "Choisissez un type de contrat.";
+  if (reason === "schedule") return "Choisissez le temps de travail.";
+  if (reason === "workplace") return "Choisissez le lieu de travail.";
   if (reason === "deadline") return "Choisissez une date d'échéance.";
   if (reason === "salary") return "Indiquez un salaire minimum et maximum, en chiffres.";
   return "Indiquez un métier et une ville.";
@@ -76,10 +93,13 @@ function buildOffer(fields: OfferFields): JobOffer {
   return {
     ...identityFields(fields),
     ...bodyFields(fields),
-    contract: fields.input.contract,
-    deadline: fields.input.deadline,
+    ...termsFields(fields.input),
     publishedAt: fields.publishedAt,
   };
+}
+
+function termsFields({ contract, schedule, workplace, deadline }: JobOfferInput) {
+  return { contract, schedule, workplace, deadline };
 }
 
 function identityFields({ accountId, id }: OfferFields) {
