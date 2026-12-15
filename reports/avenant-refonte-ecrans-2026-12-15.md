@@ -33,7 +33,7 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
-1. En tête, la fourchette de salaire mensuel en FCFA (« 200 000 à 300 000 FCFA / mois »), à la demande du porteur. Le minimum et le maximum sont obligatoires. À côté, un signet enregistre l'offre, localement.
+1. En tête, la fourchette de salaire mensuel en FCFA (« 350k-450k FCFA/mois »), à la demande du porteur. Le minimum et le maximum sont obligatoires. À côté, un signet enregistre l'offre, localement.
 2. L'intitulé du poste, en très grand (40 px, approche resserrée), posé en bas d'un panneau d'au moins 340 px de haut.
 3. Deux lignes de description.
 4. Le contrat et le métier, en étiquettes à simple contour, sans fond.
