@@ -15,6 +15,7 @@ export const colors = {
   sandSoft: "#F5EEDB",
   lilacSoft: "#ECE8F5",
   play: "#F6F4EE",
+  record: "#E5484D",
   backdrop: "#DCD8CE",
 };
 
