@@ -25,6 +25,7 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   "text.alignleft": "notes",
   pencil: "edit",
   mappin: "location_on",
+  clock: "schedule",
   "doc.text": "description",
   play: "play_arrow",
   "play.fill": "play_arrow",
