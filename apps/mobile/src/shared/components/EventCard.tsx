@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { ImageBackground, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { placeholderImages } from "../data/placeholderImages";
 import { useAttendance } from "../hooks/useAttendance";
 import { attendeeLabel, eventDateParts } from "../utils/eventCard";
@@ -21,15 +21,17 @@ export function EventCard({ event }: Props) {
 
 function EventCover({ event, date }: EventCoverProps) {
   return (
-    <ImageBackground
-      source={placeholderImages[event.cover]}
-      className="h-[300px] justify-between p-4"
-      accessibilityIgnoresInvertColors
-    >
+    <View className="h-[300px] justify-between overflow-hidden p-4">
+      <Image
+        source={placeholderImages[event.cover]}
+        style={StyleSheet.absoluteFill}
+        resizeMode="cover"
+        accessibilityIgnoresInvertColors
+      />
       <LinearGradient colors={scrim.photo} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View className="flex-row items-start justify-between">
         <DateBadge date={date} />
-        <Text className="rounded-full bg-ink/55 px-3 py-1.5 text-sm font-bold text-play">
+        <Text className="overflow-hidden rounded-full bg-ink/55 px-3 py-1.5 text-sm font-bold text-play">
           {event.trade}
         </Text>
       </View>
@@ -38,7 +40,7 @@ function EventCover({ event, date }: EventCoverProps) {
         <Text className="text-[26px] leading-8 font-extrabold text-play">{event.title}</Text>
         <Text className="text-base text-play/85">Organisé par {event.host}</Text>
       </View>
-    </ImageBackground>
+    </View>
   );
 }
 
@@ -63,7 +65,7 @@ function TicketEdge() {
 
 function EventFooter({ event, attendance }: EventFooterProps) {
   return (
-    <View className="flex-row items-center gap-3 px-4 pt-1 pb-4">
+    <View className="flex-row items-center gap-3 bg-surface px-4 pt-1 pb-4">
       <View className="flex-1 gap-0.5">
         <View className="flex-row items-center gap-1.5">
           <AppIcon name="mappin" size={15} tintColor={colors.ink} />
