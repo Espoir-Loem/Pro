@@ -12,6 +12,8 @@ import {
 import { personVideos } from "../shared/utils/personProfile";
 import type { Account, Stat } from "../shared/types";
 import type { CompanyProfileProps } from "../shared/types/screens/CompanyScreen";
+import { SquircleView } from "../shared/components/SquircleView";
+import { colors } from "../shared/utils/theme";
 
 export function CompanyScreen({ name }: CompanyProfileProps) {
   const { accounts, social } = useApp();
@@ -48,11 +50,16 @@ function Identity({ account }: { account: Account }) {
 
 function StatsRow({ stats }: { stats: Stat[] }) {
   return (
-    <View className="mt-4 flex-row rounded-[14px] border border-line bg-surface py-3">
+    <SquircleView
+      radius={14}
+      fill={colors.surface}
+      stroke={colors.line}
+      className="mt-4 flex-row py-3"
+    >
       {stats.map((stat) => (
         <StatCell key={stat.label} stat={stat} />
       ))}
-    </View>
+    </SquircleView>
   );
 }
 
