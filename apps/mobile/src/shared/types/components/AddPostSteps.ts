@@ -1,7 +1,7 @@
 import type { PhotoRef, PlaceholderKey, SharedDocument } from "../index";
-import type { AddFlow } from "../hooks/useAddFlow";
+import type { DraftEditor } from "../hooks/useCreateFlow";
 
-export type AddFlowStepProps = { flow: AddFlow };
+export type AddFlowStepProps = { flow: DraftEditor };
 
 export type PhotoPickerProps = {
   label: string;
