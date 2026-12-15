@@ -11,7 +11,7 @@ import {
 import { canPublish } from "../utils/permissions";
 import { accounts as seedAccounts, textPosts as seedPosts } from "../data";
 import { checkTextPost, makeTextPost } from "../utils/textPost";
-import type { Account, AccountInput, AccountRole, AnimalKind, TextPost } from "../types";
+import type { Account, AccountInput, AccountRole, AnimalKind, PostInput, TextPost } from "../types";
 import { useJobOffers } from "./useJobOffers";
 import type { JobsState } from "../types/hooks/useJobOffers";
 import { nextId } from "../utils/identity";
@@ -54,11 +54,11 @@ function useCreators(tools: AccountTools) {
 
 function usePostStore(activeId: string): PostStore {
   const [posts, setPosts] = useState<TextPost[]>(seedPosts);
-  const publishText = useCallback(
-    (raw: string) => addPost(raw, activeId, posts, setPosts),
+  const publishPost = useCallback(
+    (input: PostInput) => addPost(input, activeId, posts, setPosts),
     [activeId, posts, setPosts],
   );
-  return { posts, publishText };
+  return { posts, publishPost };
 }
 
 function accountState({ store, postStore, jobs, activeAccount }: AccountStateInput) {
@@ -75,7 +75,7 @@ function accountPanels(postStore: PostStore, jobs: JobsState, activeAccount: Acc
     activePosts: accountPosts(postStore.posts, activeAccount.id),
     postsFor: (accountId: string) => accountPosts(postStore.posts, accountId),
     canPublish: canPublish(activeAccount),
-    publishText: postStore.publishText,
+    publishPost: postStore.publishPost,
   };
 }
 
@@ -160,13 +160,16 @@ function addPage(parentId: string, input: AccountInput, tools: AccountTools): Ac
   return page;
 }
 
-function addPost(raw: string, accountId: string, posts: TextPost[], setPosts: SetPosts): boolean {
-  const check = checkTextPost(raw);
+function addPost(input: PostInput, accountId: string, posts: TextPost[], setPosts: SetPosts) {
+  const check = checkTextPost(input.body);
   if (!check.ok) return false;
-  const id = nextId("t", postIds(posts));
-  const post = makeTextPost(check.body, accountId, id, new Date().toISOString());
+  const post = newPost({ ...input, body: check.body }, accountId, posts);
   setPosts((current) => [post, ...current]);
   return true;
+}
+
+function newPost(input: PostInput, accountId: string, posts: TextPost[]): TextPost {
+  return makeTextPost(input, accountId, nextId("t", postIds(posts)), new Date().toISOString());
 }
 
 function postIds(posts: TextPost[]): string[] {
