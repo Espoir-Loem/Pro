@@ -27,12 +27,6 @@ export function deadlineChipClass(tone: DeadlineTone): string {
   return `font-bold ${chipTones[tone]}`;
 }
 
-/** Count of offers shown under the Job title. */
-export function offerCountLabel(count: number): string {
-  if (count === 0) return "Aucune offre près de chez vous.";
-  return `${count} offre${count === 1 ? "" : "s"} près de chez vous.`;
-}
-
 const saveBase = "h-11 w-11 items-center justify-center rounded-full border";
 
 /** Save toggle: outlined at rest, filled once the offer is saved. */
