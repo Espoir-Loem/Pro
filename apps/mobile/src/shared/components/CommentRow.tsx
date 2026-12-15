@@ -6,6 +6,7 @@ import type { CommentRowProps, ReactionButtonProps } from "../types/components/C
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { RichText } from "./RichText";
+import { VoiceNotePlayer } from "./VoiceNotePlayer";
 
 export function CommentRow({ comment, onReply, onLike, onDislike }: CommentRowProps) {
   return (
@@ -25,7 +26,11 @@ function CommentBody({ comment, onReply, onLike, onDislike }: CommentRowProps) {
     <View className="flex-1 gap-[8px]">
       <View>
         <Text className="text-xs font-semibold text-ink/40">{comment.author}</Text>
-        <RichText value={comment.body} className="text-base text-ink" />
+        {comment.voice === undefined ? (
+          <RichText value={comment.body} className="text-base text-ink" />
+        ) : (
+          <VoiceNotePlayer note={comment.voice} tone="dark" />
+        )}
       </View>
       <CommentActions comment={comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
     </View>
