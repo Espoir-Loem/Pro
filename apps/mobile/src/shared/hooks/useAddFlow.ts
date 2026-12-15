@@ -6,9 +6,16 @@ import {
   previousAddStep,
   videoInputOf,
 } from "../utils/addFlow";
-import type { AddDraft, AddKind } from "../types/utils/addFlow";
-import type { JobOfferInput } from "../types";
-import type { AddFlow, AddFlowSource, AddFlowState, SetAddFlow } from "../types/hooks/useAddFlow";
+import { postInputs } from "../utils/addPostFlows";
+import type { AddDraft, AddKind, PostKind } from "../types/utils/addFlow";
+import type {
+  AddFlow,
+  AddFlowSource,
+  AddFlowState,
+  NestedKey,
+  Sender,
+  SetAddFlow,
+} from "../types/hooks/useAddFlow";
 
 function initialState(): AddFlowState {
   return { kind: null, index: 0, draft: emptyAddDraft(), notice: "" };
@@ -49,9 +56,15 @@ function stepForward(current: AddFlowState): AddFlowState {
 function editing(setState: SetAddFlow) {
   return {
     patch: (patch: Partial<AddDraft>) => setState((current) => withDraft(current, patch)),
-    patchOffer: (patch: Partial<JobOfferInput>) =>
-      setState((current) => withDraft(current, { offer: { ...current.draft.offer, ...patch } })),
+    patchOffer: nested(setState, "offer"),
+    patchPoll: nested(setState, "poll"),
+    patchEvent: nested(setState, "event"),
   };
+}
+
+function nested<K extends NestedKey>(setState: SetAddFlow, key: K) {
+  return (patch: Partial<AddDraft[K]>) =>
+    setState((current) => withDraft(current, { [key]: { ...current.draft[key], ...patch } }));
 }
 
 function withDraft(current: AddFlowState, patch: Partial<AddDraft>): AddFlowState {
@@ -70,8 +83,23 @@ function publish(state: AddFlowState, source: AddFlowSource, setState: SetAddFlo
   source.onClose();
 }
 
+function postSender(kind: PostKind): Sender {
+  return (draft, source) => {
+    const input = postInputs[kind](draft);
+    return input !== null && source.onPublishPost(input);
+  };
+}
+
+const senders: Record<AddKind, Sender> = {
+  video: (draft, source) => source.onPublishVideo(videoInputOf(draft)),
+  text: (draft, source) => source.onPublishPost({ body: draft.body }),
+  photo: postSender("photo"),
+  poll: postSender("poll"),
+  document: postSender("document"),
+  event: (draft, source) => source.onPublishEvent(draft.event),
+  offer: (draft, source) => source.onPublishOffer(draft.offer),
+};
+
 function send(kind: AddKind, draft: AddDraft, source: AddFlowSource): boolean {
-  if (kind === "video") return source.onPublishVideo(videoInputOf(draft));
-  if (kind === "text") return source.onPublishText(draft.body);
-  return source.onPublishOffer(draft.offer);
+  return senders[kind](draft, source);
 }
