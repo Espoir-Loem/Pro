@@ -16,6 +16,7 @@ it("colore la puce d'échéance selon l'urgence", testChip);
 function testStableTint() {
   expect(offerTint("j1")).toBe(offerTint("j1"));
   expect(offerTints).toContain(offerTint("j1"));
+  expect(offerTint("j1")).toMatch(/^#[0-9A-F]{6}$/);
 }
 
 function testSpread() {
