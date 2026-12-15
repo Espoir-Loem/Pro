@@ -1,6 +1,6 @@
 import type { Account, JobContract, JobOffer, JobOfferInput } from "../types";
 import { parseDeadline } from "./jobDeadline";
-import { salaryAmount, salaryValid } from "./jobSalary";
+import { salaryRange } from "./jobSalary";
 import { canPublishOffer } from "./permissions";
 import type { JobFailureReason, JobCheck, OfferFields } from "../types/utils/jobs";
 
@@ -32,7 +32,7 @@ export function checkJobOffer(input: JobOfferInput): JobCheck {
 function termsFailure(input: JobOfferInput): JobFailureReason | null {
   if (!contracts.includes(input.contract)) return "contract";
   if (!parseDeadline(input.deadline)) return "deadline";
-  return salaryValid(input.salary) ? null : "salary";
+  return salaryRange(input.salaryMin, input.salaryMax) ? null : "salary";
 }
 
 function titleValid(title: string) {
@@ -57,7 +57,7 @@ export function jobFailureMessage(reason: JobFailureReason): string {
   if (reason === "description") return "La description doit faire de 20 à 800 caractères.";
   if (reason === "contract") return "Choisissez un type de contrat.";
   if (reason === "deadline") return "Choisissez une date d'échéance.";
-  if (reason === "salary") return "Indiquez un salaire mensuel en chiffres.";
+  if (reason === "salary") return "Indiquez un salaire minimum et maximum, en chiffres.";
   return "Indiquez un métier et une ville.";
 }
 
@@ -92,7 +92,7 @@ function bodyFields({ input, check }: OfferFields) {
     description: check.description,
     trade: input.trade.trim(),
     city: input.city.trim(),
-    salary: salaryAmount(input.salary),
+    salary: salaryRange(input.salaryMin, input.salaryMax) ?? { min: 0, max: 0 },
   };
 }
 
