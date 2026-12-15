@@ -1,5 +1,6 @@
 import { Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
+import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
 import type { TextPost } from "../types";
 import type { Props } from "../types/components/TextPostList";
@@ -38,6 +39,7 @@ function PostCard({ post }: { post: TextPost }) {
   return (
     <SquircleView radius={14} fill={colors.surface} stroke={colors.line} className="gap-2 p-3">
       <RichText value={post.body} className="text-base text-ink" />
+      <PostAttachment post={post} />
       <Text className="text-sm text-muted">
         {formatFeedDate(post.publishedAt)} · {post.likes} J'aime · {post.comments} commentaires
       </Text>
