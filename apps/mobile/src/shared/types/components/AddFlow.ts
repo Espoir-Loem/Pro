@@ -53,3 +53,5 @@ export type PosterTileProps = {
   active: boolean;
   onChange: (posterId: string) => void;
 };
+
+export type AddDeadlinePickerProps = { value: string; onChange: (deadline: string) => void };
