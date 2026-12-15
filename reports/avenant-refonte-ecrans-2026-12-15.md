@@ -33,11 +33,13 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
-1. En tête, la date d'échéance, jugée prioritaire par le porteur. Elle annonce le temps restant (« Clôture dans 3 jours ») ou la date (« Jusqu'au 9 janv. »). Elle passe en orange à trois jours ou moins, et en gris une fois close. À côté, un signet enregistre l'offre, localement.
+1. En tête, le salaire mensuel en FCFA, à la demande du porteur. Sans montant, la carte affiche « Salaire à négocier ». À côté, un signet enregistre l'offre, localement.
 2. L'intitulé du poste, en très grand.
 3. Deux lignes de description.
-4. Le contrat et le métier, en étiquettes.
+4. La date d'échéance, en première étiquette, puis le contrat et le métier. L'échéance annonce le temps restant (« Clôture dans 3 jours ») ou la date (« Jusqu'au 9 janv. »). Elle passe en orange à trois jours ou moins, et en gris une fois close.
 5. En pied, l'entreprise, la ville et la date de publication, avec le bouton « Postuler ».
+
+Le salaire se saisit à l'étape « Le poste » du parcours Ajouter. Il est facultatif, mais doit être un nombre entier quand il est saisi.
 
 La teinte du panneau dépend de l'offre et reste stable. L'échéance devient obligatoire : `checkJobOffer` refuse une offre sans échéance valide, et l'étape « Lieu, contrat, échéance » du parcours Ajouter propose 1 semaine, 2 semaines ou 1 mois. Le détail de l'offre et le récapitulatif l'affichent aussi.
 
@@ -89,4 +91,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (193 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (199 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
