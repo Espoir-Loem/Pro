@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView } from "react-native";
+import { View } from "react-native";
 import { useCommentPanel } from "../hooks/useCommentPanel";
 import type { Props } from "../types/components/CommentPanel";
 import { CommentComposer } from "./CommentComposer";
@@ -7,7 +7,7 @@ import { CommentList } from "./CommentList";
 export function CommentPanel({ video, social }: Props) {
   const panel = useCommentPanel({ videoId: video.id, social });
   return (
-    <KeyboardAvoidingView className="flex-1" behavior="padding">
+    <View className="flex-1">
       <CommentList
         comments={panel.comments}
         onReply={panel.reply}
@@ -19,6 +19,6 @@ export function CommentPanel({ video, social }: Props) {
         replyTo={panel.replyTo}
         onCancelReply={panel.cancelReply}
       />
-    </KeyboardAvoidingView>
+    </View>
   );
 }
