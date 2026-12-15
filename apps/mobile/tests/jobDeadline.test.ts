@@ -9,6 +9,11 @@ import {
 
 const now = new Date(2026, 11, 15, 9, 0);
 
+it("ne dit rien d'une échéance absente", () => {
+  expect(deadlineLabel(undefined, now)).toBe("");
+  expect(deadlineDate(undefined)).toBe("");
+});
+
 it("calcule une échéance à partir d'un nombre de jours", testFromDays);
 it("annonce le temps restant avant la clôture", testLabel);
 it("signale une clôture proche ou passée", testTone);
@@ -22,9 +27,9 @@ function testFromDays() {
 
 function testLabel() {
   expect(deadlineLabel("2026-12-14", now)).toBe("Candidatures closes");
-  expect(deadlineLabel("2026-12-15", now)).toBe("Clôture aujourd'hui");
-  expect(deadlineLabel("2026-12-16", now)).toBe("Clôture demain");
-  expect(deadlineLabel("2026-12-20", now)).toBe("Clôture dans 5 jours");
+  expect(deadlineLabel("2026-12-15", now)).toBe("Jusqu'au 15 déc.");
+  expect(deadlineLabel("2026-12-16", now)).toBe("Jusqu'au 16 déc.");
+  expect(deadlineLabel("2026-12-20", now)).toBe("Jusqu'au 20 déc.");
   expect(deadlineLabel("2027-01-09", now)).toBe("Jusqu'au 9 janv.");
   expect(deadlineLabel("bientôt", now)).toBe("");
 }
