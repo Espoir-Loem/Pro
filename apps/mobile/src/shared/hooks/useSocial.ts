@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { registerVideoSource } from "../data/videoSources";
-import type { Dispatch, SetStateAction } from "react";
 import {
   chatMessages as seedMessages,
   conversations as seedConversations,
@@ -8,7 +7,9 @@ import {
   videos as seedVideos,
 } from "../data";
 import { comments as seedComments } from "../data/comments";
+import { attachmentPreview } from "../utils/chatAttachment";
 import {
+  attachmentMessages,
   checkMessage,
   clockLabel,
   makeMessage,
@@ -29,6 +30,7 @@ import { checkVideoCaption, makeVideo } from "../utils/videoPost";
 import type { Account, ChatMessage, Comment, Conversation, Video } from "../types";
 import type {
   ChatStore,
+  CommentBase,
   ChatTools,
   CommentDraft,
   CommentStore,
@@ -38,6 +40,8 @@ import type {
   VideoDraft,
   VideoStore,
 } from "../types/hooks/useSocial";
+import type { ChatAttachment } from "../types/utils/chatAttachment";
+import type { VoiceNote } from "../types/utils/voiceNote";
 
 export function useSocial(account: Account): SocialState {
   const videos = useVideoStore(account);
@@ -72,20 +76,25 @@ function useCommentStore(account: Account): CommentStore {
   const [comments, setComments] = useState<Comment[]>(seedComments);
   return {
     comments,
-    addComment: commentAdder(comments, setComments, account),
+    ...commentWriters({ comments, setComments, account, raw: "" }),
     commentsFor: (videoId) => commentsFor(comments, videoId),
     toggleCommentLike: (id) => setComments((current) => toggleCommentLike(current, id)),
     toggleCommentDislike: (id) => setComments((current) => toggleCommentDislike(current, id)),
   };
 }
 
-function commentAdder(
-  comments: Comment[],
-  setComments: Dispatch<SetStateAction<Comment[]>>,
-  account: Account,
-): CommentStore["addComment"] {
-  return (videoId, raw, parentId = null) =>
-    appendComment({ videoId, raw, account, comments, setComments, parentId });
+function commentWriters(base: CommentBase): Pick<CommentStore, "addComment" | "addVoiceComment"> {
+  return {
+    addComment: (videoId, raw, parentId = null) =>
+      appendComment({ ...base, videoId, raw, parentId }),
+    addVoiceComment: (videoId, voice, parentId = null) =>
+      appendVoice({ ...base, videoId, parentId }, voice),
+  };
+}
+
+function appendVoice(draft: CommentDraft, voice: VoiceNote): boolean {
+  if (!hasValidParent(draft.comments, draft.videoId, draft.parentId)) return false;
+  return insertComment(draft, "", voice);
 }
 
 function appendComment(draft: CommentDraft): boolean {
@@ -95,10 +104,11 @@ function appendComment(draft: CommentDraft): boolean {
   return insertComment(draft, check.body);
 }
 
-function insertComment(draft: CommentDraft, body: string): boolean {
+function insertComment(draft: CommentDraft, body: string, voice?: VoiceNote): boolean {
   const id = nextId("c", commentIds(draft.comments));
   const meta = { id, publishedAt: now() };
-  const comment = makeComment(body, draft.videoId, draft.account, meta, draft.parentId);
+  const made = makeComment(body, draft.videoId, draft.account, meta, draft.parentId);
+  const comment = voice === undefined ? made : { ...made, voice };
   draft.setComments((current) => [comment, ...current]);
   return true;
 }
@@ -123,6 +133,7 @@ function chatStore(tools: ChatTools): ChatStore {
     conversations: tools.conversations,
     messages: tools.messages,
     sendMessage: (conversationId, raw) => send(tools, conversationId, raw),
+    sendAttachments: (conversationId, attachments) => attach(tools, conversationId, attachments),
     markConversationRead: (id) => markConversationRead(tools, id),
     messagesFor: (id) => messagesFor(tools.messages, id),
   };
@@ -139,6 +150,15 @@ function send(tools: ChatTools, conversationId: string, raw: string): boolean {
   tools.setMessages((current) => [...current, message]);
   markSent(tools, conversationId, check.body);
   return true;
+}
+
+function attach(tools: ChatTools, conversationId: string, attachments: ChatAttachment[]): void {
+  const last = attachments.at(-1);
+  if (last === undefined) return;
+  const draft = { conversationId, ids: messageIds(tools.messages), sentAt: now() };
+  const sent = attachmentMessages(attachments, draft);
+  tools.setMessages((current) => [...current, ...sent]);
+  markSent(tools, conversationId, attachmentPreview(last));
 }
 
 function buildMessage(messages: ChatMessage[], conversationId: string, body: string): ChatMessage {
