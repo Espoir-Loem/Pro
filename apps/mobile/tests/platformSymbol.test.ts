@@ -9,6 +9,7 @@ const mapped = [
   ["chevron.left", "chevron_left"],
   ["arrow.up", "arrow_upward"],
   ["clock", "schedule"],
+  ["plus", "add"],
   ["mappin", "location_on"],
   ["heart.fill", "favorite"],
 ] as const;
