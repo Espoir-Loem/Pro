@@ -1,14 +1,19 @@
 import { expect, it } from "vitest";
 import {
+  addActionLabel,
   addChoices,
+  addCounter,
   addProgress,
+  addStepAt,
   addSteps,
   emptyAddDraft,
   isAddRecap,
   nextAddStep,
   previousAddStep,
+  progressSegments,
   recapItems,
   stepReady,
+  videoInputOf,
 } from "../src/shared/utils/addFlow";
 import type { AddDraft } from "../src/shared/types/utils/addFlow";
 
@@ -21,6 +26,11 @@ it("avance jusqu'au récapitulatif et pas au-delà", testNext);
 it("revient à la liste depuis la première étape", testPrevious);
 it("bloque l'étape tant que le champ est invalide", testStepReady);
 it("récapitule l'offre avec l'étape à modifier", testRecap);
+it("prépare la vidéo avec les couleurs du visuel choisi", testVideoInput);
+it("compte les caractères saisis sur la limite", testCounter);
+it("continue puis publie sur le récapitulatif", testActionLabel);
+it("remplit les segments jusqu'à l'étape courante", testSegments);
+it("donne l'étape courante ou rien sur le récapitulatif", testStepAt);
 
 function offerDraft(): AddDraft {
   const offer = {
@@ -96,4 +106,33 @@ function testRecap() {
   const city = items.find((item) => item.label === "Ville");
   expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
   expect(items[0]?.label).toBe("Poste");
+}
+
+function testVideoInput() {
+  const draft = { ...emptyAddDraft(), posterId: "bureau", caption: "Réunion d'équipe" };
+  expect(videoInputOf(draft)).toEqual({
+    caption: "Réunion d'équipe",
+    poster: "#1F2A3A",
+    posterDeep: "#141C24",
+  });
+}
+
+function testSegments() {
+  const segments = progressSegments({ label: "Étape 2 sur 3", filled: 2, total: 3 });
+  expect(segments.map((segment) => segment.filled)).toEqual([true, true, false]);
+  expect(new Set(segments.map((segment) => segment.key)).size).toBe(3);
+}
+
+function testStepAt() {
+  expect(addStepAt("offer", 1)?.key).toBe("place");
+  expect(addStepAt("offer", 3)).toBeNull();
+}
+
+function testCounter() {
+  expect(addCounter("  Bonjour ", 500)).toBe("7/500");
+}
+
+function testActionLabel() {
+  expect(addActionLabel("offer", 1)).toBe("Continuer");
+  expect(addActionLabel("offer", 3)).toBe("Publier");
 }
