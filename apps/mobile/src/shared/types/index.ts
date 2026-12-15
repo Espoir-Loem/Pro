@@ -85,7 +85,19 @@ export type TextPost = {
   publishedAt: string;
   likes: string;
   comments: string;
+  attachment?: PostAttachment;
 };
+
+export type SharedDocument = { id: string; title: string; kind: string; pages: number };
+
+export type PostAttachment =
+  | { kind: "photo"; photos: PlaceholderKey[] }
+  | { kind: "poll"; options: string[]; days: number }
+  | { kind: "document"; document: SharedDocument };
+
+export type PostInput = { body: string; attachment?: PostAttachment };
+
+export type PollInput = { question: string; options: string[]; days: number };
 
 export type JobOffer = {
   id: string;
@@ -232,4 +244,13 @@ export type Event = {
   trade: string;
   cover: PlaceholderKey;
   attendees: number;
+};
+
+export type EventInput = {
+  title: string;
+  trade: string;
+  place: string;
+  date: string;
+  time: string;
+  cover: PlaceholderKey;
 };
