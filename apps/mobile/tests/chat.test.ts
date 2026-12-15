@@ -1,5 +1,6 @@
 import { expect, it } from "vitest";
 import {
+  attachmentMessages,
   checkMessage,
   clockLabel,
   makeMessage,
@@ -63,3 +64,14 @@ function testClock() {
 function conversation(id: string, unread: number): Conversation {
   return { id, name: "T", initials: "T", trade: "T", preview: "T", time: "10:00", unread };
 }
+
+it("donne un id distinct à chaque pièce jointe", () => {
+  const photo = { kind: "photo" as const, uri: "p.jpg", width: 1, height: 1 };
+  const sent = attachmentMessages([photo, photo], {
+    conversationId: "c-1",
+    ids: ["m-4"],
+    sentAt: "t",
+  });
+  expect(sent.map((message) => message.id)).toEqual(["m-5", "m-6"]);
+  expect(sent[0]).toMatchObject({ body: "", author: "me", attachment: photo });
+});
