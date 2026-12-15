@@ -1,15 +1,25 @@
 import { router } from "expo-router";
 import { CameraStage } from "../shared/components/CameraStage";
-import { CreateForm } from "../shared/components/CreateForm";
+import { ComposeStage } from "../shared/components/ComposeStage";
+import { EditorStage } from "../shared/components/EditorStage";
+import { PostStage } from "../shared/components/PostStage";
+import { ReviewStage } from "../shared/components/ReviewStage";
 import { useApp } from "../shared/hooks/useApp";
-import { useCreatePage } from "../shared/hooks/useCreatePage";
+import { useCreateFlow } from "../shared/hooks/useCreateFlow";
 import { addSheetProps } from "../shared/utils/addSheet";
+import { isEditorScreen } from "../shared/utils/createFlow";
 
-/** Page opened by the add tab: camera first, every other kind of post one swipe away. */
+const stages = { camera: CameraStage, review: ReviewStage, post: PostStage, compose: ComposeStage };
+
+/** Page opened by the add tab: TikTok camera for video and photo, LinkedIn composer for text. */
 export function CreateScreen() {
   const { accounts, social, events } = useApp();
   const close = () => router.back();
-  const page = useCreatePage({ ...addSheetProps(accounts, social, events), onClose: close });
-  const Stage = page.camera ? CameraStage : CreateForm;
-  return <Stage page={page} accountName={accounts.activeAccount.name} onClose={close} />;
+  const flow = useCreateFlow({ ...addSheetProps(accounts, social, events), onClose: close });
+  const accountName = accounts.activeAccount.name;
+  if (isEditorScreen(flow.screen)) {
+    return <EditorStage flow={flow} accountName={accountName} editor={flow.screen} />;
+  }
+  const Stage = stages[flow.screen];
+  return <Stage flow={flow} accountName={accountName} />;
 }
