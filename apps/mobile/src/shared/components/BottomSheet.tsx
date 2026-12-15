@@ -15,13 +15,13 @@ import { SheetDragZone } from "./SheetDragZone";
 const AnimatedView = withUniwind(Animated.View);
 const rootStyle = { flex: 1, justifyContent: "flex-end" as const };
 
-export function BottomSheet({ visible, onClose, children }: Props) {
+export function BottomSheet({ visible, onClose, onBack, children }: Props) {
   const motion = useSheetMotion(visible, onClose);
   const drag = useSheetDrag(motion);
   const close = useSheetClose(motion);
   const styles = useSheetStyles(motion);
   return (
-    <Modal {...modalProps(motion.mounted, close)}>
+    <Modal {...modalProps(motion.mounted, onBack ?? close)}>
       <GestureHandlerRootView style={rootStyle}>
         <Overlay onClose={close} style={styles.backdrop} />
         <SheetDragContext value={{ drag, close }}>
