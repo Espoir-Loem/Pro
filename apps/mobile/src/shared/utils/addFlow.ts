@@ -1,0 +1,128 @@
+import { videoPosters } from "../data";
+import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
+import { checkTextPost } from "./textPost";
+import { checkVideoCaption } from "./videoPost";
+import type {
+  AddChoice,
+  AddChoiceInput,
+  AddDraft,
+  AddKind,
+  AddProgress,
+  AddStep,
+  RecapItem,
+} from "../types/utils/addFlow";
+
+/** Steps of each publishing flow, three at most before the recap. */
+export const addSteps: Record<AddKind, AddStep[]> = {
+  video: [
+    { key: "visual", title: "Choisissez le visuel", hint: "Il s'affiche avant la lecture." },
+    { key: "caption", title: "Racontez la vidéo", hint: "Ce que l'on voit, le métier, le lieu." },
+  ],
+  text: [{ key: "body", title: "Écrivez votre texte", hint: "500 caractères au plus." }],
+  offer: [
+    { key: "role", title: "Le poste", hint: "Le titre est la première chose lue." },
+    { key: "place", title: "Lieu et contrat", hint: "Où, et sous quel contrat." },
+    { key: "description", title: "Description", hint: "Les tâches et les conditions." },
+  ],
+};
+
+const choiceCatalog: Omit<AddChoice, "locked">[] = [
+  {
+    kind: "video",
+    title: "Vidéo",
+    description: "Montrez votre travail en images.",
+    icon: "video",
+  },
+  {
+    kind: "text",
+    title: "Texte",
+    description: "Partagez une actualité ou un conseil.",
+    icon: "text.alignleft",
+  },
+  {
+    kind: "offer",
+    title: "Offre d'emploi",
+    description: "Recrutez pour votre organisation.",
+    icon: "briefcase",
+  },
+];
+
+/** Content types the active account may post, in display order, locked when the role forbids it. */
+export function addChoices(input: AddChoiceInput): AddChoice[] {
+  return choiceCatalog
+    .filter((choice) => choice.kind !== "offer" || input.accountKind === "organization")
+    .map((choice) => ({ ...choice, locked: choiceLocked(choice.kind, input) }));
+}
+
+function choiceLocked(kind: AddKind, input: AddChoiceInput): boolean {
+  return kind === "offer" ? !input.canPublishOffer : !input.canPublish;
+}
+
+/** Fresh draft shared by every flow. */
+export function emptyAddDraft(): AddDraft {
+  const offer = { title: "", trade: "", city: "", contract: "CDI" as const, description: "" };
+  return { posterId: videoPosters[0].id, caption: "", body: "", offer };
+}
+
+/** Whether the index points past the last step, on the recap. */
+export function isAddRecap(kind: AddKind, index: number): boolean {
+  return index >= addSteps[kind].length;
+}
+
+/** Label and filled segments of the progress bar. */
+export function addProgress(kind: AddKind, index: number): AddProgress {
+  const total = addSteps[kind].length;
+  if (isAddRecap(kind, index)) return { label: "Récapitulatif", filled: total, total };
+  return { label: `Étape ${index + 1} sur ${total}`, filled: index + 1, total };
+}
+
+/** Next index, stopping on the recap. */
+export function nextAddStep(kind: AddKind, index: number): number {
+  return Math.min(index + 1, addSteps[kind].length);
+}
+
+/** Previous index, or null to return to the content list. */
+export function previousAddStep(index: number): number | null {
+  return index === 0 ? null : index - 1;
+}
+
+const stepChecks: Record<string, (draft: AddDraft) => boolean> = {
+  visual: () => true,
+  caption: (draft) => checkVideoCaption(draft.caption).ok,
+  body: (draft) => checkTextPost(draft.body).ok,
+  role: (draft) => titleReady(draft.offer.title) && draft.offer.trade.trim().length > 0,
+  place: (draft) => draft.offer.city.trim().length > 0,
+  description: (draft) => checkJobOffer(draft.offer).ok,
+};
+
+function titleReady(raw: string): boolean {
+  const length = raw.trim().length;
+  return length >= jobTitleMin && length <= jobTitleLimit;
+}
+
+/** Whether the current step holds valid input; the recap is ready when every step is. */
+export function stepReady(kind: AddKind, index: number, draft: AddDraft): boolean {
+  const step = addSteps[kind][index];
+  if (step === undefined) return addSteps[kind].every((item) => stepChecks[item.key]?.(draft));
+  return stepChecks[step.key]?.(draft) ?? false;
+}
+
+const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
+  video: (draft) => [
+    { label: "Visuel", value: draft.posterId, step: 0 },
+    { label: "Légende", value: draft.caption.trim(), step: 1 },
+  ],
+  text: (draft) => [{ label: "Texte", value: draft.body.trim(), step: 0 }],
+  offer: ({ offer }) => [
+    { label: "Poste", value: offer.title.trim(), step: 0 },
+    { label: "Métier", value: offer.trade.trim(), step: 0 },
+    { label: "Ville", value: offer.city.trim(), step: 1 },
+    { label: "Contrat", value: offer.contract, step: 1 },
+    { label: "Description", value: offer.description.trim(), step: 2 },
+  ],
+};
+
+/** Lines of the recap, each pointing to the step that edits it. */
+export function recapItems(kind: AddKind, draft: AddDraft): RecapItem[] {
+  return recapBuilders[kind](draft);
+}
