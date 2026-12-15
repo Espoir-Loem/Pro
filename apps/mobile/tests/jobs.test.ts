@@ -31,6 +31,7 @@ it("valide les offres de démonstration", testSeedOffers);
 it("retrouve le nom de la page d'une offre", testOfferPageName);
 it("explique chaque refus d'offre", testFailureMessages);
 it("refuse une offre sans date d'échéance valide", testDeadline);
+it("refuse un salaire illisible", testSalary);
 
 function testValidOffer() {
   const check = checkJobOffer(draft({ title: "  Menuisier agenceur  " }));
@@ -139,7 +140,8 @@ function testSeedPages() {
 
 function testSeedOffers() {
   expect(jobOffers.length).toBeGreaterThan(0);
-  expect(jobOffers.every((offer) => checkJobOffer(offer).ok)).toBe(true);
+  const inputs = jobOffers.map((offer) => ({ ...offer, salary: String(offer.salary ?? "") }));
+  expect(inputs.every((input) => checkJobOffer(input).ok)).toBe(true);
 }
 
 function offerShape() {
@@ -151,7 +153,12 @@ function offerIdentity() {
 }
 
 function offerBody() {
-  return { ...draft(), description: description(), publishedAt: "2026-12-08T10:00:00" };
+  return {
+    ...draft(),
+    description: description(),
+    salary: 250000,
+    publishedAt: "2026-12-08T10:00:00",
+  };
 }
 
 function account(kind: AccountKind, role: AccountRole): Account {
@@ -181,6 +188,7 @@ const baseDraft: JobOfferInput = {
   contract: "CDI",
   description: "Nous cherchons un menuisier pour l'agencement et la pose chez le client.",
   deadline: "2026-12-31",
+  salary: "250000",
 };
 
 function draft(overrides: Partial<JobOfferInput> = {}): JobOfferInput {
@@ -198,4 +206,13 @@ function testDeadline() {
     reason: "deadline",
   });
   expect(jobFailureMessage("deadline")).toBe("Choisissez une date d'échéance.");
+}
+
+function testSalary() {
+  expect(checkJobOffer(draft({ salary: "beaucoup" }))).toMatchObject({
+    ok: false,
+    reason: "salary",
+  });
+  expect(checkJobOffer(draft({ salary: "" })).ok).toBe(true);
+  expect(jobFailureMessage("salary")).toBe("Indiquez un salaire mensuel en chiffres.");
 }
