@@ -1,73 +1,119 @@
 import { Pressable, Text, View } from "react-native";
+import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
+import { deadlineChipClass, offerTint } from "../utils/jobCard";
+import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import { colors } from "../utils/theme";
 import type { JobOffer } from "../types";
-import type { Props, OfferFactProps } from "../types/components/JobOfferCard";
+import type {
+  OfferFooterProps,
+  OfferPanelProps,
+  Props,
+  Toggle,
+} from "../types/components/JobOfferCard";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
+  const saved = useToggle();
   return (
     <Pressable {...cardProps(offer, pageName, onPress)}>
-      <OfferHead offer={offer} />
-      <Text className="text-xl leading-7 font-extrabold text-ink" numberOfLines={2}>
-        {offer.title}
-      </Text>
-      <Text className="text-base leading-6 text-muted" numberOfLines={3}>
-        {offer.description}
-      </Text>
-      <View className="flex-row flex-wrap gap-x-4 gap-y-1.5">
-        <OfferFact icon="mappin" label={offer.city} />
-        <OfferFact icon="briefcase" label={offer.trade} />
-      </View>
-      <OfferCompany pageName={pageName} />
+      <OfferPanel offer={offer} saved={saved} />
+      <OfferFooter offer={offer} pageName={pageName} />
     </Pressable>
   );
 }
 
-function OfferHead({ offer }: { offer: JobOffer }) {
+function OfferPanel({ offer, saved }: OfferPanelProps) {
   return (
-    <View className="flex-row items-center justify-between">
-      <View className="rounded-full bg-accent-soft px-3 py-1">
-        <Text className="text-sm font-bold text-accent-ink">{offer.contract}</Text>
+    <View className={`gap-4 rounded-[22px] px-4 pt-4 pb-5 ${offerTint(offer.id)}`}>
+      <View className="flex-row items-center justify-between">
+        <DeadlineChip deadline={offer.deadline} />
+        <SaveButton saved={saved} />
       </View>
-      <Text className="text-sm text-muted">{formatFeedDate(offer.publishedAt)}</Text>
-    </View>
-  );
-}
-
-function OfferFact({ icon, label }: OfferFactProps) {
-  return (
-    <View className="flex-row items-center gap-1.5">
-      <AppIcon name={icon} size={16} tintColor={colors.muted} />
-      <Text className="text-sm font-semibold text-ink">{label}</Text>
-    </View>
-  );
-}
-
-function OfferCompany({ pageName }: { pageName: string }) {
-  return (
-    <View className="flex-row items-center gap-2 border-t border-line pt-3">
-      <Avatar seed={pageName} size={24} />
-      <Text className="flex-1 text-sm text-muted" numberOfLines={1}>
-        {pageName}
+      <Text className="text-[28px] leading-[34px] font-bold text-ink" numberOfLines={3}>
+        {offer.title}
       </Text>
+      <Text className="text-base leading-6 text-ink/70" numberOfLines={2}>
+        {offer.description}
+      </Text>
+      <View className="flex-row flex-wrap gap-2">
+        <OfferTag label={offer.contract} />
+        <OfferTag label={offer.trade} />
+      </View>
     </View>
   );
+}
+
+function DeadlineChip({ deadline }: { deadline: string }) {
+  const tone = deadlineTone(deadline, new Date());
+  return (
+    <View className="flex-row items-center gap-1.5 rounded-full bg-surface px-3 py-1.5">
+      <AppIcon name="clock" size={14} tintColor={tone === "urgent" ? colors.warm : colors.ink} />
+      <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
+    </View>
+  );
+}
+
+function SaveButton({ saved }: { saved: Toggle }) {
+  return (
+    <Pressable {...saveProps(saved)}>
+      <AppIcon name={saved.value ? "bookmark.fill" : "bookmark"} size={18} tintColor={colors.ink} />
+    </Pressable>
+  );
+}
+
+function OfferTag({ label }: { label: string }) {
+  return (
+    <Text className="rounded-full bg-surface/70 px-3 py-1.5 text-sm font-semibold text-ink">
+      {label}
+    </Text>
+  );
+}
+
+function OfferFooter({ offer, pageName }: OfferFooterProps) {
+  return (
+    <View className="flex-row items-center gap-3 px-2.5 pt-3 pb-1.5">
+      <Avatar seed={pageName} size={36} />
+      <View className="flex-1">
+        <Text className="text-sm font-bold text-ink" numberOfLines={1}>
+          {pageName}
+        </Text>
+        <Text className="text-sm text-muted" numberOfLines={1}>
+          {`${offer.city} · ${formatFeedDate(offer.publishedAt)}`}
+        </Text>
+      </View>
+      <View className="h-11 justify-center rounded-full bg-ink px-5">
+        <Text className="text-base font-bold text-surface">Postuler</Text>
+      </View>
+    </View>
+  );
+}
+
+function saveProps(saved: Toggle) {
+  return {
+    accessibilityRole: "button" as const,
+    accessibilityLabel: saved.value ? "Retirer des offres enregistrées" : "Enregistrer l'offre",
+    accessibilityState: { selected: saved.value },
+    onPress: saved.toggle,
+    hitSlop: 6,
+    className: "h-10 w-10 items-center justify-center rounded-full bg-surface",
+  };
 }
 
 function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
+  const deadline = deadlineLabel(offer.deadline, new Date());
   return {
     accessibilityRole: "button" as const,
-    accessibilityLabel: `${offer.title}, ${offer.contract} à ${offer.city}, chez ${pageName}`,
+    accessibilityLabel: `${offer.title}, ${offer.contract} à ${offer.city}, chez ${pageName}. ${deadline}`,
     onPress,
-    className: "gap-3 rounded-[18px] border border-line bg-surface p-4",
+    className: "rounded-[26px] border border-line bg-surface p-1.5",
   };
 }
 
 export function JobOfferEmpty() {
   return (
-    <View className="rounded-[18px] border border-line bg-surface p-4">
+    <View className="rounded-[26px] border border-line bg-surface p-5">
       <Text className="text-base text-muted">Aucune offre affichée pour le moment.</Text>
     </View>
   );
