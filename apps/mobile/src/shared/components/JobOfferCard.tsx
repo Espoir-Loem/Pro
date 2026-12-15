@@ -2,7 +2,7 @@ import { Pressable, Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
 import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
-import { deadlineChipClass, offerTint } from "../utils/jobCard";
+import { deadlineChipClass, offerTint, saveButtonClass } from "../utils/jobCard";
 import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import { salaryLabel } from "../utils/jobSalary";
 import { colors } from "../utils/theme";
@@ -66,9 +66,11 @@ function OfferPanel({ offer }: OfferPanelProps) {
 function SalaryChip({ salary }: { salary: SalaryRange }) {
   if (!salaryLabel(salary)) return null;
   return (
-    <Text className="overflow-hidden rounded-full bg-surface px-3.5 py-2 text-[15px] font-extrabold tracking-[-0.2px] text-ink">
-      {salaryLabel(salary)}
-    </Text>
+    <View className="rounded-full border border-ink/20 px-3.5 py-2">
+      <Text className="text-[15px] font-extrabold tracking-[-0.2px] text-ink">
+        {salaryLabel(salary)}
+      </Text>
+    </View>
   );
 }
 
@@ -96,7 +98,11 @@ function DeadlineCard({ deadline }: { deadline: string }) {
 function SaveButton({ saved }: { saved: Toggle }) {
   return (
     <Pressable {...saveProps(saved)}>
-      <AppIcon name={saved.value ? "bookmark.fill" : "bookmark"} size={18} tintColor={colors.ink} />
+      <AppIcon
+        name={saved.value ? "bookmark.fill" : "bookmark"}
+        size={18}
+        tintColor={saved.value ? colors.surface : colors.ink}
+      />
     </Pressable>
   );
 }
@@ -135,7 +141,7 @@ function saveProps(saved: Toggle) {
     accessibilityState: { selected: saved.value },
     onPress: saved.toggle,
     hitSlop: 6,
-    className: "h-11 w-11 items-center justify-center rounded-full bg-surface",
+    className: saveButtonClass(saved.value),
   };
 }
 
