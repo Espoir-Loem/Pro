@@ -36,6 +36,13 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   "arrow.triangle.2.circlepath": "cameraswitch",
   "camera.filters": "photo_filter",
   "music.note": "music_note",
+  "mic.fill": "mic",
+  "pause.fill": "pause",
+  trash: "delete",
+  paperclip: "attach_file",
+  camera: "photo_camera",
+  checkmark: "done_all",
+  "photo.on.rectangle": "photo_library",
 };
 
 /** Name declined per platform: SF Symbol on iOS, Material Symbol on Android. */
