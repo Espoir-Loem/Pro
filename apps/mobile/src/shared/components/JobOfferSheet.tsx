@@ -1,7 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
 import { formatFeedDate } from "../utils/feedDate";
-import { deadlineChipClass } from "../utils/jobCard";
+import { deadlineChipClass, offerTags } from "../utils/jobCard";
 import { salaryLabel } from "../utils/jobSalary";
 import { deadlineDate, deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import type { JobOffer } from "../types";
@@ -61,9 +61,7 @@ function OfferMeta({ offer, pageName }: { offer: JobOffer; pageName: string }) {
 
 function OfferPlace({ offer }: { offer: JobOffer }) {
   return (
-    <Text className="text-sm text-muted">
-      {offer.city} · {offer.contract}
-    </Text>
+    <Text className="text-sm text-muted">{[offer.city, ...offerTags(offer)].join(" · ")}</Text>
   );
 }
 
