@@ -1,7 +1,7 @@
-import type { PlaceholderKey, TextPost } from "../index";
+import type { PhotoRef, TextPost } from "../index";
 
 export type Props = { post: TextPost };
 
-export type PhotosProps = { photos: PlaceholderKey[] };
+export type PhotosProps = { photos: PhotoRef[] };
 
 export type PollProps = { post: TextPost; options: string[] };
