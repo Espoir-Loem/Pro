@@ -41,7 +41,7 @@ function JobHeader({ count }: { count: number }) {
 function OfferList({ offers, pages, onOpen }: ListProps) {
   if (offers.length === 0) return <JobOfferEmpty />;
   return (
-    <View className="mt-3 gap-2">
+    <View className="mt-4 gap-3">
       {offers.map((offer) => (
         <OfferRow key={offer.id} offer={offer} pages={pages} onOpen={onOpen} />
       ))}
