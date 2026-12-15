@@ -1,36 +1,24 @@
-import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+import { useRouter } from "expo-router";
 import { Avatar } from "../shared/components/Avatar";
-import { ConversationSheet } from "../shared/components/ConversationSheet";
 import { useApp } from "../shared/hooks/useApp";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import type { Conversation } from "../shared/types";
 import type { SocialState } from "../shared/types/hooks/useSocial";
 import { SquircleView } from "../shared/components/SquircleView";
+import { conversationPath } from "../shared/utils/conversation";
 import { colors } from "../shared/utils/theme";
 
 export function MessagesScreen() {
   const { social } = useApp();
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const selected = social.conversations.find((item) => item.id === selectedId) ?? null;
-  const onOpen = (id: string) => open(id, social, setSelectedId);
-  return (
-    <>
-      <ChatScroll conversations={social.conversations} onOpen={onOpen} />
-      <ConversationSheet {...sheetProps(selected, social, () => setSelectedId(null))} />
-    </>
-  );
+  const router = useRouter();
+  const onOpen = (id: string) => open(id, social, (path) => router.push(path));
+  return <ChatScroll conversations={social.conversations} onOpen={onOpen} />;
 }
 
-function open(id: string, social: SocialState, setSelectedId: (id: string) => void) {
+function open(id: string, social: SocialState, go: (path: string) => void) {
   social.markConversationRead(id);
-  setSelectedId(id);
-}
-
-function sheetProps(selected: Conversation | null, social: SocialState, onClose: () => void) {
-  const messages = selected === null ? [] : social.messagesFor(selected.id);
-  const onSend = (body: string) => selected !== null && social.sendMessage(selected.id, body);
-  return { conversation: selected, messages, onSend, onClose };
+  go(conversationPath(id));
 }
 
 function ChatScroll({
