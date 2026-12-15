@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from "react-native";
+import { publisherLine } from "../utils/addFlow";
 import { colors } from "../utils/theme";
 import type { AddRecapProps, AddRecapRowProps } from "../types/components/AddFlow";
 import { AppIcon } from "./AppIcon";
@@ -8,7 +9,7 @@ export function AddRecap({ items, accountName, onEdit }: AddRecapProps) {
     <View className="gap-5">
       <View className="gap-1">
         <Text className="text-2xl font-extrabold text-ink">Vérifiez avant de publier</Text>
-        <Text className="text-base text-muted">Publication au nom de {accountName}.</Text>
+        <Text className="text-base text-muted">{publisherLine(accountName)}</Text>
       </View>
       <View className="overflow-hidden rounded-[18px] border border-line">
         {items.map((item) => (
