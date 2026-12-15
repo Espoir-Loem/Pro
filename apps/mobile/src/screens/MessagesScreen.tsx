@@ -6,6 +6,8 @@ import { useApp } from "../shared/hooks/useApp";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import type { Conversation } from "../shared/types";
 import type { SocialState } from "../shared/types/hooks/useSocial";
+import { SquircleView } from "../shared/components/SquircleView";
+import { colors } from "../shared/utils/theme";
 
 export function MessagesScreen() {
   const { social } = useApp();
@@ -72,9 +74,16 @@ function ConversationRow({
 }) {
   return (
     <Pressable {...rowProps(conversation, onOpen)}>
-      <Avatar seed={conversation.name} size={44} />
-      <Who conversation={conversation} />
-      <Side conversation={conversation} />
+      <SquircleView
+        radius={14}
+        fill={colors.surface}
+        stroke={colors.line}
+        className="flex-row items-center gap-3 p-3"
+      >
+        <Avatar seed={conversation.name} size={44} />
+        <Who conversation={conversation} />
+        <Side conversation={conversation} />
+      </SquircleView>
     </Pressable>
   );
 }
@@ -84,7 +93,6 @@ function rowProps(conversation: Conversation, onOpen: (id: string) => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: "Ouvrir la conversation avec " + conversation.name,
     onPress: () => onOpen(conversation.id),
-    className: "flex-row items-center gap-3 rounded-[14px] border border-line bg-surface p-3",
   };
 }
 
