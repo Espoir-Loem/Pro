@@ -5,6 +5,7 @@ import { JobOfferCard, JobOfferEmpty } from "../shared/components/JobOfferCard";
 import { JobOfferSheet } from "../shared/components/JobOfferSheet";
 import { useApp } from "../shared/hooks/useApp";
 import type { AccountsState } from "../shared/types/hooks/useAccounts";
+import { offerCountLabel } from "../shared/utils/jobCard";
 import { offerPageName, sortOffers } from "../shared/utils/jobs";
 import type { ViewProps, ListProps, SheetProps, RowProps } from "../shared/types/screens/JobScreen";
 
@@ -31,9 +32,7 @@ function JobHeader({ count }: { count: number }) {
   return (
     <>
       <Text className="mt-3 text-3xl font-extrabold text-ink">Job</Text>
-      <Text className="mt-1 text-base text-muted">
-        {count} offre{count === 1 ? "" : "s"} locale{count === 1 ? "" : "s"} dans ce prototype.
-      </Text>
+      <Text className="mt-1 text-base text-muted">{offerCountLabel(count)}</Text>
     </>
   );
 }
