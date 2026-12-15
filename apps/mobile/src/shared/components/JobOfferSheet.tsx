@@ -73,7 +73,9 @@ function OfferDeadline({ deadline }: { deadline: string }) {
   return (
     <View className="gap-0.5 rounded-[14px] bg-warm-soft p-3" style={squircle}>
       <Text className="text-sm text-muted">Date d'échéance</Text>
-      <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
+      <Text className={`text-[15px] ${deadlineChipClass(tone)}`}>
+        {deadlineLabel(deadline, new Date())}
+      </Text>
     </View>
   );
 }
