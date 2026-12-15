@@ -1,3 +1,4 @@
+import type { VideoPlayer } from "expo-video";
 import type { Video } from "../index";
 import type { SocialState } from "../hooks/useSocial";
 import type { FeedActionControls } from "../hooks/useFeedActionState";
@@ -34,3 +35,10 @@ export type SideActionsProps = {
 export type SideActionListProps = SideActionsProps & { onShare: () => void };
 
 export type SideActionProps = { action: FeedAction; onPress: () => void };
+
+export type VideoPictureProps = {
+  video: Video;
+  player: VideoPlayer;
+  uri: string | null;
+  paused: boolean;
+};
