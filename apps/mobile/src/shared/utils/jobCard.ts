@@ -25,3 +25,9 @@ const chipTones: Record<DeadlineTone, string> = {
 export function deadlineChipClass(tone: DeadlineTone): string {
   return `text-sm font-bold ${chipTones[tone]}`;
 }
+
+/** Count of offers shown under the Job title. */
+export function offerCountLabel(count: number): string {
+  if (count === 0) return "Aucune offre près de chez vous.";
+  return `${count} offre${count === 1 ? "" : "s"} près de chez vous.`;
+}
