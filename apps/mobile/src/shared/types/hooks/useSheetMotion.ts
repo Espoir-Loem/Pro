@@ -12,11 +12,16 @@ export type SheetMotionValues = {
 export type SheetMotion = SheetMotionValues & {
   mounted: boolean;
   unmount: () => void;
+  finish: () => void;
+};
+
+export type SheetContextValue = {
+  drag: SheetDragConfig;
+  close: () => void;
 };
 
 export type SheetReleaseTarget = SheetMotionValues & {
-  unmount: () => void;
-  onClose: () => void;
+  finish: () => void;
 };
 
 export type SetMounted = (mounted: boolean) => void;
