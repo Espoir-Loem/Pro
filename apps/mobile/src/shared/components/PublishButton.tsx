@@ -1,4 +1,5 @@
 import { Pressable, Text } from "react-native";
+import { squircle } from "../utils/squircle";
 import type { Props } from "../types/components/PublishButton";
 
 export function PublishButton({ label, disabled, onPress }: Props) {
@@ -16,5 +17,6 @@ function publishPressProps(disabled: boolean, onPress?: () => void) {
     disabled,
     onPress,
     className: `items-center rounded-[14px] bg-accent py-4 ${disabled ? "opacity-40" : ""}`,
+    style: squircle,
   };
 }
