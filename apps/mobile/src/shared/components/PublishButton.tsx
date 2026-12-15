@@ -1,11 +1,14 @@
 import { Pressable, Text } from "react-native";
-import { squircle } from "../utils/squircle";
 import type { Props } from "../types/components/PublishButton";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 export function PublishButton({ label, disabled, onPress }: Props) {
   return (
     <Pressable {...publishPressProps(disabled, onPress)}>
-      <Text className="text-base font-bold text-surface">{label}</Text>
+      <SquircleView radius={14} fill={colors.accent} className="items-center py-4">
+        <Text className="text-base font-bold text-surface">{label}</Text>
+      </SquircleView>
     </Pressable>
   );
 }
@@ -16,7 +19,6 @@ function publishPressProps(disabled: boolean, onPress?: () => void) {
     accessibilityState: { disabled },
     disabled,
     onPress,
-    className: `items-center rounded-[14px] bg-accent py-4 ${disabled ? "opacity-40" : ""}`,
-    style: squircle,
+    className: disabled ? "opacity-40" : "",
   };
 }
