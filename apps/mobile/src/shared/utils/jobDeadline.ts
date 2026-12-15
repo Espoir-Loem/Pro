@@ -17,7 +17,6 @@ const months = [
 const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/;
 const dayMs = 86_400_000;
 const urgentDays = 3;
-const countdownDays = 14;
 
 /** Application windows offered when publishing an offer. */
 export const deadlineOptions: DeadlineOption[] = [
@@ -27,8 +26,8 @@ export const deadlineOptions: DeadlineOption[] = [
 ];
 
 /** Local calendar date of a deadline, or null when the value is not YYYY-MM-DD. */
-export function parseDeadline(value: string): Date | null {
-  const match = isoDate.exec(value);
+export function parseDeadline(value: string | undefined): Date | null {
+  const match = isoDate.exec(value ?? "");
   if (!match) return null;
   const date = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
   return date.getDate() === Number(match[3]) ? date : null;
@@ -46,23 +45,16 @@ function daysLeft(deadline: Date, now: Date): number {
   return Math.round((deadline.getTime() - today.getTime()) / dayMs);
 }
 
-/** Time left before applications close, as shown on the offer card. */
-export function deadlineLabel(value: string, now: Date): string {
+/** Closing date as shown on the offer card, or a closed notice once past. */
+export function deadlineLabel(value: string | undefined, now: Date): string {
   const deadline = parseDeadline(value);
   if (!deadline) return "";
-  return countdown(daysLeft(deadline, now), deadline);
-}
-
-function countdown(days: number, deadline: Date): string {
-  if (days < 0) return "Candidatures closes";
-  if (days === 0) return "Clôture aujourd'hui";
-  if (days === 1) return "Clôture demain";
-  if (days <= countdownDays) return `Clôture dans ${days} jours`;
+  if (daysLeft(deadline, now) < 0) return "Candidatures closes";
   return `Jusqu'au ${deadline.getDate()} ${months[deadline.getMonth()]}`;
 }
 
 /** Urgency of the deadline: closed once past, urgent within three days. */
-export function deadlineTone(value: string, now: Date): DeadlineTone {
+export function deadlineTone(value: string | undefined, now: Date): DeadlineTone {
   const deadline = parseDeadline(value);
   const days = deadline ? daysLeft(deadline, now) : -1;
   if (days < 0) return "closed";
@@ -70,7 +62,7 @@ export function deadlineTone(value: string, now: Date): DeadlineTone {
 }
 
 /** Full deadline date, for the offer detail and the recap. */
-export function deadlineDate(value: string): string {
+export function deadlineDate(value: string | undefined): string {
   const deadline = parseDeadline(value);
   if (!deadline) return "";
   return `${deadline.getDate()} ${months[deadline.getMonth()]} ${deadline.getFullYear()}`;
