@@ -1,5 +1,4 @@
-import { ScrollView, Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
+import { ScrollView, Text } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
 import { deadlineChipClass, offerTags } from "../utils/jobCard";
 import { salaryLabel } from "../utils/jobSalary";
@@ -9,6 +8,8 @@ import { BottomSheet } from "./BottomSheet";
 import { RichText } from "./RichText";
 import { SheetHeader } from "./SheetHeader";
 import type { Props } from "../types/components/JobOfferSheet";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 export function JobOfferSheet({ offer, pageName, onClose }: Props) {
   if (offer === null) return null;
@@ -51,11 +52,11 @@ function OfferIdentity({ offer }: { offer: JobOffer }) {
 
 function OfferMeta({ offer, pageName }: { offer: JobOffer; pageName: string }) {
   return (
-    <View className="gap-1 rounded-[14px] border border-line bg-surface p-3" style={squircle}>
+    <SquircleView radius={14} fill={colors.surface} stroke={colors.line} className="gap-1 p-3">
       <Text className="text-base font-semibold text-ink">{pageName}</Text>
       <OfferPlace offer={offer} />
       <OfferDate publishedAt={offer.publishedAt} />
-    </View>
+    </SquircleView>
   );
 }
 
@@ -69,12 +70,12 @@ function OfferDeadline({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
   if (!deadlineDate(deadline)) return null;
   return (
-    <View className="gap-0.5 rounded-[14px] bg-warm-soft p-3" style={squircle}>
+    <SquircleView radius={14} fill={colors.warmSoft} className="gap-0.5 p-3">
       <Text className="text-sm text-muted">Date d'échéance</Text>
       <Text className={`text-[15px] ${deadlineChipClass(tone)}`}>
         {deadlineLabel(deadline, new Date())}
       </Text>
-    </View>
+    </SquircleView>
   );
 }
 
