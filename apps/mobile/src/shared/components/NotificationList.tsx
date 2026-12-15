@@ -2,6 +2,8 @@ import { Pressable, Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
 import type { AppNotification } from "../types";
 import type { Props } from "../types/components/NotificationList";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 export function NotificationList({ notifications, onRead }: Props) {
   if (notifications.length === 0) return <EmptyNotifications />;
@@ -23,25 +25,30 @@ function NotificationRow({
 }) {
   return (
     <Pressable {...rowProps(notification, onRead)}>
-      <UnreadDot read={notification.read} />
-      <View className="flex-1 gap-[2px]">
-        <Text className="text-base font-bold text-ink">{notification.title}</Text>
-        <Text className="text-sm text-muted">{notification.body}</Text>
-        <Text className="text-xs text-muted">{formatFeedDate(notification.createdAt)}</Text>
-      </View>
+      <SquircleView radius={14} {...rowTone(notification.read)} className="flex-row gap-2 p-3">
+        <UnreadDot read={notification.read} />
+        <View className="flex-1 gap-[2px]">
+          <Text className="text-base font-bold text-ink">{notification.title}</Text>
+          <Text className="text-sm text-muted">{notification.body}</Text>
+          <Text className="text-xs text-muted">{formatFeedDate(notification.createdAt)}</Text>
+        </View>
+      </SquircleView>
     </Pressable>
   );
 }
 
 function rowProps(notification: AppNotification, onRead: (id: string) => void) {
-  const tone = notification.read ? "border-line bg-surface" : "border-accent bg-accent-soft";
   return {
     accessibilityRole: "button" as const,
     accessibilityLabel: notification.title,
     accessibilityState: { selected: !notification.read },
     onPress: () => onRead(notification.id),
-    className: `flex-row gap-2 rounded-[14px] border p-3 ${tone}`,
   };
+}
+
+function rowTone(read: boolean) {
+  if (read) return { fill: colors.surface, stroke: colors.line };
+  return { fill: colors.accentSoft, stroke: colors.accent };
 }
 
 function UnreadDot({ read }: { read: boolean }) {
