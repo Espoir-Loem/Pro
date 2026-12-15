@@ -2,10 +2,7 @@ import "../global.css";
 import { View } from "react-native";
 import { Stack } from "expo-router";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { AddSheet } from "../src/shared/components/AddSheet";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
-import { useApp } from "../src/shared/hooks/useApp";
-import { addSheetProps } from "../src/shared/utils/addSheet";
 
 export default function RootLayout() {
   return (
@@ -18,14 +15,13 @@ export default function RootLayout() {
 }
 
 function RootStack() {
-  const { accounts, social, events, addOpen, closeAdd } = useApp();
   return (
     <View className="flex-1">
       <Stack screenOptions={rootOptions}>
         <Stack.Screen name="(tabs)" options={tabsOptions} />
         <Stack.Screen name="(secondary)" options={secondaryOptions} />
+        <Stack.Screen name="create" options={createOptions} />
       </Stack>
-      <AddSheet visible={addOpen} onClose={closeAdd} {...addSheetProps(accounts, social, events)} />
     </View>
   );
 }
@@ -42,4 +38,11 @@ const secondaryOptions = {
   animation: "slide_from_right" as const,
   animationDuration: 180,
   gestureEnabled: true,
+};
+
+const createOptions = {
+  presentation: "fullScreenModal" as const,
+  animation: "slide_from_bottom" as const,
+  animationDuration: 220,
+  gestureEnabled: false,
 };
