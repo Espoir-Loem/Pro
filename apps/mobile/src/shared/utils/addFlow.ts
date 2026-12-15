@@ -2,6 +2,7 @@ import { videoPosters } from "../data";
 import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
 import { checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
+import type { VideoInput } from "../types";
 import type {
   AddChoice,
   AddChoiceInput,
@@ -9,6 +10,8 @@ import type {
   AddKind,
   AddProgress,
   AddStep,
+  AddStepKey,
+  ProgressSegment,
   RecapItem,
 } from "../types/utils/addFlow";
 
@@ -86,7 +89,7 @@ export function previousAddStep(index: number): number | null {
   return index === 0 ? null : index - 1;
 }
 
-const stepChecks: Record<string, (draft: AddDraft) => boolean> = {
+const stepChecks: Record<AddStepKey, (draft: AddDraft) => boolean> = {
   visual: () => true,
   caption: (draft) => checkVideoCaption(draft.caption).ok,
   body: (draft) => checkTextPost(draft.body).ok,
@@ -103,8 +106,8 @@ function titleReady(raw: string): boolean {
 /** Whether the current step holds valid input; the recap is ready when every step is. */
 export function stepReady(kind: AddKind, index: number, draft: AddDraft): boolean {
   const step = addSteps[kind][index];
-  if (step === undefined) return addSteps[kind].every((item) => stepChecks[item.key]?.(draft));
-  return stepChecks[step.key]?.(draft) ?? false;
+  if (step === undefined) return addSteps[kind].every((item) => stepChecks[item.key](draft));
+  return stepChecks[step.key](draft);
 }
 
 const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
@@ -125,4 +128,33 @@ const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
 /** Lines of the recap, each pointing to the step that edits it. */
 export function recapItems(kind: AddKind, draft: AddDraft): RecapItem[] {
   return recapBuilders[kind](draft);
+}
+
+/** Video payload built from the draft, falling back to the first visual. */
+export function videoInputOf(draft: AddDraft): VideoInput {
+  const poster = videoPosters.find((item) => item.id === draft.posterId) ?? videoPosters[0];
+  return { caption: draft.caption, poster: poster.poster, posterDeep: poster.posterDeep };
+}
+
+/** Segments of the progress bar, filled up to the current step. */
+export function progressSegments(progress: AddProgress): ProgressSegment[] {
+  return Array.from({ length: progress.total }, (_, index) => ({
+    key: `segment-${index}`,
+    filled: index < progress.filled,
+  }));
+}
+
+/** Step at the index, or null on the recap. */
+export function addStepAt(kind: AddKind, index: number): AddStep | null {
+  return addSteps[kind][index] ?? null;
+}
+
+/** Trimmed length over the limit, shown under a field. */
+export function addCounter(value: string, limit: number): string {
+  return `${value.trim().length}/${limit}`;
+}
+
+/** Label of the primary action: continue through the steps, publish on the recap. */
+export function addActionLabel(kind: AddKind, index: number): string {
+  return isAddRecap(kind, index) ? "Publier" : "Continuer";
 }
