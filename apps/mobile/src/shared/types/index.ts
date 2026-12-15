@@ -48,6 +48,10 @@ export type AccountKind = "personal" | "organization";
 export type AccountRole = "owner" | "admin" | "editor" | "recruiter" | "member";
 export type JobContract = "CDI" | "CDD" | "Stage" | "Mission";
 
+export type JobSchedule = "Temps plein" | "Temps partiel";
+
+export type JobWorkplace = "Sur place" | "Hybride" | "À distance";
+
 export type Account = {
   id: string;
   kind: AccountKind;
@@ -90,6 +94,8 @@ export type JobOffer = {
   trade: string;
   city: string;
   contract: JobContract;
+  schedule: JobSchedule;
+  workplace: JobWorkplace;
   description: string;
   deadline: string;
   salary: SalaryRange;
@@ -103,6 +109,8 @@ export type JobOfferInput = {
   trade: string;
   city: string;
   contract: JobContract;
+  schedule: JobSchedule;
+  workplace: JobWorkplace;
   description: string;
   deadline: string;
   salaryMin: string;
