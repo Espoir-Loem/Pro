@@ -18,7 +18,7 @@
         "expo-camera",
         {
           "cameraPermission": "Pro utilise la caméra pour filmer et photographier vos réalisations.",
-          "microphonePermission": "Pro utilise le micro pour enregistrer le son de vos vidéos.",
+          "microphonePermission": "Pro utilise le micro pour le son de vos vidéos et vos notes vocales.",
           "recordAudioAndroid": true
         }
       ],
@@ -26,8 +26,13 @@
         "expo-image-picker",
         {
           "photosPermission": "Pro ouvre votre galerie pour publier vos photos et vidéos.",
-          "cameraPermission": false,
-          "microphonePermission": false
+          "cameraPermission": false
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Pro utilise le micro pour le son de vos vidéos et vos notes vocales."
         }
       ]
     ],
