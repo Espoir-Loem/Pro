@@ -1,15 +1,7 @@
-import { documentMeta, documentOf, photoCountLabel } from "./mediaPost";
-import { durationLabel } from "./addPickers";
+import { documentOf } from "./mediaPost";
 import { checkPoll, pollDurations } from "./pollPost";
 import type { PostInput } from "../types";
-import type {
-  AddDraft,
-  AddStep,
-  RecapBuilder,
-  StepCheck,
-  PostKind,
-  PostStepKey,
-} from "../types/utils/addFlow";
+import type { AddDraft, AddStep, StepCheck, PostKind, PostStepKey } from "../types/utils/addFlow";
 
 /** Steps of the photo, poll and document flows. */
 export const postSteps: Record<PostKind, AddStep[]> = {
@@ -37,35 +29,6 @@ export const postChecks: Record<PostStepKey, StepCheck> = {
   pollQuestion: (draft) => checkPoll(draft.poll).ok,
   pollDuration: (draft) => pollDurations.some((duration) => duration.days === draft.poll.days),
   document: (draft) => documentOf(draft.documentId) !== null,
-};
-
-function pollRecap({ poll }: AddDraft) {
-  const check = checkPoll(poll);
-  const options = check.ok ? check.options.join(" / ") : "";
-  return [
-    { label: "Question", value: poll.question.trim(), step: 0 },
-    { label: "Réponses", value: options, step: 0 },
-    { label: "Durée", value: durationLabel(poll.days), step: 1 },
-  ];
-}
-
-function documentRecap(draft: AddDraft) {
-  const document = documentOf(draft.documentId);
-  const value = document ? `${document.title} (${documentMeta(document)})` : "";
-  return [
-    { label: "Document", value, step: 0 },
-    { label: "Légende", value: draft.caption.trim(), step: 1 },
-  ];
-}
-
-/** Recap lines of the photo, poll and document flows. */
-export const postRecaps: Record<PostKind, RecapBuilder> = {
-  photo: (draft) => [
-    { label: "Photos", value: photoCountLabel(draft.photos.length), step: 0 },
-    { label: "Légende", value: draft.caption.trim(), step: 1 },
-  ],
-  poll: pollRecap,
-  document: documentRecap,
 };
 
 function pollInputOf({ poll }: AddDraft): PostInput | null {
