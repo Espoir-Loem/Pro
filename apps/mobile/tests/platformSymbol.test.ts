@@ -10,6 +10,8 @@ const mapped = [
   ["arrow.up", "arrow_upward"],
   ["clock", "schedule"],
   ["plus", "add"],
+  ["photo", "image"],
+  ["chart.bar", "bar_chart"],
   ["mappin", "location_on"],
   ["heart.fill", "favorite"],
 ] as const;
