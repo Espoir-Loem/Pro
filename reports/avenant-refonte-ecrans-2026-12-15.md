@@ -48,7 +48,7 @@ Le bandeau de hachures est un motif décoratif demandé par le porteur le 15 dé
 
 La couleur primaire de l'application devient, à la demande du porteur, le noir encre du bouton « Postuler » (`#171A1F`) : les jetons `accent` et `accent-ink` passent du vert `#0E5A4A` à ce noir, dans `theme.ts` et `global.css`. Le vert pâle `accent-soft` reste l'une des teintes des cartes d'offre.
 
-Les rectangles arrondis des écrans Job, Event, Ajouter et Profil reçoivent le style `squircle` déjà présent dans le dépôt : coins continus sur iOS (`borderCurve`) et sur le web (`corner-shape`). Android n'offre pas cette courbe et garde des coins circulaires.
+Tous les rectangles arrondis ont des coins continus, style iOS, sur iOS, Android et le web, à la demande du porteur. React Native n'offrant pas cette courbe sur Android, la vue `SquircleView` la dessine en SVG derrière son contenu (contour calculé dans `squirclePath.ts`, lissage 0,6 comme Figma) ; avant la première mesure, elle affiche un arrondi simple. Cela couvre les cartes, panneaux, champs, boutons, bulles de messages et les coins hauts du sheet. Restent hors de cette approche : les pastilles entièrement arrondies, identiques en squircle ; les photos découpées par leur cadre (carte Event, grille du portfolio), qui gardent le style `squircle` (coins continus sur iOS et le web, circulaires sur Android) ; et l'encart d'aide de `ProfileScreen.tsx`, fichier en cours de modification par le porteur. Le rendu Android n'a pas été vu sur appareil.
 
 Revue sur le web avec Playwright : signet sorti du bouton de la carte (bouton imbriqué), pastilles arrondies sur iOS, pied de la carte Event lisible, icônes système visibles sur le web, « au nom d'Espoir » élidé.
 
@@ -102,4 +102,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (215 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (223 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
