@@ -1,8 +1,14 @@
 import { expect, it } from "vitest";
-import { deadlineChipClass, offerTint, offerTints } from "../src/shared/utils/jobCard";
+import {
+  deadlineChipClass,
+  offerCountLabel,
+  offerTint,
+  offerTints,
+} from "../src/shared/utils/jobCard";
 
 it("attribue toujours la même teinte à une offre", testStableTint);
 it("répartit les offres sur les teintes", testSpread);
+it("annonce le nombre d'offres sans parler de prototype", testCount);
 it("colore la puce d'échéance selon l'urgence", testChip);
 
 function testStableTint() {
@@ -19,4 +25,10 @@ function testChip() {
   expect(deadlineChipClass("urgent")).toContain("text-warm");
   expect(deadlineChipClass("closed")).toContain("text-muted");
   expect(deadlineChipClass("open")).toContain("text-ink");
+}
+
+function testCount() {
+  expect(offerCountLabel(1)).toBe("1 offre près de chez vous.");
+  expect(offerCountLabel(3)).toBe("3 offres près de chez vous.");
+  expect(offerCountLabel(0)).toBe("Aucune offre près de chez vous.");
 }
