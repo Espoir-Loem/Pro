@@ -15,8 +15,9 @@ import type {
   ChipProps,
   FieldProps,
 } from "../types/components/AccountFormSheet";
+import { SquircleView } from "./SquircleView";
 
-const inputClass = "rounded-[12px] border border-line bg-surface px-3 py-[10px] text-base text-ink";
+const inputClass = "px-3 py-[10px] text-base text-ink";
 
 export function AccountFormSheet(props: Props) {
   const form = useDraftForm(props.organizations);
@@ -75,13 +76,15 @@ function Field({ name, label, placeholder, fields, setFields }: FieldProps) {
   return (
     <View className="gap-1">
       <FieldLabel label={label} />
-      <TextInput
-        value={fields[name]}
-        onChangeText={(value) => setFields({ ...fields, [name]: value })}
-        placeholder={placeholder}
-        placeholderTextColor={colors.muted}
-        className={inputClass}
-      />
+      <SquircleView radius={12} fill={colors.surface} stroke={colors.line}>
+        <TextInput
+          value={fields[name]}
+          onChangeText={(value) => setFields({ ...fields, [name]: value })}
+          placeholder={placeholder}
+          placeholderTextColor={colors.muted}
+          className={inputClass}
+        />
+      </SquircleView>
     </View>
   );
 }
@@ -130,7 +133,9 @@ function ErrorNote({ message }: { message: string }) {
 function SubmitButton({ label, onPress }: { label: string; onPress: () => void }) {
   return (
     <Pressable {...submitPressProps(onPress)}>
-      <Text className="text-base font-bold text-surface">{label}</Text>
+      <SquircleView radius={14} fill={colors.accent} className="items-center py-4">
+        <Text className="text-base font-bold text-surface">{label}</Text>
+      </SquircleView>
     </Pressable>
   );
 }
@@ -139,7 +144,7 @@ function submitPressProps(onPress: () => void) {
   return {
     accessibilityRole: "button" as const,
     onPress,
-    className: "mt-1 items-center rounded-[14px] bg-accent py-4",
+    className: "mt-1",
   };
 }
 
