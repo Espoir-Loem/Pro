@@ -1,9 +1,9 @@
 import { Pressable, Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
 import { publisherLine } from "../utils/addFlow";
 import { colors } from "../utils/theme";
 import type { AddRecapProps, AddRecapRowProps } from "../types/components/AddFlow";
 import { AppIcon } from "./AppIcon";
+import { SquircleView } from "./SquircleView";
 
 export function AddRecap({ items, accountName, onEdit }: AddRecapProps) {
   return (
@@ -12,11 +12,16 @@ export function AddRecap({ items, accountName, onEdit }: AddRecapProps) {
         <Text className="text-2xl font-extrabold text-ink">Vérifiez avant de publier</Text>
         <Text className="text-base text-muted">{publisherLine(accountName)}</Text>
       </View>
-      <View className="overflow-hidden rounded-[18px] border border-line" style={squircle}>
+      <SquircleView
+        radius={18}
+        fill={"transparent"}
+        stroke={colors.line}
+        className="overflow-hidden"
+      >
         {items.map((item) => (
           <AddRecapRow key={item.label} item={item} onEdit={onEdit} />
         ))}
-      </View>
+      </SquircleView>
     </View>
   );
 }
