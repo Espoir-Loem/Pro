@@ -16,6 +16,7 @@ export const colors = {
 };
 
 export const scrim = {
+  photo: ["rgba(0,0,0,0.18)", "rgba(0,0,0,0)", "rgba(0,0,0,0.78)"],
   dark: ["rgba(0,0,0,0.1)", "rgba(0,0,0,0)"],
   light: [withAlpha(colors.canvas, 0.95), withAlpha(colors.canvas, 0)],
 } as const;
