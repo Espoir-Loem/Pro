@@ -144,4 +144,4 @@ La conversation s'ouvre en plein écran, comme dans WhatsApp. L'écran a un en-t
 
 ## 10. Contrôles
 
-`tsc`, ESLint, Vitest (319 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro. La revue Playwright du web couvre le chat, le menu trombone, l'enregistrement et la lecture des notes vocales, sans erreur console.
+`tsc`, ESLint, Vitest (316 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro. La revue Playwright du web couvre le chat, le menu trombone, l'enregistrement et la lecture des notes vocales, sans erreur console.
