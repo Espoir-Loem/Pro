@@ -10,7 +10,7 @@ export function EventScreen() {
       <Text className="mt-1 text-base text-muted">
         Les rendez-vous professionnels près de vous.
       </Text>
-      <View className="mt-3 gap-2">
+      <View className="mt-4 gap-5">
         {events.map((event) => (
           <EventCard key={event.id} event={event} />
         ))}
