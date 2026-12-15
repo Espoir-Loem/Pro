@@ -16,6 +16,7 @@ import { useSwipeToProfile } from "../hooks/useSwipeToProfile";
 import { profilePath } from "../utils/companyProfile";
 import { authorNameProps, creatorProfileProps } from "../utils/profileLink";
 import { rootProps } from "../utils/videoCard";
+import { filteredSource } from "../utils/filters";
 import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
@@ -24,7 +25,9 @@ import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { CommentsSheet } from "./CommentsSheet";
 import { FeedDescription } from "./FeedDescription";
+import { FilteredVideo } from "./FilteredVideo";
 import type {
+  VideoPictureProps,
   Props,
   SceneProps,
   VideoFeedBodyProps,
@@ -89,7 +92,8 @@ function commentsProps(props: SceneProps) {
 
 function Media({ video }: { video: Video }) {
   const source = videoSources[video.id];
-  const player = useVideoPlayer(source ?? null, setupPlayer);
+  const filteredUri = filteredSource(source, video.filter);
+  const player = useVideoPlayer(filteredUri === null ? (source ?? null) : null, setupPlayer);
   const playing = useToggle(true);
   const toggle = () => {
     if (playing.value) player.pause();
@@ -101,11 +105,18 @@ function Media({ video }: { video: Video }) {
   }, [player]);
   return (
     <>
-      {source === undefined ? <Poster video={video} /> : <Player player={player} />}
+      <Picture video={video} player={player} uri={filteredUri} paused={!playing.value} />
       <Scrim />
       <PlayButton playing={playing.value} onPress={toggle} />
     </>
   );
+}
+
+function Picture({ video, player, uri, paused }: VideoPictureProps) {
+  if (uri !== null)
+    return <FilteredVideo uri={uri} filter={video.filter ?? "none"} paused={paused} />;
+  if (videoSources[video.id] === undefined) return <Poster video={video} />;
+  return <Player player={player} />;
 }
 
 function setupPlayer(player: VideoPlayer) {
