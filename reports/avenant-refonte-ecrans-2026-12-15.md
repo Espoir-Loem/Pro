@@ -36,7 +36,7 @@ Le titre « Job » et le compte d'offres laissent la place, à la demande du por
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
 1. En tête, la fourchette de salaire mensuel en FCFA (« 350k-450k FCFA/mois »), à la demande du porteur. Le minimum et le maximum sont obligatoires. À côté, un signet enregistre l'offre, localement. Le montant repose sur un fond légèrement plus foncé que la teinte de la carte (voile encre à 7 %) ; le signet est en contour seul, comme les étiquettes, et le signet se remplit en noir une fois l'offre enregistrée.
-2. L'intitulé du poste, en très grand (40 px, approche resserrée), posé en bas d'un panneau d'au moins 340 px de haut.
+2. L'intitulé du poste, en très grand (40 px, approche resserrée), sous le montant. La carte et son panneau coloré prennent la hauteur de leur contenu, sans hauteur minimale.
 3. Deux lignes de description.
 4. Le temps de travail (temps plein, temps partiel), le lieu de travail (sur place, hybride, à distance) et le contrat (CDI, CDD, stage, mission), en étiquettes à simple contour, sans fond. Les trois se choisissent à l'étape du lieu du parcours Ajouter.
 5. En pied, l'entreprise, la ville et la date de publication, avec le bouton « Postuler ».
