@@ -22,6 +22,13 @@ export function AddRoleStep({ offer, onChange }: AddPlaceStepProps) {
         placeholder="Menuiserie"
         onChange={(trade) => onChange({ trade })}
       />
+      <AddTextField
+        label="Salaire mensuel en FCFA"
+        value={offer.salary}
+        placeholder="250000, ou vide si à négocier"
+        onChange={(salary) => onChange({ salary })}
+        numeric
+      />
     </>
   );
 }
