@@ -1,5 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { placeholderImages } from "../data/placeholderImages";
 import { useAttendance } from "../hooks/useAttendance";
 import { attendeeLabel, eventDateParts } from "../utils/eventCard";
@@ -11,7 +12,7 @@ import { AppIcon } from "./AppIcon";
 export function EventCard({ event }: Props) {
   const attendance = useAttendance(event.attendees);
   return (
-    <View className="overflow-hidden rounded-[24px] border border-line bg-surface">
+    <View className="overflow-hidden rounded-[24px] border border-line bg-surface" style={squircle}>
       <EventCover event={event} date={eventDateParts(event.startsAt)} />
       <TicketEdge />
       <EventFooter event={event} attendance={attendance} />
@@ -46,7 +47,10 @@ function EventCover({ event, date }: EventCoverProps) {
 
 function DateBadge({ date }: { date: EventDateParts }) {
   return (
-    <View className="min-w-[60px] items-center rounded-[16px] bg-surface px-3 py-2">
+    <View
+      className="min-w-[60px] items-center rounded-[16px] bg-surface px-3 py-2"
+      style={squircle}
+    >
       <Text className="text-xs font-extrabold tracking-[1px] text-warm">{date.month}</Text>
       <Text className="text-[28px] leading-8 font-extrabold text-ink">{date.day}</Text>
     </View>
