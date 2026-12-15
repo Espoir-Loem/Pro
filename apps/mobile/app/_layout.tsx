@@ -18,14 +18,14 @@ export default function RootLayout() {
 }
 
 function RootStack() {
-  const { accounts, social, addOpen, closeAdd } = useApp();
+  const { accounts, social, events, addOpen, closeAdd } = useApp();
   return (
     <View className="flex-1">
       <Stack screenOptions={rootOptions}>
         <Stack.Screen name="(tabs)" options={tabsOptions} />
         <Stack.Screen name="(secondary)" options={secondaryOptions} />
       </Stack>
-      <AddSheet visible={addOpen} onClose={closeAdd} {...addSheetProps(accounts, social)} />
+      <AddSheet visible={addOpen} onClose={closeAdd} {...addSheetProps(accounts, social, events)} />
     </View>
   );
 }
