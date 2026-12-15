@@ -7,6 +7,8 @@ import type {
   ActionsProps,
   ChipProps,
 } from "../types/components/AccountSwitcher";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 const scrollProps = {
   horizontal: true,
@@ -62,7 +64,14 @@ function AccountActions(props: ActionsProps) {
 function ActionButton({ label, disabled = false, onPress }: ActionProps) {
   return (
     <Pressable {...actionPressProps(disabled, onPress)}>
-      <Text className="text-sm font-bold text-accent-ink">{label}</Text>
+      <SquircleView
+        radius={12}
+        fill={colors.surface}
+        stroke={colors.line}
+        className="items-center py-[9px]"
+      >
+        <Text className="text-sm font-bold text-accent-ink">{label}</Text>
+      </SquircleView>
     </Pressable>
   );
 }
@@ -73,6 +82,6 @@ function actionPressProps(disabled: boolean, onPress: () => void) {
     accessibilityState: { disabled },
     disabled,
     onPress,
-    className: `flex-1 items-center rounded-[12px] border border-line bg-surface py-[9px] ${disabled ? "opacity-40" : ""}`,
+    className: `flex-1 ${disabled ? "opacity-40" : ""}`,
   };
 }
