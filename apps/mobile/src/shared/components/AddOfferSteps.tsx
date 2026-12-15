@@ -2,6 +2,7 @@ import { View } from "react-native";
 import { addCounter } from "../utils/addFlow";
 import { contracts, jobDescriptionLimit } from "../utils/jobs";
 import type { AddPlaceStepProps } from "../types/components/AddFlow";
+import { AddDeadlinePicker } from "./AddDeadlinePicker";
 import { AddTextField } from "./AddTextField";
 import { Chip } from "./Chip";
 import { FieldLabel } from "./FieldLabel";
@@ -47,6 +48,7 @@ export function AddPlaceStep({ offer, onChange }: AddPlaceStepProps) {
           ))}
         </View>
       </View>
+      <AddDeadlinePicker value={offer.deadline} onChange={(deadline) => onChange({ deadline })} />
     </>
   );
 }
