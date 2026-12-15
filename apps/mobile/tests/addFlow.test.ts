@@ -127,9 +127,7 @@ function testRecap() {
   expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
   expect(items.find((item) => item.label === "Échéance")?.value).toBe("31 déc. 2026");
   expect(items[0]?.label).toBe("Poste");
-  expect(items.find((item) => item.label === "Salaire")?.value).toBe(
-    "200 000 à 300 000 FCFA / mois",
-  );
+  expect(items.find((item) => item.label === "Salaire")?.value).toBe("200k-300k FCFA/mois");
 }
 
 function testVideoInput() {
