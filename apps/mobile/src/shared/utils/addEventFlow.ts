@@ -1,7 +1,7 @@
 import { deadlineDate } from "./jobDeadline";
 import { checkEventInput, eventStart, eventTitleLimit, eventTitleMin } from "./eventPost";
 import type { EventInput } from "../types";
-import type { AddStep, EventStepKey, RecapBuilder, StepCheck } from "../types/utils/addFlow";
+import type { AddStep, EventStepKey, StepCheck } from "../types/utils/addFlow";
 
 /** Steps of the event flow. */
 export const eventSteps: AddStep[] = [
@@ -28,12 +28,3 @@ export function eventWhenLabel(event: EventInput): string {
   if (!start) return "";
   return `${deadlineDate(start.slice(0, 10))} à ${start.slice(11, 13)}h${start.slice(14, 16)}`;
 }
-
-/** Recap lines of the event flow. */
-export const eventRecap: RecapBuilder = ({ event }) => [
-  { label: "Titre", value: event.title.trim(), step: 0 },
-  { label: "Métier", value: event.trade.trim(), step: 0 },
-  { label: "Date", value: eventWhenLabel(event), step: 1 },
-  { label: "Lieu", value: event.place.trim(), step: 1 },
-  { label: "Couverture", value: "Photo choisie", step: 2 },
-];
