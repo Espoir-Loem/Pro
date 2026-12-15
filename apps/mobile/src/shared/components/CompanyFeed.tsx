@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import { Text, View } from "react-native";
+import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
 import { formatFeedDate } from "../utils/feedDate";
+import { postKindLabel } from "../utils/postAttachment";
 import type { CompanyItem, JobOffer, TextPost, Video } from "../types";
 import type { Props } from "../types/components/CompanyFeed";
 import { SquircleView } from "./SquircleView";
@@ -47,8 +49,9 @@ function VideoRow({ video }: { video: Video }) {
 
 function PostRow({ post }: { post: TextPost }) {
   return (
-    <Card label="Texte">
+    <Card label={postKindLabel(post)}>
       <RichText value={post.body} className="text-base text-ink" />
+      <PostAttachment post={post} />
       <Text className="text-sm text-muted">{formatFeedDate(post.publishedAt)}</Text>
     </Card>
   );
