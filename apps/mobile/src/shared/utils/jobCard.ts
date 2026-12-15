@@ -1,5 +1,6 @@
 import type { JobOffer } from "../types";
 import { colors } from "./theme";
+import { glowOf } from "./glow";
 import type { DeadlineTone } from "../types/utils/jobDeadline";
 
 /** Soft background tints of offer cards. */
@@ -38,4 +39,9 @@ export function saveButtonClass(saved: boolean): string {
 /** Tags of an offer card: working time, workplace, then contract. */
 export function offerTags(offer: Pick<JobOffer, "schedule" | "workplace" | "contract">): string[] {
   return [offer.schedule, offer.workplace, offer.contract];
+}
+
+/** Background glow of an offer card: blobs in shades of its tint. */
+export function offerGlow(id: string) {
+  return glowOf(offerTint(id), id);
 }
