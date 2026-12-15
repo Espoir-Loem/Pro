@@ -12,6 +12,7 @@ const mapped = [
   ["plus", "add"],
   ["photo", "image"],
   ["chart.bar", "bar_chart"],
+  ["arrow.triangle.2.circlepath", "cameraswitch"],
   ["mappin", "location_on"],
   ["heart.fill", "favorite"],
 ] as const;
