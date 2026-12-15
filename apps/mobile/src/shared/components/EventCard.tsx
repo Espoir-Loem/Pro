@@ -8,6 +8,7 @@ import { colors, scrim } from "../utils/theme";
 import type { EventDateParts } from "../types/utils/eventCard";
 import type { EventCoverProps, EventFooterProps, Props } from "../types/components/EventCard";
 import { AppIcon } from "./AppIcon";
+import { SquircleView } from "./SquircleView";
 
 export function EventCard({ event }: Props) {
   const attendance = useAttendance(event.attendees);
@@ -47,13 +48,10 @@ function EventCover({ event, date }: EventCoverProps) {
 
 function DateBadge({ date }: { date: EventDateParts }) {
   return (
-    <View
-      className="min-w-[60px] items-center rounded-[16px] bg-surface px-3 py-2"
-      style={squircle}
-    >
+    <SquircleView radius={16} fill={colors.surface} className="min-w-[60px] items-center px-3 py-2">
       <Text className="text-xs font-extrabold tracking-[1px] text-warm">{date.month}</Text>
       <Text className="text-[28px] leading-8 font-extrabold text-ink">{date.day}</Text>
-    </View>
+    </SquircleView>
   );
 }
 
