@@ -1,6 +1,9 @@
 import type { JobOffer } from "../index";
-import type { SymbolName } from "./AppIcon";
 
 export type Props = { offer: JobOffer; pageName: string; onPress: () => void };
 
-export type OfferFactProps = { icon: SymbolName; label: string };
+export type Toggle = { value: boolean; toggle: () => void };
+
+export type OfferPanelProps = { offer: JobOffer; saved: Toggle };
+
+export type OfferFooterProps = { offer: JobOffer; pageName: string };
