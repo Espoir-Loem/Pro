@@ -19,13 +19,21 @@ export function salaryRange(minRaw: string, maxRaw: string): SalaryRange | null 
   return { min, max };
 }
 
-function grouped(amount: number): string {
-  return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const units = [
+  { size: 1_000_000, suffix: "M" },
+  { size: 1_000, suffix: "k" },
+];
+
+function short(amount: number): string {
+  const unit = units.find((item) => amount >= item.size);
+  if (!unit) return String(amount);
+  const value = Math.round((amount / unit.size) * 10) / 10;
+  return `${String(value).replace(".", ",")}${unit.suffix}`;
 }
 
-/** Range shown on the offer, grouped by thousands; empty when missing. */
+/** Range shown on the offer in short form, such as 350k-450k; empty when missing. */
 export function salaryLabel(range: SalaryRange | null | undefined): string {
   if (!range) return "";
-  if (range.min === range.max) return `${grouped(range.min)} FCFA / mois`;
-  return `${grouped(range.min)} à ${grouped(range.max)} FCFA / mois`;
+  if (range.min === range.max) return `${short(range.min)} FCFA/mois`;
+  return `${short(range.min)}-${short(range.max)} FCFA/mois`;
 }
