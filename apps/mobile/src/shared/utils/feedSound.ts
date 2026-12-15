@@ -1,0 +1,19 @@
+import { feedSounds, videoSounds } from "../data/feedSounds";
+import type { FeedSound, ViewableToken } from "../types/utils/feedSound";
+
+/** Sound laid over a video, null when the video plays its own audio. */
+export function soundOf(videoId: string): FeedSound | null {
+  const id = videoSounds[videoId];
+  return id === undefined ? null : feedSounds[id];
+}
+
+/** Line shown under the caption, as the sound ticker of TikTok. */
+export function soundLine(sound: FeedSound | null, author: string): string {
+  if (sound === null) return `Son original · ${author}`;
+  return `${sound.title} · ${sound.artist}`;
+}
+
+/** Key of the page that fills the screen, the one allowed to play. */
+export function visibleKey(tokens: readonly ViewableToken[]): string | null {
+  return tokens.find((token) => token.isViewable)?.key ?? null;
+}
