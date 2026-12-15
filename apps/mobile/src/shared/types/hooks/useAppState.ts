@@ -9,7 +9,7 @@ export type AppState = {
   events: EventsState;
   scope: FeedScope;
   changeScope: (scope: FeedScope) => void;
+  /** Always false: the add tab opens the create page instead of a sheet. */
   addOpen: boolean;
   openAdd: () => void;
-  closeAdd: () => void;
 };
