@@ -1,11 +1,11 @@
-import type { PlaceholderKey, SharedDocument } from "../index";
+import type { PhotoRef, PlaceholderKey, SharedDocument } from "../index";
 import type { AddFlow } from "../hooks/useAddFlow";
 
 export type AddFlowStepProps = { flow: AddFlow };
 
 export type PhotoPickerProps = {
   label: string;
-  selected: PlaceholderKey[];
+  selected: PhotoRef[];
   onPress: (key: PlaceholderKey) => void;
   numbered: boolean;
 };
