@@ -38,16 +38,12 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
 
 function OfferPanel({ offer }: OfferPanelProps) {
   return (
-    <View
-      className={`min-h-[340px] rounded-[22px] px-5 pt-5 pb-6 ${offerTint(offer.id)}`}
-      style={squircle}
-    >
+    <View className={`rounded-[22px] px-5 pt-5 pb-6 ${offerTint(offer.id)}`} style={squircle}>
       <View className="h-11 flex-row items-center pr-14">
         <SalaryChip salary={offer.salary} />
       </View>
-      <View className="flex-1" />
       <Text
-        className="mt-8 text-[40px] leading-[42px] font-extrabold tracking-[-1.2px] text-ink"
+        className="mt-6 text-[40px] leading-[42px] font-extrabold tracking-[-1.2px] text-ink"
         numberOfLines={3}
       >
         {offer.title}
