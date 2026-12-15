@@ -101,15 +101,47 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 | `typewriter.jpg` | Sergey Zolkin | unsplash.com/photos/E0Spm6XXn2Y |
 | `coffee.jpg` | Carli Jean | unsplash.com/photos/UWRqlJcDCXA |
 
-## 8. Reste à faire
+## 8. Fil vidéo, notes vocales et chat
+
+### Vidéos et sons du fil
+
+Six vidéos verticales 720x1280 de la bibliothèque Mixkit (licence Mixkit Stock Video Free License) sont intégrées dans `assets/videos`. Elles n'ont pas de piste son : chaque page joue un son séparé, comme sur TikTok. Le son est en boucle, coupé hors de la page visible, quand les commentaires sont ouverts et quand on quitte l'onglet Accueil.
+
+Les quatre sons viennent de la licence Mixkit Free Music License. Ce sont des MP3 en 256 kbit/s, coupés à trente secondes sans réencodage. Aucune normalisation de volume n'est faite : il n'y a pas d'outil audio installé sur la machine.
+
+| Fichier | Titre | Auteur |
+|---|---|---|
+| `rnb-arulo.mp3` | RnB | Arulo |
+| `eyes-in-the-puddle-arulo.mp3` | Eyes in the Puddle | Arulo |
+| `i-do-michael-ramir.mp3` | I Do! | Michael Ramir C. |
+| `deep-techno-alejandro-magana.mp3` | Deep Techno | Alejandro Magaña |
+
+### Clavier
+
+Une marge suit la hauteur du clavier en bas des sheets, de la rédaction, des formulaires d'ajout, de la légende et du chat. Elle remplace `KeyboardAvoidingView`, sans effet sur Android en bord à bord. Le champ reste au-dessus du clavier sur iOS et Android.
+
+### Notes vocales
+
+Le champ des commentaires affiche un micro quand il est vide. L'enregistrement se fait en haute qualité (AAC 44,1 kHz, 128 kbit/s). La barre d'enregistrement montre le temps et permet de supprimer ou d'envoyer la note. Une note de moins d'une seconde est ignorée. L'envoi est automatique à deux minutes. Les notes se lisent dans la liste, avec la progression et la durée.
+
+### Chat
+
+La conversation s'ouvre en plein écran, comme dans WhatsApp. L'écran a un en-tête, des intitulés de jour et des bulles avec l'heure. On peut y envoyer du texte, des notes vocales, des photos et vidéos de la galerie (dix au plus), une photo ou vidéo prise à la caméra, et tout document du téléphone. Les photos gardent leur format et les vidéos se lisent dans la bulle. Les documents affichent leur nom et leur taille.
+
+### Permissions
+
+`expo-audio` et `expo-document-picker` demandent une build native. L'option `cameraPermission: false` d'`expo-image-picker` retirait la permission caméra Android, et `microphonePermission: false` retirait le micro. Les deux options sont remplacées par des textes en français.
+
+## 9. Reste à faire
 
 - Test sur iPhone et sur Android physique : retour Android dans le parcours, icônes, cartes.
 - Photos réelles des événements et des portfolios.
 - Test de la caméra sur appareil, après une build native.
-- Sélecteur de fichiers pour les documents : les documents d'exemple restent provisoires.
+- Test sur appareil du son du fil, des notes vocales, du clavier et des pièces jointes du chat.
+- Envoi réel des messages et des notes à un serveur : tout reste local à la session.
 - Test des filtres Skia sur appareil, dans le viseur, sur les photos écrites et à la lecture des vidéos.
 - Les modifications en cours du porteur sur `ProfileScreen.tsx` et `ScreenScroll.tsx` ne sont pas commitées. Elles sont nécessaires au nouveau profil.
 
-## 9. Contrôles
+## 10. Contrôles
 
-`tsc`, ESLint, Vitest (287 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (319 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro. La revue Playwright du web couvre le chat, le menu trombone, l'enregistrement et la lecture des notes vocales, sans erreur console.
