@@ -1,4 +1,6 @@
 import type { ChatMessage, Conversation, MessageCheck } from "../types";
+import type { AttachmentDraft, ChatAttachment } from "../types/utils/chatAttachment";
+import { nextId } from "./identity";
 
 export const messageLimit = 2000;
 
@@ -35,4 +37,19 @@ export function clockLabel(date: Date): string {
   const hours = String(date.getHours()).padStart(2, "0");
   const minutes = String(date.getMinutes()).padStart(2, "0");
   return hours + ":" + minutes;
+}
+
+/** One message per attachment, each with its own id, sent at the same time. */
+export function attachmentMessages(
+  attachments: readonly ChatAttachment[],
+  draft: AttachmentDraft,
+): ChatMessage[] {
+  const ids = [...draft.ids];
+  return attachments.map((attachment) => attachmentMessage(attachment, draft, ids));
+}
+
+function attachmentMessage(attachment: ChatAttachment, draft: AttachmentDraft, ids: string[]) {
+  const meta = { id: nextId("m", ids), sentAt: draft.sentAt };
+  ids.push(meta.id);
+  return { ...makeMessage("", draft.conversationId, meta), attachment };
 }
