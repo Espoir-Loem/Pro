@@ -1,23 +1,10 @@
 import { View } from "react-native";
 import { addCounter } from "../utils/addFlow";
 import { durationDays, durationLabel, durationLabels, withPollOption } from "../utils/addPickers";
-import { togglePhoto } from "../utils/mediaPost";
 import { pollOptionFields, pollQuestionLimit } from "../utils/pollPost";
 import type { AddFlowStepProps } from "../types/components/AddPostSteps";
 import { AddChipField } from "./AddChipField";
 import { AddTextField } from "./AddTextField";
-import { PhotoPicker } from "./PhotoPicker";
-
-export function AddPhotosStep({ flow }: AddFlowStepProps) {
-  return (
-    <PhotoPicker
-      label="Photos"
-      selected={flow.draft.photos}
-      numbered
-      onPress={(photo) => flow.patch({ photos: togglePhoto(flow.draft.photos, photo) })}
-    />
-  );
-}
 
 export function AddPollQuestionStep({ flow }: AddFlowStepProps) {
   const { poll } = flow.draft;
