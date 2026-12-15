@@ -15,11 +15,12 @@ import type {
 } from "../types/components/JobOfferCard";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
+import { HatchSeparator } from "./HatchSeparator";
 
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
   const saved = useToggle();
   return (
-    <View className="gap-2">
+    <View>
       <View className="rounded-[26px] border border-line bg-surface p-1.5" style={squircle}>
         <Pressable {...cardProps(offer, pageName, onPress)}>
           <OfferPanel offer={offer} />
@@ -29,6 +30,7 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
           <SaveButton saved={saved} />
         </View>
       </View>
+      <HatchSeparator />
       <DeadlineCard deadline={offer.deadline} />
     </View>
   );
