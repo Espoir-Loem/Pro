@@ -1,13 +1,7 @@
 import { sharedDocuments } from "../data/documents";
-import type { PhotoRef, SharedDocument } from "../types";
+import type { SharedDocument } from "../types";
 
 export const photoLimit = 4;
-
-/** Selected photos with one added or removed, never more than the limit. */
-export function togglePhoto(photos: PhotoRef[], key: PhotoRef): PhotoRef[] {
-  if (photos.includes(key)) return photos.filter((photo) => photo !== key);
-  return photos.length < photoLimit ? [...photos, key] : photos;
-}
 
 /** "1 photo" or "N photos". */
 export function photoCountLabel(count: number): string {
