@@ -1,30 +1,33 @@
 import { expect, it } from "vitest";
-import { salaryAmount, salaryLabel, salaryValid } from "../src/shared/utils/jobSalary";
+import { salaryAmount, salaryLabel, salaryRange } from "../src/shared/utils/jobSalary";
 
 it("lit un montant mensuel saisi avec ou sans espaces", testAmount);
-it("accepte un salaire vide, à négocier", testEmpty);
-it("refuse un montant qui n'est pas un nombre entier positif", testInvalid);
-it("écrit le montant en francs CFA par mois", testLabel);
+it("exige un minimum et un maximum", testRequired);
+it("refuse une fourchette inversée ou illisible", testInvalid);
+it("écrit la fourchette en francs CFA par mois", testLabel);
 
 function testAmount() {
   expect(salaryAmount("250000")).toBe(250000);
   expect(salaryAmount(" 1 200 000 ")).toBe(1200000);
-}
-
-function testEmpty() {
-  expect(salaryValid("  ")).toBe(true);
   expect(salaryAmount("")).toBeNull();
 }
 
+function testRequired() {
+  expect(salaryRange("200000", "")).toBeNull();
+  expect(salaryRange("", "300000")).toBeNull();
+  expect(salaryRange("200 000", "300 000")).toEqual({ min: 200000, max: 300000 });
+}
+
 function testInvalid() {
-  expect(salaryValid("deux cents")).toBe(false);
-  expect(salaryValid("0")).toBe(false);
-  expect(salaryValid("12,5")).toBe(false);
-  expect(salaryValid("1000000000")).toBe(false);
+  expect(salaryRange("300000", "200000")).toBeNull();
+  expect(salaryRange("deux cents", "300000")).toBeNull();
+  expect(salaryRange("0", "300000")).toBeNull();
+  expect(salaryRange("12,5", "300000")).toBeNull();
+  expect(salaryRange("1000", "1000000000")).toBeNull();
 }
 
 function testLabel() {
-  expect(salaryLabel(250000)).toBe("250 000 FCFA / mois");
-  expect(salaryLabel(1200000)).toBe("1 200 000 FCFA / mois");
-  expect(salaryLabel(null)).toBe("Salaire à négocier");
+  expect(salaryLabel({ min: 200000, max: 300000 })).toBe("200 000 à 300 000 FCFA / mois");
+  expect(salaryLabel({ min: 250000, max: 250000 })).toBe("250 000 FCFA / mois");
+  expect(salaryLabel(undefined)).toBe("");
 }
