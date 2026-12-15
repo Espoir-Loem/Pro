@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { useSharedValue, withSpring } from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
-import { scheduleOnRN } from "react-native-worklets";
 import { sheetDragOffset, sheetReleaseSpring, shouldDismissSheet } from "../utils/sheetMotion";
 import { dismiss } from "./useSheetMotion";
 import type {
@@ -13,12 +12,12 @@ import type {
 const activationOffset: [number, number] = [-8, 8];
 
 /** Pan configuration that tracks the finger 1:1, then hands off to a spring on release. */
-export function useSheetDrag(motion: SheetMotion, onClose: () => void): SheetDragConfig {
+export function useSheetDrag(motion: SheetMotion): SheetDragConfig {
   const start = useSharedValue(0);
-  const { offset, closing, height, unmount } = motion;
+  const { offset, closing, height, finish } = motion;
   return useMemo(
-    () => dragConfig(start, { offset, closing, height, unmount, onClose }),
-    [start, offset, closing, height, unmount, onClose],
+    () => dragConfig(start, { offset, closing, height, finish }),
+    [start, offset, closing, height, finish],
   );
 }
 
@@ -65,6 +64,5 @@ function release(target: SheetReleaseTarget, velocity: number) {
     target.offset.value = withSpring(0, { ...sheetReleaseSpring, velocity });
     return;
   }
-  dismiss(target, target.unmount, velocity);
-  scheduleOnRN(target.onClose);
+  dismiss(target, target.finish, velocity);
 }
