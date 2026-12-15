@@ -1,4 +1,4 @@
-import type { TextPost } from "../types";
+import type { PostInput, TextPost } from "../types";
 import type { TextCheck, TextCounter } from "../types/utils/textPost";
 
 export const textPostLimit = 500;
@@ -15,11 +15,12 @@ export function textPostCounter(raw: string): TextCounter {
   return { length, limit: textPostLimit, over: length > textPostLimit };
 }
 
+/** Post of the account, with its photo, poll or document when there is one. */
 export function makeTextPost(
-  body: string,
+  input: PostInput,
   accountId: string,
   id: string,
   publishedAt: string,
 ): TextPost {
-  return { id, accountId, body, publishedAt, likes: "0", comments: "0" };
+  return { id, accountId, ...input, publishedAt, likes: "0", comments: "0" };
 }
