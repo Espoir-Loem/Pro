@@ -3,10 +3,11 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import Animated from "react-native-reanimated";
 import { withUniwind } from "uniwind";
 import { useScreenCornerRadius } from "../utils/screenCornerRadius";
-import { sheetCornerStyle } from "../utils/sheet";
+import { sheetBottomPadding, sheetCornerStyle } from "../utils/sheet";
 import { SheetDragContext } from "../utils/sheetDragContext";
 import { useSheetDrag } from "../hooks/useSheetDrag";
-import { useSheetMotion } from "../hooks/useSheetMotion";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSheetClose, useSheetMotion } from "../hooks/useSheetMotion";
 import { useSheetStyles } from "../hooks/useSheetStyles";
 import type { CardProps, OverlayProps, Props } from "../types/components/BottomSheet";
 import { SheetDragZone } from "./SheetDragZone";
@@ -15,14 +16,15 @@ const AnimatedView = withUniwind(Animated.View);
 const rootStyle = { flex: 1, justifyContent: "flex-end" as const };
 
 export function BottomSheet({ visible, onClose, children }: Props) {
-  const motion = useSheetMotion(visible);
-  const drag = useSheetDrag(motion, onClose);
+  const motion = useSheetMotion(visible, onClose);
+  const drag = useSheetDrag(motion);
+  const close = useSheetClose(motion);
   const styles = useSheetStyles(motion);
   return (
-    <Modal {...modalProps(motion.mounted, onClose)}>
+    <Modal {...modalProps(motion.mounted, close)}>
       <GestureHandlerRootView style={rootStyle}>
-        <Overlay onClose={onClose} style={styles.backdrop} />
-        <SheetDragContext value={drag}>
+        <Overlay onClose={close} style={styles.backdrop} />
+        <SheetDragContext value={{ drag, close }}>
           <Card style={styles.card}>{children}</Card>
         </SheetDragContext>
       </GestureHandlerRootView>
@@ -49,10 +51,11 @@ function overlayProps(onClose: () => void) {
 
 function Card({ style, children }: CardProps) {
   const screenCornerRadius = useScreenCornerRadius();
+  const insets = useSafeAreaInsets();
   return (
     <AnimatedView
-      className="h-[92%] border-t border-line bg-surface px-4 pb-4"
-      style={[sheetCornerStyle(screenCornerRadius), style]}
+      className="h-[92%] border-t border-line bg-surface px-4"
+      style={[sheetCornerStyle(screenCornerRadius), sheetBottomPadding(insets.bottom), style]}
     >
       <Grabber />
       {children}
