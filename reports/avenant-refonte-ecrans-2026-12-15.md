@@ -31,7 +31,7 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 4. Job
 
-Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à une rangée de filtres défilante : temps de travail, lieu de travail et contrat. Chaque filtre se présente comme un élément à ajouter : un « + » à gauche, sans fond. Un filtre ajouté passe en tête de la rangée, garde un simple contour et porte à droite une croix sur pastille sombre pour le fermer. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
+Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à la rangée des filtres choisis. Chaque filtre choisi garde un simple contour et porte à droite une croix sur pastille sombre qui le retire de la liste. En bout de rangée, « + Ajouter » ouvre un panneau qui liste les filtres par famille (temps de travail, lieu de travail, contrat) ; la sélection n'est appliquée qu'avec « Valider », et fermer le panneau l'abandonne. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
 
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
