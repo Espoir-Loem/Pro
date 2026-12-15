@@ -1,20 +1,22 @@
-import { ScrollView } from "react-native";
+import { ScrollView, View } from "react-native";
 import type { Props } from "../types/components/JobFilterBar";
-import { JobFilterAdd, JobFilterChip } from "./JobFilterChip";
+import { JobFilterAdd, JobFilterTag } from "./JobFilterChip";
 
 export function JobFilterBar({ filters }: Props) {
   return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      className="-mx-4 mt-3"
-      contentContainerClassName="gap-2 px-4"
-      accessibilityLabel="Filtres des offres"
-    >
-      {filters.selected.map((value) => (
-        <JobFilterChip key={value} label={value} onRemove={() => filters.remove(value)} />
-      ))}
+    <View className="-mr-4 mt-3 flex-row items-center gap-2">
       <JobFilterAdd onPress={filters.picker.show} />
-    </ScrollView>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        className="flex-1"
+        contentContainerClassName="gap-2 pr-4"
+        accessibilityLabel="Filtres choisis"
+      >
+        {filters.selected.map((value) => (
+          <JobFilterTag key={value} label={value} active onPress={() => filters.remove(value)} />
+        ))}
+      </ScrollView>
+    </View>
   );
 }
