@@ -1,0 +1,90 @@
+# Avenant : refonte d'Ajouter, Job, Event et Profil
+
+**Date.** 15 décembre 2026.
+**Porteur.** Espoir LOEMBA, titulaire nommé.
+**Portée.** Client mobile, `apps/mobile`, iOS et Android.
+**Statut.** livré sur `feature/commentaires-tiktok`, non testé sur appareil.
+
+## 1. Demande
+
+Le porteur demande quatre refontes :
+
+- un parcours Ajouter façon LinkedIn ;
+- de vraies cartes d'offre d'emploi ;
+- des événements immersifs ;
+- un profil portfolio, à mi-chemin entre LinkedIn et TikTok.
+
+Les photos réelles n'existent pas encore. Le porteur demande des images provisoires.
+
+## 2. Ajouter
+
+- D'abord une liste de cartes en colonne, une par type de contenu : vidéo, texte, et offre pour une organisation. Chaque carte a une icône, un titre et une phrase.
+- Un type que le rôle interdit reste visible, mais grisé et non activable, avec la raison.
+- Ensuite trois étapes au plus, avec une barre de progression par segments. On revient en arrière par la flèche ou par le retour Android. Depuis la première étape, le retour ramène à la liste.
+- Le bouton Continuer reste inactif tant que l'étape est invalide. Les seuils sont ceux des règles de publication existantes.
+- Un récapitulatif clôt le parcours. Chaque ligne renvoie à l'étape qui la modifie.
+- Les anciens formulaires `PublishForm`, `OfferForm` et `VideoComposer` sont retirés.
+
+## 3. Icônes sur Android
+
+`expo-symbols` n'affiche une icône sur Android que si elle est nommée en Material Symbols. Les icônes SF de l'application restaient donc vides sur Android, y compris les chevrons et la flèche d'envoi. `AppIcon` associe désormais chaque symbole SF utilisé à son équivalent Material. Les états plein et vide d'une même icône sont identiques sur Android ; seule la couleur les distingue.
+
+## 4. Job
+
+Ordre de lecture de la carte :
+
+1. le contrat et la date ;
+2. l'intitulé du poste, en grand ;
+3. trois lignes de description ;
+4. le lieu et le métier ;
+5. l'entreprise, en dernier, séparée par un filet.
+
+## 5. Event
+
+- La photo occupe le haut de la carte. Un dégradé la rend lisible.
+- Le bloc date affiche le jour en grand et le mois en capitales.
+- Le titre, le jour de la semaine, l'heure et l'organisateur sont posés sur la photo.
+- Le pied de carte reprend le talon d'un billet : un pointillé et deux encoches. Il porte le lieu, le nombre de participants et le bouton « Je participe ». L'inscription reste locale.
+
+**Écart aux principes de design.** Le porteur demande des motifs, alors que les principes écartent l'interface décorative. Le talon de billet est retenu comme seul motif, parce qu'il a une fonction : il sépare l'annonce de l'action et signale un événement à rejoindre. Aucun autre motif n'est ajouté.
+
+## 6. Profil
+
+On y trouve, dans l'ordre :
+
+1. la couverture photo, à la forme arrondie choisie par le porteur ;
+2. l'avatar cerclé, le nom, le rôle, une phrase d'accroche, le métier et la ville ;
+3. les chiffres sur une ligne, sans cadre ;
+4. la présentation ;
+5. une grille de réalisations en photos ;
+6. le parcours ;
+7. la gestion des comptes et des rôles, en fin de page.
+
+Les comptes non décrits n'affichent ni réalisations ni parcours.
+
+## 7. Images provisoires
+
+Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.photos puis intégrées dans `assets/images/placeholders`. Aucun service externe n'est appelé à l'exécution. Elles seront remplacées dans les données, sans toucher aux composants.
+
+| Fichier | Auteur | Source |
+|---|---|---|
+| `laptop-cafe.jpg` | Alejandro Escamilla | unsplash.com/photos/yC-Yzbqy7PY |
+| `laptop-work.jpg` | Alejandro Escamilla | unsplash.com/photos/LNRyGwIJr5c |
+| `workspace-wood.jpg` | Alejandro Escamilla | unsplash.com/photos/N7XodRrbzS0 |
+| `design-desk.jpg` | Aleks Dorohovich | unsplash.com/photos/nJdwUHmaY8A |
+| `dark-desk.jpg` | Vadim Sherbakov | unsplash.com/photos/Hi9GSwWkCJk |
+| `notebook.jpg` | Galymzhan Abdugalimov | unsplash.com/photos/ICW6QYOcdlg |
+| `camera.jpg` | Nicola Perantoni | unsplash.com/photos/irUQaBK3ydI |
+| `city-street.jpg` | Steven Lewis | unsplash.com/photos/r4He4Btlsro |
+| `typewriter.jpg` | Sergey Zolkin | unsplash.com/photos/E0Spm6XXn2Y |
+| `coffee.jpg` | Carli Jean | unsplash.com/photos/UWRqlJcDCXA |
+
+## 8. Reste à faire
+
+- Test sur iPhone et sur Android physique : retour Android dans le parcours, icônes, cartes.
+- Photos réelles des événements et des portfolios.
+- Les modifications en cours du porteur sur `ProfileScreen.tsx` et `ScreenScroll.tsx` ne sont pas commitées. Elles sont nécessaires au nouveau profil.
+
+## 9. Contrôles
+
+`tsc`, ESLint, Vitest (183 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
