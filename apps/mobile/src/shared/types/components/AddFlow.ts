@@ -56,3 +56,10 @@ export type PosterTileProps = {
 };
 
 export type AddDeadlinePickerProps = { value: string; onChange: (deadline: string) => void };
+
+export type AddChipFieldProps<T extends string> = {
+  label: string;
+  options: readonly T[];
+  value: T;
+  onChange: (value: T) => void;
+};
