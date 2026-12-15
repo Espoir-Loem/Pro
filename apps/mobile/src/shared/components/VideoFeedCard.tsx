@@ -1,14 +1,10 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useRouter } from "expo-router";
-import { useVideoPlayer, VideoView } from "expo-video";
-import type { VideoPlayer } from "expo-video";
-import { videoSources } from "../data/videoSources";
 import { Pressable, Text, View } from "react-native";
 import { useApp } from "../hooks/useApp";
 import { useFeedActionState } from "../hooks/useFeedActionState";
 import type { FeedActionControls } from "../types/hooks/useFeedActionState";
 import { useShareCaption } from "../hooks/useShareCaption";
-import { useToggle } from "../hooks/useToggle";
 import { feedActionPress, feedActions } from "../utils/feedActions";
 import type { FeedAction } from "../types/utils/feedActions";
 import { commentCount } from "../utils/comments";
@@ -16,7 +12,6 @@ import { useSwipeToProfile } from "../hooks/useSwipeToProfile";
 import { profilePath } from "../utils/companyProfile";
 import { authorNameProps, creatorProfileProps } from "../utils/profileLink";
 import { rootProps } from "../utils/videoCard";
-import { filteredSource } from "../utils/filters";
 import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
@@ -25,11 +20,11 @@ import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { CommentsSheet } from "./CommentsSheet";
 import { FeedDescription } from "./FeedDescription";
-import { FilteredVideo } from "./FilteredVideo";
+import { FeedMedia, SoundLine } from "./FeedMedia";
 import type {
-  VideoPictureProps,
   Props,
   SceneProps,
+  VideoFeedContentProps,
   VideoFeedBodyProps,
   CaptionProps,
   SideActionsProps,
@@ -37,22 +32,22 @@ import type {
   SideActionProps,
 } from "../types/components/VideoFeedCard";
 
-export function VideoFeedCard({ video, height, social }: Props) {
+export function VideoFeedCard({ video, height, social, active }: Props) {
   const router = useRouter();
   const { accounts } = useApp();
   const openProfile = () => router.push(profilePath(video.author, accounts.accounts));
   const pan = useSwipeToProfile(openProfile);
   return (
     <View {...rootProps(video, height, pan)}>
-      <VideoFeedContent video={video} social={social} />
+      <VideoFeedContent video={video} social={social} active={active} />
     </View>
   );
 }
 
-function VideoFeedContent({ video, social }: { video: Video; social: SocialState }) {
+function VideoFeedContent({ video, social, active }: VideoFeedContentProps) {
   const [commentsOpen, setCommentsOpen] = useState(false);
   const actions = useFeedActionState();
-  return <VideoFeedBody {...{ video, social, commentsOpen, setCommentsOpen, actions }} />;
+  return <VideoFeedBody {...{ video, social, active, commentsOpen, setCommentsOpen, actions }} />;
 }
 
 function VideoFeedBody(props: VideoFeedBodyProps) {
@@ -67,7 +62,7 @@ function VideoFeedScene(props: SceneProps) {
   const count = commentCount(props.video.comments, props.social.commentsFor(props.video.id).length);
   return (
     <>
-      <Media video={props.video} />
+      <FeedMedia video={props.video} active={props.active && !props.commentsOpen} />
       <VideoFeedOverlay {...props} commentCount={count} />
       <CommentsSheet {...commentsProps(props)} />
     </>
@@ -90,83 +85,12 @@ function commentsProps(props: SceneProps) {
   return { video, social, visible, onClose: onCloseComments };
 }
 
-function Media({ video }: { video: Video }) {
-  const source = videoSources[video.id];
-  const filteredUri = filteredSource(source, video.filter);
-  const player = useVideoPlayer(filteredUri === null ? (source ?? null) : null, setupPlayer);
-  const playing = useToggle(true);
-  const toggle = () => {
-    if (playing.value) player.pause();
-    else player.play();
-    playing.toggle();
-  };
-  useEffect(() => {
-    player.play();
-  }, [player]);
-  return (
-    <>
-      <Picture video={video} player={player} uri={filteredUri} paused={!playing.value} />
-      <Scrim />
-      <PlayButton playing={playing.value} onPress={toggle} />
-    </>
-  );
-}
-
-function Picture({ video, player, uri, paused }: VideoPictureProps) {
-  if (uri !== null)
-    return <FilteredVideo uri={uri} filter={video.filter ?? "none"} paused={paused} />;
-  if (videoSources[video.id] === undefined) return <Poster video={video} />;
-  return <Player player={player} />;
-}
-
-function setupPlayer(player: VideoPlayer) {
-  player.loop = true;
-  player.muted = true;
-}
-
-function Player({ player }: { player: VideoPlayer }) {
-  return (
-    <VideoView player={player} style={playerStyle} contentFit="cover" nativeControls={false} />
-  );
-}
-
-const playerStyle = { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 };
-
-function Poster({ video }: { video: Video }) {
-  return (
-    <View
-      className="absolute top-0 right-0 bottom-0 left-0"
-      style={{ backgroundColor: video.poster }}
-    />
-  );
-}
-
-function Scrim() {
-  return <View className="absolute top-0 right-0 bottom-0 left-0 bg-[rgba(0,0,0,0.12)]" />;
-}
-
-function PlayButton({ playing, onPress }: { playing: boolean; onPress: () => void }) {
-  return (
-    <Pressable {...playProps(playing, onPress)}>
-      {playing ? null : <AppIcon name="play" size={56} tintColor="#FFFFFF" />}
-    </Pressable>
-  );
-}
-
-function playProps(playing: boolean, onPress: () => void) {
-  return {
-    accessibilityRole: "button" as const,
-    accessibilityLabel: playing ? "Mettre en pause" : "Lire",
-    onPress,
-    className: "absolute top-0 right-0 bottom-0 left-0 items-center justify-center",
-  };
-}
-
 function Caption({ video, social, onOpenComments }: CaptionProps & { social: SocialState }) {
   return (
     <View className="absolute bottom-6 left-4 right-[68px]">
       <CaptionName video={video} social={social} />
       <CaptionDetails video={video} onOpenComments={onOpenComments} />
+      <SoundLine video={video} />
     </View>
   );
 }
