@@ -4,9 +4,11 @@ import type { SocialState } from "../types/hooks/useSocial";
 import type {
   CommentComposerModel,
   CommentComposerResultDraft,
+  SendCommentDraft,
 } from "../types/hooks/useCommentPanel";
 import { composerProps } from "../utils/commentComposer";
-import { sendComment } from "../utils/sendComment";
+import { sendComment, sendVoiceComment } from "../utils/sendComment";
+import type { VoiceNote } from "../types/utils/voiceNote";
 
 export function useCommentComposer(videoId: string, social: SocialState): CommentComposerModel {
   const [body, setBody] = useState("");
@@ -14,18 +16,25 @@ export function useCommentComposer(videoId: string, social: SocialState): Commen
   const [replyTo, setReplyTo] = useState<Comment | null>(null);
   const change = (value: string) => changeDraft(setBody, setNotice, value);
   const reset = () => resetDraft(setBody, setReplyTo, setNotice);
-  const send = () => sendComment({ videoId, body, replyTo, social, reset, setNotice });
-  return commentComposerResult({ body, notice, replyTo, change, send, setReplyTo });
+  const sending = { videoId, body, replyTo, social, reset, setNotice };
+  return commentComposerResult({ body, notice, replyTo, change, sending, setReplyTo });
 }
 
 function commentComposerResult(draft: CommentComposerResultDraft): CommentComposerModel {
-  const { body, notice, replyTo, change, send, setReplyTo } = draft;
+  const { replyTo, sending, setReplyTo } = draft;
   return {
-    composer: composerProps({ value: body, notice, replyTo, onChange: change, onSend: send }),
+    composer: commentComposer(draft, sending),
     replyTo,
     reply: setReplyTo,
     cancelReply: () => setReplyTo(null),
   };
+}
+
+function commentComposer(draft: CommentComposerResultDraft, sending: SendCommentDraft) {
+  const { body, notice, replyTo, change } = draft;
+  const onSend = () => sendComment(sending);
+  const text = composerProps({ value: body, notice, replyTo, onChange: change, onSend });
+  return { ...text, onVoice: (note: VoiceNote) => sendVoiceComment(sending, note) };
 }
 
 function changeDraft(
