@@ -56,5 +56,6 @@ function draft(): JobOfferInput {
     contract: "CDI",
     description: "Nous cherchons un menuisier pour l'agencement et la pose chez le client.",
     deadline: "2026-12-31",
+    salary: "",
   };
 }
