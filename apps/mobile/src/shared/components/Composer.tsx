@@ -1,23 +1,49 @@
 import { Pressable, Text, TextInput, View } from "react-native";
 import { composerCounter, composerHasText } from "../utils/composer";
 import { colors } from "../utils/theme";
-import type { Props, SendButtonProps } from "../types/components/Composer";
+import { useVoiceRecorder } from "../hooks/useVoiceRecorder";
+import type {
+  ComposerFrameProps,
+  ComposerPillProps,
+  Props,
+  SendButtonProps,
+  VoiceComposerProps,
+} from "../types/components/Composer";
 import { AppIcon } from "./AppIcon";
 import { SquircleView } from "./SquircleView";
+import { MicButton, VoiceRecordingBar } from "./VoiceRecordingBar";
 
+/** Text field with its send button; with onVoice, a microphone records a voice note instead. */
 export function Composer(props: Props) {
+  if (props.onVoice !== undefined) return <VoiceComposer {...props} onVoice={props.onVoice} />;
+  return <ComposerFrame {...props} pill={<ComposerPill {...props} />} />;
+}
+
+function VoiceComposer(props: VoiceComposerProps) {
+  const recorder = useVoiceRecorder();
+  const notice = recorder.notice || props.notice;
+  const mic = <MicButton onPress={recorder.start} />;
+  const pill = recorder.recording ? (
+    <VoiceRecordingBar recorder={recorder} onSend={props.onVoice} />
+  ) : (
+    <ComposerPill {...props} idle={mic} />
+  );
+  return <ComposerFrame {...props} notice={notice} pill={pill} />;
+}
+
+function ComposerFrame(props: ComposerFrameProps) {
   return (
     <View className="mt-3 gap-1">
       <View className="flex-row items-end gap-2">
         {props.leading}
-        <ComposerPill {...props} />
+        {props.pill}
       </View>
       <ComposerFooter {...props} />
     </View>
   );
 }
 
-function ComposerPill({ value, valid, placeholder, onChange, onSend }: Props) {
+function ComposerPill({ value, valid, placeholder, onChange, onSend, idle }: ComposerPillProps) {
   return (
     <SquircleView
       radius={22}
@@ -25,7 +51,7 @@ function ComposerPill({ value, valid, placeholder, onChange, onSend }: Props) {
       className="min-h-11 flex-1 flex-row items-end py-1 pr-1 pl-4"
     >
       <TextInput {...inputProps(value, placeholder, onChange)} />
-      {composerHasText(value) ? <SendButton disabled={!valid} onPress={onSend} /> : null}
+      {composerHasText(value) ? <SendButton disabled={!valid} onPress={onSend} /> : (idle ?? null)}
     </SquircleView>
   );
 }
