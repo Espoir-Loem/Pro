@@ -29,7 +29,7 @@ export const addSteps: Record<AddKind, AddStep[]> = {
     {
       key: "place",
       title: "Lieu, contrat, échéance",
-      hint: "Où, sous quel contrat, et jusqu'à quand.",
+      hint: "Où, comment, et jusqu'à quand.",
     },
     { key: "description", title: "Description", hint: "Les tâches et les conditions." },
   ],
@@ -77,6 +77,8 @@ const emptyOffer: JobOfferInput = {
   trade: "",
   city: "",
   contract: "CDI",
+  schedule: "Temps plein",
+  workplace: "Sur place",
   description: "",
   deadline: "",
   salaryMin: "",
@@ -134,21 +136,35 @@ function salaryText(offer: JobOfferInput): string {
   return salaryLabel(salaryRange(offer.salaryMin, offer.salaryMax));
 }
 
+function roleRecap(offer: JobOfferInput): RecapItem[] {
+  return [
+    { label: "Poste", value: offer.title.trim(), step: 0 },
+    { label: "Métier", value: offer.trade.trim(), step: 0 },
+    { label: "Salaire", value: salaryText(offer), step: 0 },
+  ];
+}
+
+function placeRecap(offer: JobOfferInput): RecapItem[] {
+  return [
+    { label: "Ville", value: offer.city.trim(), step: 1 },
+    { label: "Contrat", value: offer.contract, step: 1 },
+    { label: "Temps de travail", value: offer.schedule, step: 1 },
+    { label: "Lieu de travail", value: offer.workplace, step: 1 },
+    { label: "Échéance", value: deadlineDate(offer.deadline), step: 1 },
+  ];
+}
+
+function descriptionRecap(offer: JobOfferInput): RecapItem {
+  return { label: "Description", value: offer.description.trim(), step: 2 };
+}
+
 const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
   video: (draft) => [
     { label: "Visuel", value: draft.posterId, step: 0 },
     { label: "Légende", value: draft.caption.trim(), step: 1 },
   ],
   text: (draft) => [{ label: "Texte", value: draft.body.trim(), step: 0 }],
-  offer: ({ offer }) => [
-    { label: "Poste", value: offer.title.trim(), step: 0 },
-    { label: "Métier", value: offer.trade.trim(), step: 0 },
-    { label: "Salaire", value: salaryText(offer), step: 0 },
-    { label: "Ville", value: offer.city.trim(), step: 1 },
-    { label: "Contrat", value: offer.contract, step: 1 },
-    { label: "Échéance", value: deadlineDate(offer.deadline), step: 1 },
-    { label: "Description", value: offer.description.trim(), step: 2 },
-  ],
+  offer: ({ offer }) => [...roleRecap(offer), ...placeRecap(offer), descriptionRecap(offer)],
 };
 
 /** Lines of the recap, each pointing to the step that edits it. */
