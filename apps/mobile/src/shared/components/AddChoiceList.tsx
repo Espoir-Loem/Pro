@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from "react-native";
+import { publisherLine } from "../utils/addFlow";
 import { colors } from "../utils/theme";
 import type { AddChoiceCardProps, AddChoiceListProps } from "../types/components/AddFlow";
 import type { AddChoice, AddKind } from "../types/utils/addFlow";
@@ -8,7 +9,7 @@ export function AddChoiceList({ choices, accountName, onChoose }: AddChoiceListP
   return (
     <View className="gap-3 pt-2">
       <Text className="text-2xl font-extrabold text-ink">Que voulez-vous publier ?</Text>
-      <Text className="mb-2 text-base text-muted">Publication au nom de {accountName}.</Text>
+      <Text className="mb-2 text-base text-muted">{publisherLine(accountName)}</Text>
       {choices.map((choice) => (
         <AddChoiceCard key={choice.kind} choice={choice} onChoose={onChoose} />
       ))}
