@@ -1,5 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { placeholderImages } from "../data/placeholderImages";
 import { colors, scrim } from "../utils/theme";
 import type { HeroDetailsProps, ProfileHeroProps } from "../types/components/Profile";
@@ -12,6 +13,7 @@ export function ProfileHero({ account, portfolio, roleLabel }: ProfileHeroProps)
       <ImageBackground
         source={placeholderImages[portfolio.cover]}
         className="h-80 overflow-hidden rounded-b-[3.5rem]"
+        style={squircle}
         accessibilityIgnoresInvertColors
       >
         <LinearGradient colors={scrim.photo} style={StyleSheet.absoluteFill} pointerEvents="none" />
