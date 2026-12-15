@@ -3,6 +3,7 @@ import {
   addActionLabel,
   addChoices,
   addCounter,
+  choiceDivider,
   addProgress,
   addStepAt,
   addSteps,
@@ -20,7 +21,7 @@ import type { JobOfferInput } from "../src/shared/types";
 import type { AddDraft } from "../src/shared/types/utils/addFlow";
 
 it("élide « de » devant une voyelle", testPublisherLine);
-it("propose vidéo et texte à un compte personnel", testPersonChoices);
+it("propose tous les types sauf l'offre à un compte personnel", testPersonChoices);
 it("ajoute l'offre pour une organisation", testOrganizationChoices);
 it("verrouille un choix que le rôle ne permet pas", testLockedChoice);
 it("ne dépasse jamais trois étapes", testMaxSteps);
@@ -36,6 +37,9 @@ it("compte les caractères saisis sur la limite", testCounter);
 it("continue puis publie sur le récapitulatif", testActionLabel);
 it("remplit les segments jusqu'à l'étape courante", testSegments);
 it("donne l'étape courante ou rien sur le récapitulatif", testStepAt);
+it("sépare les types de publication sauf le dernier", testDivider);
+
+const personKinds = ["video", "photo", "text", "poll", "document", "event"];
 
 const offer: JobOfferInput = {
   title: "Menuisier agenceur",
@@ -56,7 +60,7 @@ function offerDraft(): AddDraft {
 
 function testPersonChoices() {
   const kinds = addChoices({ accountKind: "personal", canPublish: true, canPublishOffer: false });
-  expect(kinds.map((choice) => choice.kind)).toEqual(["video", "text"]);
+  expect(kinds.map((choice) => choice.kind)).toEqual(personKinds);
 }
 
 function testOrganizationChoices() {
@@ -65,7 +69,7 @@ function testOrganizationChoices() {
     canPublish: true,
     canPublishOffer: true,
   });
-  expect(kinds.map((choice) => choice.kind)).toEqual(["video", "text", "offer"]);
+  expect(kinds.map((choice) => choice.kind)).toEqual([...personKinds, "offer"]);
 }
 
 function testLockedChoice() {
@@ -83,6 +87,7 @@ function testMaxSteps() {
   expect(addSteps.video.length).toBeLessThanOrEqual(3);
   expect(addSteps.text.length).toBeLessThanOrEqual(3);
   expect(addSteps.offer.length).toBe(3);
+  expect(Object.values(addSteps).every((steps) => steps.length <= 3)).toBe(true);
 }
 
 function testProgress() {
@@ -167,4 +172,9 @@ function testPublisherLine() {
   expect(publisherLine("Espoir Loemba")).toBe("Publication au nom d'Espoir Loemba.");
   expect(publisherLine("Atelier Kongo")).toBe("Publication au nom d'Atelier Kongo.");
   expect(publisherLine("Mabiala")).toBe("Publication au nom de Mabiala.");
+}
+
+function testDivider() {
+  expect(choiceDivider(0, 3)).toBe("border-b border-line");
+  expect(choiceDivider(2, 3)).toBe("");
 }
