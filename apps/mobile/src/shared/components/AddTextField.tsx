@@ -16,13 +16,14 @@ export function AddTextField(props: AddTextFieldProps) {
   );
 }
 
-function inputProps({ value, placeholder, onChange, multiline }: AddTextFieldProps) {
+function inputProps({ value, placeholder, onChange, multiline, numeric }: AddTextFieldProps) {
   return {
     value,
     onChangeText: onChange,
     placeholder,
     placeholderTextColor: colors.muted,
     multiline,
+    keyboardType: numeric ? ("number-pad" as const) : ("default" as const),
     textAlignVertical: multiline ? ("top" as const) : ("center" as const),
     className: multiline ? areaClass : lineClass,
   };
