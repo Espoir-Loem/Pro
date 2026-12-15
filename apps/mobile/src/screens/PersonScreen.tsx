@@ -7,6 +7,8 @@ import { formatFeedDate } from "../shared/utils/feedDate";
 import { personPlace, personVideos } from "../shared/utils/personProfile";
 import type { Person } from "../shared/types";
 import type { PersonProfileProps } from "../shared/types/screens/PersonScreen";
+import { SquircleView } from "../shared/components/SquircleView";
+import { colors } from "../shared/utils/theme";
 
 export function PersonScreen({ name }: PersonProfileProps) {
   const { social } = useApp();
@@ -58,13 +60,18 @@ function VideoList({ videos }: { videos: ReturnType<typeof personVideos> }) {
 
 function VideoRow({ video }: { video: ReturnType<typeof personVideos>[number] }) {
   return (
-    <View className="flex-row gap-3 rounded-[14px] border border-line bg-surface p-3">
-      <View className="h-12 w-12 rounded-[10px]" style={{ backgroundColor: video.poster }} />
+    <SquircleView
+      radius={14}
+      fill={colors.surface}
+      stroke={colors.line}
+      className="flex-row gap-3 p-3"
+    >
+      <SquircleView radius={10} fill={video.poster} className="h-12 w-12" />
       <View className="flex-1">
         <Text className="text-base text-ink">{video.caption}</Text>
         <Text className="mt-1 text-sm text-muted">{formatFeedDate(video.publishedAt)}</Text>
       </View>
-    </View>
+    </SquircleView>
   );
 }
 
