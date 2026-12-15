@@ -272,7 +272,7 @@ export const jobOffers: JobOffer[] = [
     description:
       "Nous cherchons un menuisier capable de lire un plan, de préparer le bois et de poser un agencement chez le client. Le poste commence en janvier, avec un accompagnement sur les finitions.",
     deadline: "2026-12-18",
-    salary: 250000,
+    salary: { min: 200000, max: 300000 },
     publishedAt: "2026-12-08T08:30:00",
   },
   {
@@ -285,7 +285,7 @@ export const jobOffers: JobOffer[] = [
     description:
       "Deux places d'apprentissage en ébénisterie pour des personnes motivées, disponibles quatre jours par semaine. L'atelier fournit les outils et le suivi d'un compagnon expérimenté.",
     deadline: "2027-01-10",
-    salary: 90000,
+    salary: { min: 80000, max: 100000 },
     publishedAt: "2026-12-06T09:15:00",
   },
   {
@@ -298,7 +298,7 @@ export const jobOffers: JobOffer[] = [
     description:
       "Une mission de six semaines pour conduire une équipe de trois poseurs sur un chantier d'agencement. Le chef d'équipe organise le planning, contrôle les finitions et rend compte au responsable d'atelier.",
     deadline: "2026-12-24",
-    salary: null,
+    salary: { min: 350000, max: 450000 },
     publishedAt: "2026-12-04T14:20:00",
   },
 ];
