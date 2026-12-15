@@ -21,6 +21,7 @@ function RootStack() {
         <Stack.Screen name="(tabs)" options={tabsOptions} />
         <Stack.Screen name="(secondary)" options={secondaryOptions} />
         <Stack.Screen name="create" options={createOptions} />
+        <Stack.Screen name="conversation/[id]" options={secondaryOptions} />
       </Stack>
     </View>
   );
