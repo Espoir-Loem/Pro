@@ -269,6 +269,8 @@ export const jobOffers: JobOffer[] = [
     trade: "Menuiserie",
     city: "Brazzaville",
     contract: "CDI",
+    schedule: "Temps plein",
+    workplace: "Sur place",
     description:
       "Nous cherchons un menuisier capable de lire un plan, de préparer le bois et de poser un agencement chez le client. Le poste commence en janvier, avec un accompagnement sur les finitions.",
     deadline: "2026-12-18",
@@ -281,7 +283,9 @@ export const jobOffers: JobOffer[] = [
     title: "Apprenti ébéniste",
     trade: "Menuiserie",
     city: "Brazzaville",
-    contract: "CDD",
+    contract: "Stage",
+    schedule: "Temps plein",
+    workplace: "Sur place",
     description:
       "Deux places d'apprentissage en ébénisterie pour des personnes motivées, disponibles quatre jours par semaine. L'atelier fournit les outils et le suivi d'un compagnon expérimenté.",
     deadline: "2027-01-10",
@@ -295,6 +299,8 @@ export const jobOffers: JobOffer[] = [
     trade: "Agencement",
     city: "Pointe-Noire",
     contract: "Mission",
+    schedule: "Temps partiel",
+    workplace: "Hybride",
     description:
       "Une mission de six semaines pour conduire une équipe de trois poseurs sur un chantier d'agencement. Le chef d'équipe organise le planning, contrôle les finitions et rend compte au responsable d'atelier.",
     deadline: "2026-12-24",
