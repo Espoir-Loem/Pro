@@ -31,7 +31,7 @@ it("valide les offres de démonstration", testSeedOffers);
 it("retrouve le nom de la page d'une offre", testOfferPageName);
 it("explique chaque refus d'offre", testFailureMessages);
 it("refuse une offre sans date d'échéance valide", testDeadline);
-it("refuse un salaire illisible", testSalary);
+it("exige une fourchette de salaire valide", testSalary);
 
 function testValidOffer() {
   const check = checkJobOffer(draft({ title: "  Menuisier agenceur  " }));
@@ -140,7 +140,11 @@ function testSeedPages() {
 
 function testSeedOffers() {
   expect(jobOffers.length).toBeGreaterThan(0);
-  const inputs = jobOffers.map((offer) => ({ ...offer, salary: String(offer.salary ?? "") }));
+  const inputs = jobOffers.map((offer) => ({
+    ...offer,
+    salaryMin: String(offer.salary.min),
+    salaryMax: String(offer.salary.max),
+  }));
   expect(inputs.every((input) => checkJobOffer(input).ok)).toBe(true);
 }
 
@@ -153,10 +157,11 @@ function offerIdentity() {
 }
 
 function offerBody() {
+  const { title, trade, city, contract, deadline } = baseDraft;
   return {
-    ...draft(),
+    ...{ title, trade, city, contract, deadline },
     description: description(),
-    salary: 250000,
+    salary: { min: 200000, max: 300000 },
     publishedAt: "2026-12-08T10:00:00",
   };
 }
@@ -188,7 +193,8 @@ const baseDraft: JobOfferInput = {
   contract: "CDI",
   description: "Nous cherchons un menuisier pour l'agencement et la pose chez le client.",
   deadline: "2026-12-31",
-  salary: "250000",
+  salaryMin: "200000",
+  salaryMax: "300000",
 };
 
 function draft(overrides: Partial<JobOfferInput> = {}): JobOfferInput {
@@ -209,10 +215,9 @@ function testDeadline() {
 }
 
 function testSalary() {
-  expect(checkJobOffer(draft({ salary: "beaucoup" }))).toMatchObject({
-    ok: false,
-    reason: "salary",
-  });
-  expect(checkJobOffer(draft({ salary: "" })).ok).toBe(true);
-  expect(jobFailureMessage("salary")).toBe("Indiquez un salaire mensuel en chiffres.");
+  const failure = { ok: false, reason: "salary" };
+  expect(checkJobOffer(draft({ salaryMin: "beaucoup" }))).toMatchObject(failure);
+  expect(checkJobOffer(draft({ salaryMax: "" }))).toMatchObject(failure);
+  expect(checkJobOffer(draft({ salaryMin: "400000" }))).toMatchObject(failure);
+  expect(jobFailureMessage("salary")).toBe("Indiquez un salaire minimum et maximum, en chiffres.");
 }
