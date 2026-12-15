@@ -31,6 +31,8 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 4. Job
 
+Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à une rangée de filtres défilante : « Toutes », puis temps de travail, lieu de travail et contrat. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
+
 La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
 1. En tête, la fourchette de salaire mensuel en FCFA (« 350k-450k FCFA/mois »), à la demande du porteur. Le minimum et le maximum sont obligatoires. À côté, un signet enregistre l'offre, localement. Le montant repose sur un fond légèrement plus foncé que la teinte de la carte (voile encre à 7 %) ; le signet est en contour seul, comme les étiquettes, et le signet se remplit en noir une fois l'offre enregistrée.
@@ -46,7 +48,7 @@ Le bandeau de hachures est un motif décoratif demandé par le porteur le 15 dé
 
 Les rectangles arrondis des écrans Job, Event, Ajouter et Profil reçoivent le style `squircle` déjà présent dans le dépôt : coins continus sur iOS (`borderCurve`) et sur le web (`corner-shape`). Android n'offre pas cette courbe et garde des coins circulaires.
 
-Revue sur le web avec Playwright : signet sorti du bouton de la carte (bouton imbriqué), pastilles arrondies sur iOS, pied de la carte Event lisible, icônes système visibles sur le web, « prototype » retiré du sous-titre Job, « au nom d'Espoir » élidé.
+Revue sur le web avec Playwright : signet sorti du bouton de la carte (bouton imbriqué), pastilles arrondies sur iOS, pied de la carte Event lisible, icônes système visibles sur le web, « au nom d'Espoir » élidé.
 
 La teinte du panneau dépend de l'offre et reste stable. L'échéance devient obligatoire : `checkJobOffer` refuse une offre sans échéance valide, et l'étape « Lieu, contrat, échéance » du parcours Ajouter propose 1 semaine, 2 semaines ou 1 mois. Le détail de l'offre et le récapitulatif l'affichent aussi.
 
@@ -98,4 +100,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (207 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (212 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
