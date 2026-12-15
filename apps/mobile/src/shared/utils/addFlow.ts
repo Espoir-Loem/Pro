@@ -96,7 +96,13 @@ function choiceLocked(kind: AddKind, input: AddChoiceInput): boolean {
 
 /** Fresh draft shared by every flow. */
 export function emptyAddDraft(): AddDraft {
-  return { posterId: videoPosters[0].id, caption: "", body: "", ...emptyAttachments() };
+  return {
+    posterId: videoPosters[0].id,
+    videoUri: "",
+    caption: "",
+    body: "",
+    ...emptyAttachments(),
+  };
 }
 
 function emptyAttachments() {
@@ -208,7 +214,7 @@ function descriptionRecap(offer: JobOfferInput): RecapItem {
 
 const recapBuilders: Record<AddKind, RecapBuilder> = {
   video: (draft) => [
-    { label: "Visuel", value: draft.posterId, step: 0 },
+    { label: "Visuel", value: draft.videoUri ? "Vidéo filmée" : draft.posterId, step: 0 },
     { label: "Légende", value: draft.caption.trim(), step: 1 },
   ],
   text: (draft) => [{ label: "Texte", value: draft.body.trim(), step: 0 }],
@@ -225,7 +231,8 @@ export function recapItems(kind: AddKind, draft: AddDraft): RecapItem[] {
 /** Video payload built from the draft, falling back to the first visual. */
 export function videoInputOf(draft: AddDraft): VideoInput {
   const poster = videoPosters.find((item) => item.id === draft.posterId) ?? videoPosters[0];
-  return { caption: draft.caption, poster: poster.poster, posterDeep: poster.posterDeep };
+  const base = { caption: draft.caption, poster: poster.poster, posterDeep: poster.posterDeep };
+  return draft.videoUri ? { ...base, source: draft.videoUri } : base;
 }
 
 /** Segments of the progress bar, filled up to the current step. */
@@ -257,9 +264,4 @@ const vowelStart = /^[aeiouyhàâéèêëîïôöûü]/i;
 export function publisherLine(accountName: string): string {
   const of = vowelStart.test(accountName) ? "d'" : "de ";
   return `Publication au nom ${of}${accountName}.`;
-}
-
-/** Hairline under every content type but the last. */
-export function choiceDivider(index: number, count: number): string {
-  return index < count - 1 ? "border-b border-line" : "";
 }
