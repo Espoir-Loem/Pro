@@ -1,5 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
+import { deadlineChipClass } from "../utils/jobCard";
+import { deadlineDate, deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import type { JobOffer } from "../types";
 import { BottomSheet } from "./BottomSheet";
 import { RichText } from "./RichText";
@@ -28,6 +30,7 @@ function OfferScroll({ offer, pageName }: { offer: JobOffer; pageName: string })
   return (
     <ScrollView className="flex-1" contentContainerClassName="gap-3 pb-8">
       <OfferIdentity offer={offer} />
+      <OfferDeadline deadline={offer.deadline} />
       <OfferMeta offer={offer} pageName={pageName} />
       <OfferBody offer={offer} />
     </ScrollView>
@@ -58,6 +61,16 @@ function OfferPlace({ offer }: { offer: JobOffer }) {
     <Text className="text-sm text-muted">
       {offer.city} · {offer.contract}
     </Text>
+  );
+}
+
+function OfferDeadline({ deadline }: { deadline: string }) {
+  const tone = deadlineTone(deadline, new Date());
+  return (
+    <View className="gap-0.5 rounded-[14px] bg-warm-soft p-3">
+      <Text className="text-sm font-bold text-ink">Échéance : {deadlineDate(deadline)}</Text>
+      <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
+    </View>
   );
 }
 
