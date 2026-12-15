@@ -21,9 +21,9 @@ const chipTones: Record<DeadlineTone, string> = {
   closed: "text-muted",
 };
 
-/** Text colour of the deadline chip: warm when closing soon, muted once closed. */
+/** Weight and colour of the deadline text: warm when closing soon, muted once closed. */
 export function deadlineChipClass(tone: DeadlineTone): string {
-  return `text-[15px] font-bold ${chipTones[tone]}`;
+  return `font-bold ${chipTones[tone]}`;
 }
 
 /** Count of offers shown under the Job title. */
