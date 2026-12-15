@@ -1,4 +1,11 @@
-import type { AccountKind, EventInput, JobOfferInput, PlaceholderKey, PollInput } from "../index";
+import type {
+  AccountKind,
+  CapturedUri,
+  EventInput,
+  JobOfferInput,
+  PhotoRef,
+  PollInput,
+} from "../index";
 import type { SymbolName } from "../components/AppIcon";
 
 export type AddKind = "video" | "photo" | "text" | "poll" | "document" | "event" | "offer";
@@ -25,7 +32,8 @@ export type AddDraft = {
   caption: string;
   body: string;
   offer: JobOfferInput;
-  photos: PlaceholderKey[];
+  photos: PhotoRef[];
+  videoUri: CapturedUri | "";
   poll: PollInput;
   documentId: string;
   event: EventInput;
