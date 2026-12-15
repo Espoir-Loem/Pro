@@ -1,14 +1,8 @@
 import { placeholderImages } from "../data/placeholderImages";
 import type { CapturedUri, PhotoRef, PlaceholderKey } from "../types";
-import type { AddKind } from "../types/utils/addFlow";
-import type { CameraKind, Facing, ShutterAction } from "../types/utils/capture";
+import type { CameraKind, Facing, PickerResult, ShutterAction } from "../types/utils/capture";
 
 const capturedPrefix = /^(file|blob|data|content|ph|https?):/;
-
-/** Whether the mode opens the camera viewfinder. */
-export function isCameraKind(kind: AddKind): kind is CameraKind {
-  return kind === "video" || kind === "photo";
-}
 
 /** Camera mode matching the content kind. */
 export function cameraModeOf(kind: CameraKind): "video" | "picture" {
@@ -52,7 +46,13 @@ export function cameraAllowed(kind: CameraKind, camera: boolean, microphone: boo
   return camera && (kind === "photo" || microphone);
 }
 
-/** Whether the camera stage is shown instead of the form. */
-export function showsCamera(kind: AddKind, index: number, gallery: boolean): boolean {
-  return isCameraKind(kind) && index === 0 && !gallery;
+/** File address of a path written by the camera, which may lack the file scheme. */
+export function fileUri(path: string): CapturedUri {
+  return path.startsWith("file://") ? (path as CapturedUri) : `file://${path}`;
+}
+
+/** Addresses of the files picked in the gallery, none when the picker was dismissed. */
+export function pickedUris(result: PickerResult): CapturedUri[] {
+  if (result.canceled || result.assets === null) return [];
+  return result.assets.flatMap((asset) => asCapturedUri(asset.uri) ?? []);
 }
