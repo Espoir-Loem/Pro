@@ -8,6 +8,8 @@ import { BottomSheet } from "./BottomSheet";
 import { Composer } from "./Composer";
 import { RichText } from "./RichText";
 import { SheetHeader } from "./SheetHeader";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 export function ConversationSheet({ conversation, messages, onSend, onClose }: Props) {
   if (conversation === null) return null;
@@ -44,12 +46,12 @@ function MessageBubble({ message }: { message: ChatMessage }) {
 }
 
 function Bubble({ body, mine }: { body: string; mine: boolean }) {
-  const frame = mine ? "bg-accent" : "bg-canvas";
+  const fill = mine ? colors.accent : colors.canvas;
   const tone = mine ? "text-base text-surface" : "text-base text-ink";
   return (
-    <View className={`max-w-[85%] rounded-[14px] px-3 py-2 ${frame}`}>
+    <SquircleView radius={14} fill={fill} className="max-w-[85%] px-3 py-2">
       <RichText value={body} className={tone} />
-    </View>
+    </SquircleView>
   );
 }
 
