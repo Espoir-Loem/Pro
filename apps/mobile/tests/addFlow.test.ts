@@ -15,6 +15,7 @@ import {
   stepReady,
   videoInputOf,
 } from "../src/shared/utils/addFlow";
+import type { JobOfferInput } from "../src/shared/types";
 import type { AddDraft } from "../src/shared/types/utils/addFlow";
 
 it("propose vidéo et texte à un compte personnel", testPersonChoices);
@@ -25,6 +26,7 @@ it("annonce l'étape puis le récapitulatif", testProgress);
 it("avance jusqu'au récapitulatif et pas au-delà", testNext);
 it("revient à la liste depuis la première étape", testPrevious);
 it("bloque l'étape tant que le champ est invalide", testStepReady);
+it("exige une échéance avant de quitter l'étape du lieu", testDeadlineStep);
 it("récapitule l'offre avec l'étape à modifier", testRecap);
 it("prépare la vidéo avec les couleurs du visuel choisi", testVideoInput);
 it("compte les caractères saisis sur la limite", testCounter);
@@ -32,15 +34,17 @@ it("continue puis publie sur le récapitulatif", testActionLabel);
 it("remplit les segments jusqu'à l'étape courante", testSegments);
 it("donne l'étape courante ou rien sur le récapitulatif", testStepAt);
 
+const offer: JobOfferInput = {
+  title: "Menuisier agenceur",
+  trade: "Menuiserie",
+  city: "Brazzaville",
+  contract: "CDI",
+  description: "Pose de cuisines et agencement sur mesure en atelier.",
+  deadline: "2026-12-31",
+};
+
 function offerDraft(): AddDraft {
-  const offer = {
-    title: "Menuisier agenceur",
-    trade: "Menuiserie",
-    city: "Brazzaville",
-    contract: "CDI" as const,
-    description: "Pose de cuisines et agencement sur mesure en atelier.",
-  };
-  return { ...emptyAddDraft(), offer };
+  return { ...emptyAddDraft(), offer: { ...offer } };
 }
 
 function testPersonChoices() {
@@ -101,10 +105,17 @@ function testStepReady() {
   expect(stepReady("offer", 2, offerDraft())).toBe(true);
 }
 
+function testDeadlineStep() {
+  const noDeadline = { ...offer, deadline: "" };
+  expect(stepReady("offer", 1, { ...offerDraft(), offer: noDeadline })).toBe(false);
+  expect(stepReady("offer", 1, offerDraft())).toBe(true);
+}
+
 function testRecap() {
   const items = recapItems("offer", offerDraft());
   const city = items.find((item) => item.label === "Ville");
   expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
+  expect(items.find((item) => item.label === "Échéance")?.value).toBe("31 déc. 2026");
   expect(items[0]?.label).toBe("Poste");
 }
 
