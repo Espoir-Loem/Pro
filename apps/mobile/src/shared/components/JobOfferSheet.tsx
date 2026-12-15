@@ -1,6 +1,7 @@
 import { ScrollView, Text, View } from "react-native";
 import { formatFeedDate } from "../utils/feedDate";
 import { deadlineChipClass } from "../utils/jobCard";
+import { salaryLabel } from "../utils/jobSalary";
 import { deadlineDate, deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import type { JobOffer } from "../types";
 import { BottomSheet } from "./BottomSheet";
@@ -42,6 +43,7 @@ function OfferIdentity({ offer }: { offer: JobOffer }) {
     <>
       <Text className="text-2xl font-extrabold text-ink">{offer.title}</Text>
       <Text className="text-base font-semibold text-accent-ink">{offer.trade}</Text>
+      <Text className="text-lg font-extrabold text-ink">{salaryLabel(offer.salary)}</Text>
     </>
   );
 }
