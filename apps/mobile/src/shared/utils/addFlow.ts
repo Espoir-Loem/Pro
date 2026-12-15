@@ -1,6 +1,6 @@
 import { videoPosters } from "../data";
 import { deadlineDate, parseDeadline } from "./jobDeadline";
-import { salaryAmount, salaryLabel, salaryValid } from "./jobSalary";
+import { salaryLabel, salaryRange } from "./jobSalary";
 import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
 import { checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
@@ -79,7 +79,8 @@ const emptyOffer: JobOfferInput = {
   contract: "CDI",
   description: "",
   deadline: "",
-  salary: "",
+  salaryMin: "",
+  salaryMax: "",
 };
 
 /** Whether the index points past the last step, on the recap. */
@@ -109,7 +110,9 @@ const stepChecks: Record<AddStepKey, (draft: AddDraft) => boolean> = {
   caption: (draft) => checkVideoCaption(draft.caption).ok,
   body: (draft) => checkTextPost(draft.body).ok,
   role: ({ offer }) =>
-    titleReady(offer.title) && offer.trade.trim().length > 0 && salaryValid(offer.salary),
+    titleReady(offer.title) &&
+    offer.trade.trim().length > 0 &&
+    salaryRange(offer.salaryMin, offer.salaryMax) !== null,
   place: (draft) =>
     draft.offer.city.trim().length > 0 && parseDeadline(draft.offer.deadline) !== null,
   description: (draft) => checkJobOffer(draft.offer).ok,
@@ -127,6 +130,10 @@ export function stepReady(kind: AddKind, index: number, draft: AddDraft): boolea
   return stepChecks[step.key](draft);
 }
 
+function salaryText(offer: JobOfferInput): string {
+  return salaryLabel(salaryRange(offer.salaryMin, offer.salaryMax));
+}
+
 const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
   video: (draft) => [
     { label: "Visuel", value: draft.posterId, step: 0 },
@@ -136,7 +143,7 @@ const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
   offer: ({ offer }) => [
     { label: "Poste", value: offer.title.trim(), step: 0 },
     { label: "Métier", value: offer.trade.trim(), step: 0 },
-    { label: "Salaire", value: salaryLabel(salaryAmount(offer.salary)), step: 0 },
+    { label: "Salaire", value: salaryText(offer), step: 0 },
     { label: "Ville", value: offer.city.trim(), step: 1 },
     { label: "Contrat", value: offer.contract, step: 1 },
     { label: "Échéance", value: deadlineDate(offer.deadline), step: 1 },
@@ -176,4 +183,12 @@ export function addCounter(value: string, limit: number): string {
 /** Label of the primary action: continue through the steps, publish on the recap. */
 export function addActionLabel(kind: AddKind, index: number): string {
   return isAddRecap(kind, index) ? "Publier" : "Continuer";
+}
+
+const vowelStart = /^[aeiouyhàâéèêëîïôöûü]/i;
+
+/** Who the post is published for, with "de" elided before a vowel. */
+export function publisherLine(accountName: string): string {
+  const of = vowelStart.test(accountName) ? "d'" : "de ";
+  return `Publication au nom ${of}${accountName}.`;
 }
