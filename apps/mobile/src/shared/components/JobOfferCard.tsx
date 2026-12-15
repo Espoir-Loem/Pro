@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
 import { deadlineChipClass, offerTint } from "../utils/jobCard";
@@ -18,7 +19,7 @@ import { Avatar } from "./Avatar";
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
   const saved = useToggle();
   return (
-    <View className="rounded-[26px] border border-line bg-surface p-1.5">
+    <View className="rounded-[26px] border border-line bg-surface p-1.5" style={squircle}>
       <Pressable {...cardProps(offer, pageName, onPress)}>
         <OfferPanel offer={offer} />
         <OfferFooter offer={offer} pageName={pageName} />
@@ -32,7 +33,7 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
 
 function OfferPanel({ offer }: OfferPanelProps) {
   return (
-    <View className={`gap-4 rounded-[22px] px-4 pt-4 pb-5 ${offerTint(offer.id)}`}>
+    <View className={`gap-4 rounded-[22px] px-4 pt-4 pb-5 ${offerTint(offer.id)}`} style={squircle}>
       <View className="h-10 flex-row items-center pr-12">
         <SalaryChip salary={offer.salary} />
       </View>
@@ -129,7 +130,7 @@ function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
 
 export function JobOfferEmpty() {
   return (
-    <View className="rounded-[26px] border border-line bg-surface p-5">
+    <View className="rounded-[26px] border border-line bg-surface p-5" style={squircle}>
       <Text className="text-base text-muted">Aucune offre affichée pour le moment.</Text>
     </View>
   );
