@@ -18,13 +18,19 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 2. Ajouter
 
-- Le bouton Ajouter ouvre une page de création en plein écran, comme une application caméra. La feuille d'ajout et la liste des types sont retirées.
-- Une barre de modes en bas de la page propose Vidéo, Photo, Texte, Sondage, Document, Événement et, pour une organisation, Offre. Un mode que le rôle interdit reste visible mais grisé.
+Le parcours suit TikTok pour la vidéo et la photo, LinkedIn pour le texte. Aucun écran d'étapes, aucune barre de progression, aucun récapitulatif.
+
+- Le bouton Ajouter ouvre une page en plein écran. En bas, la barre de modes propose Vidéo, Photo et Texte. Un mode que le rôle interdit reste visible mais grisé.
+- Vidéo et Photo montrent directement le viseur (`react-native-vision-camera` v5 sur mobile, `expo-camera` sur le web). Le déclencheur filme jusqu'à 60 secondes ou prend jusqu'à quatre photos. À droite du viseur, deux boutons : changer de caméra et afficher les filtres.
+- Huit filtres se choisissent sous le viseur : Normal, Chaud, Froid, N&B, Vintage, Éclat, Pastel et Contraste. Ils sont rendus par Skia (`@shopify/react-native-skia`) sur mobile et par un filtre CSS sur le web.
+- Le bouton Galerie ouvre la vraie galerie du téléphone (`expo-image-picker`) : une vidéo en mode Vidéo, jusqu'à quatre photos en mode Photo.
+- Après la prise, l'aperçu montre le média en plein écran avec les filtres. « Suivant » ouvre l'écran de publication : légende à côté d'une vignette, puis « Publier ».
+- Une photo publiée garde son filtre, écrit dans le fichier au passage à l'écran de publication. Une vidéo garde son filtre comme une donnée, appliquée par Skia à la lecture dans le fil. Le fichier enregistré reste brut : vision-camera n'enregistre pas les images traitées par Skia.
+- Texte ouvre un éditeur plein écran façon LinkedIn : auteur, champ libre « De quoi souhaitez-vous parler ? » et bouton « Publier » en haut. La barre d'outils du bas joint au texte une photo, un sondage, un document, un événement ou, pour une organisation, une offre.
+- Chaque outil, sauf la photo, ouvre son propre éditeur plein écran avec tous ses champs sur une page. « Terminé » revient au texte avec l'élément joint ; l'élément se modifie ou se retire depuis sa carte.
 - Droits : l'offre est réservée aux organisations ; l'événement, le sondage, le document et la photo sont ouverts à tous.
-- Vidéo et Photo montrent directement le viseur de la caméra (`expo-camera`). Le déclencheur filme jusqu'à 60 secondes ou prend une photo ; plusieurs photos se suivent avant « Suivant ». Le bouton Galerie garde le choix d'un visuel ou d'une photo d'exemple.
-- Les autres modes affichent leurs étapes dans la page, avec la barre de progression et le récapitulatif existants. Le bouton Continuer reste inactif tant que l'étape est invalide.
-- Une vidéo filmée est lue dans le fil depuis son fichier local, le temps de la session.
-- La caméra demande une nouvelle build native (dev client ou prebuild). Expo Go et le web servent à vérifier l'interface, pas la capture réelle.
+- vision-camera v5 n'a pas de plugin Expo. Le plugin `expo-camera` reste dans `app.json` pour les textes d'autorisation de la caméra et du micro ; celui d'`expo-image-picker` fournit le texte d'accès à la galerie.
+- Skia, vision-camera et la galerie demandent une nouvelle build native (dev client ou prebuild). Expo Go et le web servent à vérifier l'interface, pas la capture réelle.
 
 ## 3. Icônes sur Android
 
@@ -100,9 +106,10 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 - Test sur iPhone et sur Android physique : retour Android dans le parcours, icônes, cartes.
 - Photos réelles des événements et des portfolios.
 - Test de la caméra sur appareil, après une build native.
-- Sélecteur de fichiers pour les documents et la galerie : les documents et photos d'exemple restent provisoires.
+- Sélecteur de fichiers pour les documents : les documents d'exemple restent provisoires.
+- Test des filtres Skia sur appareil, dans le viseur, sur les photos écrites et à la lecture des vidéos.
 - Les modifications en cours du porteur sur `ProfileScreen.tsx` et `ScreenScroll.tsx` ne sont pas commitées. Elles sont nécessaires au nouveau profil.
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (275 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (287 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
