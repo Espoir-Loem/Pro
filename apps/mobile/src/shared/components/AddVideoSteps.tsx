@@ -1,6 +1,7 @@
 import { Pressable, Text, View } from "react-native";
 import { videoPosters } from "../data";
 import { addCounter } from "../utils/addFlow";
+import { captionPlaceholder } from "../utils/addPickers";
 import { captionLimit } from "../utils/videoPost";
 import { colors } from "../utils/theme";
 import type { AddPosterStepProps, PosterTileProps } from "../types/components/AddFlow";
@@ -62,7 +63,7 @@ export function AddCaptionStep({ flow }: { flow: AddFlow }) {
     <AddTextField
       label="Légende"
       value={flow.draft.caption}
-      placeholder="Ce que montre la vidéo, avec **gras** ou _italique_."
+      placeholder={captionPlaceholder(flow.kind)}
       onChange={(caption) => flow.patch({ caption })}
       multiline
       counter={addCounter(flow.draft.caption, captionLimit)}
