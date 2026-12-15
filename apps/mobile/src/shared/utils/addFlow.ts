@@ -1,5 +1,6 @@
 import { videoPosters } from "../data";
 import { deadlineDate, parseDeadline } from "./jobDeadline";
+import { salaryAmount, salaryLabel, salaryValid } from "./jobSalary";
 import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
 import { checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
@@ -24,7 +25,7 @@ export const addSteps: Record<AddKind, AddStep[]> = {
   ],
   text: [{ key: "body", title: "Écrivez votre texte", hint: "500 caractères au plus." }],
   offer: [
-    { key: "role", title: "Le poste", hint: "Le titre est la première chose lue." },
+    { key: "role", title: "Le poste", hint: "Le titre et le salaire sont lus en premier." },
     {
       key: "place",
       title: "Lieu, contrat, échéance",
@@ -78,6 +79,7 @@ const emptyOffer: JobOfferInput = {
   contract: "CDI",
   description: "",
   deadline: "",
+  salary: "",
 };
 
 /** Whether the index points past the last step, on the recap. */
@@ -106,7 +108,8 @@ const stepChecks: Record<AddStepKey, (draft: AddDraft) => boolean> = {
   visual: () => true,
   caption: (draft) => checkVideoCaption(draft.caption).ok,
   body: (draft) => checkTextPost(draft.body).ok,
-  role: (draft) => titleReady(draft.offer.title) && draft.offer.trade.trim().length > 0,
+  role: ({ offer }) =>
+    titleReady(offer.title) && offer.trade.trim().length > 0 && salaryValid(offer.salary),
   place: (draft) =>
     draft.offer.city.trim().length > 0 && parseDeadline(draft.offer.deadline) !== null,
   description: (draft) => checkJobOffer(draft.offer).ok,
@@ -133,6 +136,7 @@ const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
   offer: ({ offer }) => [
     { label: "Poste", value: offer.title.trim(), step: 0 },
     { label: "Métier", value: offer.trade.trim(), step: 0 },
+    { label: "Salaire", value: salaryLabel(salaryAmount(offer.salary)), step: 0 },
     { label: "Ville", value: offer.city.trim(), step: 1 },
     { label: "Contrat", value: offer.contract, step: 1 },
     { label: "Échéance", value: deadlineDate(offer.deadline), step: 1 },
