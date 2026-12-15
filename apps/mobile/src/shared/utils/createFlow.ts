@@ -1,0 +1,107 @@
+import { addSteps, emptyAddDraft, stepReady } from "./addFlow";
+import { photoLimit } from "./mediaPost";
+import { textPostLimit, checkTextPost } from "./textPost";
+import { checkVideoCaption } from "./videoPost";
+import type { CapturedUri } from "../types";
+import type { AddDraft, AddStep } from "../types/utils/addFlow";
+import type {
+  AttachmentEditor,
+  CaptureMode,
+  ComposerAttachment,
+  CreateScreenKey,
+  CreateState,
+  EditorStep,
+} from "../types/utils/createFlow";
+
+/** Create page as it opens: the video camera, no filter, nothing captured. */
+export function initialCreate(): CreateState {
+  const base = { screen: "camera", mode: "video", filter: "none", attachment: null } as const;
+  return { ...base, draft: emptyAddDraft(), notice: "" };
+}
+
+function withDraft(state: CreateState, patch: Partial<AddDraft>): CreateState {
+  return { ...state, draft: { ...state.draft, ...patch }, notice: "" };
+}
+
+/** Switches mode: text opens the composer, video and photo the camera. */
+export function withMode(state: CreateState, mode: CaptureMode): CreateState {
+  return { ...state, mode, screen: mode === "text" ? "compose" : "camera", notice: "" };
+}
+
+/** Moves to another screen of the page. */
+export function withScreen(state: CreateState, screen: CreateScreenKey): CreateState {
+  return { ...state, screen, notice: "" };
+}
+
+/** Keeps the filmed or picked video and shows it full screen. */
+export function withVideo(state: CreateState, videoUri: CapturedUri): CreateState {
+  return withScreen(withDraft(state, { videoUri, photos: [] }), "review");
+}
+
+/** Adds a photo taken with the camera, four at most, staying on the camera. */
+export function withPhotoTaken(state: CreateState, uri: CapturedUri): CreateState {
+  if (state.draft.photos.length >= photoLimit) return state;
+  return withDraft(state, { photos: [...state.draft.photos, uri] });
+}
+
+/** Photos picked in the gallery: shown full screen, or joined to the text in the composer. */
+export function withPhotosPicked(state: CreateState, uris: CapturedUri[]): CreateState {
+  const next = withDraft(state, { photos: uris.slice(0, photoLimit) });
+  if (state.mode === "text") return { ...next, attachment: "photo" };
+  return withScreen(next, "review");
+}
+
+/** Drops what was captured and goes back to the camera. */
+export function retaken(state: CreateState): CreateState {
+  return withScreen(withDraft(state, { videoUri: "", photos: [] }), "camera");
+}
+
+/** Joins the edited element to the text and returns to the composer. */
+export function attached(state: CreateState, kind: ComposerAttachment): CreateState {
+  return { ...state, attachment: kind, screen: "compose", notice: "" };
+}
+
+/** Removes the joined element from the text. */
+export function detached(state: CreateState): CreateState {
+  const photos = state.attachment === "photo" ? [] : state.draft.photos;
+  return { ...withDraft(state, { photos }), attachment: null };
+}
+
+/** Whether every field of a full-screen editor is valid, captions aside. */
+export function editorReady(editor: AttachmentEditor, draft: AddDraft): boolean {
+  return addSteps[editor].every(
+    (step, index) => step.key === "caption" || stepReady(editor, index, draft),
+  );
+}
+
+function attachmentReady(kind: ComposerAttachment, draft: AddDraft): boolean {
+  return kind === "photo" ? draft.photos.length > 0 : editorReady(kind, draft);
+}
+
+/** Composer may publish a valid text alone, or a valid element with an optional text. */
+export function composeReady({ attachment, draft }: CreateState): boolean {
+  if (attachment === null) return checkTextPost(draft.body).ok;
+  return attachmentReady(attachment, draft) && draft.body.trim().length <= textPostLimit;
+}
+
+/** Filmed video or photos may go out once the caption is valid. */
+export function postReady({ draft }: CreateState): boolean {
+  const captured = draft.videoUri !== "" || draft.photos.length > 0;
+  return captured && checkVideoCaption(draft.caption).ok;
+}
+
+const editorScreens: readonly CreateScreenKey[] = ["poll", "document", "event", "offer"];
+
+/** Whether the screen is the full-screen editor of an element joined to the text. */
+export function isEditorScreen(screen: CreateScreenKey): screen is AttachmentEditor {
+  return editorScreens.includes(screen);
+}
+
+function isEditorStep(step: AddStep): step is EditorStep {
+  return !["visual", "caption", "body", "photos"].includes(step.key);
+}
+
+/** Fields of a full-screen editor, all on one page, captions left to the composer. */
+export function editorSteps(editor: AttachmentEditor): EditorStep[] {
+  return addSteps[editor].filter(isEditorStep);
+}
