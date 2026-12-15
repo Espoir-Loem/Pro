@@ -4,6 +4,7 @@ import {
   filterOffers,
   jobEmptyLabel,
   jobFilterGroups,
+  jobFilterLook,
   jobFilterOptions,
   toggleJobFilter,
 } from "../src/shared/utils/jobFilters";
@@ -13,6 +14,7 @@ it("ajoute puis retire un filtre", testToggle);
 it("garde toutes les offres sans filtre", testNone);
 it("combine les familles et accepte plusieurs valeurs d'une famille", testCombine);
 it("range les filtres du panneau par famille", testGroups);
+it("montre un plus à ajouter et une croix à retirer", testLook);
 it("explique une liste vide selon les filtres", testEmpty);
 
 function testOptions() {
@@ -46,4 +48,13 @@ function testGroups() {
   const titles = jobFilterGroups.map((group) => group.title);
   expect(titles).toEqual(["Temps de travail", "Lieu de travail", "Contrat"]);
   expect(jobFilterGroups[1]?.values).toEqual(["Sur place", "Hybride", "À distance"]);
+}
+
+function testLook() {
+  const idle = jobFilterLook("CDI", false);
+  expect(idle).toMatchObject({ icon: "plus", hint: "Ajouter le filtre CDI" });
+  const active = jobFilterLook("CDI", true);
+  expect(active).toMatchObject({ icon: "xmark", hint: "Retirer le filtre CDI" });
+  expect(active.frame).toContain("flex-row-reverse");
+  expect(active.badge).toContain("bg-ink");
 }
