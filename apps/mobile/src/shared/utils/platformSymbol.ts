@@ -30,6 +30,7 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   play: "play_arrow",
   "play.fill": "play_arrow",
   xmark: "close",
+  plus: "add",
 };
 
 /** Name declined per platform: SF Symbol on iOS, Material Symbol on Android. */
