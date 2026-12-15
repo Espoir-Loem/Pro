@@ -1,5 +1,5 @@
 import { Image, View } from "react-native";
-import { placeholderImages } from "../data/placeholderImages";
+import { photoSource } from "../utils/capture";
 import { photoTileClass } from "../utils/postAttachment";
 import { squircle } from "../utils/squircle";
 import type { PhotosProps } from "../types/components/PostAttachment";
@@ -11,7 +11,7 @@ export function PostPhotos({ photos }: PhotosProps) {
       {photos.map((photo) => (
         <View key={photo} className={`${tile} overflow-hidden rounded-[12px]`} style={squircle}>
           <Image
-            source={placeholderImages[photo]}
+            source={photoSource(photo)}
             className="h-full w-full"
             accessibilityIgnoresInvertColors
           />
