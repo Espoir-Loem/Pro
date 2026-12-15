@@ -38,9 +38,11 @@ La carte suit les références fournies par le porteur : un panneau teinté qui 
 3. Deux lignes de description.
 4. Le contrat et le métier, en étiquettes à simple contour, sans fond.
 5. En pied, l'entreprise, la ville et la date de publication, avec le bouton « Postuler ».
-6. Sous la carte, centrée sur 90 % de sa largeur, une carte d'échéance en petit texte (« Date d'échéance », puis la date à droite), toujours sous la forme « Jusqu'au 18 déc. ». Elle passe en orange à trois jours ou moins, et devient « Candidatures closes » une fois passée.
+6. Sous la carte, sans espace, un bandeau de hachures obliques puis, centrée sur 90 % de sa largeur, une carte d'échéance en petit texte (« Date d'échéance », puis la date à droite), toujours sous la forme « Jusqu'au 18 déc. ». Elle passe en orange à trois jours ou moins, et devient « Candidatures closes » une fois passée.
 
 Le salaire se saisit à l'étape « Le poste » du parcours Ajouter, en deux champs numériques. Le minimum ne peut dépasser le maximum.
+
+Le bandeau de hachures est un motif décoratif demandé par le porteur le 15 décembre 2026 : il constitue un écart consigné à la règle sans décor, au même titre que le motif de billet des cartes Event.
 
 Les rectangles arrondis des écrans Job, Event, Ajouter et Profil reçoivent le style `squircle` déjà présent dans le dépôt : coins continus sur iOS (`borderCurve`) et sur le web (`corner-shape`). Android n'offre pas cette courbe et garde des coins circulaires.
 
@@ -96,4 +98,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (202 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (204 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
