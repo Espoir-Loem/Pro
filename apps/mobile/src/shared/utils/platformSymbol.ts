@@ -31,6 +31,8 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   "play.fill": "play_arrow",
   xmark: "close",
   plus: "add",
+  photo: "image",
+  "chart.bar": "bar_chart",
 };
 
 /** Name declined per platform: SF Symbol on iOS, Material Symbol on Android. */
