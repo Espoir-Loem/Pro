@@ -25,7 +25,7 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
           <OfferPanel offer={offer} />
           <OfferFooter offer={offer} pageName={pageName} />
         </Pressable>
-        <View className="absolute top-[22px] right-[22px]">
+        <View className="absolute top-[26px] right-[26px]">
           <SaveButton saved={saved} />
         </View>
       </View>
@@ -36,17 +36,24 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
 
 function OfferPanel({ offer }: OfferPanelProps) {
   return (
-    <View className={`gap-4 rounded-[22px] px-4 pt-4 pb-5 ${offerTint(offer.id)}`} style={squircle}>
-      <View className="h-10 flex-row items-center pr-12">
+    <View
+      className={`min-h-[340px] rounded-[22px] px-5 pt-5 pb-6 ${offerTint(offer.id)}`}
+      style={squircle}
+    >
+      <View className="h-11 flex-row items-center pr-14">
         <SalaryChip salary={offer.salary} />
       </View>
-      <Text className="text-[28px] leading-[34px] font-bold text-ink" numberOfLines={3}>
+      <View className="flex-1" />
+      <Text
+        className="mt-8 text-[40px] leading-[42px] font-extrabold tracking-[-1.2px] text-ink"
+        numberOfLines={3}
+      >
         {offer.title}
       </Text>
-      <Text className="text-base leading-6 text-ink/70" numberOfLines={2}>
+      <Text className="mt-3 text-[16px] leading-[23px] text-ink/65" numberOfLines={2}>
         {offer.description}
       </Text>
-      <View className="flex-row flex-wrap gap-2">
+      <View className="mt-5 flex-row flex-wrap gap-2">
         <OfferTag label={offer.contract} />
         <OfferTag label={offer.trade} />
       </View>
@@ -57,7 +64,7 @@ function OfferPanel({ offer }: OfferPanelProps) {
 function SalaryChip({ salary }: { salary: SalaryRange }) {
   if (!salaryLabel(salary)) return null;
   return (
-    <Text className="overflow-hidden rounded-full bg-surface px-3 py-1.5 text-sm font-extrabold text-ink">
+    <Text className="overflow-hidden rounded-full bg-surface px-3.5 py-2 text-[15px] font-extrabold tracking-[-0.2px] text-ink">
       {salaryLabel(salary)}
     </Text>
   );
@@ -68,11 +75,11 @@ function DeadlineCard({ deadline }: { deadline: string }) {
   if (!deadlineLabel(deadline, new Date())) return null;
   return (
     <View
-      className="flex-row items-center gap-2 self-start rounded-[16px] border border-line bg-surface px-3.5 py-2.5"
+      className="flex-row items-center gap-2.5 rounded-[20px] border border-line bg-surface px-4 py-3.5"
       style={squircle}
     >
-      <AppIcon name="calendar" size={16} tintColor={tone === "urgent" ? colors.warm : colors.ink} />
-      <Text className="text-sm text-muted">Échéance</Text>
+      <AppIcon name="calendar" size={18} tintColor={tone === "urgent" ? colors.warm : colors.ink} />
+      <Text className="flex-1 text-[15px] text-muted">Date d'échéance</Text>
       <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
     </View>
   );
@@ -88,7 +95,7 @@ function SaveButton({ saved }: { saved: Toggle }) {
 
 function OfferTag({ label }: { label: string }) {
   return (
-    <Text className="overflow-hidden rounded-full bg-surface/70 px-3 py-1.5 text-sm font-semibold text-ink">
+    <Text className="overflow-hidden rounded-full bg-surface/70 px-3.5 py-2 text-[15px] font-semibold text-ink">
       {label}
     </Text>
   );
@@ -96,18 +103,18 @@ function OfferTag({ label }: { label: string }) {
 
 function OfferFooter({ offer, pageName }: OfferFooterProps) {
   return (
-    <View className="flex-row items-center gap-3 px-2.5 pt-3 pb-1.5">
-      <Avatar seed={pageName} size={36} />
+    <View className="flex-row items-center gap-3 px-3 pt-3.5 pb-2">
+      <Avatar seed={pageName} size={42} />
       <View className="flex-1">
-        <Text className="text-sm font-bold text-ink" numberOfLines={1}>
+        <Text className="text-[15px] font-bold text-ink" numberOfLines={1}>
           {pageName}
         </Text>
-        <Text className="text-sm text-muted" numberOfLines={1}>
+        <Text className="text-[13px] text-muted" numberOfLines={1}>
           {`${offer.city} · ${formatFeedDate(offer.publishedAt)}`}
         </Text>
       </View>
-      <View className="h-11 justify-center rounded-full bg-ink px-4">
-        <Text className="text-base font-bold text-surface">Postuler</Text>
+      <View className="h-12 justify-center rounded-full bg-ink px-5">
+        <Text className="text-[15px] font-bold text-surface">Postuler</Text>
       </View>
     </View>
   );
@@ -120,7 +127,7 @@ function saveProps(saved: Toggle) {
     accessibilityState: { selected: saved.value },
     onPress: saved.toggle,
     hitSlop: 6,
-    className: "h-10 w-10 items-center justify-center rounded-full bg-surface",
+    className: "h-11 w-11 items-center justify-center rounded-full bg-surface",
   };
 }
 
