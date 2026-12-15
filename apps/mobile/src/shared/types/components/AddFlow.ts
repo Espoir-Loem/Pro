@@ -32,6 +32,7 @@ export type AddTextFieldProps = {
   placeholder: string;
   onChange: (value: string) => void;
   multiline?: boolean;
+  numeric?: boolean;
   counter?: string;
 };
 
