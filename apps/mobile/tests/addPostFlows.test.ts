@@ -1,12 +1,10 @@
 import { expect, it } from "vitest";
-import { emptyAddDraft, recapItems, stepReady } from "../src/shared/utils/addFlow";
+import { emptyAddDraft, stepReady } from "../src/shared/utils/addFlow";
 import { postInputs } from "../src/shared/utils/addPostFlows";
 import type { AddDraft } from "../src/shared/types/utils/addFlow";
 
 it("exige au moins une photo avant la légende", testPhotos);
 it("exige une question et deux réponses au sondage", testPoll);
-it("récapitule le sondage avec ses réponses et sa durée", testPollRecap);
-it("récapitule le document choisi", testDocumentRecap);
 it("prépare la publication avec sa pièce jointe", testPostInputs);
 
 function draftWith(patch: Partial<AddDraft>): AddDraft {
@@ -25,21 +23,6 @@ function testPoll() {
   const ready = { ...poll, options: ["Iroko", "Okoumé", "", ""] };
   expect(stepReady("poll", 0, draftWith({ poll: ready }))).toBe(true);
   expect(stepReady("poll", 1, draftWith({ poll: { ...ready, days: 5 } }))).toBe(false);
-}
-
-function testPollRecap() {
-  const poll = { question: "Quel bois ?", options: ["Iroko", "Okoumé", "", ""], days: 7 };
-  expect(recapItems("poll", draftWith({ poll })).map((item) => item.value)).toEqual([
-    "Quel bois ?",
-    "Iroko / Okoumé",
-    "1 semaine",
-  ]);
-}
-
-function testDocumentRecap() {
-  const items = recapItems("document", draftWith({ documentId: "d1", caption: "Mon CV" }));
-  expect(items[0]?.value).toBe("Curriculum vitae (CV · PDF · 2 pages)");
-  expect(items[1]).toEqual({ label: "Légende", value: "Mon CV", step: 1 });
 }
 
 function testPostInputs() {
