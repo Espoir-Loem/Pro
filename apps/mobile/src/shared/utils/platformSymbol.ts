@@ -24,6 +24,8 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   video: "videocam",
   "text.alignleft": "notes",
   pencil: "edit",
+  mappin: "location_on",
+  "doc.text": "description",
   play: "play_arrow",
   "play.fill": "play_arrow",
   xmark: "close",
