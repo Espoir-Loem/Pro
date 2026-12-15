@@ -1,9 +1,22 @@
-import type { AccountKind, JobOfferInput } from "../index";
+import type { AccountKind, EventInput, JobOfferInput, PlaceholderKey, PollInput } from "../index";
 import type { SymbolName } from "../components/AppIcon";
 
-export type AddKind = "video" | "text" | "offer";
+export type AddKind = "video" | "photo" | "text" | "poll" | "document" | "event" | "offer";
 
-export type AddStepKey = "visual" | "caption" | "body" | "role" | "place" | "description";
+export type AddStepKey =
+  | "visual"
+  | "caption"
+  | "body"
+  | "role"
+  | "place"
+  | "description"
+  | "photos"
+  | "pollQuestion"
+  | "pollDuration"
+  | "document"
+  | "eventInfo"
+  | "eventWhen"
+  | "eventCover";
 
 export type AddStep = { key: AddStepKey; title: string; hint: string };
 
@@ -12,7 +25,15 @@ export type AddDraft = {
   caption: string;
   body: string;
   offer: JobOfferInput;
+  photos: PlaceholderKey[];
+  poll: PollInput;
+  documentId: string;
+  event: EventInput;
 };
+
+export type StepCheck = (draft: AddDraft) => boolean;
+
+export type RecapBuilder = (draft: AddDraft) => RecapItem[];
 
 export type AddChoiceInput = {
   accountKind: AccountKind;
@@ -33,3 +54,12 @@ export type AddProgress = { label: string; filled: number; total: number };
 export type RecapItem = { label: string; value: string; step: number };
 
 export type ProgressSegment = { key: string; filled: boolean };
+
+export type PostKind = Extract<AddKind, "photo" | "poll" | "document">;
+
+export type PostStepKey = Extract<
+  AddStepKey,
+  "photos" | "pollQuestion" | "pollDuration" | "document"
+>;
+
+export type EventStepKey = Extract<AddStepKey, "eventInfo" | "eventWhen" | "eventCover">;
