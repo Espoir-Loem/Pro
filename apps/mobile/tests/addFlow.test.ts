@@ -42,6 +42,8 @@ const offer: JobOfferInput = {
   trade: "Menuiserie",
   city: "Brazzaville",
   contract: "CDI",
+  schedule: "Temps plein",
+  workplace: "Sur place",
   description: "Pose de cuisines et agencement sur mesure en atelier.",
   deadline: "2026-12-31",
   salaryMin: "200000",
@@ -125,6 +127,8 @@ function testRecap() {
   const items = recapItems("offer", offerDraft());
   const city = items.find((item) => item.label === "Ville");
   expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
+  expect(items.find((item) => item.label === "Temps de travail")?.value).toBe("Temps plein");
+  expect(items.find((item) => item.label === "Lieu de travail")?.value).toBe("Sur place");
   expect(items.find((item) => item.label === "Échéance")?.value).toBe("31 déc. 2026");
   expect(items[0]?.label).toBe("Poste");
   expect(items.find((item) => item.label === "Salaire")?.value).toBe("200k-300k FCFA/mois");
