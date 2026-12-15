@@ -91,6 +91,7 @@ export type JobOffer = {
   city: string;
   contract: JobContract;
   description: string;
+  deadline: string;
   publishedAt: string;
 };
 
@@ -100,6 +101,7 @@ export type JobOfferInput = {
   city: string;
   contract: JobContract;
   description: string;
+  deadline: string;
 };
 
 export type TextStyleName = "plain" | "bold" | "italic" | "code";
