@@ -31,13 +31,15 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 4. Job
 
-Ordre de lecture de la carte :
+La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
 
-1. le contrat et la date ;
-2. l'intitulé du poste, en grand ;
-3. trois lignes de description ;
-4. le lieu et le métier ;
-5. l'entreprise, en dernier, séparée par un filet.
+1. En tête, la date d'échéance, jugée prioritaire par le porteur. Elle annonce le temps restant (« Clôture dans 3 jours ») ou la date (« Jusqu'au 9 janv. »). Elle passe en orange à trois jours ou moins, et en gris une fois close. À côté, un signet enregistre l'offre, localement.
+2. L'intitulé du poste, en très grand.
+3. Deux lignes de description.
+4. Le contrat et le métier, en étiquettes.
+5. En pied, l'entreprise, la ville et la date de publication, avec le bouton « Postuler ».
+
+La teinte du panneau dépend de l'offre et reste stable. L'échéance devient obligatoire : `checkJobOffer` refuse une offre sans échéance valide, et l'étape « Lieu, contrat, échéance » du parcours Ajouter propose 1 semaine, 2 semaines ou 1 mois. Le détail de l'offre et le récapitulatif l'affichent aussi.
 
 ## 5. Event
 
@@ -87,4 +89,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (183 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (193 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
