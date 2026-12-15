@@ -35,7 +35,7 @@ export type CommentComposerResultDraft = {
   notice: string;
   replyTo: Comment | null;
   change: (value: string) => void;
-  send: () => void;
+  sending: SendCommentDraft;
   setReplyTo: (value: Comment | null) => void;
 };
 
