@@ -2,6 +2,7 @@ import { StyleSheet, View } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import { useLayoutSize } from "../hooks/useLayoutSize";
 import { squircleLayer } from "../utils/squirclePath";
+import { SquircleGlow } from "./SquircleGlow";
 import type { Props } from "../types/components/SquircleView";
 
 /** Own stacking context, so the layer below can sit behind every child, even an SVG. */
@@ -10,7 +11,7 @@ const stackRoot = { zIndex: 0 } as const;
 const behindContent = { zIndex: -1 } as const;
 
 /** Box with iOS continuous corners on every platform, drawn in SVG behind its content. */
-export function SquircleView({ className = "", style, children, ...spec }: Props) {
+export function SquircleView({ className = "", style, children, glow, ...spec }: Props) {
   const { size, onLayout } = useLayoutSize();
   const layer = squircleLayer(size, spec);
   return (
@@ -28,6 +29,7 @@ export function SquircleView({ className = "", style, children, ...spec }: Props
             stroke={spec.stroke ?? "none"}
             strokeWidth={layer.strokeWidth}
           />
+          {glow && layer.path ? <SquircleGlow glow={glow} path={layer.path} size={size} /> : null}
         </Svg>
       </View>
       {children}
