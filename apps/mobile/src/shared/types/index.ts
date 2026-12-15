@@ -92,9 +92,11 @@ export type JobOffer = {
   contract: JobContract;
   description: string;
   deadline: string;
-  salary: number | null;
+  salary: SalaryRange;
   publishedAt: string;
 };
+
+export type SalaryRange = { min: number; max: number };
 
 export type JobOfferInput = {
   title: string;
@@ -103,7 +105,8 @@ export type JobOfferInput = {
   contract: JobContract;
   description: string;
   deadline: string;
-  salary: string;
+  salaryMin: string;
+  salaryMax: string;
 };
 
 export type TextStyleName = "plain" | "bold" | "italic" | "code";
