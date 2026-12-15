@@ -4,6 +4,8 @@ import { RichText } from "./RichText";
 import { formatFeedDate } from "../utils/feedDate";
 import type { CompanyItem, JobOffer, TextPost, Video } from "../types";
 import type { Props } from "../types/components/CompanyFeed";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 export function CompanyFeed({ items }: Props) {
   if (items.length === 0) return <EmptyFeed />;
@@ -25,12 +27,12 @@ function CompanyRow({ item }: { item: CompanyItem }) {
 
 function Card({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <View className="gap-1 rounded-[14px] border border-line bg-surface p-3">
+    <SquircleView radius={14} fill={colors.surface} stroke={colors.line} className="gap-1 p-3">
       <Text className="text-sm font-extrabold tracking-[0.6px] text-accent-ink uppercase">
         {label}
       </Text>
       {children}
-    </View>
+    </SquircleView>
   );
 }
 
