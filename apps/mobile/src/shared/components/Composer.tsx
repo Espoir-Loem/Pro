@@ -3,6 +3,7 @@ import { composerCounter, composerHasText } from "../utils/composer";
 import { colors } from "../utils/theme";
 import type { Props, SendButtonProps } from "../types/components/Composer";
 import { AppIcon } from "./AppIcon";
+import { SquircleView } from "./SquircleView";
 
 export function Composer(props: Props) {
   return (
@@ -18,10 +19,14 @@ export function Composer(props: Props) {
 
 function ComposerPill({ value, valid, placeholder, onChange, onSend }: Props) {
   return (
-    <View className="min-h-11 flex-1 flex-row items-end rounded-[22px] bg-canvas py-1 pr-1 pl-4">
+    <SquircleView
+      radius={22}
+      fill={colors.canvas}
+      className="min-h-11 flex-1 flex-row items-end py-1 pr-1 pl-4"
+    >
       <TextInput {...inputProps(value, placeholder, onChange)} />
       {composerHasText(value) ? <SendButton disabled={!valid} onPress={onSend} /> : null}
-    </View>
+    </SquircleView>
   );
 }
 
