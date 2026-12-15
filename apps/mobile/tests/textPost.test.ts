@@ -38,7 +38,7 @@ function testCounter() {
 }
 
 function testMakePost() {
-  const post = makeTextPost("Bonjour", "a-espoir", "t-new", "2026-12-08T10:00:00");
+  const post = makeTextPost({ body: "Bonjour" }, "a-espoir", "t-new", "2026-12-08T10:00:00");
   expect(post).toEqual(postShape());
 }
 
