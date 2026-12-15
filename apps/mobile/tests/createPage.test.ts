@@ -1,5 +1,9 @@
 import { expect, it } from "vitest";
-import { modeLabelClass, shutterCoreClass } from "../src/shared/utils/createPage";
+import {
+  modeLabelClass,
+  reviewActionLabel,
+  shutterCoreClass,
+} from "../src/shared/utils/createPage";
 
 it("met en avant le mode actif sur fond sombre ou clair", testModeClass);
 it("dessine le déclencheur selon le mode et l'enregistrement", testShutter);
@@ -16,3 +20,8 @@ function testShutter() {
   expect(shutterCoreClass("video", false)).toContain("rounded-full bg-record");
   expect(shutterCoreClass("video", true)).toContain("rounded-lg bg-record");
 }
+
+it("annonce l'application du filtre pendant l'écriture des photos", () => {
+  expect(reviewActionLabel(false)).toBe("Suivant");
+  expect(reviewActionLabel(true)).toBe("Application du filtre…");
+});
