@@ -3,6 +3,7 @@ import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
 import { deadlineChipClass, offerTint } from "../utils/jobCard";
 import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
+import { salaryLabel } from "../utils/jobSalary";
 import { colors } from "../utils/theme";
 import type { JobOffer } from "../types";
 import type {
@@ -28,7 +29,7 @@ function OfferPanel({ offer, saved }: OfferPanelProps) {
   return (
     <View className={`gap-4 rounded-[22px] px-4 pt-4 pb-5 ${offerTint(offer.id)}`}>
       <View className="flex-row items-center justify-between">
-        <DeadlineChip deadline={offer.deadline} />
+        <SalaryChip salary={offer.salary} />
         <SaveButton saved={saved} />
       </View>
       <Text className="text-[28px] leading-[34px] font-bold text-ink" numberOfLines={3}>
@@ -38,6 +39,7 @@ function OfferPanel({ offer, saved }: OfferPanelProps) {
         {offer.description}
       </Text>
       <View className="flex-row flex-wrap gap-2">
+        <DeadlineTag deadline={offer.deadline} />
         <OfferTag label={offer.contract} />
         <OfferTag label={offer.trade} />
       </View>
@@ -45,13 +47,20 @@ function OfferPanel({ offer, saved }: OfferPanelProps) {
   );
 }
 
-function DeadlineChip({ deadline }: { deadline: string }) {
+function SalaryChip({ salary }: { salary: number | null }) {
+  return (
+    <Text className="rounded-full bg-surface px-3 py-1.5 text-sm font-extrabold text-ink">
+      {salaryLabel(salary)}
+    </Text>
+  );
+}
+
+function DeadlineTag({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
   return (
-    <View className="flex-row items-center gap-1.5 rounded-full bg-surface px-3 py-1.5">
-      <AppIcon name="clock" size={14} tintColor={tone === "urgent" ? colors.warm : colors.ink} />
-      <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
-    </View>
+    <Text className={`rounded-full bg-surface px-3 py-1.5 ${deadlineChipClass(tone)}`}>
+      {deadlineLabel(deadline, new Date())}
+    </Text>
   );
 }
 
@@ -105,7 +114,7 @@ function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
   const deadline = deadlineLabel(offer.deadline, new Date());
   return {
     accessibilityRole: "button" as const,
-    accessibilityLabel: `${offer.title}, ${offer.contract} à ${offer.city}, chez ${pageName}. ${deadline}`,
+    accessibilityLabel: `${offer.title}, ${salaryLabel(offer.salary)}, ${offer.contract} à ${offer.city}, chez ${pageName}. ${deadline}`,
     onPress,
     className: "rounded-[26px] border border-line bg-surface p-1.5",
   };
