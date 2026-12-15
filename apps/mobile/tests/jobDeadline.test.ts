@@ -27,10 +27,10 @@ function testFromDays() {
 
 function testLabel() {
   expect(deadlineLabel("2026-12-14", now)).toBe("Candidatures closes");
-  expect(deadlineLabel("2026-12-15", now)).toBe("Jusqu'au 15 déc.");
-  expect(deadlineLabel("2026-12-16", now)).toBe("Jusqu'au 16 déc.");
-  expect(deadlineLabel("2026-12-20", now)).toBe("Jusqu'au 20 déc.");
-  expect(deadlineLabel("2027-01-09", now)).toBe("Jusqu'au 9 janv.");
+  expect(deadlineLabel("2026-12-15", now)).toBe("Jusqu'au 15 déc. 2026");
+  expect(deadlineLabel("2026-12-16", now)).toBe("Jusqu'au 16 déc. 2026");
+  expect(deadlineLabel("2026-12-20", now)).toBe("Jusqu'au 20 déc. 2026");
+  expect(deadlineLabel("2027-01-09", now)).toBe("Jusqu'au 9 janv. 2027");
   expect(deadlineLabel("bientôt", now)).toBe("");
 }
 
