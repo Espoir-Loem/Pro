@@ -1,7 +1,13 @@
 import { Pressable, Text, View } from "react-native";
 import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
-import { deadlineChipClass, offerTags, offerTint, saveButtonClass } from "../utils/jobCard";
+import {
+  deadlineChipClass,
+  offerGlow,
+  offerTags,
+  offerTint,
+  saveButtonClass,
+} from "../utils/jobCard";
 import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import { salaryLabel } from "../utils/jobSalary";
 import { colors } from "../utils/theme";
@@ -38,7 +44,12 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
 
 function OfferPanel({ offer }: OfferPanelProps) {
   return (
-    <SquircleView radius={22} fill={offerTint(offer.id)} className="px-5 pt-5 pb-6">
+    <SquircleView
+      radius={22}
+      fill={offerTint(offer.id)}
+      glow={offerGlow(offer.id)}
+      className="px-5 pt-5 pb-6"
+    >
       <View className="h-11 flex-row items-center pr-14">
         <SalaryChip salary={offer.salary} />
       </View>
