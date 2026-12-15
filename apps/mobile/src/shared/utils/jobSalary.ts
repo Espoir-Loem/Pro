@@ -1,28 +1,31 @@
+import type { SalaryRange } from "../types";
+
 const salaryPattern = /^\d+$/;
-const salaryMax = 100_000_000;
+const salaryCeiling = 100_000_000;
 
-function digits(raw: string): string {
-  return raw.replace(/\s/g, "");
-}
-
-/** Whether a monthly salary entry is empty, to negotiate, or a whole positive amount. */
-export function salaryValid(raw: string): boolean {
-  const value = digits(raw);
-  if (value.length === 0) return true;
-  if (!salaryPattern.test(value)) return false;
-  const amount = Number(value);
-  return amount > 0 && amount <= salaryMax;
-}
-
-/** Monthly amount in FCFA, or null when left empty or unreadable. */
+/** Monthly amount in FCFA, or null when empty, unreadable or out of bounds. */
 export function salaryAmount(raw: string): number | null {
-  const value = digits(raw);
-  return value.length > 0 && salaryValid(value) ? Number(value) : null;
+  const value = raw.replace(/\s/g, "");
+  if (!salaryPattern.test(value)) return null;
+  const amount = Number(value);
+  return amount > 0 && amount <= salaryCeiling ? amount : null;
 }
 
-/** Amount shown on the offer, grouped by thousands. */
-export function salaryLabel(amount: number | null): string {
-  if (amount === null) return "Salaire à négocier";
-  const grouped = String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  return `${grouped} FCFA / mois`;
+/** Salary range of an offer, or null unless both bounds are read and in order. */
+export function salaryRange(minRaw: string, maxRaw: string): SalaryRange | null {
+  const min = salaryAmount(minRaw);
+  const max = salaryAmount(maxRaw);
+  if (min === null || max === null || min > max) return null;
+  return { min, max };
+}
+
+function grouped(amount: number): string {
+  return String(amount).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
+
+/** Range shown on the offer, grouped by thousands; empty when missing. */
+export function salaryLabel(range: SalaryRange | null | undefined): string {
+  if (!range) return "";
+  if (range.min === range.max) return `${grouped(range.min)} FCFA / mois`;
+  return `${grouped(range.min)} à ${grouped(range.max)} FCFA / mois`;
 }
