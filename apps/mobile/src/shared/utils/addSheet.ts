@@ -1,8 +1,13 @@
 import type { AccountsState } from "../types/hooks/useAccounts";
+import type { EventsState } from "../types/hooks/useEvents";
 import type { SocialState } from "../types/hooks/useSocial";
 
-export function addSheetProps(accounts: AccountsState, social: SocialState) {
-  return { ...accountSheetFields(accounts), onPublishVideo: social.publishVideo };
+export function addSheetProps(accounts: AccountsState, social: SocialState, events: EventsState) {
+  return {
+    ...accountSheetFields(accounts),
+    onPublishVideo: social.publishVideo,
+    onPublishEvent: events.publishEvent,
+  };
 }
 
 function accountSheetFields(accounts: AccountsState) {
@@ -15,7 +20,7 @@ function activeAccountFields(accounts: AccountsState) {
     accountKind: accounts.activeAccount.kind,
     canPublish: accounts.canPublish,
     canPublishOffer: accounts.jobs.canPublishOffer,
-    onPublishText: accounts.publishText,
+    onPublishPost: accounts.publishPost,
     onPublishOffer: accounts.jobs.publishOffer,
   };
 }
