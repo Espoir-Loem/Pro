@@ -155,10 +155,10 @@ function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
   };
 }
 
-export function JobOfferEmpty() {
+export function JobOfferEmpty({ label }: { label: string }) {
   return (
-    <View className="rounded-[26px] border border-line bg-surface p-5" style={squircle}>
-      <Text className="text-base text-muted">Aucune offre affichée pour le moment.</Text>
+    <View className="mt-4 rounded-[26px] border border-line bg-surface p-5" style={squircle}>
+      <Text className="text-base text-muted">{label}</Text>
     </View>
   );
 }
