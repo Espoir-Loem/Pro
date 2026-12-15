@@ -8,17 +8,18 @@ import { BottomSheet } from "./BottomSheet";
 import { SheetHeader } from "./SheetHeader";
 
 export function AddSheet(props: Props) {
-  return (
-    <BottomSheet visible={props.visible} onClose={props.onClose}>
-      <SheetHeader onClose={props.onClose} />
-      <AddFlowRoot key={props.accountId} {...props} />
-    </BottomSheet>
-  );
+  return <AddSheetBody key={props.accountId} {...props} />;
 }
 
-function AddFlowRoot(props: Props) {
+function AddSheetBody(props: Props) {
   const flow = useAddFlow(props);
-  return <AddFlowView flow={flow} accountName={props.accountName} />;
+  const onBack = flow.kind === null ? undefined : flow.back;
+  return (
+    <BottomSheet visible={props.visible} onClose={props.onClose} onBack={onBack}>
+      <SheetHeader onClose={props.onClose} />
+      <AddFlowView flow={flow} accountName={props.accountName} />
+    </BottomSheet>
+  );
 }
 
 function AddFlowView({ flow, accountName }: AddFlowViewProps) {
