@@ -30,6 +30,7 @@ it("porte les offres de démonstration par des pages recruteur", testSeedPages);
 it("valide les offres de démonstration", testSeedOffers);
 it("retrouve le nom de la page d'une offre", testOfferPageName);
 it("explique chaque refus d'offre", testFailureMessages);
+it("refuse une offre sans date d'échéance valide", testDeadline);
 
 function testValidOffer() {
   const check = checkJobOffer(draft({ title: "  Menuisier agenceur  " }));
@@ -150,14 +151,7 @@ function offerIdentity() {
 }
 
 function offerBody() {
-  return {
-    title: "Menuisier agenceur",
-    trade: "Menuiserie",
-    city: "Brazzaville",
-    contract: "CDI",
-    description: description(),
-    publishedAt: "2026-12-08T10:00:00",
-  };
+  return { ...draft(), description: description(), publishedAt: "2026-12-08T10:00:00" };
 }
 
 function account(kind: AccountKind, role: AccountRole): Account {
@@ -180,17 +174,28 @@ function accountDraft() {
   };
 }
 
+const baseDraft: JobOfferInput = {
+  title: "Menuisier agenceur",
+  trade: "Menuiserie",
+  city: "Brazzaville",
+  contract: "CDI",
+  description: "Nous cherchons un menuisier pour l'agencement et la pose chez le client.",
+  deadline: "2026-12-31",
+};
+
 function draft(overrides: Partial<JobOfferInput> = {}): JobOfferInput {
-  return {
-    title: "Menuisier agenceur",
-    trade: "Menuiserie",
-    city: "Brazzaville",
-    contract: "CDI",
-    description: description(),
-    ...overrides,
-  };
+  return { ...baseDraft, ...overrides };
 }
 
 function description() {
   return "Nous cherchons un menuisier pour l'agencement et la pose chez le client.";
+}
+
+function testDeadline() {
+  expect(checkJobOffer(draft({ deadline: "" }))).toMatchObject({ ok: false, reason: "deadline" });
+  expect(checkJobOffer(draft({ deadline: "31/12/2026" }))).toMatchObject({
+    ok: false,
+    reason: "deadline",
+  });
+  expect(jobFailureMessage("deadline")).toBe("Choisissez une date d'échéance.");
 }
