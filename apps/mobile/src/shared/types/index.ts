@@ -191,6 +191,23 @@ export type PlaceholderKey =
   | "coffee"
   | "notebook";
 
+export type PortfolioWork = { id: string; title: string; detail: string; cover: PlaceholderKey };
+
+export type Experience = {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  current: boolean;
+};
+
+export type Portfolio = {
+  cover: PlaceholderKey;
+  headline: string;
+  works: PortfolioWork[];
+  experiences: Experience[];
+};
+
 export type Event = {
   id: string;
   title: string;
