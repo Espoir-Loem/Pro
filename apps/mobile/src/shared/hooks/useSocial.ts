@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { registerVideoSource } from "../data/videoSources";
 import type { Dispatch, SetStateAction } from "react";
 import {
   chatMessages as seedMessages,
@@ -58,6 +59,7 @@ function addVideo({ input, account, videos, setVideos }: VideoDraft): boolean {
   if (!check.ok) return false;
   const id = nextId("v", videoIds(videos));
   const video = makeVideo({ ...input, caption: check.caption }, account, id, now());
+  if (input.source) registerVideoSource(id, input.source);
   setVideos((current) => [video, ...current]);
   return true;
 }
