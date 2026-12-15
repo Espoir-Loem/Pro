@@ -179,6 +179,18 @@ export type Mascot = {
   background: string;
 };
 
+export type PlaceholderKey =
+  | "workspace-wood"
+  | "laptop-work"
+  | "design-desk"
+  | "city-street"
+  | "dark-desk"
+  | "typewriter"
+  | "camera"
+  | "laptop-cafe"
+  | "coffee"
+  | "notebook";
+
 export type Event = {
   id: string;
   title: string;
@@ -186,4 +198,6 @@ export type Event = {
   place: string;
   startsAt: string;
   trade: string;
+  cover: PlaceholderKey;
+  attendees: number;
 };
