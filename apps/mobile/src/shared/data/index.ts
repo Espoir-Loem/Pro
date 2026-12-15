@@ -377,6 +377,8 @@ export const events: Event[] = [
     host: "Atelier Kongo",
     place: "Brazzaville",
     startsAt: "2026-12-12T09:00:00",
+    cover: "workspace-wood",
+    attendees: 38,
     trade: "Menuiserie",
   },
   {
@@ -385,6 +387,8 @@ export const events: Event[] = [
     host: "Pro",
     place: "Kinshasa",
     startsAt: "2026-12-15T14:00:00",
+    cover: "laptop-work",
+    attendees: 112,
     trade: "Développement",
   },
   {
@@ -393,6 +397,8 @@ export const events: Event[] = [
     host: "Rachel Nkodia",
     place: "Pointe-Noire",
     startsAt: "2026-12-18T10:00:00",
+    cover: "design-desk",
+    attendees: 17,
     trade: "Couture",
   },
   {
@@ -401,6 +407,8 @@ export const events: Event[] = [
     host: "Pro",
     place: "Brazzaville",
     startsAt: "2027-01-09T08:30:00",
+    cover: "city-street",
+    attendees: 0,
     trade: "Logistique",
   },
 ];
