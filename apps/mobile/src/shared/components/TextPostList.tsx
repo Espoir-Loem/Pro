@@ -3,6 +3,8 @@ import { formatFeedDate } from "../utils/feedDate";
 import { RichText } from "./RichText";
 import type { TextPost } from "../types";
 import type { Props } from "../types/components/TextPostList";
+import { SquircleView } from "./SquircleView";
+import { colors } from "../utils/theme";
 
 export function TextPostList({ posts }: Props) {
   return (
@@ -26,19 +28,19 @@ function PostItems({ posts }: Props) {
 
 function EmptyPosts() {
   return (
-    <View className="rounded-[14px] border border-line bg-surface p-3">
+    <SquircleView radius={14} fill={colors.surface} stroke={colors.line} className="p-3">
       <Text className="text-base text-muted">Aucune publication sur ce compte pour le moment.</Text>
-    </View>
+    </SquircleView>
   );
 }
 
 function PostCard({ post }: { post: TextPost }) {
   return (
-    <View className="gap-2 rounded-[14px] border border-line bg-surface p-3">
+    <SquircleView radius={14} fill={colors.surface} stroke={colors.line} className="gap-2 p-3">
       <RichText value={post.body} className="text-base text-ink" />
       <Text className="text-sm text-muted">
         {formatFeedDate(post.publishedAt)} · {post.likes} J'aime · {post.comments} commentaires
       </Text>
-    </View>
+    </SquircleView>
   );
 }
