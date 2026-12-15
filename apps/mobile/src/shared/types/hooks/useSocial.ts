@@ -7,6 +7,8 @@ import type {
   Video,
   VideoInput,
 } from "../index";
+import type { ChatAttachment } from "../utils/chatAttachment";
+import type { VoiceNote } from "../utils/voiceNote";
 
 export type VideoStore = {
   videos: Video[];
@@ -16,6 +18,7 @@ export type VideoStore = {
 export type CommentStore = {
   comments: Comment[];
   addComment: (videoId: string, body: string, parentId?: string | null) => boolean;
+  addVoiceComment: (videoId: string, voice: VoiceNote, parentId?: string | null) => boolean;
   commentsFor: (videoId: string) => Comment[];
   toggleCommentLike: (commentId: string) => void;
   toggleCommentDislike: (commentId: string) => void;
@@ -32,6 +35,7 @@ export type ChatStore = {
   conversations: Conversation[];
   messages: ChatMessage[];
   sendMessage: (conversationId: string, body: string) => boolean;
+  sendAttachments: (conversationId: string, attachments: ChatAttachment[]) => void;
   markConversationRead: (conversationId: string) => void;
   messagesFor: (conversationId: string) => ChatMessage[];
 };
@@ -68,3 +72,5 @@ export type CommentDraft = {
   setComments: (update: (current: Comment[]) => Comment[]) => void;
   parentId: string | null;
 };
+
+export type CommentBase = Pick<CommentDraft, "account" | "comments" | "setComments" | "raw">;
