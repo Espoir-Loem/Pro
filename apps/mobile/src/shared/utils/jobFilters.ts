@@ -1,5 +1,6 @@
 import type { JobOffer } from "../types";
-import type { JobFilterGroup } from "../types/utils/jobFilters";
+import type { JobFilterGroup, JobFilterLook } from "../types/utils/jobFilters";
+import { colors } from "./theme";
 import { contracts, schedules, workplaces } from "./jobs";
 
 /** Filter families, as the filter sheet lists them. */
@@ -34,4 +35,26 @@ export function filterOffers(offers: JobOffer[], selected: string[]): JobOffer[]
 export function jobEmptyLabel(selected: string[]): string {
   if (selected.length > 0) return "Aucune offre ne correspond à ces filtres.";
   return "Aucune offre affichée pour le moment.";
+}
+
+const activeLook = {
+  icon: "xmark",
+  verb: "Retirer",
+  frame: "flex-row-reverse border-ink pr-1.5 pl-3.5",
+  badge: "h-6 w-6 items-center justify-center rounded-full bg-ink",
+  tint: colors.surface,
+} as const;
+
+const idleLook = {
+  icon: "plus",
+  verb: "Ajouter",
+  frame: "flex-row border-line pr-3.5 pl-3",
+  badge: "items-center justify-center",
+  tint: colors.ink,
+} as const;
+
+/** Look of a filter tag: a plus to add it, a cross on the right to remove it. */
+export function jobFilterLook(label: string, active: boolean): JobFilterLook {
+  const { verb, ...look } = active ? activeLook : idleLook;
+  return { ...look, hint: `${verb} le filtre ${label}` };
 }
