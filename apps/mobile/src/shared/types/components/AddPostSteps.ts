@@ -1,0 +1,24 @@
+import type { PlaceholderKey, SharedDocument } from "../index";
+import type { AddFlow } from "../hooks/useAddFlow";
+
+export type AddFlowStepProps = { flow: AddFlow };
+
+export type PhotoPickerProps = {
+  label: string;
+  selected: PlaceholderKey[];
+  onPress: (key: PlaceholderKey) => void;
+  numbered: boolean;
+};
+
+export type PhotoTileProps = {
+  photo: PlaceholderKey;
+  badge: string;
+  numbered: boolean;
+  onPress: (key: PlaceholderKey) => void;
+};
+
+export type DocumentRowProps = {
+  document: SharedDocument;
+  active: boolean;
+  onPress: (id: string) => void;
+};
