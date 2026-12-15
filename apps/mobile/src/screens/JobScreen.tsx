@@ -1,44 +1,39 @@
 import { useState } from "react";
-import { Text, View } from "react-native";
+import { View } from "react-native";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { JobOfferCard, JobOfferEmpty } from "../shared/components/JobOfferCard";
+import { JobFilterBar } from "../shared/components/JobFilterBar";
 import { JobOfferSheet } from "../shared/components/JobOfferSheet";
 import { useApp } from "../shared/hooks/useApp";
+import { useJobFilters } from "../shared/hooks/useJobFilters";
 import type { AccountsState } from "../shared/types/hooks/useAccounts";
-import { offerCountLabel } from "../shared/utils/jobCard";
+import { filterOffers, jobEmptyLabel } from "../shared/utils/jobFilters";
 import { offerPageName, sortOffers } from "../shared/utils/jobs";
 import type { ViewProps, ListProps, SheetProps, RowProps } from "../shared/types/screens/JobScreen";
 
 export function JobScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const { accounts } = useApp();
-  return <JobView {...{ accounts, selectedId, onSelect: setSelectedId }} />;
+  const filters = useJobFilters();
+  return <JobView {...{ accounts, filters, selectedId, onSelect: setSelectedId }} />;
 }
 
-function JobView({ accounts, selectedId, onSelect }: ViewProps) {
-  const offers = sortOffers(accounts.jobs.offers);
+function JobView({ accounts, filters, selectedId, onSelect }: ViewProps) {
+  const offers = filterOffers(sortOffers(accounts.jobs.offers), filters.selected);
+  const empty = jobEmptyLabel(filters.selected);
   return (
     <>
       <ScreenScroll>
-        <JobHeader count={offers.length} />
-        <OfferList {...{ offers, onOpen: onSelect, pages: accounts.accounts }} />
+        <JobFilterBar filters={filters} />
+        <OfferList {...{ offers, empty, onOpen: onSelect, pages: accounts.accounts }} />
       </ScreenScroll>
       <JobSheet {...sheetProps(accounts, selectedId, onSelect)} />
     </>
   );
 }
 
-function JobHeader({ count }: { count: number }) {
-  return (
-    <>
-      <Text className="mt-3 text-3xl font-extrabold text-ink">Job</Text>
-      <Text className="mt-1 text-base text-muted">{offerCountLabel(count)}</Text>
-    </>
-  );
-}
-
-function OfferList({ offers, pages, onOpen }: ListProps) {
-  if (offers.length === 0) return <JobOfferEmpty />;
+function OfferList({ offers, empty, pages, onOpen }: ListProps) {
+  if (offers.length === 0) return <JobOfferEmpty label={empty} />;
   return (
     <View className="mt-4 gap-6">
       {offers.map((offer) => (
