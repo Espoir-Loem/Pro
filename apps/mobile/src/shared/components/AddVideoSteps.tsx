@@ -1,4 +1,5 @@
 import { Pressable, Text, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { videoPosters } from "../data";
 import { addCounter } from "../utils/addFlow";
 import { captionLimit } from "../utils/videoPost";
@@ -29,7 +30,7 @@ function PosterTile({ poster, active, onChange }: PosterTileProps) {
     <Pressable {...tileProps(poster, active, onChange)}>
       <View
         className="flex-1 items-center justify-center rounded-[12px]"
-        style={{ backgroundColor: poster.posterDeep }}
+        style={[squircle, { backgroundColor: poster.posterDeep }]}
       >
         <AppIcon name="play.fill" size={22} tintColor={colors.play} />
       </View>
@@ -44,8 +45,8 @@ function tileProps(poster: VideoPoster, active: boolean, onChange: (id: string) 
     accessibilityState: { selected: active },
     accessibilityLabel: `Visuel ${poster.id}`,
     onPress: () => onChange(poster.id),
-    style: { backgroundColor: poster.poster },
     className: `aspect-[3/4] w-[47%] gap-2 rounded-[16px] p-2 ${active ? "border-2 border-accent" : "border-2 border-transparent"}`,
+    style: { ...squircle, backgroundColor: poster.poster },
   };
 }
 
