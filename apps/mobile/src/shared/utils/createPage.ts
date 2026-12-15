@@ -17,3 +17,8 @@ export function shutterCoreClass(kind: CameraKind, recording: boolean): string {
   if (kind === "photo") return "h-16 w-16 rounded-full bg-play";
   return recording ? "h-8 w-8 rounded-lg bg-record" : "h-16 w-16 rounded-full bg-record";
 }
+
+/** Action leaving the review, while the filter is being written into the photos too. */
+export function reviewActionLabel(busy: boolean): string {
+  return busy ? "Application du filtre…" : "Suivant";
+}
