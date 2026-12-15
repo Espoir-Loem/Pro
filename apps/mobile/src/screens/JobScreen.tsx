@@ -3,6 +3,7 @@ import { View } from "react-native";
 import { ScreenScroll } from "../shared/components/ScreenScroll";
 import { JobOfferCard, JobOfferEmpty } from "../shared/components/JobOfferCard";
 import { JobFilterBar } from "../shared/components/JobFilterBar";
+import { JobFilterSheet } from "../shared/components/JobFilterSheet";
 import { JobOfferSheet } from "../shared/components/JobOfferSheet";
 import { useApp } from "../shared/hooks/useApp";
 import { useJobFilters } from "../shared/hooks/useJobFilters";
@@ -28,6 +29,7 @@ function JobView({ accounts, filters, selectedId, onSelect }: ViewProps) {
         <OfferList {...{ offers, empty, onOpen: onSelect, pages: accounts.accounts }} />
       </ScreenScroll>
       <JobSheet {...sheetProps(accounts, selectedId, onSelect)} />
+      <JobFilterSheet picker={filters.picker} />
     </>
   );
 }
