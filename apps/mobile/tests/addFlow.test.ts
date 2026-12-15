@@ -1,0 +1,99 @@
+import { expect, it } from "vitest";
+import {
+  addChoices,
+  addProgress,
+  addSteps,
+  emptyAddDraft,
+  isAddRecap,
+  nextAddStep,
+  previousAddStep,
+  recapItems,
+  stepReady,
+} from "../src/shared/utils/addFlow";
+import type { AddDraft } from "../src/shared/types/utils/addFlow";
+
+it("propose vidéo et texte à un compte personnel", testPersonChoices);
+it("ajoute l'offre pour une organisation", testOrganizationChoices);
+it("verrouille un choix que le rôle ne permet pas", testLockedChoice);
+it("ne dépasse jamais trois étapes", testMaxSteps);
+it("annonce l'étape puis le récapitulatif", testProgress);
+it("avance jusqu'au récapitulatif et pas au-delà", testNext);
+it("revient à la liste depuis la première étape", testPrevious);
+it("bloque l'étape tant que le champ est invalide", testStepReady);
+it("récapitule l'offre avec l'étape à modifier", testRecap);
+
+function offerDraft(): AddDraft {
+  const offer = {
+    title: "Menuisier agenceur",
+    trade: "Menuiserie",
+    city: "Brazzaville",
+    contract: "CDI" as const,
+    description: "Pose de cuisines et agencement sur mesure en atelier.",
+  };
+  return { ...emptyAddDraft(), offer };
+}
+
+function testPersonChoices() {
+  const kinds = addChoices({ accountKind: "personal", canPublish: true, canPublishOffer: false });
+  expect(kinds.map((choice) => choice.kind)).toEqual(["video", "text"]);
+}
+
+function testOrganizationChoices() {
+  const kinds = addChoices({
+    accountKind: "organization",
+    canPublish: true,
+    canPublishOffer: true,
+  });
+  expect(kinds.map((choice) => choice.kind)).toEqual(["video", "text", "offer"]);
+}
+
+function testLockedChoice() {
+  const choices = addChoices({
+    accountKind: "organization",
+    canPublish: true,
+    canPublishOffer: false,
+  });
+  const offer = choices.find((choice) => choice.kind === "offer");
+  expect(offer?.locked).toBe(true);
+  expect(choices[0]?.locked).toBe(false);
+}
+
+function testMaxSteps() {
+  expect(addSteps.video.length).toBeLessThanOrEqual(3);
+  expect(addSteps.text.length).toBeLessThanOrEqual(3);
+  expect(addSteps.offer.length).toBe(3);
+}
+
+function testProgress() {
+  expect(addProgress("offer", 0)).toEqual({ label: "Étape 1 sur 3", filled: 1, total: 3 });
+  expect(addProgress("offer", 3)).toEqual({ label: "Récapitulatif", filled: 3, total: 3 });
+  expect(isAddRecap("offer", 3)).toBe(true);
+  expect(isAddRecap("offer", 2)).toBe(false);
+}
+
+function testNext() {
+  expect(nextAddStep("text", 0)).toBe(1);
+  expect(nextAddStep("text", 1)).toBe(1);
+}
+
+function testPrevious() {
+  expect(previousAddStep(2)).toBe(1);
+  expect(previousAddStep(0)).toBeNull();
+}
+
+function testStepReady() {
+  const draft = emptyAddDraft();
+  expect(stepReady("video", 0, draft)).toBe(true);
+  expect(stepReady("video", 1, draft)).toBe(false);
+  expect(stepReady("video", 1, { ...draft, caption: "Pose d'un comptoir" })).toBe(true);
+  expect(stepReady("offer", 0, draft)).toBe(false);
+  expect(stepReady("offer", 0, offerDraft())).toBe(true);
+  expect(stepReady("offer", 2, offerDraft())).toBe(true);
+}
+
+function testRecap() {
+  const items = recapItems("offer", offerDraft());
+  const city = items.find((item) => item.label === "Ville");
+  expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
+  expect(items[0]?.label).toBe("Poste");
+}
