@@ -4,15 +4,20 @@ import { useLayoutSize } from "../hooks/useLayoutSize";
 import { squircleLayer } from "../utils/squirclePath";
 import type { Props } from "../types/components/SquircleView";
 
+/** Own stacking context, so the layer below can sit behind every child, even an SVG. */
+const stackRoot = { zIndex: 0 } as const;
+
+const behindContent = { zIndex: -1 } as const;
+
 /** Box with iOS continuous corners on every platform, drawn in SVG behind its content. */
 export function SquircleView({ className = "", style, children, ...spec }: Props) {
   const { size, onLayout } = useLayoutSize();
   const layer = squircleLayer(size, spec);
   return (
-    <View onLayout={onLayout} className={className} style={[style, layer.fallback]}>
+    <View onLayout={onLayout} className={className} style={[stackRoot, style, layer.fallback]}>
       <View
         pointerEvents="none"
-        style={StyleSheet.absoluteFill}
+        style={[StyleSheet.absoluteFill, behindContent]}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
       >
