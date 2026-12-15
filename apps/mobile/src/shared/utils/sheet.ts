@@ -1,10 +1,12 @@
+import type { CornerRadii } from "../types/utils/squircle";
 import { radius } from "./theme";
 
 const fallbackSheetRadius = radius.lg;
 
-export function sheetCornerStyle(screenCornerRadius: number | null) {
-  const radius = screenCornerRadius ?? fallbackSheetRadius;
-  return { borderTopLeftRadius: radius, borderTopRightRadius: radius };
+/** Sheet corners: the screen's own radius on top, square at the bottom edge. */
+export function sheetRadii(screenCornerRadius: number | null): CornerRadii {
+  const top = screenCornerRadius ?? fallbackSheetRadius;
+  return { topLeft: top, topRight: top, bottomRight: 0, bottomLeft: 0 };
 }
 
 export function sheetHeaderClass(hasTabs: boolean): string {
