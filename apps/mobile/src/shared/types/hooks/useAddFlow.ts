@@ -1,4 +1,4 @@
-import type { JobOfferInput } from "../index";
+import type { EventInput, JobOfferInput, PollInput } from "../index";
 import type { Props as AddSheetProps } from "../components/AddSheet";
 import type { AddChoice, AddDraft, AddKind } from "../utils/addFlow";
 
@@ -19,7 +19,13 @@ export type AddFlow = AddFlowState & {
   goTo: (index: number) => void;
   patch: (patch: Partial<AddDraft>) => void;
   patchOffer: (patch: Partial<JobOfferInput>) => void;
+  patchPoll: (patch: Partial<PollInput>) => void;
+  patchEvent: (patch: Partial<EventInput>) => void;
   publish: () => void;
 };
 
 export type SetAddFlow = (update: (current: AddFlowState) => AddFlowState) => void;
+
+export type NestedKey = "offer" | "poll" | "event";
+
+export type Sender = (draft: AddDraft, source: AddFlowSource) => boolean;
