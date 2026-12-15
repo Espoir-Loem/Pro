@@ -1,4 +1,4 @@
-import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from "react-native";
+import { ScrollView, Text, TextInput, View } from "react-native";
 import { composeReady } from "../utils/createFlow";
 import { composerPick } from "../utils/mediaPicker";
 import { colors } from "../utils/theme";
@@ -7,6 +7,7 @@ import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import { Avatar } from "./Avatar";
 import { ComposerAttachmentCard } from "./ComposerAttachmentCard";
 import { ComposerToolbar } from "./ComposerToolbar";
+import { KeyboardSpacer } from "./KeyboardSpacer";
 import { CreateModeBar } from "./CreateModeBar";
 import { SafeStage } from "./SafeStage";
 import { StageHeader } from "./StageHeader";
@@ -19,7 +20,7 @@ export function ComposeStage({ flow, accountName }: CreateStageProps) {
   return (
     <SafeStage className="bg-surface">
       <StageHeader title="" icon="xmark" onBack={flow.close} action={publish} />
-      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} style={fill}>
+      <View style={fill}>
         <ScrollView
           className="flex-1"
           contentContainerClassName="gap-4 p-4"
@@ -37,7 +38,8 @@ export function ComposeStage({ flow, accountName }: CreateStageProps) {
           tone="light"
           onChoose={flow.chooseMode}
         />
-      </KeyboardAvoidingView>
+        <KeyboardSpacer />
+      </View>
     </SafeStage>
   );
 }
