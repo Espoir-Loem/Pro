@@ -1,4 +1,5 @@
 import { Text, TextInput, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { colors } from "../utils/theme";
 import type { AddTextFieldProps } from "../types/components/AddFlow";
 import { FieldLabel } from "./FieldLabel";
@@ -26,5 +27,6 @@ function inputProps({ value, placeholder, onChange, multiline, numeric }: AddTex
     keyboardType: numeric ? ("number-pad" as const) : ("default" as const),
     textAlignVertical: multiline ? ("top" as const) : ("center" as const),
     className: multiline ? areaClass : lineClass,
+    style: squircle,
   };
 }
