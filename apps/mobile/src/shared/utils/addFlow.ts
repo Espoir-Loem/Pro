@@ -1,10 +1,14 @@
 import { videoPosters } from "../data";
+import { sharedDocuments } from "../data/documents";
+import { eventChecks, eventRecap, eventSteps } from "./addEventFlow";
+import { postChecks, postRecaps, postSteps } from "./addPostFlows";
+import { emptyPollOptions, pollDurations } from "./pollPost";
 import { deadlineDate, parseDeadline } from "./jobDeadline";
 import { salaryLabel, salaryRange } from "./jobSalary";
 import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
 import { checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
-import type { JobOfferInput, VideoInput } from "../types";
+import type { EventInput, JobOfferInput, VideoInput } from "../types";
 import type {
   AddChoice,
   AddChoiceInput,
@@ -14,7 +18,9 @@ import type {
   AddStep,
   AddStepKey,
   ProgressSegment,
+  RecapBuilder,
   RecapItem,
+  StepCheck,
 } from "../types/utils/addFlow";
 
 /** Steps of each publishing flow, three at most before the recap. */
@@ -33,20 +39,41 @@ export const addSteps: Record<AddKind, AddStep[]> = {
     },
     { key: "description", title: "Description", hint: "Les tâches et les conditions." },
   ],
+  ...postSteps,
+  event: eventSteps,
 };
 
 const choiceCatalog: Omit<AddChoice, "locked">[] = [
+  { kind: "video", title: "Vidéo", description: "Montrez votre travail en images.", icon: "video" },
   {
-    kind: "video",
-    title: "Vidéo",
-    description: "Montrez votre travail en images.",
-    icon: "video",
+    kind: "photo",
+    title: "Photo",
+    description: "Un chantier, une pièce, une équipe.",
+    icon: "photo",
   },
   {
     kind: "text",
     title: "Texte",
     description: "Partagez une actualité ou un conseil.",
     icon: "text.alignleft",
+  },
+  {
+    kind: "poll",
+    title: "Sondage",
+    description: "Demandez l'avis de votre réseau.",
+    icon: "chart.bar",
+  },
+  {
+    kind: "document",
+    title: "Document",
+    description: "Un CV, un portfolio, une plaquette.",
+    icon: "doc.text",
+  },
+  {
+    kind: "event",
+    title: "Événement",
+    description: "Invitez à un rendez-vous professionnel.",
+    icon: "calendar",
   },
   {
     kind: "offer",
@@ -69,8 +96,27 @@ function choiceLocked(kind: AddKind, input: AddChoiceInput): boolean {
 
 /** Fresh draft shared by every flow. */
 export function emptyAddDraft(): AddDraft {
-  return { posterId: videoPosters[0].id, caption: "", body: "", offer: { ...emptyOffer } };
+  return { posterId: videoPosters[0].id, caption: "", body: "", ...emptyAttachments() };
 }
+
+function emptyAttachments() {
+  return {
+    offer: { ...emptyOffer },
+    photos: [],
+    poll: { question: "", options: [...emptyPollOptions], days: pollDurations[1]?.days ?? 3 },
+    documentId: sharedDocuments[0].id,
+    event: { ...emptyEvent },
+  };
+}
+
+const emptyEvent: EventInput = {
+  title: "",
+  trade: "",
+  place: "",
+  date: "",
+  time: "",
+  cover: "workspace-wood",
+};
 
 const emptyOffer: JobOfferInput = {
   title: "",
@@ -107,7 +153,7 @@ export function previousAddStep(index: number): number | null {
   return index === 0 ? null : index - 1;
 }
 
-const stepChecks: Record<AddStepKey, (draft: AddDraft) => boolean> = {
+const stepChecks: Record<AddStepKey, StepCheck> = {
   visual: () => true,
   caption: (draft) => checkVideoCaption(draft.caption).ok,
   body: (draft) => checkTextPost(draft.body).ok,
@@ -118,6 +164,8 @@ const stepChecks: Record<AddStepKey, (draft: AddDraft) => boolean> = {
   place: (draft) =>
     draft.offer.city.trim().length > 0 && parseDeadline(draft.offer.deadline) !== null,
   description: (draft) => checkJobOffer(draft.offer).ok,
+  ...postChecks,
+  ...eventChecks,
 };
 
 function titleReady(raw: string): boolean {
@@ -158,13 +206,15 @@ function descriptionRecap(offer: JobOfferInput): RecapItem {
   return { label: "Description", value: offer.description.trim(), step: 2 };
 }
 
-const recapBuilders: Record<AddKind, (draft: AddDraft) => RecapItem[]> = {
+const recapBuilders: Record<AddKind, RecapBuilder> = {
   video: (draft) => [
     { label: "Visuel", value: draft.posterId, step: 0 },
     { label: "Légende", value: draft.caption.trim(), step: 1 },
   ],
   text: (draft) => [{ label: "Texte", value: draft.body.trim(), step: 0 }],
   offer: ({ offer }) => [...roleRecap(offer), ...placeRecap(offer), descriptionRecap(offer)],
+  ...postRecaps,
+  event: eventRecap,
 };
 
 /** Lines of the recap, each pointing to the step that edits it. */
@@ -207,4 +257,9 @@ const vowelStart = /^[aeiouyhàâéèêëîïôöûü]/i;
 export function publisherLine(accountName: string): string {
   const of = vowelStart.test(accountName) ? "d'" : "de ";
   return `Publication au nom ${of}${accountName}.`;
+}
+
+/** Hairline under every content type but the last. */
+export function choiceDivider(index: number, count: number): string {
+  return index < count - 1 ? "border-b border-line" : "";
 }
