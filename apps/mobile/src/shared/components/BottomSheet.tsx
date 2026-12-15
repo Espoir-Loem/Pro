@@ -10,6 +10,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSheetClose, useSheetMotion } from "../hooks/useSheetMotion";
 import { useSheetStyles } from "../hooks/useSheetStyles";
 import type { CardProps, OverlayProps, Props } from "../types/components/BottomSheet";
+import { KeyboardSpacer } from "./KeyboardSpacer";
 import { SheetDragZone } from "./SheetDragZone";
 import { SquircleView } from "./SquircleView";
 import { colors } from "../utils/theme";
@@ -65,6 +66,7 @@ function Card({ style, children }: CardProps) {
       >
         <Grabber />
         {children}
+        <KeyboardSpacer />
       </SquircleView>
     </AnimatedView>
   );
