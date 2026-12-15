@@ -1,3 +1,4 @@
+import type { FilterId } from "./utils/filters";
 export type TabKey =
   "feed" | "job" | "add" | "chat" | "event" | "search" | "notifications" | "profile";
 
@@ -19,6 +20,8 @@ export type Video = {
   poster: string;
   posterDeep: string;
   source?: CapturedUri;
+  /** Look applied when the filmed video plays; the file itself stays untouched. */
+  filter?: FilterId;
 };
 
 export type Person = {
@@ -194,6 +197,8 @@ export type VideoInput = {
   poster: string;
   posterDeep: string;
   source?: CapturedUri;
+  /** Look applied when the filmed video plays; the file itself stays untouched. */
+  filter?: FilterId;
 };
 
 export type CommentCheck = { ok: true; body: string } | { ok: false; reason: "empty" | "too_long" };
