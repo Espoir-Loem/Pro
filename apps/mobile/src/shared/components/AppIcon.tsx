@@ -1,5 +1,6 @@
 import { SymbolView } from "expo-symbols";
 import type { ComponentType } from "react";
+import { platformSymbol } from "../utils/platformSymbol";
 import { squircle } from "../utils/squircle";
 import {
   ChatActiveIcon,
@@ -33,5 +34,10 @@ export function AppIcon({ name, size = 28, tintColor }: Props) {
 }
 
 function symbolProps(name: SymbolName, size: number, tintColor: string | undefined) {
-  return { name, size, style: squircle, ...(tintColor === undefined ? {} : { tintColor }) };
+  return {
+    name: platformSymbol(name),
+    size,
+    style: squircle,
+    ...(tintColor === undefined ? {} : { tintColor }),
+  };
 }
