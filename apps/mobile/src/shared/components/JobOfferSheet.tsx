@@ -1,4 +1,5 @@
 import { ScrollView, Text, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { formatFeedDate } from "../utils/feedDate";
 import { deadlineChipClass } from "../utils/jobCard";
 import { salaryLabel } from "../utils/jobSalary";
@@ -50,7 +51,7 @@ function OfferIdentity({ offer }: { offer: JobOffer }) {
 
 function OfferMeta({ offer, pageName }: { offer: JobOffer; pageName: string }) {
   return (
-    <View className="gap-1 rounded-[14px] border border-line bg-surface p-3">
+    <View className="gap-1 rounded-[14px] border border-line bg-surface p-3" style={squircle}>
       <Text className="text-base font-semibold text-ink">{pageName}</Text>
       <OfferPlace offer={offer} />
       <OfferDate publishedAt={offer.publishedAt} />
@@ -70,7 +71,7 @@ function OfferDeadline({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
   if (!deadlineDate(deadline)) return null;
   return (
-    <View className="gap-0.5 rounded-[14px] bg-warm-soft p-3">
+    <View className="gap-0.5 rounded-[14px] bg-warm-soft p-3" style={squircle}>
       <Text className="text-sm text-muted">Date d'échéance</Text>
       <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
     </View>
