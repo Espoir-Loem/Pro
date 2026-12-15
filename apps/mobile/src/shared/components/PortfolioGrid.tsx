@@ -1,5 +1,6 @@
 import { LinearGradient } from "expo-linear-gradient";
 import { ImageBackground, StyleSheet, Text, View } from "react-native";
+import { squircle } from "../utils/squircle";
 import { placeholderImages } from "../data/placeholderImages";
 import { scrim } from "../utils/theme";
 import type { PortfolioGridProps } from "../types/components/Profile";
@@ -24,6 +25,7 @@ function WorkTile({ work }: { work: PortfolioWork }) {
     <ImageBackground
       source={placeholderImages[work.cover]}
       className="aspect-[4/5] w-[48.5%] justify-end overflow-hidden rounded-[18px] p-3"
+      style={squircle}
       accessibilityLabel={`${work.title}, ${work.detail}`}
       accessibilityIgnoresInvertColors
     >
