@@ -31,3 +31,10 @@ export function offerCountLabel(count: number): string {
   if (count === 0) return "Aucune offre près de chez vous.";
   return `${count} offre${count === 1 ? "" : "s"} près de chez vous.`;
 }
+
+const saveBase = "h-11 w-11 items-center justify-center rounded-full border";
+
+/** Save toggle: outlined at rest, filled once the offer is saved. */
+export function saveButtonClass(saved: boolean): string {
+  return saved ? `${saveBase} border-ink bg-ink` : `${saveBase} border-ink/20`;
+}
