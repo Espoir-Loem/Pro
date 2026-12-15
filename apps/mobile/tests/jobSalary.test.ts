@@ -27,7 +27,9 @@ function testInvalid() {
 }
 
 function testLabel() {
-  expect(salaryLabel({ min: 200000, max: 300000 })).toBe("200 000 à 300 000 FCFA / mois");
-  expect(salaryLabel({ min: 250000, max: 250000 })).toBe("250 000 FCFA / mois");
+  expect(salaryLabel({ min: 350000, max: 450000 })).toBe("350k-450k FCFA/mois");
+  expect(salaryLabel({ min: 250000, max: 250000 })).toBe("250k FCFA/mois");
+  expect(salaryLabel({ min: 82500, max: 1200000 })).toBe("82,5k-1,2M FCFA/mois");
+  expect(salaryLabel({ min: 900, max: 1000000 })).toBe("900-1M FCFA/mois");
   expect(salaryLabel(undefined)).toBe("");
 }
