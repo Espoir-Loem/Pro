@@ -18,6 +18,7 @@ export type Video = {
   comments: string;
   poster: string;
   posterDeep: string;
+  source?: CapturedUri;
 };
 
 export type Person = {
@@ -88,10 +89,17 @@ export type TextPost = {
   attachment?: PostAttachment;
 };
 
+/** Local file of a photo or video taken with the camera. */
+export type CapturedUri =
+  `${"file" | "blob" | "data" | "content" | "ph" | "http" | "https"}:${string}`;
+
+/** Sample photo or photo taken with the camera. */
+export type PhotoRef = PlaceholderKey | CapturedUri;
+
 export type SharedDocument = { id: string; title: string; kind: string; pages: number };
 
 export type PostAttachment =
-  | { kind: "photo"; photos: PlaceholderKey[] }
+  | { kind: "photo"; photos: PhotoRef[] }
   | { kind: "poll"; options: string[]; days: number }
   | { kind: "document"; document: SharedDocument };
 
@@ -185,6 +193,7 @@ export type VideoInput = {
   caption: string;
   poster: string;
   posterDeep: string;
+  source?: CapturedUri;
 };
 
 export type CommentCheck = { ok: true; body: string } | { ok: false; reason: "empty" | "too_long" };
