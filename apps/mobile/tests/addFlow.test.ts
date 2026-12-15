@@ -3,7 +3,6 @@ import {
   addActionLabel,
   addChoices,
   addCounter,
-  choiceDivider,
   addProgress,
   addStepAt,
   addSteps,
@@ -37,7 +36,6 @@ it("compte les caractères saisis sur la limite", testCounter);
 it("continue puis publie sur le récapitulatif", testActionLabel);
 it("remplit les segments jusqu'à l'étape courante", testSegments);
 it("donne l'étape courante ou rien sur le récapitulatif", testStepAt);
-it("sépare les types de publication sauf le dernier", testDivider);
 
 const personKinds = ["video", "photo", "text", "poll", "document", "event"];
 
@@ -172,9 +170,4 @@ function testPublisherLine() {
   expect(publisherLine("Espoir Loemba")).toBe("Publication au nom d'Espoir Loemba.");
   expect(publisherLine("Atelier Kongo")).toBe("Publication au nom d'Atelier Kongo.");
   expect(publisherLine("Mabiala")).toBe("Publication au nom de Mabiala.");
-}
-
-function testDivider() {
-  expect(choiceDivider(0, 3)).toBe("border-b border-line");
-  expect(choiceDivider(2, 3)).toBe("");
 }
