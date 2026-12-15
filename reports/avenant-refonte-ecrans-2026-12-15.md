@@ -36,8 +36,9 @@ La carte suit les références fournies par le porteur : un panneau teinté qui 
 1. En tête, la fourchette de salaire mensuel en FCFA (« 200 000 à 300 000 FCFA / mois »), à la demande du porteur. Le minimum et le maximum sont obligatoires. À côté, un signet enregistre l'offre, localement.
 2. L'intitulé du poste, en très grand.
 3. Deux lignes de description.
-4. La date d'échéance, en première étiquette, toujours sous la forme « Jusqu'au 18 déc. ». Elle passe en orange à trois jours ou moins, et devient « Candidatures closes » une fois passée. Suivent le contrat et le métier.
+4. Le contrat et le métier, en étiquettes.
 5. En pied, l'entreprise, la ville et la date de publication, avec le bouton « Postuler ».
+6. Sous la carte, à part, une petite carte d'échéance, toujours sous la forme « Jusqu'au 18 déc. ». Elle passe en orange à trois jours ou moins, et devient « Candidatures closes » une fois passée.
 
 Le salaire se saisit à l'étape « Le poste » du parcours Ajouter, en deux champs numériques. Le minimum ne peut dépasser le maximum.
 
