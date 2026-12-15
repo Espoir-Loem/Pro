@@ -1,4 +1,5 @@
 import type { Account, JobContract, JobOffer, JobOfferInput } from "../types";
+import { parseDeadline } from "./jobDeadline";
 import { canPublishOffer } from "./permissions";
 import type { JobFailureReason, JobCheck, OfferFields } from "../types/utils/jobs";
 
@@ -23,6 +24,7 @@ export function checkJobOffer(input: JobOfferInput): JobCheck {
   if (!descriptionValid(description)) return { ok: false, reason: "description" };
   if (input.trade.trim().length === 0 || input.city.trim().length === 0) return placeFailure();
   if (!contracts.includes(input.contract)) return { ok: false, reason: "contract" };
+  if (!parseDeadline(input.deadline)) return { ok: false, reason: "deadline" };
   return { ok: true, title, description };
 }
 
@@ -47,6 +49,7 @@ export function jobFailureMessage(reason: JobFailureReason): string {
   if (reason === "title") return "Le titre doit faire de 3 à 80 caractères.";
   if (reason === "description") return "La description doit faire de 20 à 800 caractères.";
   if (reason === "contract") return "Choisissez un type de contrat.";
+  if (reason === "deadline") return "Choisissez une date d'échéance.";
   return "Indiquez un métier et une ville.";
 }
 
@@ -66,6 +69,7 @@ function buildOffer(fields: OfferFields): JobOffer {
     ...identityFields(fields),
     ...bodyFields(fields),
     contract: fields.input.contract,
+    deadline: fields.input.deadline,
     publishedAt: fields.publishedAt,
   };
 }
