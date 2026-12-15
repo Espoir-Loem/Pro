@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import {
   deadlineChipClass,
+  saveButtonClass,
   offerCountLabel,
   offerTint,
   offerTints,
@@ -9,6 +10,7 @@ import {
 it("attribue toujours la même teinte à une offre", testStableTint);
 it("répartit les offres sur les teintes", testSpread);
 it("annonce le nombre d'offres sans parler de prototype", testCount);
+it("remplit le signet seulement quand l'offre est enregistrée", testSave);
 it("colore la puce d'échéance selon l'urgence", testChip);
 
 function testStableTint() {
@@ -31,4 +33,10 @@ function testCount() {
   expect(offerCountLabel(1)).toBe("1 offre près de chez vous.");
   expect(offerCountLabel(3)).toBe("3 offres près de chez vous.");
   expect(offerCountLabel(0)).toBe("Aucune offre près de chez vous.");
+}
+
+function testSave() {
+  expect(saveButtonClass(false)).toContain("border-ink/20");
+  expect(saveButtonClass(false)).not.toContain("bg-");
+  expect(saveButtonClass(true)).toContain("bg-ink");
 }
