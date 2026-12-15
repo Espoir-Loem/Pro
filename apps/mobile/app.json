@@ -9,7 +9,20 @@
     "web": {
       "bundler": "metro"
     },
-    "plugins": ["expo-status-bar", "expo-font", "expo-router", "expo-video"],
+    "plugins": [
+      "expo-status-bar",
+      "expo-font",
+      "expo-router",
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Pro utilise la caméra pour filmer et photographier vos réalisations.",
+          "microphonePermission": "Pro utilise le micro pour enregistrer le son de vos vidéos.",
+          "recordAudioAndroid": true
+        }
+      ]
+    ],
     "scheme": "pro"
   }
 }
