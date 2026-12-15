@@ -32,6 +32,7 @@ it("retrouve le nom de la page d'une offre", testOfferPageName);
 it("explique chaque refus d'offre", testFailureMessages);
 it("refuse une offre sans date d'échéance valide", testDeadline);
 it("exige une fourchette de salaire valide", testSalary);
+it("exige le temps et le lieu de travail", testWorkTerms);
 
 function testValidOffer() {
   const check = checkJobOffer(draft({ title: "  Menuisier agenceur  " }));
@@ -157,9 +158,9 @@ function offerIdentity() {
 }
 
 function offerBody() {
-  const { title, trade, city, contract, deadline } = baseDraft;
+  const { title, trade, city, contract, schedule, workplace, deadline } = baseDraft;
   return {
-    ...{ title, trade, city, contract, deadline },
+    ...{ title, trade, city, contract, schedule, workplace, deadline },
     description: description(),
     salary: { min: 200000, max: 300000 },
     publishedAt: "2026-12-08T10:00:00",
@@ -191,6 +192,8 @@ const baseDraft: JobOfferInput = {
   trade: "Menuiserie",
   city: "Brazzaville",
   contract: "CDI",
+  schedule: "Temps plein",
+  workplace: "Sur place",
   description: "Nous cherchons un menuisier pour l'agencement et la pose chez le client.",
   deadline: "2026-12-31",
   salaryMin: "200000",
@@ -220,4 +223,13 @@ function testSalary() {
   expect(checkJobOffer(draft({ salaryMax: "" }))).toMatchObject(failure);
   expect(checkJobOffer(draft({ salaryMin: "400000" }))).toMatchObject(failure);
   expect(jobFailureMessage("salary")).toBe("Indiquez un salaire minimum et maximum, en chiffres.");
+}
+
+function testWorkTerms() {
+  const schedule = draft({ schedule: "Le soir" as never });
+  expect(checkJobOffer(schedule)).toMatchObject({ ok: false, reason: "schedule" });
+  const workplace = draft({ workplace: "Partout" as never });
+  expect(checkJobOffer(workplace)).toMatchObject({ ok: false, reason: "workplace" });
+  expect(jobFailureMessage("schedule")).toBe("Choisissez le temps de travail.");
+  expect(jobFailureMessage("workplace")).toBe("Choisissez le lieu de travail.");
 }
