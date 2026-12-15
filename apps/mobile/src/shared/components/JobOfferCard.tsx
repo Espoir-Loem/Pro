@@ -1,5 +1,4 @@
 import { Pressable, Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
 import { useToggle } from "../hooks/useToggle";
 import { formatFeedDate } from "../utils/feedDate";
 import { deadlineChipClass, offerTags, offerTint, saveButtonClass } from "../utils/jobCard";
@@ -16,12 +15,13 @@ import type {
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { HatchSeparator } from "./HatchSeparator";
+import { SquircleView } from "./SquircleView";
 
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
   const saved = useToggle();
   return (
     <View>
-      <View className="rounded-[26px] border border-line bg-surface p-1.5" style={squircle}>
+      <SquircleView radius={26} fill={colors.surface} stroke={colors.line} className="p-1.5">
         <Pressable {...cardProps(offer, pageName, onPress)}>
           <OfferPanel offer={offer} />
           <OfferFooter offer={offer} pageName={pageName} />
@@ -29,7 +29,7 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
         <View className="absolute top-[26px] right-[26px]">
           <SaveButton saved={saved} />
         </View>
-      </View>
+      </SquircleView>
       <HatchSeparator />
       <DeadlineCard deadline={offer.deadline} />
     </View>
@@ -38,7 +38,7 @@ export function JobOfferCard({ offer, pageName, onPress }: Props) {
 
 function OfferPanel({ offer }: OfferPanelProps) {
   return (
-    <View className={`rounded-[22px] px-5 pt-5 pb-6 ${offerTint(offer.id)}`} style={squircle}>
+    <SquircleView radius={22} fill={offerTint(offer.id)} className="px-5 pt-5 pb-6">
       <View className="h-11 flex-row items-center pr-14">
         <SalaryChip salary={offer.salary} />
       </View>
@@ -56,7 +56,7 @@ function OfferPanel({ offer }: OfferPanelProps) {
           <OfferTag key={tag} label={tag} />
         ))}
       </View>
-    </View>
+    </SquircleView>
   );
 }
 
@@ -75,9 +75,11 @@ function DeadlineCard({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
   if (!deadlineLabel(deadline, new Date())) return null;
   return (
-    <View
-      className="w-[90%] flex-row items-center gap-2 self-center rounded-[16px] border border-line bg-surface px-4 py-2.5"
-      style={squircle}
+    <SquircleView
+      radius={16}
+      fill={colors.surface}
+      stroke={colors.line}
+      className="w-[90%] flex-row items-center gap-2 self-center px-4 py-2.5"
     >
       <AppIcon
         name="calendar"
@@ -88,7 +90,7 @@ function DeadlineCard({ deadline }: { deadline: string }) {
       <Text className={`text-xs ${deadlineChipClass(tone)}`}>
         {deadlineLabel(deadline, new Date())}
       </Text>
-    </View>
+    </SquircleView>
   );
 }
 
@@ -153,8 +155,8 @@ function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
 
 export function JobOfferEmpty({ label }: { label: string }) {
   return (
-    <View className="mt-4 rounded-[26px] border border-line bg-surface p-5" style={squircle}>
+    <SquircleView radius={26} fill={colors.surface} stroke={colors.line} className="mt-4 p-5">
       <Text className="text-base text-muted">{label}</Text>
-    </View>
+    </SquircleView>
   );
 }
