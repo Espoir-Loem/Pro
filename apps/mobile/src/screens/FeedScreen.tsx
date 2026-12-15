@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useIsFocused } from "expo-router";
 import { FlatList, Text, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { useApp } from "../shared/hooks/useApp";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
 import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
+import { visibleKey } from "../shared/utils/feedSound";
+import type { ViewableToken } from "../shared/types/utils/feedSound";
 import type { FeedScope, Video } from "../shared/types";
 import type { VideoPagesProps, FeedLayoutProps } from "../shared/types/screens/FeedScreen";
 import type { SocialState } from "../shared/types/hooks/useSocial";
@@ -63,33 +66,49 @@ function videoPagesProps(props: FeedLayoutProps): VideoPagesProps {
 }
 
 function VideoPages({ pageHeight, items, onEndReached, social }: VideoPagesProps) {
+  const [activeKey, setActiveKey] = useState<string | null>(items[0]?.id ?? null);
+  const onViewable = useRef(({ viewableItems }: { viewableItems: ViewableToken[] }) =>
+    setActiveKey(visibleKey(viewableItems)),
+  ).current;
+  const focused = useIsFocused();
   return (
     <FlatList
-      {...flatListProps(pageHeight, items, onEndReached, social)}
+      {...flatListProps(pageHeight, items, onEndReached, social, focused ? activeKey : null)}
+      onViewableItemsChanged={onViewable}
+      viewabilityConfig={viewability}
+      extraData={focused ? activeKey : null}
       className="flex-1 bg-[#111318]"
     />
   );
 }
+
+const viewability = { itemVisiblePercentThreshold: 60 };
 
 function flatListProps(
   pageHeight: number,
   items: Video[],
   onEndReached: () => void,
   social: SocialState,
+  activeKey: string | null,
 ) {
   return {
-    ...renderingProps(pageHeight, items, social),
+    ...renderingProps(pageHeight, items, social, activeKey),
     ...pagingProps,
     snapToInterval: pageHeight,
     onEndReached,
   };
 }
 
-function renderingProps(pageHeight: number, items: Video[], social: SocialState) {
+function renderingProps(
+  pageHeight: number,
+  items: Video[],
+  social: SocialState,
+  activeKey: string | null,
+) {
   return {
     data: items,
     keyExtractor: videoKey,
-    renderItem: renderItem(pageHeight, social),
+    renderItem: renderItem(pageHeight, social, activeKey),
     getItemLayout: (_data: Readonly<ArrayLike<Video>> | undefined, index: number) =>
       itemLayout(index, pageHeight),
   };
@@ -106,12 +125,13 @@ const pagingProps = {
   windowSize: 7,
 };
 
-function renderItem(pageHeight: number, social: SocialState) {
-  return (info: ListRenderItemInfo<Video>) => renderVideo(info.item, pageHeight, social);
+function renderItem(pageHeight: number, social: SocialState, activeKey: string | null) {
+  return (info: ListRenderItemInfo<Video>) =>
+    renderVideo(info.item, pageHeight, social, info.item.id === activeKey);
 }
 
-function renderVideo(video: Video, height: number, social: SocialState) {
-  return <VideoFeedCard video={video} height={height} social={social} />;
+function renderVideo(video: Video, height: number, social: SocialState, active: boolean) {
+  return <VideoFeedCard video={video} height={height} social={social} active={active} />;
 }
 
 function videoKey(video: Video) {
