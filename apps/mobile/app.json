@@ -21,6 +21,14 @@
           "microphonePermission": "Pro utilise le micro pour enregistrer le son de vos vidéos.",
           "recordAudioAndroid": true
         }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Pro ouvre votre galerie pour publier vos photos et vidéos.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
       ]
     ],
     "scheme": "pro"
