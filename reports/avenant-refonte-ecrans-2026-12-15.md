@@ -38,7 +38,7 @@ La carte suit les références fournies par le porteur : un panneau teinté qui 
 3. Deux lignes de description.
 4. Le temps de travail (temps plein, temps partiel), le lieu de travail (sur place, hybride, à distance) et le contrat (CDI, CDD, stage, mission), en étiquettes à simple contour, sans fond. Les trois se choisissent à l'étape du lieu du parcours Ajouter.
 5. En pied, l'entreprise, la ville et la date de publication, avec le bouton « Postuler ».
-6. Sous la carte, sans espace, un bandeau de hachures obliques puis, centrée sur 90 % de sa largeur, une carte d'échéance en petit texte (« Date d'échéance », puis la date à droite), toujours sous la forme « Jusqu'au 18 déc. ». Elle passe en orange à trois jours ou moins, et devient « Candidatures closes » une fois passée.
+6. Sous la carte, sans espace, un bandeau de hachures obliques puis, centrée sur 90 % de sa largeur, une carte d'échéance en petit texte (« Date d'échéance », puis la date à droite), toujours sous la forme « Jusqu'au 18 déc. 2026 ». Elle passe en orange à trois jours ou moins, et devient « Candidatures closes » une fois passée.
 
 Le salaire se saisit à l'étape « Le poste » du parcours Ajouter, en deux champs numériques. Le minimum ne peut dépasser le maximum.
 
