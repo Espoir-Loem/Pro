@@ -33,7 +33,7 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 Le titre « Job » et le compte d'offres laissent la place, à la demande du porteur, à la rangée des filtres choisis. Chaque filtre choisi garde un simple contour et porte à droite une croix sur pastille sombre qui le retire de la liste. Les filtres choisis s'ajoutent à gauche et « + Ajouter » les suit, jusqu'à se fixer au bord droit ; il reste ainsi toujours visible pendant que les filtres choisis défilent. Il ouvre un panneau qui liste les filtres par famille (temps de travail, lieu de travail, contrat), au même design : « + » à gauche pour un filtre à ajouter, croix à droite pour un filtre choisi ; la sélection n'est appliquée qu'avec « Valider », et fermer le panneau l'abandonne. Plusieurs valeurs d'une même famille s'additionnent ; des familles différentes se combinent. Une liste vide l'explique (« Aucune offre ne correspond à ces filtres. »).
 
-La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied.
+La carte suit les références fournies par le porteur : un panneau teinté qui porte le titre, et une bande blanche en pied. À la demande du porteur, le panneau teinté reçoit un fond décoratif : quatre taches de dégradé radial dans des nuances de sa propre teinte (plus claire, plus saturée, plus sombre), placées au hasard mais de façon stable pour chaque offre (tirage reproductible à partir de son identifiant), puis un grain fin (texture `assets/images/noise.png`, répétée, opacité 0,4). Le tout est dessiné en SVG et découpé à la forme squircle du panneau.
 
 1. En tête, la fourchette de salaire mensuel en FCFA (« 350k-450k FCFA/mois »), à la demande du porteur. Le minimum et le maximum sont obligatoires. À côté, un signet enregistre l'offre, localement. Le montant repose sur un fond légèrement plus foncé que la teinte de la carte (voile encre à 7 %) ; le signet est en contour seul, comme les étiquettes, et le signet se remplit en noir une fois l'offre enregistrée.
 2. L'intitulé du poste, en très grand (40 px, approche resserrée), sous le montant. La carte et son panneau coloré prennent la hauteur de leur contenu, sans hauteur minimale.
@@ -102,4 +102,4 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (223 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (228 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
