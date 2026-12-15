@@ -46,6 +46,8 @@ Le salaire se saisit à l'étape « Le poste » du parcours Ajouter, en deux cha
 
 Le bandeau de hachures est un motif décoratif demandé par le porteur le 15 décembre 2026 : il constitue un écart consigné à la règle sans décor, au même titre que le motif de billet des cartes Event.
 
+La couleur primaire de l'application devient, à la demande du porteur, le noir encre du bouton « Postuler » (`#171A1F`) : les jetons `accent` et `accent-ink` passent du vert `#0E5A4A` à ce noir, dans `theme.ts` et `global.css`. Le vert pâle `accent-soft` reste l'une des teintes des cartes d'offre.
+
 Les rectangles arrondis des écrans Job, Event, Ajouter et Profil reçoivent le style `squircle` déjà présent dans le dépôt : coins continus sur iOS (`borderCurve`) et sur le web (`corner-shape`). Android n'offre pas cette courbe et garde des coins circulaires.
 
 Revue sur le web avec Playwright : signet sorti du bouton de la carte (bouton imbriqué), pastilles arrondies sur iOS, pied de la carte Event lisible, icônes système visibles sur le web, « au nom d'Espoir » élidé.
