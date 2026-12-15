@@ -18,12 +18,13 @@ Les photos réelles n'existent pas encore. Le porteur demande des images proviso
 
 ## 2. Ajouter
 
-- D'abord une liste de cartes en colonne, une par type de contenu : vidéo, texte, et offre pour une organisation. Chaque carte a une icône, un titre et une phrase.
-- Un type que le rôle interdit reste visible, mais grisé et non activable, avec la raison.
-- Ensuite trois étapes au plus, avec une barre de progression par segments. On revient en arrière par la flèche ou par le retour Android. Depuis la première étape, le retour ramène à la liste.
-- Le bouton Continuer reste inactif tant que l'étape est invalide. Les seuils sont ceux des règles de publication existantes.
-- Un récapitulatif clôt le parcours. Chaque ligne renvoie à l'étape qui la modifie.
-- Les anciens formulaires `PublishForm`, `OfferForm` et `VideoComposer` sont retirés.
+- Le bouton Ajouter ouvre une page de création en plein écran, comme une application caméra. La feuille d'ajout et la liste des types sont retirées.
+- Une barre de modes en bas de la page propose Vidéo, Photo, Texte, Sondage, Document, Événement et, pour une organisation, Offre. Un mode que le rôle interdit reste visible mais grisé.
+- Droits : l'offre est réservée aux organisations ; l'événement, le sondage, le document et la photo sont ouverts à tous.
+- Vidéo et Photo montrent directement le viseur de la caméra (`expo-camera`). Le déclencheur filme jusqu'à 60 secondes ou prend une photo ; plusieurs photos se suivent avant « Suivant ». Le bouton Galerie garde le choix d'un visuel ou d'une photo d'exemple.
+- Les autres modes affichent leurs étapes dans la page, avec la barre de progression et le récapitulatif existants. Le bouton Continuer reste inactif tant que l'étape est invalide.
+- Une vidéo filmée est lue dans le fil depuis son fichier local, le temps de la session.
+- La caméra demande une nouvelle build native (dev client ou prebuild). Expo Go et le web servent à vérifier l'interface, pas la capture réelle.
 
 ## 3. Icônes sur Android
 
@@ -98,8 +99,10 @@ Ce sont dix photos de la licence Unsplash, obtenues une seule fois par picsum.ph
 
 - Test sur iPhone et sur Android physique : retour Android dans le parcours, icônes, cartes.
 - Photos réelles des événements et des portfolios.
+- Test de la caméra sur appareil, après une build native.
+- Sélecteur de fichiers pour les documents et la galerie : les documents et photos d'exemple restent provisoires.
 - Les modifications en cours du porteur sur `ProfileScreen.tsx` et `ScreenScroll.tsx` ne sont pas commitées. Elles sont nécessaires au nouveau profil.
 
 ## 9. Contrôles
 
-`tsc`, ESLint, Vitest (228 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
+`tsc`, ESLint, Vitest (275 tests), `check_code_style.py`, `check_docs.py` et `check_kpi.py` passent. Le bundle Android se construit sous Metro.
