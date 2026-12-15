@@ -1,9 +1,14 @@
 import { Pressable, Text, View } from "react-native";
 import { useAnimatedToggle } from "../hooks/useAnimatedToggle";
 import { replyTotal } from "../utils/comments";
-import type { CommentThreadProps, RepliesToggleProps } from "../types/components/CommentThread";
+import { parentRailClass } from "../utils/replyRail";
+import type {
+  CommentThreadProps,
+  ParentRowProps,
+  RepliesToggleProps,
+} from "../types/components/CommentThread";
 import { CommentRow } from "./CommentRow";
-import { ReplyConnector } from "./ReplyConnector";
+import { ReplyBranch } from "./ReplyBranch";
 import { ReplyStack } from "./ReplyStack";
 
 export function CommentThread({ node, onReply, onLike, onDislike }: CommentThreadProps) {
@@ -11,7 +16,14 @@ export function CommentThread({ node, onReply, onLike, onDislike }: CommentThrea
   const count = replyTotal(node);
   return (
     <View className="gap-[8px]">
-      <CommentRow comment={node.comment} onReply={onReply} onLike={onLike} onDislike={onDislike} />
+      <ParentRow hasReplies={count > 0}>
+        <CommentRow
+          comment={node.comment}
+          onReply={onReply}
+          onLike={onLike}
+          onDislike={onDislike}
+        />
+      </ParentRow>
       {expanded.value ? (
         <ReplyStack node={node} onReply={onReply} onLike={onLike} onDislike={onDislike} />
       ) : null}
@@ -22,12 +34,23 @@ export function CommentThread({ node, onReply, onLike, onDislike }: CommentThrea
   );
 }
 
+function ParentRow({ hasReplies, children }: ParentRowProps) {
+  const rail = parentRailClass(hasReplies);
+  return (
+    <View>
+      {rail === null ? null : <View className={rail} />}
+      {children}
+    </View>
+  );
+}
+
 function RepliesToggle({ expanded, count, onPress }: RepliesToggleProps) {
   return (
-    <Pressable {...repliesProps(expanded, count, onPress)}>
-      <ReplyConnector />
-      <Text className="text-sm font-bold text-muted">{repliesLabel(expanded, count)}</Text>
-    </Pressable>
+    <ReplyBranch last>
+      <Pressable {...repliesProps(expanded, count, onPress)}>
+        <Text className="text-sm font-bold text-muted">{repliesLabel(expanded, count)}</Text>
+      </Pressable>
+    </ReplyBranch>
   );
 }
 
@@ -37,7 +60,7 @@ function repliesProps(expanded: boolean, count: number, onPress: () => void) {
     accessibilityState: { expanded },
     accessibilityLabel: repliesLabel(expanded, count),
     onPress,
-    className: "my-2 ml-2 flex-row items-center gap-[8px] py-1",
+    className: "h-10 justify-center self-start",
   };
 }
 
