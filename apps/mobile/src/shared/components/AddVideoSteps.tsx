@@ -1,5 +1,4 @@
 import { Pressable, Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
 import { videoPosters } from "../data";
 import { addCounter } from "../utils/addFlow";
 import { captionLimit } from "../utils/videoPost";
@@ -9,6 +8,7 @@ import type { AddFlow } from "../types/hooks/useAddFlow";
 import type { VideoPoster } from "../types";
 import { AddTextField } from "./AddTextField";
 import { AppIcon } from "./AppIcon";
+import { SquircleView } from "./SquircleView";
 
 export function AddPosterStep({ value, onChange }: AddPosterStepProps) {
   return (
@@ -28,13 +28,16 @@ export function AddPosterStep({ value, onChange }: AddPosterStepProps) {
 function PosterTile({ poster, active, onChange }: PosterTileProps) {
   return (
     <Pressable {...tileProps(poster, active, onChange)}>
-      <View
-        className="flex-1 items-center justify-center rounded-[12px]"
-        style={[squircle, { backgroundColor: poster.posterDeep }]}
-      >
-        <AppIcon name="play.fill" size={22} tintColor={colors.play} />
-      </View>
-      <Text className="text-sm font-semibold text-play capitalize">{poster.id}</Text>
+      <SquircleView radius={16} {...tileTone(poster, active)} className="flex-1 gap-2 p-2">
+        <SquircleView
+          radius={12}
+          fill={poster.posterDeep}
+          className="flex-1 items-center justify-center"
+        >
+          <AppIcon name="play.fill" size={22} tintColor={colors.play} />
+        </SquircleView>
+        <Text className="text-sm font-semibold text-play capitalize">{poster.id}</Text>
+      </SquircleView>
     </Pressable>
   );
 }
@@ -45,9 +48,13 @@ function tileProps(poster: VideoPoster, active: boolean, onChange: (id: string) 
     accessibilityState: { selected: active },
     accessibilityLabel: `Visuel ${poster.id}`,
     onPress: () => onChange(poster.id),
-    className: `aspect-[3/4] w-[47%] gap-2 rounded-[16px] p-2 ${active ? "border-2 border-accent" : "border-2 border-transparent"}`,
-    style: { ...squircle, backgroundColor: poster.poster },
+    className: "aspect-[3/4] w-[47%]",
   };
+}
+
+function tileTone(poster: VideoPoster, active: boolean) {
+  const stroke = active ? colors.accent : poster.poster;
+  return { fill: poster.poster, stroke, strokeWidth: 2 };
 }
 
 export function AddCaptionStep({ flow }: { flow: AddFlow }) {
