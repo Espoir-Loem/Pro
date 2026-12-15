@@ -1,10 +1,10 @@
 import { Pressable, Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
 import { publisherLine } from "../utils/addFlow";
 import { colors } from "../utils/theme";
 import type { AddChoiceCardProps, AddChoiceListProps } from "../types/components/AddFlow";
 import type { AddChoice, AddKind } from "../types/utils/addFlow";
 import { AppIcon } from "./AppIcon";
+import { SquircleView } from "./SquircleView";
 
 export function AddChoiceList({ choices, accountName, onChoose }: AddChoiceListProps) {
   return (
@@ -21,14 +21,22 @@ export function AddChoiceList({ choices, accountName, onChoose }: AddChoiceListP
 function AddChoiceCard({ choice, onChoose }: AddChoiceCardProps) {
   return (
     <Pressable {...cardProps(choice, onChoose)}>
-      <View
-        className="h-12 w-12 items-center justify-center rounded-[14px] bg-accent-soft"
-        style={squircle}
+      <SquircleView
+        radius={18}
+        fill={colors.surface}
+        stroke={colors.line}
+        className="flex-row items-center gap-4 p-4"
       >
-        <AppIcon name={choice.icon} size={24} tintColor={colors.accentInk} />
-      </View>
-      <ChoiceText choice={choice} />
-      <AppIcon name="chevron.right" size={16} tintColor={colors.muted} />
+        <SquircleView
+          radius={14}
+          fill={colors.accentSoft}
+          className="h-12 w-12 items-center justify-center"
+        >
+          <AppIcon name={choice.icon} size={24} tintColor={colors.accentInk} />
+        </SquircleView>
+        <ChoiceText choice={choice} />
+        <AppIcon name="chevron.right" size={16} tintColor={colors.muted} />
+      </SquircleView>
     </Pressable>
   );
 }
@@ -52,7 +60,6 @@ function cardProps(choice: AddChoice, onChoose: (kind: AddKind) => void) {
     accessibilityLabel: `${choice.title}. ${choice.description}`,
     disabled: choice.locked,
     onPress: () => onChoose(choice.kind),
-    className: `flex-row items-center gap-4 rounded-[18px] border border-line bg-surface p-4 ${choice.locked ? "opacity-50" : ""}`,
-    style: squircle,
+    className: choice.locked ? "opacity-50" : "",
   };
 }
