@@ -6,14 +6,23 @@ import { sheetSpring } from "../utils/sheetMotion";
 import type { SetMounted, SheetMotion, SheetMotionValues } from "../types/hooks/useSheetMotion";
 
 /** Keeps the sheet mounted while it animates in and out, driven by a single offset value. */
-export function useSheetMotion(visible: boolean): SheetMotion {
+export function useSheetMotion(visible: boolean, onClose: () => void): SheetMotion {
   const { height } = useWindowDimensions();
   const offset = useSharedValue(height);
   const closing = useSharedValue(false);
   const [mounted, setMounted] = useState(visible);
   const unmount = useCallback(() => setMounted(false), []);
+  const finish = useCallback(() => (setMounted(false), onClose()), [onClose]);
   usePresence(visible, { offset, closing, height }, setMounted, unmount);
-  return { offset, closing, height, mounted, unmount };
+  return { offset, closing, height, mounted, unmount, finish };
+}
+
+/** Plays the exit animation first, and only then tells the parent the sheet is closed. */
+export function useSheetClose(motion: SheetMotion): () => void {
+  const { offset, closing, height, finish } = motion;
+  return useCallback(() => {
+    if (!closing.value) dismiss({ offset, closing, height }, finish);
+  }, [offset, closing, height, finish]);
 }
 
 function usePresence(
