@@ -19,14 +19,17 @@ import { Avatar } from "./Avatar";
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
   const saved = useToggle();
   return (
-    <View className="rounded-[26px] border border-line bg-surface p-1.5" style={squircle}>
-      <Pressable {...cardProps(offer, pageName, onPress)}>
-        <OfferPanel offer={offer} />
-        <OfferFooter offer={offer} pageName={pageName} />
-      </Pressable>
-      <View className="absolute top-[22px] right-[22px]">
-        <SaveButton saved={saved} />
+    <View className="gap-2">
+      <View className="rounded-[26px] border border-line bg-surface p-1.5" style={squircle}>
+        <Pressable {...cardProps(offer, pageName, onPress)}>
+          <OfferPanel offer={offer} />
+          <OfferFooter offer={offer} pageName={pageName} />
+        </Pressable>
+        <View className="absolute top-[22px] right-[22px]">
+          <SaveButton saved={saved} />
+        </View>
       </View>
+      <DeadlineCard deadline={offer.deadline} />
     </View>
   );
 }
@@ -44,7 +47,6 @@ function OfferPanel({ offer }: OfferPanelProps) {
         {offer.description}
       </Text>
       <View className="flex-row flex-wrap gap-2">
-        <DeadlineTag deadline={offer.deadline} />
         <OfferTag label={offer.contract} />
         <OfferTag label={offer.trade} />
       </View>
@@ -61,15 +63,18 @@ function SalaryChip({ salary }: { salary: SalaryRange }) {
   );
 }
 
-function DeadlineTag({ deadline }: { deadline: string }) {
+function DeadlineCard({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
   if (!deadlineLabel(deadline, new Date())) return null;
   return (
-    <Text
-      className={`overflow-hidden rounded-full bg-surface px-3 py-1.5 ${deadlineChipClass(tone)}`}
+    <View
+      className="flex-row items-center gap-2 self-start rounded-[16px] border border-line bg-surface px-3.5 py-2.5"
+      style={squircle}
     >
-      {deadlineLabel(deadline, new Date())}
-    </Text>
+      <AppIcon name="calendar" size={16} tintColor={tone === "urgent" ? colors.warm : colors.ink} />
+      <Text className="text-sm text-muted">Échéance</Text>
+      <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
+    </View>
   );
 }
 
