@@ -1,20 +1,6 @@
 import type { JobContract, JobOfferInput, VideoPoster } from "../index";
 import type { AddFlow } from "../hooks/useAddFlow";
-import type { AddChoice, AddKind, AddProgress, AddStep, RecapItem } from "../utils/addFlow";
-
-export type AddFlowViewProps = { flow: AddFlow; accountName: string };
-
-export type AddChoiceListProps = {
-  choices: AddChoice[];
-  accountName: string;
-  onChoose: (kind: AddKind) => void;
-};
-
-export type AddChoiceCardProps = {
-  choice: AddChoice;
-  divider: string;
-  onChoose: (kind: AddKind) => void;
-};
+import type { AddKind, AddProgress, AddStep, RecapItem } from "../utils/addFlow";
 
 export type AddWizardProps = { flow: AddFlow & { kind: AddKind }; accountName: string };
 
