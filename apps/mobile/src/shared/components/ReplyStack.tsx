@@ -4,7 +4,7 @@ import { flattenReplies, replyPreview, replyPreviewCount } from "../utils/commen
 import type { CommentRowProps } from "../types/components/CommentRow";
 import type { ReplyStackProps, ShowMoreRepliesProps } from "../types/components/ReplyStack";
 import { CommentRow } from "./CommentRow";
-import { ReplyConnector } from "./ReplyConnector";
+import { ReplyBranch } from "./ReplyBranch";
 
 export function ReplyStack({ node, onReply, onLike, onDislike }: ReplyStackProps) {
   const shown = useAnimatedToggle(false);
@@ -12,7 +12,7 @@ export function ReplyStack({ node, onReply, onLike, onDislike }: ReplyStackProps
   const replies = replyPreview(allReplies, shown.value);
   const hasMore = allReplies.length > replyPreviewCount && !shown.value;
   return (
-    <View className="ml-2 gap-[8px]">
+    <View className="gap-[8px]">
       {replies.map((reply) => (
         <ReplyItem
           key={reply.comment.id}
@@ -29,20 +29,19 @@ export function ReplyStack({ node, onReply, onLike, onDislike }: ReplyStackProps
 
 function ReplyItem(props: CommentRowProps) {
   return (
-    <View className="flex-row">
-      <ReplyConnector />
-      <View className="flex-1">
-        <CommentRow {...props} />
-      </View>
-    </View>
+    <ReplyBranch last={false}>
+      <CommentRow {...props} />
+    </ReplyBranch>
   );
 }
 
 function ShowMoreReplies({ onPress }: ShowMoreRepliesProps) {
   return (
-    <Pressable {...showMoreProps(onPress)}>
-      <Text className="text-sm font-bold text-muted">Voir plus</Text>
-    </Pressable>
+    <ReplyBranch last={false}>
+      <Pressable {...showMoreProps(onPress)}>
+        <Text className="text-sm font-bold text-muted">Voir plus</Text>
+      </Pressable>
+    </ReplyBranch>
   );
 }
 
@@ -51,6 +50,6 @@ function showMoreProps(onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: "Voir plus",
     onPress,
-    className: "my-2",
+    className: "h-10 justify-center self-start",
   };
 }
