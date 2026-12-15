@@ -1,13 +1,13 @@
 import { placeholderImages } from "../data/placeholderImages";
 import { pollDurations } from "./pollPost";
-import type { PlaceholderKey } from "../types";
+import type { PhotoRef, PlaceholderKey } from "../types";
 import type { AddKind } from "../types/utils/addFlow";
 
 /** Sample photos offered until a photo picker exists. */
 export const photoChoices = Object.keys(placeholderImages) as PlaceholderKey[];
 
 /** Position of the photo in the selection, from "1", or "" when not selected. */
-export function photoBadge(photos: PlaceholderKey[], key: PlaceholderKey): string {
+export function photoBadge(photos: PhotoRef[], key: PlaceholderKey): string {
   const index = photos.indexOf(key);
   return index < 0 ? "" : String(index + 1);
 }
