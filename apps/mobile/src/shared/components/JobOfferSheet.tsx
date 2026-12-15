@@ -68,9 +68,10 @@ function OfferPlace({ offer }: { offer: JobOffer }) {
 
 function OfferDeadline({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
+  if (!deadlineDate(deadline)) return null;
   return (
     <View className="gap-0.5 rounded-[14px] bg-warm-soft p-3">
-      <Text className="text-sm font-bold text-ink">Échéance : {deadlineDate(deadline)}</Text>
+      <Text className="text-sm text-muted">Date d'échéance</Text>
       <Text className={deadlineChipClass(tone)}>{deadlineLabel(deadline, new Date())}</Text>
     </View>
   );
