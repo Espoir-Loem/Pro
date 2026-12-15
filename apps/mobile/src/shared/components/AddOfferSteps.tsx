@@ -1,12 +1,10 @@
-import { View } from "react-native";
 import { addCounter } from "../utils/addFlow";
-import { contracts, jobDescriptionLimit } from "../utils/jobs";
+import { contracts, jobDescriptionLimit, schedules, workplaces } from "../utils/jobs";
 import type { AddPlaceStepProps } from "../types/components/AddFlow";
+import { AddChipField } from "./AddChipField";
 import { AddDeadlinePicker } from "./AddDeadlinePicker";
 import { AddSalaryFields } from "./AddSalaryFields";
 import { AddTextField } from "./AddTextField";
-import { Chip } from "./Chip";
-import { FieldLabel } from "./FieldLabel";
 
 export function AddRoleStep({ offer, onChange }: AddPlaceStepProps) {
   return (
@@ -37,20 +35,33 @@ export function AddPlaceStep({ offer, onChange }: AddPlaceStepProps) {
         placeholder="Brazzaville"
         onChange={(city) => onChange({ city })}
       />
-      <View className="gap-1.5">
-        <FieldLabel label="Contrat" />
-        <View className="flex-row flex-wrap gap-2">
-          {contracts.map((contract) => (
-            <Chip
-              key={contract}
-              label={contract}
-              active={contract === offer.contract}
-              onPress={() => onChange({ contract })}
-            />
-          ))}
-        </View>
-      </View>
+      <AddWorkTerms offer={offer} onChange={onChange} />
       <AddDeadlinePicker value={offer.deadline} onChange={(deadline) => onChange({ deadline })} />
+    </>
+  );
+}
+
+function AddWorkTerms({ offer, onChange }: AddPlaceStepProps) {
+  return (
+    <>
+      <AddChipField
+        label="Contrat"
+        options={contracts}
+        value={offer.contract}
+        onChange={(contract) => onChange({ contract })}
+      />
+      <AddChipField
+        label="Temps de travail"
+        options={schedules}
+        value={offer.schedule}
+        onChange={(schedule) => onChange({ schedule })}
+      />
+      <AddChipField
+        label="Lieu de travail"
+        options={workplaces}
+        value={offer.workplace}
+        onChange={(workplace) => onChange({ workplace })}
+      />
     </>
   );
 }
