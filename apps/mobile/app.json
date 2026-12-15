@@ -26,7 +26,7 @@
         "expo-image-picker",
         {
           "photosPermission": "Pro ouvre votre galerie pour publier vos photos et vidéos.",
-          "cameraPermission": false
+          "cameraPermission": "Pro utilise la caméra pour filmer et photographier vos réalisations."
         }
       ],
       [
