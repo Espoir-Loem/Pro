@@ -20,6 +20,13 @@ export default tseslint.config(
     },
   },
   {
+    files: [
+      "apps/mobile/src/shared/hooks/useCameraCapture.ts",
+      "apps/mobile/src/shared/components/CameraLens.tsx",
+    ],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
+  {
     files: ["apps/mobile/metro.config.js"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
