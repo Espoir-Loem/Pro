@@ -8,6 +8,7 @@ it("laisse Android vide pour un symbole inconnu", testUnknown);
 function testMapped() {
   expect(platformSymbol("chevron.left")).toEqual({ ios: "chevron.left", android: "chevron_left" });
   expect(platformSymbol("arrow.up")).toEqual({ ios: "arrow.up", android: "arrow_upward" });
+  expect(platformSymbol("mappin")).toEqual({ ios: "mappin", android: "location_on" });
   expect(platformSymbol("heart.fill")).toEqual({ ios: "heart.fill", android: "favorite" });
 }
 
