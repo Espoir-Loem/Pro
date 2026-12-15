@@ -14,10 +14,12 @@ import {
   recapItems,
   stepReady,
   videoInputOf,
+  publisherLine,
 } from "../src/shared/utils/addFlow";
 import type { JobOfferInput } from "../src/shared/types";
 import type { AddDraft } from "../src/shared/types/utils/addFlow";
 
+it("élide « de » devant une voyelle", testPublisherLine);
 it("propose vidéo et texte à un compte personnel", testPersonChoices);
 it("ajoute l'offre pour une organisation", testOrganizationChoices);
 it("verrouille un choix que le rôle ne permet pas", testLockedChoice);
@@ -26,7 +28,7 @@ it("annonce l'étape puis le récapitulatif", testProgress);
 it("avance jusqu'au récapitulatif et pas au-delà", testNext);
 it("revient à la liste depuis la première étape", testPrevious);
 it("bloque l'étape tant que le champ est invalide", testStepReady);
-it("refuse un salaire illisible à l'étape du poste", testSalaryStep);
+it("exige le salaire minimum et maximum à l'étape du poste", testSalaryStep);
 it("exige une échéance avant de quitter l'étape du lieu", testDeadlineStep);
 it("récapitule l'offre avec l'étape à modifier", testRecap);
 it("prépare la vidéo avec les couleurs du visuel choisi", testVideoInput);
@@ -42,7 +44,8 @@ const offer: JobOfferInput = {
   contract: "CDI",
   description: "Pose de cuisines et agencement sur mesure en atelier.",
   deadline: "2026-12-31",
-  salary: "250000",
+  salaryMin: "200000",
+  salaryMax: "300000",
 };
 
 function offerDraft(): AddDraft {
@@ -108,7 +111,7 @@ function testStepReady() {
 }
 
 function testSalaryStep() {
-  const badSalary = { ...offer, salary: "beaucoup" };
+  const badSalary = { ...offer, salaryMax: "" };
   expect(stepReady("offer", 0, { ...offerDraft(), offer: badSalary })).toBe(false);
 }
 
@@ -124,7 +127,9 @@ function testRecap() {
   expect(city).toEqual({ label: "Ville", value: "Brazzaville", step: 1 });
   expect(items.find((item) => item.label === "Échéance")?.value).toBe("31 déc. 2026");
   expect(items[0]?.label).toBe("Poste");
-  expect(items.find((item) => item.label === "Salaire")?.value).toBe("250 000 FCFA / mois");
+  expect(items.find((item) => item.label === "Salaire")?.value).toBe(
+    "200 000 à 300 000 FCFA / mois",
+  );
 }
 
 function testVideoInput() {
@@ -154,4 +159,10 @@ function testCounter() {
 function testActionLabel() {
   expect(addActionLabel("offer", 1)).toBe("Continuer");
   expect(addActionLabel("offer", 3)).toBe("Publier");
+}
+
+function testPublisherLine() {
+  expect(publisherLine("Espoir Loemba")).toBe("Publication au nom d'Espoir Loemba.");
+  expect(publisherLine("Atelier Kongo")).toBe("Publication au nom d'Atelier Kongo.");
+  expect(publisherLine("Mabiala")).toBe("Publication au nom de Mabiala.");
 }
