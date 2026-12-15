@@ -1,4 +1,4 @@
-import type { Account, AccountInput, AccountRole, AnimalKind, TextPost } from "../index";
+import type { Account, AccountInput, AccountRole, AnimalKind, PostInput, TextPost } from "../index";
 import type { JobsState } from "./useJobOffers";
 
 export type AccountsState = {
@@ -14,7 +14,7 @@ export type AccountsState = {
   changeMascot: (accountId: string, mascot: AnimalKind) => void;
   jobs: JobsState;
   canPublish: boolean;
-  publishText: (raw: string) => boolean;
+  publishPost: (input: PostInput) => boolean;
 };
 
 export type AccountStore = {
@@ -27,7 +27,7 @@ export type AccountStore = {
   changeMascot: (accountId: string, mascot: AnimalKind) => void;
 };
 
-export type PostStore = { posts: TextPost[]; publishText: (raw: string) => boolean };
+export type PostStore = { posts: TextPost[]; publishPost: (input: PostInput) => boolean };
 
 export type SetAccounts = (update: (current: Account[]) => Account[]) => void;
 
