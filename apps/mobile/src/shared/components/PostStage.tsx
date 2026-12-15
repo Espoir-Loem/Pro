@@ -9,6 +9,7 @@ import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import { FilteredVideo } from "./FilteredVideo";
 import { PublishButton } from "./PublishButton";
 import { SafeStage } from "./SafeStage";
+import { KeyboardSpacer } from "./KeyboardSpacer";
 import { StageHeader } from "./StageHeader";
 
 /** Last screen before a video or photos go out, as in TikTok: caption beside the thumbnail. */
@@ -31,6 +32,7 @@ export function PostStage({ flow, accountName }: CreateStageProps) {
       <View className="px-4 pb-2">
         <PublishButton label="Publier" disabled={!postReady(flow)} onPress={flow.publish} />
       </View>
+      <KeyboardSpacer />
     </SafeStage>
   );
 }
