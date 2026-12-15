@@ -5,7 +5,7 @@ import { deadlineChipClass, offerTint } from "../utils/jobCard";
 import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
 import { salaryLabel } from "../utils/jobSalary";
 import { colors } from "../utils/theme";
-import type { JobOffer } from "../types";
+import type { JobOffer, SalaryRange } from "../types";
 import type {
   OfferFooterProps,
   OfferPanelProps,
@@ -18,19 +18,23 @@ import { Avatar } from "./Avatar";
 export function JobOfferCard({ offer, pageName, onPress }: Props) {
   const saved = useToggle();
   return (
-    <Pressable {...cardProps(offer, pageName, onPress)}>
-      <OfferPanel offer={offer} saved={saved} />
-      <OfferFooter offer={offer} pageName={pageName} />
-    </Pressable>
+    <View className="rounded-[26px] border border-line bg-surface p-1.5">
+      <Pressable {...cardProps(offer, pageName, onPress)}>
+        <OfferPanel offer={offer} />
+        <OfferFooter offer={offer} pageName={pageName} />
+      </Pressable>
+      <View className="absolute top-[22px] right-[22px]">
+        <SaveButton saved={saved} />
+      </View>
+    </View>
   );
 }
 
-function OfferPanel({ offer, saved }: OfferPanelProps) {
+function OfferPanel({ offer }: OfferPanelProps) {
   return (
     <View className={`gap-4 rounded-[22px] px-4 pt-4 pb-5 ${offerTint(offer.id)}`}>
-      <View className="flex-row items-center justify-between">
+      <View className="h-10 flex-row items-center pr-12">
         <SalaryChip salary={offer.salary} />
-        <SaveButton saved={saved} />
       </View>
       <Text className="text-[28px] leading-[34px] font-bold text-ink" numberOfLines={3}>
         {offer.title}
@@ -47,9 +51,10 @@ function OfferPanel({ offer, saved }: OfferPanelProps) {
   );
 }
 
-function SalaryChip({ salary }: { salary: number | null }) {
+function SalaryChip({ salary }: { salary: SalaryRange }) {
+  if (!salaryLabel(salary)) return null;
   return (
-    <Text className="rounded-full bg-surface px-3 py-1.5 text-sm font-extrabold text-ink">
+    <Text className="overflow-hidden rounded-full bg-surface px-3 py-1.5 text-sm font-extrabold text-ink">
       {salaryLabel(salary)}
     </Text>
   );
@@ -57,8 +62,11 @@ function SalaryChip({ salary }: { salary: number | null }) {
 
 function DeadlineTag({ deadline }: { deadline: string }) {
   const tone = deadlineTone(deadline, new Date());
+  if (!deadlineLabel(deadline, new Date())) return null;
   return (
-    <Text className={`rounded-full bg-surface px-3 py-1.5 ${deadlineChipClass(tone)}`}>
+    <Text
+      className={`overflow-hidden rounded-full bg-surface px-3 py-1.5 ${deadlineChipClass(tone)}`}
+    >
       {deadlineLabel(deadline, new Date())}
     </Text>
   );
@@ -74,7 +82,7 @@ function SaveButton({ saved }: { saved: Toggle }) {
 
 function OfferTag({ label }: { label: string }) {
   return (
-    <Text className="rounded-full bg-surface/70 px-3 py-1.5 text-sm font-semibold text-ink">
+    <Text className="overflow-hidden rounded-full bg-surface/70 px-3 py-1.5 text-sm font-semibold text-ink">
       {label}
     </Text>
   );
@@ -92,7 +100,7 @@ function OfferFooter({ offer, pageName }: OfferFooterProps) {
           {`${offer.city} · ${formatFeedDate(offer.publishedAt)}`}
         </Text>
       </View>
-      <View className="h-11 justify-center rounded-full bg-ink px-5">
+      <View className="h-11 justify-center rounded-full bg-ink px-4">
         <Text className="text-base font-bold text-surface">Postuler</Text>
       </View>
     </View>
@@ -116,7 +124,6 @@ function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: `${offer.title}, ${salaryLabel(offer.salary)}, ${offer.contract} à ${offer.city}, chez ${pageName}. ${deadline}`,
     onPress,
-    className: "rounded-[26px] border border-line bg-surface p-1.5",
   };
 }
 
