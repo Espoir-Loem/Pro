@@ -7,6 +7,7 @@ import { renderHook } from "./renderHook";
 it("change de compte actif", testSwitch);
 it("crée un compte et l'active", testCreate);
 it("publie un texte sur le compte actif", testPublishText);
+it("publie un sondage avec ses réponses", testPublishPoll);
 it("attribue un rôle à une page", testRole);
 
 function testSwitch() {
@@ -29,10 +30,19 @@ function testPublishText() {
   const hooks = renderHook(() => useAccounts());
   const before = hooks.value.activePosts.length;
   act(() => {
-    hooks.value.publishText("  Une annonce de test  ");
+    hooks.value.publishPost({ body: "  Une annonce de test  " });
   });
   expect(hooks.value.activePosts).toHaveLength(before + 1);
   expect(hooks.value.activePosts[0]?.body).toBe("Une annonce de test");
+}
+
+function testPublishPoll() {
+  const hooks = renderHook(() => useAccounts());
+  const attachment = { kind: "poll" as const, options: ["Iroko", "Okoumé"], days: 3 };
+  act(() => {
+    expect(hooks.value.publishPost({ body: "Quel bois ?", attachment })).toBe(true);
+  });
+  expect(hooks.value.activePosts[0]).toMatchObject({ body: "Quel bois ?", attachment });
 }
 
 function testRole() {
