@@ -11,6 +11,9 @@ export const colors = {
   accentInk: "#0A4337",
   warm: "#B4552D",
   warmSoft: "#F3E4DB",
+  skySoft: "#E4EDF6",
+  sandSoft: "#F5EEDB",
+  lilacSoft: "#ECE8F5",
   play: "#F6F4EE",
   backdrop: "#DCD8CE",
 };
