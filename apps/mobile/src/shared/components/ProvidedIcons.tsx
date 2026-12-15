@@ -1,6 +1,7 @@
 import Svg, { Circle, Path, Rect } from "react-native-svg";
 import { squircle } from "../utils/squircle";
 import type { Props, ShellProps } from "../types/components/ProvidedIcons";
+import { colors } from "../utils/theme";
 
 export function FeedIcon(props: Props) {
   return (
@@ -105,8 +106,8 @@ function FillSvg({ size = 24, color = "currentColor", children }: ShellProps) {
 }
 
 export function AddActionIcon({ active }: { active: boolean }) {
-  const badge = active ? "#FFFFFF" : "#0E5A4A";
-  const mark = active ? "#0E5A4A" : "#FFFFFF";
+  const badge = active ? colors.surface : colors.accent;
+  const mark = active ? colors.accent : colors.surface;
   return (
     <Svg width={30} height={30} viewBox="0 0 30 30">
       <Rect x="3" y="4" width="23" height="23" rx="8.5" fill={badge} />
