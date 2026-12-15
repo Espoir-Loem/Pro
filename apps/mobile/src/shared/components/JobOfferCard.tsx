@@ -137,7 +137,7 @@ function OfferFooter({ offer, pageName }: OfferFooterProps) {
           {`${offer.city} · ${formatFeedDate(offer.publishedAt)}`}
         </Text>
       </View>
-      <View className="h-12 justify-center rounded-full bg-ink px-5">
+      <View className="h-10 justify-center rounded-full bg-ink px-5">
         <Text className="text-[15px] font-bold text-surface">Postuler</Text>
       </View>
     </View>
