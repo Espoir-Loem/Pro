@@ -5,9 +5,9 @@ import { SheetDragContext } from "../utils/sheetDragContext";
 import type { SheetDragConfig } from "../types/hooks/useSheetMotion";
 
 export function SheetDragZone({ children }: { children: ReactNode }) {
-  const config = use(SheetDragContext);
-  if (config === null) return children;
-  return <ActiveDragZone config={config}>{children}</ActiveDragZone>;
+  const sheet = use(SheetDragContext);
+  if (sheet === null) return children;
+  return <ActiveDragZone config={sheet.drag}>{children}</ActiveDragZone>;
 }
 
 function ActiveDragZone({ config, children }: { config: SheetDragConfig; children: ReactNode }) {
