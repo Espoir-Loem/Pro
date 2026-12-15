@@ -54,6 +54,8 @@ function draft(): JobOfferInput {
     trade: "Menuiserie",
     city: "Brazzaville",
     contract: "CDI",
+    schedule: "Temps plein",
+    workplace: "Sur place",
     description: "Nous cherchons un menuisier pour l'agencement et la pose chez le client.",
     deadline: "2026-12-31",
     salaryMin: "200000",
