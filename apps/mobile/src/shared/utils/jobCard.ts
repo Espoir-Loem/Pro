@@ -1,19 +1,20 @@
 import type { JobOffer } from "../types";
+import { colors } from "./theme";
 import type { DeadlineTone } from "../types/utils/jobDeadline";
 
 /** Soft background tints of offer cards. */
 export const offerTints = [
-  "bg-accent-soft",
-  "bg-sky-soft",
-  "bg-sand-soft",
-  "bg-lilac-soft",
-  "bg-warm-soft",
+  colors.accentSoft,
+  colors.skySoft,
+  colors.sandSoft,
+  colors.lilacSoft,
+  colors.warmSoft,
 ];
 
 /** Stable tint of an offer, derived from its id. */
 export function offerTint(id: string): string {
   const sum = [...id].reduce((total, char) => total + char.charCodeAt(0), 0);
-  return offerTints[sum % offerTints.length] ?? "bg-accent-soft";
+  return offerTints[sum % offerTints.length] ?? colors.accentSoft;
 }
 
 const chipTones: Record<DeadlineTone, string> = {
