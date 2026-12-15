@@ -50,7 +50,7 @@ export function deadlineLabel(value: string | undefined, now: Date): string {
   const deadline = parseDeadline(value);
   if (!deadline) return "";
   if (daysLeft(deadline, now) < 0) return "Candidatures closes";
-  return `Jusqu'au ${deadline.getDate()} ${months[deadline.getMonth()]}`;
+  return `Jusqu'au ${deadlineDate(value)}`;
 }
 
 /** Urgency of the deadline: closed once past, urgent within three days. */
