@@ -1,14 +1,16 @@
-import type { VideoPlayer } from "expo-video";
 import type { Video } from "../index";
 import type { SocialState } from "../hooks/useSocial";
 import type { FeedActionControls } from "../hooks/useFeedActionState";
 import type { FeedAction } from "../utils/feedActions";
 
-export type Props = { video: Video; height: number; social: SocialState };
+export type Props = { video: Video; height: number; social: SocialState; active: boolean };
+
+export type VideoFeedContentProps = { video: Video; social: SocialState; active: boolean };
 
 export type SceneProps = {
   video: Video;
   social: SocialState;
+  active: boolean;
   commentsOpen: boolean;
   onOpenComments: () => void;
   onCloseComments: () => void;
@@ -18,6 +20,7 @@ export type SceneProps = {
 export type VideoFeedBodyProps = {
   video: Video;
   social: SocialState;
+  active: boolean;
   commentsOpen: boolean;
   setCommentsOpen: (open: boolean) => void;
   actions: FeedActionControls;
@@ -35,10 +38,3 @@ export type SideActionsProps = {
 export type SideActionListProps = SideActionsProps & { onShare: () => void };
 
 export type SideActionProps = { action: FeedAction; onPress: () => void };
-
-export type VideoPictureProps = {
-  video: Video;
-  player: VideoPlayer;
-  uri: string | null;
-  paused: boolean;
-};
