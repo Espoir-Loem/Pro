@@ -1,9 +1,14 @@
 import { expect, it } from "vitest";
-import { feedEntries } from "../src/shared/utils/feedEntries";
+import { feedEntries, tagsOf } from "../src/shared/utils/feedEntries";
 import type { TextPost, Video } from "../src/shared/types";
 
 it("tisse un post après trois vidéos", testWeave);
 it("garde les posts restants à la fin", testLeftover);
+it("extrait les tags uniques du texte", testTags);
+
+function testTags() {
+  expect(tagsOf("Pose #menuiserie et #bois, encore #bois !")).toEqual(["menuiserie", "bois"]);
+}
 
 function testWeave() {
   const entries = feedEntries(videos(4), posts(2));
