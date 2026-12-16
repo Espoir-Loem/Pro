@@ -3,6 +3,7 @@ import { photoLimit } from "./mediaPost";
 import { textPostLimit, checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
 import type { CapturedUri } from "../types";
+import type { FeedSoundId } from "../types/utils/feedSound";
 import type { AddDraft, AddStep } from "../types/utils/addFlow";
 import type {
   AttachmentEditor,
@@ -13,10 +14,21 @@ import type {
   EditorStep,
 } from "../types/utils/createFlow";
 
-/** Create page as it opens: the video camera, no filter, nothing captured. */
+/** Create page as it opens: the video camera, no filter, no sound, nothing captured. */
 export function initialCreate(): CreateState {
-  const base = { screen: "camera", mode: "video", filter: "none", attachment: null } as const;
+  const base = {
+    screen: "camera",
+    mode: "video",
+    filter: "none",
+    sound: null,
+    attachment: null,
+  } as const;
   return { ...base, draft: emptyAddDraft(), notice: "" };
+}
+
+/** Picks the sound laid over the next filmed video, or clears it. */
+export function withSound(state: CreateState, sound: FeedSoundId | null): CreateState {
+  return { ...state, sound };
 }
 
 function withDraft(state: CreateState, patch: Partial<AddDraft>): CreateState {
