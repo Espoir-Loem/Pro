@@ -1,7 +1,12 @@
-import type { TextPost, Video } from "../types";
+import type { Account, TextPost, Video } from "../types";
 import type { FeedEntry } from "../types/utils/feedEntries";
 
 const postEvery = 3;
+
+/** Name of the account that wrote a post, or the app name when it is unknown. */
+export function authorOfPost(post: TextPost, accounts: readonly Account[]): string {
+  return accounts.find((account) => account.id === post.accountId)?.name ?? "Pro";
+}
 
 /** Videos and posts woven into one feed: a post after every three videos, the rest at the end. */
 export function feedEntries(videos: readonly Video[], posts: readonly TextPost[]): FeedEntry[] {
