@@ -11,8 +11,8 @@ export function VoiceNotePlayer({ note, tone }: VoiceNotePlayerProps) {
   const { fore, track } = voiceColors(tone);
   return (
     <View
-      className="w-fit flex-row items-center gap-2 self-start rounded-xl border px-2 py-1.5"
-      style={{ borderColor: track }}
+      className="flex-row items-center gap-2 rounded-xl border px-2 py-1.5"
+      style={{ borderColor: track, alignSelf: "flex-start" }}
     >
       <PlayButton playing={voice.playing} onPress={voice.toggle} fore={fore} track={track} />
       <View className="flex-1">
