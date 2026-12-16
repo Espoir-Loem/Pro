@@ -10,6 +10,7 @@ import type {
   ToolChoice,
 } from "../utils/createFlow";
 import type { ModeTone } from "../utils/createPage";
+import type { FeedSoundId } from "../utils/feedSound";
 import type { FilterId } from "../utils/filters";
 import type { SymbolName } from "./AppIcon";
 
@@ -49,6 +50,13 @@ export type FilterSwatchProps = {
   onChoose: (filter: FilterId) => void;
 };
 
+export type SoundStripProps = {
+  active: FeedSoundId | null;
+  onChoose: (sound: FeedSoundId | null) => void;
+};
+
+export type SoundChipProps = { label: string; active: boolean; onPress: () => void };
+
 export type FilteredVideoProps = { uri: string; filter: FilterId | undefined; paused: boolean };
 
 export type FilteredImageProps = { uri: string; filter: FilterId };
@@ -70,6 +78,7 @@ export type CameraTopRailProps = {
   flow: CreateFlow;
   capture: CameraCapture;
   onFilters: () => void;
+  onSounds: () => void;
 };
 
 export type StageActionProps = { action: StageAction };
