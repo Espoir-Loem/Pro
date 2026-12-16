@@ -1,9 +1,9 @@
-import { feedSounds, videoSounds } from "../data/feedSounds";
+import { feedSounds, recordedSounds, videoSounds } from "../data/feedSounds";
 import type { FeedSound, ViewableToken } from "../types/utils/feedSound";
 
-/** Sound laid over a video, null when the video plays its own audio. */
+/** Sound laid over a video, the one chosen at creation first, null when it plays its own audio. */
 export function soundOf(videoId: string): FeedSound | null {
-  const id = videoSounds[videoId];
+  const id = recordedSounds[videoId] ?? videoSounds[videoId];
   return id === undefined ? null : feedSounds[id];
 }
 
