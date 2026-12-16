@@ -1,4 +1,5 @@
 import type { AddDraft, AddStep, AddStepKey } from "./addFlow";
+import type { FeedSoundId } from "./feedSound";
 import type { FilterId } from "./filters";
 
 export type CaptureMode = "video" | "photo" | "text";
@@ -13,6 +14,7 @@ export type CreateState = {
   screen: CreateScreenKey;
   mode: CaptureMode;
   filter: FilterId;
+  sound: FeedSoundId | null;
   attachment: ComposerAttachment | null;
   draft: AddDraft;
   notice: string;
