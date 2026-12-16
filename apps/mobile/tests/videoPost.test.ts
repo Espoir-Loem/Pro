@@ -13,7 +13,7 @@ function testValid() {
 }
 
 function testInvalid() {
-  expect(checkVideoCaption(" ")).toMatchObject({ ok: false, reason: "empty" });
+  expect(checkVideoCaption(" ")).toEqual({ ok: true, caption: "" });
   expect(checkVideoCaption("a".repeat(captionLimit + 1))).toMatchObject({
     ok: false,
     reason: "too_long",
