@@ -11,6 +11,7 @@ import type { VoiceNote, VoicePlayerAction } from "../types/utils/voiceNote";
 export function useVoicePlayer(note: VoiceNote): VoicePlayer {
   const player = useAudioPlayer(note.uri);
   useEffect(() => enhanceAudioPlayer(player), [player]);
+  useEffect(() => () => releaseAudio(player), [player]);
   const { action, ...view } = voiceView(useAudioPlayerStatus(player), note.seconds);
   return { ...view, toggle: () => void run(player, action) };
 }
