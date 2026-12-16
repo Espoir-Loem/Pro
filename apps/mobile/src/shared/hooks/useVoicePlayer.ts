@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import type { AudioPlayer } from "expo-audio";
 import { enhanceAudioPlayer } from "../utils/audioEnhancement";
+import { playExclusive, releaseAudio } from "../utils/audioFocus";
 import { voiceView } from "../utils/voiceNote";
 import type { VoicePlayer } from "../types/hooks/useVoice";
 import type { VoiceNote, VoicePlayerAction } from "../types/utils/voiceNote";
@@ -15,7 +16,10 @@ export function useVoicePlayer(note: VoiceNote): VoicePlayer {
 }
 
 async function run(player: AudioPlayer, action: VoicePlayerAction) {
-  if (action === "pause") return player.pause();
+  if (action === "pause") {
+    player.pause();
+    return releaseAudio(player);
+  }
   if (action === "restart") await player.seekTo(0);
-  player.play();
+  playExclusive(player);
 }
