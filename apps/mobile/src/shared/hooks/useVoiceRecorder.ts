@@ -8,11 +8,14 @@ import {
 } from "expo-audio";
 import type { AudioRecorder } from "expo-audio";
 import { keepVoice } from "../utils/voiceNote";
+import { processVoiceNote } from "../utils/voiceEnhance";
 import type { VoiceRecorder } from "../types/hooks/useVoice";
 
-/** Voice note recorder in high quality (AAC 44.1 kHz, 128 kbit/s), as in WhatsApp. */
+const voicePreset = { ...RecordingPresets.HIGH_QUALITY, numberOfChannels: 1 };
+
+/** Mono voice recorder, as in WhatsApp; the finished note is treated before it is kept. */
 export function useVoiceRecorder(): VoiceRecorder {
-  const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
+  const recorder = useAudioRecorder(voicePreset);
   const state = useAudioRecorderState(recorder, 200);
   const [notice, setNotice] = useState("");
   const { isRecording: recording, durationMillis: elapsedMs } = state;
@@ -38,7 +41,8 @@ async function startRecording(recorder: AudioRecorder, setNotice: (value: string
 
 async function finishRecording(recorder: AudioRecorder, elapsedMs: number) {
   await stopRecording(recorder);
-  return keepVoice(recorder.uri, elapsedMs);
+  const uri = recorder.uri === null ? null : await processVoiceNote(recorder.uri);
+  return keepVoice(uri, elapsedMs);
 }
 
 async function stopRecording(recorder: AudioRecorder) {
