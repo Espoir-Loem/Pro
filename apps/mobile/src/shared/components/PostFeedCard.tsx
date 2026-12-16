@@ -37,7 +37,7 @@ export function PostFeedCard(props: PostFeedCardProps) {
 function TextOnlyCard({ post, author, role, following, onFollow, height }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
-      <View className="gap-4 rounded-2xl bg-surface p-5">
+      <View className="gap-4 rounded-2xl bg-surface p-5" style={{ height: height * 0.7 }}>
         <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
         <DateChip date={post.publishedAt} />
         <RichText value={post.body} className="text-base leading-6 text-ink" />
