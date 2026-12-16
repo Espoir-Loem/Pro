@@ -1,6 +1,7 @@
 import type { ChatAttachment } from "./utils/chatAttachment";
 import type { VoiceNote } from "./utils/voiceNote";
 import type { FilterId } from "./utils/filters";
+import type { FeedSoundId } from "./utils/feedSound";
 export type TabKey =
   "feed" | "job" | "add" | "chat" | "event" | "search" | "notifications" | "profile";
 
@@ -203,6 +204,8 @@ export type VideoInput = {
   source?: CapturedUri;
   /** Look applied when the filmed video plays; the file itself stays untouched. */
   filter?: FilterId;
+  /** Sound laid over the filmed video when it plays, chosen at creation. */
+  sound?: FeedSoundId;
 };
 
 export type CommentCheck = { ok: true; body: string } | { ok: false; reason: "empty" | "too_long" };
@@ -234,7 +237,10 @@ export type PlaceholderKey =
   | "camera"
   | "laptop-cafe"
   | "coffee"
-  | "notebook";
+  | "notebook"
+  | "event-cover-1"
+  | "event-cover-2"
+  | "event-cover-3";
 
 export type PortfolioWork = { id: string; title: string; detail: string; cover: PlaceholderKey };
 
