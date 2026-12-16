@@ -8,6 +8,11 @@ export function authorOfPost(post: TextPost, accounts: readonly Account[]): stri
   return accounts.find((account) => account.id === post.accountId)?.name ?? "Pro";
 }
 
+/** Function shown under the author name: the trade of the account, or its sector for a company. */
+export function roleOfPost(post: TextPost, accounts: readonly Account[]): string {
+  return accounts.find((account) => account.id === post.accountId)?.trade ?? "";
+}
+
 /** Hashtags written in a post body, without the hash and without duplicates. */
 export function tagsOf(body: string): string[] {
   const matches = body.match(/#[\p{L}\p{N}_]+/gu) ?? [];
