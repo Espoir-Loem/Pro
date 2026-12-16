@@ -5,6 +5,11 @@ import { voiceColors } from "../utils/voiceTone";
 import type { VoiceNotePlayerProps } from "../types/components/VoiceNote";
 import { AppIcon } from "./AppIcon";
 
+const playSize = 24;
+const waveformSize = 20 * 2.5 + 19 * 2;
+const timeSize = 30;
+const cardWidth = playSize + waveformSize + timeSize + 2 * 8 + 2 * 8 + 2;
+
 /** Voice note in a bubble, as in WhatsApp: round play, waveform and length in one card. */
 export function VoiceNotePlayer({ note, tone }: VoiceNotePlayerProps) {
   const voice = useVoicePlayer(note);
@@ -12,7 +17,7 @@ export function VoiceNotePlayer({ note, tone }: VoiceNotePlayerProps) {
   return (
     <View
       className="flex-row items-center gap-2 rounded-xl border px-2 py-1.5"
-      style={{ borderColor: track, alignSelf: "flex-start" }}
+      style={{ borderColor: track, width: cardWidth }}
     >
       <PlayButton playing={voice.playing} onPress={voice.toggle} fore={fore} track={track} />
       <View className="flex-1">
