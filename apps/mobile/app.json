@@ -35,7 +35,8 @@
         {
           "cameraPermission": "Pro utilise la caméra pour filmer et photographier vos réalisations.",
           "microphonePermission": "Pro utilise le micro pour le son de vos vidéos et vos notes vocales.",
-          "recordAudioAndroid": true
+          "recordAudioAndroid": true,
+          "barcodeScannerEnabled": false
         }
       ],
       [
