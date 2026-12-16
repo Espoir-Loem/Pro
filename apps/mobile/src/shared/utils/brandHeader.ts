@@ -52,6 +52,11 @@ export function scopeTabClass(active: boolean) {
   return active ? "text-base font-extrabold text-white" : "text-base font-semibold text-white/60";
 }
 
+/** Brand mark color: light gray blue on the dark feed, dark ink on light screens. */
+export function logoColor(onFeed: boolean) {
+  return onFeed ? "#B4BED1" : "#171A1F";
+}
+
 export function feedIconColor(on: boolean, onFeed: boolean) {
   if (onFeed) return on ? onDark : onDarkMuted;
   return on ? "#0A4337" : "#5F646D";
