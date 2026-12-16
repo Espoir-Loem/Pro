@@ -5,11 +5,21 @@
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#171A1F"
+    },
     "ios": {
       "bundleIdentifier": "com.pro.mobile"
     },
     "android": {
-      "package": "com.pro.mobile"
+      "package": "com.pro.mobile",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#171A1F"
+      }
     },
     "platforms": ["ios", "android", "web"],
     "web": {
