@@ -1,10 +1,12 @@
 import { Text, View } from "react-native";
+import { tagsOf } from "../utils/feedEntries";
 import { formatFeedDate } from "../utils/feedDate";
 import { colors } from "../utils/theme";
 import type { TextPost } from "../types";
 import type { PostFeedCardProps } from "../types/components/PostFeedCard";
 import type { SymbolName } from "../types/components/AppIcon";
 import { AppIcon } from "./AppIcon";
+import { Avatar } from "./Avatar";
 import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
 
@@ -24,20 +26,38 @@ export function PostFeedCard({ post, author, height }: PostFeedCardProps) {
 function TextOnlyCard({ post, author, height }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
-      <View className="gap-3 rounded-2xl bg-surface p-4">
-        <AuthorLine author={author} date={post.publishedAt} />
+      <View className="gap-4 rounded-2xl bg-surface p-5">
+        <AuthorRow author={author} date={post.publishedAt} />
         <RichText value={post.body} className="text-base leading-6 text-ink" />
+        <TagRow body={post.body} />
         <PostFooter post={post} />
       </View>
     </View>
   );
 }
 
-function AuthorLine({ author, date }: { author: string; date: string }) {
+function AuthorRow({ author, date }: { author: string; date: string }) {
   return (
-    <View className="flex-row items-center gap-2">
-      <Text className="text-base font-extrabold text-ink">{author}</Text>
-      <Text className="text-xs text-muted">{formatFeedDate(date)}</Text>
+    <View className="flex-row items-center gap-3">
+      <Avatar seed={author} animal={null} size={44} />
+      <View className="flex-1">
+        <Text className="text-base font-extrabold text-ink">{author}</Text>
+        <Text className="text-xs text-muted">{formatFeedDate(date)}</Text>
+      </View>
+    </View>
+  );
+}
+
+function TagRow({ body }: { body: string }) {
+  const tags = tagsOf(body);
+  if (tags.length === 0) return null;
+  return (
+    <View className="flex-row flex-wrap gap-1.5">
+      {tags.map((tag) => (
+        <Text key={tag} className="rounded-full bg-accentSoft px-2 py-0.5 text-xs font-bold text-accentInk">
+          #{tag}
+        </Text>
+      ))}
     </View>
   );
 }
