@@ -6,12 +6,12 @@ import { PostFeedCard } from "../shared/components/PostFeedCard";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { useApp } from "../shared/hooks/useApp";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
-import { feedEntries } from "../shared/utils/feedEntries";
+import { authorOfPost, feedEntries } from "../shared/utils/feedEntries";
 import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
 import { visibleKey } from "../shared/utils/feedSound";
 import type { ViewableToken } from "../shared/types/utils/feedSound";
 import type { FeedEntry, FeedPagesProps, ScopedFeedProps } from "../shared/types/utils/feedEntries";
-import type { FeedScope } from "../shared/types";
+import type { Account, FeedScope } from "../shared/types";
 import type { SocialState } from "../shared/types/hooks/useSocial";
 
 export function FeedScreen() {
@@ -23,13 +23,14 @@ export function FeedScreen() {
       key={scope}
       source={source}
       posts={accounts.activePosts}
+      accounts={accounts.accounts}
       social={social}
       scope={scope}
     />
   );
 }
 
-function ScopedFeed({ source, posts, social, scope }: ScopedFeedProps) {
+function ScopedFeed({ source, posts, accounts, social, scope }: ScopedFeedProps) {
   const [pageHeight, setPageHeight] = useState(1);
   const feed = useInfiniteFeed(source);
   const onLayout = (event: LayoutChangeEvent) => setPageHeight(event.nativeEvent.layout.height);
@@ -39,6 +40,7 @@ function ScopedFeed({ source, posts, social, scope }: ScopedFeedProps) {
       <FeedPages
         pageHeight={pageHeight}
         entries={feedEntries(feed.items, posts)}
+        accounts={accounts}
         onEndReached={feed.loadMore}
         social={social}
       />
@@ -59,7 +61,7 @@ function emptyMessage(scope: FeedScope) {
   return "Aucune vidéo d'entreprise pour le moment. Publiez depuis une page d'organisation.";
 }
 
-function FeedPages({ pageHeight, entries, onEndReached, social }: FeedPagesProps) {
+function FeedPages({ pageHeight, entries, accounts, onEndReached, social }: FeedPagesProps) {
   const [activeKey, setActiveKey] = useState<string | null>(
     entries[0] ? entryKey(entries[0]) : null,
   );
@@ -70,7 +72,7 @@ function FeedPages({ pageHeight, entries, onEndReached, social }: FeedPagesProps
   const active = focused ? activeKey : null;
   return (
     <FlatList
-      {...listProps(pageHeight, entries, onEndReached, social, active)}
+      {...listProps(pageHeight, entries, accounts, onEndReached, social, active)}
       onViewableItemsChanged={onViewable}
       viewabilityConfig={viewability}
       extraData={active}
@@ -84,6 +86,7 @@ const viewability = { itemVisiblePercentThreshold: 60 };
 function listProps(
   pageHeight: number,
   entries: FeedEntry[],
+  accounts: Account[],
   onEndReached: () => void,
   social: SocialState,
   active: string | null,
@@ -91,7 +94,7 @@ function listProps(
   return {
     data: entries,
     keyExtractor: entryKey,
-    renderItem: renderEntry(pageHeight, social, active),
+    renderItem: renderEntry(pageHeight, accounts, social, active),
     getItemLayout: (_data: Readonly<ArrayLike<FeedEntry>> | undefined, index: number) =>
       itemLayout(index, pageHeight),
     ...pagingProps,
@@ -115,12 +118,25 @@ const pagingProps = {
   windowSize: 7,
 };
 
-function renderEntry(pageHeight: number, social: SocialState, active: string | null) {
-  return (info: ListRenderItemInfo<FeedEntry>) => renderPage(info.item, pageHeight, social, active);
+function renderEntry(
+  pageHeight: number,
+  accounts: Account[],
+  social: SocialState,
+  active: string | null,
+) {
+  return (info: ListRenderItemInfo<FeedEntry>) =>
+    renderPage(info.item, pageHeight, accounts, social, active);
 }
 
-function renderPage(entry: FeedEntry, height: number, social: SocialState, active: string | null) {
-  if (entry.kind === "post") return <PostFeedCard post={entry.post} height={height} />;
+function renderPage(
+  entry: FeedEntry,
+  height: number,
+  accounts: Account[],
+  social: SocialState,
+  active: string | null,
+) {
+  if (entry.kind === "post")
+    return <PostFeedCard post={entry.post} author={authorOfPost(entry.post, accounts)} height={height} />;
   return (
     <VideoFeedCard
       video={entry.video}
