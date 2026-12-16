@@ -6,7 +6,14 @@ import {
   voicePlayerAction,
   voiceProgress,
   voiceView,
+  waveformBars,
 } from "../src/shared/utils/voiceNote";
+
+it("dessine la forme d'onde avec la part déjà écoutée", () => {
+  const bars = waveformBars(0.5, 4);
+  expect(bars.map((bar) => bar.played)).toEqual([true, true, false, false]);
+  expect(bars[1]?.height).toBe(13);
+});
 
 it("affiche minutes et secondes", () => {
   expect(formatVoiceDuration(7)).toBe("0:07");
