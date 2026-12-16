@@ -9,6 +9,7 @@ import { playExclusive, releaseAudio } from "../utils/audioFocus";
 export function useFeedSound(sound: FeedSound | null, playing: boolean) {
   const player = useAudioPlayer(sound?.source);
   useEffect(() => prepare(player), [player]);
+  useEffect(() => () => releaseAudio(player), [player]);
   useEffect(() => toggle(player, sound !== null && playing), [player, playing, sound]);
 }
 
