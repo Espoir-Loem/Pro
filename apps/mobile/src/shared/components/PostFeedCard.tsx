@@ -21,6 +21,7 @@ import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
 import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
+import { SquircleView } from "./SquircleView";
 
 /** Full-screen feed page of a post: LinkedIn card for text, video page design for media. */
 export function PostFeedCard(props: PostFeedCardProps) {
@@ -37,13 +38,21 @@ export function PostFeedCard(props: PostFeedCardProps) {
 function TextOnlyCard({ post, author, role, following, onFollow, height }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
-      <View className="gap-4 rounded-2xl bg-surface p-5" style={{ height: height * 0.7 }}>
-        <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
-        <DateChip date={post.publishedAt} />
-        <RichText value={post.body} className="text-base leading-6 text-ink" />
-        <TagRow body={post.body} />
-        <ActionRow body={post.body} />
-        <PostFooter post={post} />
+      <View style={{ height: height * 0.7 }}>
+        <SquircleView
+          radius={26}
+          fill={colors.surface}
+          stroke={colors.line}
+          className="flex-1 p-1.5"
+        >
+          <SquircleView radius={22} fill={colors.accentSoft} className="px-5 pt-5 pb-4">
+            <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
+            <RichText value={post.body} className="mt-4 text-[16px] leading-[23px] text-ink/65" />
+            <TagRow body={post.body} />
+            <ActionRow body={post.body} />
+          </SquircleView>
+          <PostFooter post={post} />
+        </SquircleView>
       </View>
     </View>
   );
@@ -74,7 +83,7 @@ function AuthorRow({ author, role, following, onFollow }: AuthorRowProps) {
 
 function DateChip({ date }: DateChipProps) {
   return (
-    <View className="flex-row items-center gap-1 self-start rounded-full border border-line bg-canvas px-2 py-0.5">
+    <View className="flex-row items-center gap-1 rounded-full border border-line bg-canvas px-2 py-0.5">
       <AppIcon name="calendar" size={12} tintColor={colors.muted} />
       <Text className="text-xs font-semibold text-muted">{formatFeedDate(date)}</Text>
     </View>
@@ -89,7 +98,7 @@ function TagRow({ body }: { body: string }) {
       {tags.map((tag) => (
         <Text
           key={tag}
-          className="rounded-full bg-accentSoft px-2 py-0.5 text-xs font-bold text-accentInk"
+          className="rounded-full border border-ink/20 px-3.5 py-1.5 text-[15px] font-semibold text-ink"
         >
           #{tag}
         </Text>
@@ -102,7 +111,7 @@ function ActionRow({ body }: ActionRowProps) {
   const sharing = useShareCaption();
   const saved = useToggle(false);
   return (
-    <View className="flex-row items-center gap-4">
+    <View className="mt-4 flex-row items-center gap-4">
       <IconButton icon="square.and.arrow.up" label="Partager" onPress={() => sharing.share(body)} />
       <IconButton
         icon={saved.value ? "bookmark.fill" : "bookmark"}
@@ -122,9 +131,9 @@ function FollowButton({ onPress }: FollowButtonProps) {
       accessibilityRole="button"
       accessibilityLabel="Suivre"
       onPress={onPress}
-      className="rounded-full bg-accent px-3 py-1"
+      className="rounded-full bg-ink px-4 py-2"
     >
-      <Text className="text-xs font-extrabold text-surface">Suivre</Text>
+      <Text className="text-[15px] font-bold text-surface">Suivre</Text>
     </Pressable>
   );
 }
@@ -144,9 +153,11 @@ function IconButton({ icon, label, onPress }: IconButtonProps) {
 
 function PostFooter({ post }: { post: TextPost }) {
   return (
-    <View className="flex-row items-center gap-6 border-t border-line pt-2">
-      <Stat icon="heart" value={post.likes} color={colors.muted} />
-      <Stat icon="message" value={post.comments} color={colors.muted} />
+    <View className="flex-row items-center gap-3 px-3 pt-3 pb-2">
+      <DateChip date={post.publishedAt} />
+      <View className="flex-1" />
+      <Stat icon="heart" value={post.likes} color={colors.muted} size={20} />
+      <Stat icon="message" value={post.comments} color={colors.muted} size={20} />
     </View>
   );
 }
@@ -178,10 +189,11 @@ function SideStats({ post }: { post: TextPost }) {
   );
 }
 
-function Stat({ icon, value, color }: { icon: SymbolName; value: string; color: string }) {
+function Stat(props: { icon: SymbolName; value: string; color: string; size?: number }) {
+  const { icon, value, color, size = 34 } = props;
   return (
     <View className="items-center justify-center gap-[3px]">
-      <AppIcon name={icon} size={34} tintColor={color} />
+      <AppIcon name={icon} size={size} tintColor={color} />
       <Text className="text-sm font-bold" style={{ color }}>
         {value}
       </Text>
