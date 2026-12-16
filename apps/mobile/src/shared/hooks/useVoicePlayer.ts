@@ -17,7 +17,7 @@ export function useVoicePlayer(note: VoiceNote): VoicePlayer {
 
 async function run(player: AudioPlayer, action: VoicePlayerAction) {
   if (action === "pause") {
-    player.pause();
+    if (player.playing) player.pause();
     return releaseAudio(player);
   }
   if (action === "restart") await player.seekTo(0);
