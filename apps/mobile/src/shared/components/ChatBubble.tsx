@@ -1,6 +1,6 @@
 import { Image, Linking, Pressable, Text, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
-import { enhanceVideoPlayer } from "../utils/audioEnhancement";
+import { enhanceVideoPlayer } from "../utils/enhanceVideoPlayer";
 import { formatFileSize, mediaBox } from "../utils/chatAttachment";
 import { bubbleTime } from "../utils/conversation";
 import { colors } from "../utils/theme";
