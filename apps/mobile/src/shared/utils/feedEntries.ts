@@ -8,6 +8,12 @@ export function authorOfPost(post: TextPost, accounts: readonly Account[]): stri
   return accounts.find((account) => account.id === post.accountId)?.name ?? "Pro";
 }
 
+/** Hashtags written in a post body, without the hash and without duplicates. */
+export function tagsOf(body: string): string[] {
+  const matches = body.match(/#[\p{L}\p{N}_]+/gu) ?? [];
+  return [...new Set(matches.map((tag) => tag.slice(1)))];
+}
+
 /** Videos and posts woven into one feed: a post after every three videos, the rest at the end. */
 export function feedEntries(videos: readonly Video[], posts: readonly TextPost[]): FeedEntry[] {
   const entries: FeedEntry[] = [];
