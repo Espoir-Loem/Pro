@@ -31,12 +31,12 @@ function PlayButton(props: { playing: boolean; onPress: () => void; fore: string
       accessibilityRole="button"
       accessibilityLabel={props.playing ? "Mettre la note en pause" : "Écouter la note vocale"}
       onPress={props.onPress}
-      className="h-8 w-8 items-center justify-center rounded-full"
+      className="h-7 w-7 items-center justify-center rounded-full"
       style={{ backgroundColor: props.track }}
     >
       <AppIcon
         name={props.playing ? "pause.fill" : "play.fill"}
-        size={18}
+        size={15}
         tintColor={props.fore}
       />
     </Pressable>
