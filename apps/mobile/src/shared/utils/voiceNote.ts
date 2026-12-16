@@ -33,7 +33,7 @@ export function voiceProgress(current: number, duration: number): number {
 export function waveformBars(progress: number, count = 28) {
   const played = Math.round(Math.min(1, Math.max(0, progress)) * count);
   return Array.from({ length: count }, (_value, index) => ({
-    height: 6 + ((index * 7) % 13),
+    height: 4 + ((index * 7) % 9),
     played: index < played,
   }));
 }
