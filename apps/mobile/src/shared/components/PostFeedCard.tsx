@@ -10,7 +10,8 @@ import { RichText } from "./RichText";
 
 /** Full-screen feed page of a post: LinkedIn card for text, video page design for media. */
 export function PostFeedCard({ post, author, height }: PostFeedCardProps) {
-  if (post.attachment === undefined) return <TextOnlyCard post={post} author={author} height={height} />;
+  if (post.attachment === undefined)
+    return <TextOnlyCard post={post} author={author} height={height} />;
   return (
     <View className="bg-[#111318]" style={{ height }}>
       <MediaBlock post={post} />
