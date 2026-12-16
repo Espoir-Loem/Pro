@@ -31,3 +31,11 @@ export const videoSounds: Partial<Record<string, FeedSoundId>> = {
   v8: "deepTechno",
   v9: "rnb",
 };
+
+/** Sound chosen in the create page for each filmed video, by video id. */
+export const recordedSounds: Partial<Record<string, FeedSoundId>> = {};
+
+/** Keeps the sound chosen at creation with the video it was filmed with. */
+export function registerVideoSound(id: string, soundId: FeedSoundId): void {
+  recordedSounds[id] = soundId;
+}
