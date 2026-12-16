@@ -8,11 +8,11 @@ import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
 
 /** Full-screen feed page of a post: the video page design, only the content changes. */
-export function PostFeedCard({ post, height }: PostFeedCardProps) {
+export function PostFeedCard({ post, author, height }: PostFeedCardProps) {
   return (
     <View className="bg-[#111318]" style={{ height }}>
       <MediaBlock post={post} />
-      <Caption post={post} />
+      <Caption post={post} author={author} />
       <SideStats post={post} />
     </View>
   );
@@ -26,10 +26,11 @@ function MediaBlock({ post }: { post: TextPost }) {
   );
 }
 
-function Caption({ post }: { post: TextPost }) {
+function Caption({ post, author }: { post: TextPost; author: string }) {
   return (
     <View className="absolute bottom-3 left-4 right-17">
-      <RichText value={post.body} className="text-lg leading-6 font-extrabold text-white" />
+      <Text className="text-lg font-extrabold text-white">{author}</Text>
+      <RichText value={post.body} className="text-base text-white/80" />
       <Text className="mt-0.75 text-sm text-white/80">{formatFeedDate(post.publishedAt)}</Text>
     </View>
   );
