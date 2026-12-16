@@ -1,0 +1,18 @@
+diff --git a/node_modules/expo-glass-effect/ios/GlassView.swift b/node_modules/expo-glass-effect/ios/GlassView.swift
+@@ -1,7 +1,6 @@
+ // Copyright 2022-present 650 Industries. All rights reserved.
+ 
+ import ExpoModulesCore
+-import React
+ 
+ public final class GlassView: ExpoView {
+   private var glassEffect: Any?
+@@ -125,7 +124,7 @@
+     }
+     if #available(iOS 26.0, tvOS 26.0, macOS 26.0, *) {
+       #if compiler(>=6.2) // Xcode 26
+-      let isRTL = RCTI18nUtil.sharedInstance()?.isRTL() ?? false
++      let isRTL = UIApplication.shared.userInterfaceLayoutDirection == .rightToLeft
+ 
+       let finalTopLeft: CGFloat
+       let finalTopRight: CGFloat
