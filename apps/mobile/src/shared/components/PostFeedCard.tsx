@@ -28,7 +28,7 @@ function MediaBlock({ post }: { post: TextPost }) {
 
 function Caption({ post }: { post: TextPost }) {
   return (
-    <View className="absolute bottom-6 left-4 right-17">
+    <View className="absolute bottom-3 left-4 right-17">
       <RichText value={post.body} className="text-lg leading-6 font-extrabold text-white" />
       <Text className="mt-0.75 text-sm text-white/80">{formatFeedDate(post.publishedAt)}</Text>
     </View>
@@ -37,7 +37,7 @@ function Caption({ post }: { post: TextPost }) {
 
 function SideStats({ post }: { post: TextPost }) {
   return (
-    <View className="absolute bottom-7.5 right-3 items-center gap-3">
+    <View className="absolute bottom-4 right-3 items-center gap-3">
       <Stat icon="heart" value={post.likes} />
       <Stat icon="message" value={post.comments} />
     </View>
