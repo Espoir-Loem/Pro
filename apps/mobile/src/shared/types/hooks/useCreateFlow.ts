@@ -16,6 +16,7 @@ import type {
   ModeChoice,
   ToolChoice,
 } from "../utils/createFlow";
+import type { FeedSoundId } from "../utils/feedSound";
 import type { FilterId } from "../utils/filters";
 
 export type CreateSource = {
@@ -45,6 +46,7 @@ export type CreateFlow = CreateState &
     busy: boolean;
     chooseMode: (mode: CaptureMode) => void;
     chooseFilter: (filter: FilterId) => void;
+    chooseSound: (sound: FeedSoundId | null) => void;
     captureVideo: (uri: CapturedUri) => void;
     capturePhoto: (uri: CapturedUri) => void;
     pickPhotos: (uris: CapturedUri[]) => void;
