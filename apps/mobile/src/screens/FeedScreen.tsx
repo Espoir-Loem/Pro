@@ -6,12 +6,12 @@ import { PostFeedCard } from "../shared/components/PostFeedCard";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { useApp } from "../shared/hooks/useApp";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
-import { authorOfPost, feedEntries } from "../shared/utils/feedEntries";
+import { authorOfPost, feedEntries, roleOfPost } from "../shared/utils/feedEntries";
 import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
 import { visibleKey } from "../shared/utils/feedSound";
 import type { ViewableToken } from "../shared/types/utils/feedSound";
 import type { FeedEntry, FeedPagesProps, ScopedFeedProps } from "../shared/types/utils/feedEntries";
-import type { Account, FeedScope } from "../shared/types";
+import type { Account, FeedScope, TextPost } from "../shared/types";
 import type { SocialState } from "../shared/types/hooks/useSocial";
 
 export function FeedScreen() {
@@ -135,26 +135,29 @@ function renderPage(
   social: SocialState,
   active: string | null,
 ) {
-  if (entry.kind === "post") {
-    const author = authorOfPost(entry.post, accounts);
-    const following = social.following.includes(author);
-    const onFollow = () => social.toggleFollow(author);
-    return (
-      <PostFeedCard
-        post={entry.post}
-        author={author}
-        following={following}
-        onFollow={onFollow}
-        height={height}
-      />
-    );
-  }
+  if (entry.kind === "post") return renderPost(entry.post, height, accounts, social);
   return (
     <VideoFeedCard
       video={entry.video}
       height={height}
       social={social}
       active={entry.video.id === active}
+    />
+  );
+}
+
+function renderPost(post: TextPost, height: number, accounts: Account[], social: SocialState) {
+  const author = authorOfPost(post, accounts);
+  const following = social.following.includes(author);
+  const onFollow = () => social.toggleFollow(author);
+  return (
+    <PostFeedCard
+      post={post}
+      author={author}
+      role={roleOfPost(post, accounts)}
+      following={following}
+      onFollow={onFollow}
+      height={height}
     />
   );
 }
