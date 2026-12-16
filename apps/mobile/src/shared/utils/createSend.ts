@@ -13,10 +13,11 @@ export function sendCreation(state: CreateState, source: CreateSource): boolean 
   return source.onPublishPost({ body: state.draft.caption, attachment: photosOf(state.draft) });
 }
 
-/** Video payload carrying the filter chosen before publishing. */
-export function filmedVideo({ draft, filter }: CreateState): VideoInput {
+/** Video payload carrying the filter and the sound chosen before publishing. */
+export function filmedVideo({ draft, filter, sound }: CreateState): VideoInput {
   const input = videoInputOf(draft);
-  return isFiltered(filter) ? { ...input, filter } : input;
+  const filtered = isFiltered(filter) ? { ...input, filter } : input;
+  return sound === null ? filtered : { ...filtered, sound };
 }
 
 function photosOf(draft: AddDraft) {
