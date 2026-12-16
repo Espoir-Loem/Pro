@@ -1,3 +1,4 @@
 {
-  "metroPort": 8081
+  "metroPort": 8081,
+  "xtoolPath": "/usr/local/bin/xtool"
 }
