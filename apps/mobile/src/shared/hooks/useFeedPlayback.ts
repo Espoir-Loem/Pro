@@ -16,5 +16,5 @@ function prepare(player: VideoPlayer, covered: boolean) {
 
 function applyPlay(player: VideoPlayer, playing: boolean) {
   if (playing) player.play();
-  else player.pause();
+  else if (player.playing) player.pause();
 }
