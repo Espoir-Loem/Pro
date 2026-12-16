@@ -46,7 +46,7 @@ function SideStats({ post }: { post: TextPost }) {
 
 function Stat({ icon, value }: { icon: SymbolName; value: string }) {
   return (
-    <View className="my-2 items-center justify-center gap-[3px]">
+    <View className="items-center justify-center gap-[3px]">
       <AppIcon name={icon} size={34} tintColor="#FFFFFF" />
       <Text className="text-sm font-bold text-white">{value}</Text>
     </View>
