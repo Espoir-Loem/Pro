@@ -10,6 +10,8 @@ import { colors } from "../utils/theme";
 import type { TextPost } from "../types";
 import type {
   ActionRowProps,
+  AuthorRowProps,
+  DateChipProps,
   FollowButtonProps,
   IconButtonProps,
   PostFeedCardProps,
@@ -32,37 +34,50 @@ export function PostFeedCard(props: PostFeedCardProps) {
   );
 }
 
-function TextOnlyCard({ post, author, following, onFollow, height }: PostFeedCardProps) {
+function TextOnlyCard({ post, author, role, following, onFollow, height }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
       <View className="gap-4 rounded-2xl bg-surface p-5">
-        <AuthorRow author={author} date={post.publishedAt} />
+        <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
+        <DateChip date={post.publishedAt} />
         <RichText value={post.body} className="text-base leading-6 text-ink" />
         <TagRow body={post.body} />
-        <ActionRow following={following} onFollow={onFollow} body={post.body} />
+        <ActionRow body={post.body} />
         <PostFooter post={post} />
       </View>
     </View>
   );
 }
 
-function AuthorRow({ author, date }: { author: string; date: string }) {
+function AuthorRow({ author, role, following, onFollow }: AuthorRowProps) {
   const router = useRouter();
   const { accounts } = useApp();
   const open = () => router.push(profilePath(author, accounts.accounts));
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={`Profil de ${author}`}
-      onPress={open}
-      className="flex-row items-center gap-3"
-    >
-      <Avatar seed={author} animal={null} size={44} />
-      <View className="flex-1">
-        <Text className="text-base font-extrabold text-ink">{author}</Text>
-        <Text className="text-xs text-muted">{formatFeedDate(date)}</Text>
-      </View>
-    </Pressable>
+    <View className="flex-row items-center gap-3">
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Profil de ${author}`}
+        onPress={open}
+        className="flex-1 flex-row items-center gap-3"
+      >
+        <Avatar seed={author} animal={null} size={44} />
+        <View className="flex-1">
+          <Text className="text-base font-extrabold text-ink">{author}</Text>
+          <Text className="text-xs text-muted">{role}</Text>
+        </View>
+      </Pressable>
+      {following ? null : <FollowButton onPress={onFollow} />}
+    </View>
+  );
+}
+
+function DateChip({ date }: DateChipProps) {
+  return (
+    <View className="flex-row items-center gap-1 self-start rounded-full border border-line bg-canvas px-2 py-0.5">
+      <AppIcon name="calendar" size={12} tintColor={colors.muted} />
+      <Text className="text-xs font-semibold text-muted">{formatFeedDate(date)}</Text>
+    </View>
   );
 }
 
@@ -83,12 +98,11 @@ function TagRow({ body }: { body: string }) {
   );
 }
 
-function ActionRow({ following, onFollow, body }: ActionRowProps) {
+function ActionRow({ body }: ActionRowProps) {
   const sharing = useShareCaption();
   const saved = useToggle(false);
   return (
     <View className="flex-row items-center gap-4">
-      {following ? null : <FollowButton onPress={onFollow} />}
       <IconButton icon="square.and.arrow.up" label="Partager" onPress={() => sharing.share(body)} />
       <IconButton
         icon={saved.value ? "bookmark.fill" : "bookmark"}
