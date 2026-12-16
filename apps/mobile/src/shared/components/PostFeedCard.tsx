@@ -1,9 +1,19 @@
-import { Text, View } from "react-native";
-import { tagsOf } from "../utils/feedEntries";
+import { useRouter } from "expo-router";
+import { Pressable, Text, View } from "react-native";
+import { useApp } from "../hooks/useApp";
+import { useShareCaption } from "../hooks/useShareCaption";
+import { useToggle } from "../hooks/useToggle";
+import { profilePath } from "../utils/companyProfile";
 import { formatFeedDate } from "../utils/feedDate";
+import { tagsOf } from "../utils/feedEntries";
 import { colors } from "../utils/theme";
 import type { TextPost } from "../types";
-import type { PostFeedCardProps } from "../types/components/PostFeedCard";
+import type {
+  ActionRowProps,
+  FollowButtonProps,
+  IconButtonProps,
+  PostFeedCardProps,
+} from "../types/components/PostFeedCard";
 import type { SymbolName } from "../types/components/AppIcon";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
@@ -11,25 +21,25 @@ import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
 
 /** Full-screen feed page of a post: LinkedIn card for text, video page design for media. */
-export function PostFeedCard({ post, author, height }: PostFeedCardProps) {
-  if (post.attachment === undefined)
-    return <TextOnlyCard post={post} author={author} height={height} />;
+export function PostFeedCard(props: PostFeedCardProps) {
+  if (props.post.attachment === undefined) return <TextOnlyCard {...props} />;
   return (
-    <View className="bg-[#111318]" style={{ height }}>
-      <MediaBlock post={post} />
-      <Caption post={post} author={author} />
-      <SideStats post={post} />
+    <View className="bg-[#111318]" style={{ height: props.height }}>
+      <MediaBlock post={props.post} />
+      <Caption post={props.post} author={props.author} />
+      <SideStats post={props.post} />
     </View>
   );
 }
 
-function TextOnlyCard({ post, author, height }: PostFeedCardProps) {
+function TextOnlyCard({ post, author, following, onFollow, height }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
       <View className="gap-4 rounded-2xl bg-surface p-5">
         <AuthorRow author={author} date={post.publishedAt} />
         <RichText value={post.body} className="text-base leading-6 text-ink" />
         <TagRow body={post.body} />
+        <ActionRow following={following} onFollow={onFollow} body={post.body} />
         <PostFooter post={post} />
       </View>
     </View>
@@ -37,14 +47,22 @@ function TextOnlyCard({ post, author, height }: PostFeedCardProps) {
 }
 
 function AuthorRow({ author, date }: { author: string; date: string }) {
+  const router = useRouter();
+  const { accounts } = useApp();
+  const open = () => router.push(profilePath(author, accounts.accounts));
   return (
-    <View className="flex-row items-center gap-3">
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Profil de ${author}`}
+      onPress={open}
+      className="flex-row items-center gap-3"
+    >
       <Avatar seed={author} animal={null} size={44} />
       <View className="flex-1">
         <Text className="text-base font-extrabold text-ink">{author}</Text>
         <Text className="text-xs text-muted">{formatFeedDate(date)}</Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -54,11 +72,59 @@ function TagRow({ body }: { body: string }) {
   return (
     <View className="flex-row flex-wrap gap-1.5">
       {tags.map((tag) => (
-        <Text key={tag} className="rounded-full bg-accentSoft px-2 py-0.5 text-xs font-bold text-accentInk">
+        <Text
+          key={tag}
+          className="rounded-full bg-accentSoft px-2 py-0.5 text-xs font-bold text-accentInk"
+        >
           #{tag}
         </Text>
       ))}
     </View>
+  );
+}
+
+function ActionRow({ following, onFollow, body }: ActionRowProps) {
+  const sharing = useShareCaption();
+  const saved = useToggle(false);
+  return (
+    <View className="flex-row items-center gap-4">
+      {following ? null : <FollowButton onPress={onFollow} />}
+      <IconButton icon="square.and.arrow.up" label="Partager" onPress={() => sharing.share(body)} />
+      <IconButton
+        icon={saved.value ? "bookmark.fill" : "bookmark"}
+        label="Favori"
+        onPress={saved.toggle}
+      />
+      {sharing.notice.length > 0 ? (
+        <Text className="flex-1 text-xs text-muted">{sharing.notice}</Text>
+      ) : null}
+    </View>
+  );
+}
+
+function FollowButton({ onPress }: FollowButtonProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Suivre"
+      onPress={onPress}
+      className="rounded-full bg-accent px-3 py-1"
+    >
+      <Text className="text-xs font-extrabold text-surface">Suivre</Text>
+    </Pressable>
+  );
+}
+
+function IconButton({ icon, label, onPress }: IconButtonProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      className="h-8 w-8 items-center justify-center rounded-full bg-canvas"
+    >
+      <AppIcon name={icon} size={18} tintColor={colors.ink} />
+    </Pressable>
   );
 }
 
