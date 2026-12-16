@@ -20,6 +20,6 @@ function prepare(player: AudioPlayer) {
 
 function toggle(player: AudioPlayer, playing: boolean) {
   if (playing) return playExclusive(player);
-  player.pause();
+  if (player.playing) player.pause();
   releaseAudio(player);
 }
