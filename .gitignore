@@ -16,3 +16,5 @@ Thumbs.db
 
 .expo/
 uniwind-types.d.ts
+apps/mobile/ios/
+apps/mobile/ios-xtool/
