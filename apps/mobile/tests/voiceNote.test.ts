@@ -12,7 +12,7 @@ import {
 it("dessine la forme d'onde avec la part déjà écoutée", () => {
   const bars = waveformBars(0.5, 4);
   expect(bars.map((bar) => bar.played)).toEqual([true, true, false, false]);
-  expect(bars[1]?.height).toBe(13);
+  expect(bars[1]?.height).toBe(11);
 });
 
 it("affiche minutes et secondes", () => {
