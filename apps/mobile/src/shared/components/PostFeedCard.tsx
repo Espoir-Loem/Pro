@@ -19,6 +19,7 @@ import type {
 import type { SymbolName } from "../types/components/AppIcon";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
+import { HatchSeparator } from "./HatchSeparator";
 import { PostAttachment } from "./PostAttachment";
 import { RichText } from "./RichText";
 import { SquircleView } from "./SquircleView";
@@ -38,23 +39,50 @@ export function PostFeedCard(props: PostFeedCardProps) {
 function TextOnlyCard({ post, author, role, following, onFollow, height }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
-      <View style={{ height: height * 0.7 }}>
-        <SquircleView
-          radius={26}
-          fill={colors.surface}
-          stroke={colors.line}
-          className="flex-1 p-1.5"
-        >
-          <SquircleView radius={22} fill={colors.accentSoft} className="px-5 pt-5 pb-4">
-            <RichText value={post.body} className="text-[16px] leading-[23px] text-ink/65" />
-            <TagRow body={post.body} />
-            <ActionRow body={post.body} />
-          </SquircleView>
-          <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
-          <PostFooter post={post} />
-        </SquircleView>
+      <View className="justify-center" style={{ height: height * 0.7 }}>
+        <MainCard
+          post={post}
+          author={author}
+          role={role}
+          following={following}
+          onFollow={onFollow}
+        />
+        <HatchSeparator />
+        <ActionsCard post={post} />
       </View>
     </View>
+  );
+}
+
+function MainCard(props: Omit<PostFeedCardProps, "height">) {
+  const { post, author, role, following, onFollow } = props;
+  return (
+    <SquircleView radius={26} fill={colors.surface} stroke={colors.line} className="p-1.5">
+      <View className="px-3 pt-3 pb-2">
+        <DateChip date={post.publishedAt} />
+      </View>
+      <SquircleView radius={22} fill={colors.accentSoft} className="px-5 pt-4 pb-4">
+        <RichText value={post.body} className="text-[16px] leading-[23px] text-ink/65" />
+        <TagRow body={post.body} />
+      </SquircleView>
+      <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
+    </SquircleView>
+  );
+}
+
+function ActionsCard({ post }: { post: TextPost }) {
+  return (
+    <SquircleView
+      radius={16}
+      fill={colors.surface}
+      stroke={colors.line}
+      className="w-[90%] flex-row items-center gap-4 self-center px-4 py-2.5"
+    >
+      <ActionRow body={post.body} />
+      <View className="flex-1" />
+      <Stat icon="heart" value={post.likes} color={colors.muted} size={20} />
+      <Stat icon="message" value={post.comments} color={colors.muted} size={20} />
+    </SquircleView>
   );
 }
 
@@ -148,17 +176,6 @@ function IconButton({ icon, label, onPress }: IconButtonProps) {
     >
       <AppIcon name={icon} size={18} tintColor={colors.ink} />
     </Pressable>
-  );
-}
-
-function PostFooter({ post }: { post: TextPost }) {
-  return (
-    <View className="flex-row items-center gap-3 px-3 pt-3 pb-2">
-      <DateChip date={post.publishedAt} />
-      <View className="flex-1" />
-      <Stat icon="heart" value={post.likes} color={colors.muted} size={20} />
-      <Stat icon="message" value={post.comments} color={colors.muted} size={20} />
-    </View>
   );
 }
 
