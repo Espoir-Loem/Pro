@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { setAudioModeAsync, useAudioPlayer } from "expo-audio";
 import type { AudioPlayer } from "expo-audio";
 import type { FeedSound } from "../types/utils/feedSound";
+import { enhanceAudioPlayer } from "../utils/audioEnhancement";
 
 /** The sound of the video on screen, looped and heard even with the silent switch on. */
 export function useFeedSound(sound: FeedSound | null, playing: boolean) {
@@ -11,6 +12,7 @@ export function useFeedSound(sound: FeedSound | null, playing: boolean) {
 }
 
 function prepare(player: AudioPlayer) {
+  enhanceAudioPlayer(player);
   player.loop = true;
   void setAudioModeAsync({ playsInSilentMode: true });
 }
