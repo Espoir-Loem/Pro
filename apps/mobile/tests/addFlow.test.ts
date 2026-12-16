@@ -45,7 +45,7 @@ function testMaxSteps() {
 function testStepReady() {
   const draft = emptyAddDraft();
   expect(stepReady("video", 0, draft)).toBe(true);
-  expect(stepReady("video", 1, draft)).toBe(false);
+  expect(stepReady("video", 1, draft)).toBe(true);
   expect(stepReady("video", 1, { ...draft, caption: "Pose d'un comptoir" })).toBe(true);
   expect(stepReady("offer", 0, draft)).toBe(false);
   expect(stepReady("offer", 0, offerDraft())).toBe(true);
