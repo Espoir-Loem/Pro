@@ -10,6 +10,7 @@ import {
   withPhotoTaken,
   withPhotosPicked,
   withScreen,
+  withSound,
   withVideo,
 } from "../utils/createFlow";
 import { sendCreation } from "../utils/createSend";
@@ -21,6 +22,7 @@ import type {
   ComposerAttachment,
   CreateState,
 } from "../types/utils/createFlow";
+import type { FeedSoundId } from "../types/utils/feedSound";
 import type { FilterId } from "../types/utils/filters";
 import type {
   CreateContext,
@@ -93,6 +95,7 @@ function choices(setState: SetCreate) {
   return {
     chooseMode: (mode: CaptureMode) => set((current) => withMode(current, mode)),
     chooseFilter: (filter: FilterId) => set((current) => ({ ...current, filter })),
+    chooseSound: (sound: FeedSoundId | null) => set((current) => withSound(current, sound)),
     openEditor: (editor: AttachmentEditor) => set((current) => withScreen(current, editor)),
     attach: (kind: ComposerAttachment) => set((current) => attached(current, kind)),
   };
