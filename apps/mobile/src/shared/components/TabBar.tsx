@@ -8,7 +8,9 @@ import type {
   TabContentProps,
   VisualProps,
 } from "../types/components/TabBar";
+import { logoColor } from "../utils/brandHeader";
 import { AppIcon } from "./AppIcon";
+import { Logo } from "./Logo";
 import { AddActionIcon } from "./ProvidedIcons";
 
 const tabs: TabDefinition[] = [
@@ -68,7 +70,10 @@ function TabContent({ tab, active, onFeed }: TabContentProps) {
   return (
     <>
       {tab.action ? (
-        <AddActionIcon active={active} />
+        <>
+          <AddActionIcon active={active} />
+          <Logo width={15} color={logoColor(onFeed)} />
+        </>
       ) : (
         <TabVisual icon={tab.icon} activeIcon={tab.activeIcon} active={active} onFeed={onFeed} />
       )}
@@ -82,7 +87,7 @@ function TabContent({ tab, active, onFeed }: TabContentProps) {
 function TabLabel({ label, active, onFeed }: { label: string; active: boolean; onFeed: boolean }) {
   return (
     <Text
-      className="mt-[1px] text-[11px] font-semibold"
+      className="mt-px text-[11px] font-semibold"
       style={{ color: tabIconColor(active, onFeed) }}
     >
       {label}
@@ -94,7 +99,7 @@ function TabVisual({ icon, activeIcon, active, onFeed }: VisualProps) {
   const color = tabIconColor(active, onFeed);
   const name = active ? (activeIcon ?? icon) : icon;
   return (
-    <View className="h-[28px] min-w-[56px] items-center justify-center">
+    <View className="h-7 min-w-14 items-center justify-center">
       <AppIcon name={name} size={24} tintColor={color} />
     </View>
   );
