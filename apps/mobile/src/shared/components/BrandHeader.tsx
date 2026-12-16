@@ -6,6 +6,7 @@ import {
   feedIconColor,
   headerActionsProps,
   iconProps,
+  logoColor,
   scopeTabClass,
 } from "../utils/brandHeader";
 import { feedScopes } from "../utils/feedScope";
@@ -13,6 +14,7 @@ import { headerZIndex } from "../utils/headerLayout";
 import { colors, scrim, space } from "../utils/theme";
 import type { TabKey } from "../types";
 import { AppIcon } from "./AppIcon";
+import { Logo } from "./Logo";
 import type {
   Props,
   HeaderTab,
@@ -64,6 +66,7 @@ function BarContent(props: Props) {
   return (
     <>
       <View className="flex-1 flex-row items-center gap-3">
+        <Logo width={34} color={logoColor(active === "feed")} />
         <SearchEntry active={active} onChange={onChange} />
         {active === "feed" ? <FeedScopeTabs scope={scope} onScopeChange={onScopeChange} /> : null}
       </View>
