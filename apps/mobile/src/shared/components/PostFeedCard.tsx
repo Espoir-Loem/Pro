@@ -46,11 +46,11 @@ function TextOnlyCard({ post, author, role, following, onFollow, height }: PostF
           className="flex-1 p-1.5"
         >
           <SquircleView radius={22} fill={colors.accentSoft} className="px-5 pt-5 pb-4">
-            <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
-            <RichText value={post.body} className="mt-4 text-[16px] leading-[23px] text-ink/65" />
+            <RichText value={post.body} className="text-[16px] leading-[23px] text-ink/65" />
             <TagRow body={post.body} />
             <ActionRow body={post.body} />
           </SquircleView>
+          <AuthorRow author={author} role={role} following={following} onFollow={onFollow} />
           <PostFooter post={post} />
         </SquircleView>
       </View>
@@ -63,7 +63,7 @@ function AuthorRow({ author, role, following, onFollow }: AuthorRowProps) {
   const { accounts } = useApp();
   const open = () => router.push(profilePath(author, accounts.accounts));
   return (
-    <View className="flex-row items-center gap-3">
+    <View className="flex-row items-center gap-3 px-3 pt-3.5 pb-2">
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Profil de ${author}`}
