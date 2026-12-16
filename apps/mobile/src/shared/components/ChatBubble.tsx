@@ -1,5 +1,6 @@
 import { Image, Linking, Pressable, Text, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
+import { enhanceVideoPlayer } from "../utils/audioEnhancement";
 import { formatFileSize, mediaBox } from "../utils/chatAttachment";
 import { bubbleTime } from "../utils/conversation";
 import { colors } from "../utils/theme";
@@ -64,7 +65,7 @@ function PhotoBubble({ attachment }: MediaBubbleProps) {
 }
 
 function VideoBubble({ attachment }: MediaBubbleProps) {
-  const player = useVideoPlayer(attachment.uri);
+  const player = useVideoPlayer(attachment.uri, enhanceVideoPlayer);
   const box = mediaBox(attachment.width, attachment.height);
   return (
     <VideoView
