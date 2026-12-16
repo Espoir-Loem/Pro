@@ -5,28 +5,41 @@ import { voiceColors } from "../utils/voiceTone";
 import type { VoiceNotePlayerProps } from "../types/components/VoiceNote";
 import { AppIcon } from "./AppIcon";
 
-/** Voice note in a bubble, as in WhatsApp: round play button, waveform card, length on the right. */
+/** Voice note in a bubble, as in WhatsApp: round play, waveform and length in one card. */
 export function VoiceNotePlayer({ note, tone }: VoiceNotePlayerProps) {
   const voice = useVoicePlayer(note);
   const { fore, track } = voiceColors(tone);
   return (
-    <View className="w-[210px] flex-row items-center gap-2 py-1">
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={voice.playing ? "Mettre la note en pause" : "Écouter la note vocale"}
-        onPress={voice.toggle}
-        className="h-8 w-8 items-center justify-center rounded-full"
-        style={{ backgroundColor: track }}
-      >
-        <AppIcon name={voice.playing ? "pause.fill" : "play.fill"} size={18} tintColor={fore} />
-      </Pressable>
-      <View className="flex-1 rounded-xl border px-2 py-1.5" style={{ borderColor: track }}>
+    <View
+      className="w-[210px] flex-row items-center gap-2 rounded-xl border px-2 py-1.5"
+      style={{ borderColor: track }}
+    >
+      <PlayButton playing={voice.playing} onPress={voice.toggle} fore={fore} track={track} />
+      <View className="flex-1">
         <Waveform progress={voice.progress} fore={fore} track={track} />
       </View>
       <Text className="text-xs" style={{ color: fore }}>
         {voice.label}
       </Text>
     </View>
+  );
+}
+
+function PlayButton(props: { playing: boolean; onPress: () => void; fore: string; track: string }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={props.playing ? "Mettre la note en pause" : "Écouter la note vocale"}
+      onPress={props.onPress}
+      className="h-8 w-8 items-center justify-center rounded-full"
+      style={{ backgroundColor: props.track }}
+    >
+      <AppIcon
+        name={props.playing ? "pause.fill" : "play.fill"}
+        size={18}
+        tintColor={props.fore}
+      />
+    </Pressable>
   );
 }
 
