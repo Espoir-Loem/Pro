@@ -24,7 +24,7 @@ it("garde quatre photos au plus", testPhotos);
 it("joint les photos de la galerie au texte sans quitter l'éditeur", testComposerPhotos);
 it("joint un sondage valide puis le retire", testAttach);
 it("exige un texte seul, ou une pièce jointe valide", testComposeReady);
-it("exige une légende avant de publier une vidéo", testPostReady);
+it("publie une vidéo sans exiger de légende", testPostReady);
 it("rassemble les champs d'un éditeur sur une seule page", testEditorSteps);
 
 function testInitial() {
@@ -81,8 +81,9 @@ function testComposeReady() {
 
 function testPostReady() {
   const state = withVideo(initialCreate(), "file:///clip.mp4");
-  expect(postReady(state)).toBe(false);
+  expect(postReady(state)).toBe(true);
   expect(postReady({ ...state, draft: { ...state.draft, caption: "Mon atelier" } })).toBe(true);
+  expect(postReady(initialCreate())).toBe(false);
 }
 
 function testEditorSteps() {
