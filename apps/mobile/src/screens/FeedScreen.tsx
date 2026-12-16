@@ -135,8 +135,20 @@ function renderPage(
   social: SocialState,
   active: string | null,
 ) {
-  if (entry.kind === "post")
-    return <PostFeedCard post={entry.post} author={authorOfPost(entry.post, accounts)} height={height} />;
+  if (entry.kind === "post") {
+    const author = authorOfPost(entry.post, accounts);
+    const following = social.following.includes(author);
+    const onFollow = () => social.toggleFollow(author);
+    return (
+      <PostFeedCard
+        post={entry.post}
+        author={author}
+        following={following}
+        onFollow={onFollow}
+        height={height}
+      />
+    );
+  }
   return (
     <VideoFeedCard
       video={entry.video}
