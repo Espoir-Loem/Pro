@@ -29,6 +29,15 @@ export function voiceProgress(current: number, duration: number): number {
   return Math.min(1, Math.max(0, current / duration));
 }
 
+/** Height of each waveform bar of a voice note and whether it was already heard. */
+export function waveformBars(progress: number, count = 28) {
+  const played = Math.round(Math.min(1, Math.max(0, progress)) * count);
+  return Array.from({ length: count }, (_value, index) => ({
+    height: 6 + ((index * 7) % 13),
+    played: index < played,
+  }));
+}
+
 /** A note at its end starts over; otherwise the button plays or pauses. */
 export function voicePlayerAction(
   playing: boolean,
