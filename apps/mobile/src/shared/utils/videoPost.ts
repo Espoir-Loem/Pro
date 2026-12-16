@@ -2,9 +2,9 @@ import type { Account, CaptionCheck, Video, VideoInput } from "../types";
 
 export const captionLimit = 2000;
 
+/** Caption of a video: optional, at most the limit. */
 export function checkVideoCaption(raw: string): CaptionCheck {
   const caption = raw.trim();
-  if (caption.length === 0) return { ok: false, reason: "empty" };
   if (caption.length > captionLimit) return { ok: false, reason: "too_long" };
   return { ok: true, caption };
 }
