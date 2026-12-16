@@ -45,11 +45,11 @@ function PlayButton(props: { playing: boolean; onPress: () => void; fore: string
 
 function Waveform({ progress, fore, track }: { progress: number; fore: string; track: string }) {
   return (
-    <View className="h-6 flex-row items-center gap-[2px]">
-      {waveformBars(progress, 20).map((bar, index) => (
+    <View className="h-5 flex-row items-center gap-[2px]">
+      {waveformBars(progress, 14).map((bar, index) => (
         <View
           key={index}
-          className="w-[2.5px] shrink-0 rounded-full"
+          className="w-[2px] shrink-0 rounded-full"
           style={{ height: bar.height, backgroundColor: bar.played ? fore : track }}
         />
       ))}
