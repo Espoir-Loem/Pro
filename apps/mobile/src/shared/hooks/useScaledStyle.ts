@@ -13,5 +13,5 @@ export function useScaledStyle(scaled: boolean) {
       transform: [{ scale: withTiming(level.scale, timing) }],
       borderRadius: withTiming(level.radius, timing),
     };
-  }, [scaled]);
+  });
 }
