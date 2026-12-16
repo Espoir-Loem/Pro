@@ -1,5 +1,5 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { ImageBackground, StyleSheet, Text, View } from "react-native";
+import { Image, StyleSheet, Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
 import { placeholderImages } from "../data/placeholderImages";
 import { colors, scrim } from "../utils/theme";
@@ -10,14 +10,14 @@ import { Avatar } from "./Avatar";
 export function ProfileHero({ account, portfolio, roleLabel }: ProfileHeroProps) {
   return (
     <>
-      <ImageBackground
-        source={placeholderImages[portfolio.cover]}
-        className="h-80 overflow-hidden rounded-b-[3.5rem]"
-        style={squircle}
-        accessibilityIgnoresInvertColors
-      >
+      <View className="h-80 overflow-hidden rounded-b-[3.5rem]" style={squircle}>
+        <Image
+          source={placeholderImages[portfolio.cover]}
+          style={StyleSheet.absoluteFill}
+          accessibilityIgnoresInvertColors
+        />
         <LinearGradient colors={scrim.photo} style={StyleSheet.absoluteFill} pointerEvents="none" />
-      </ImageBackground>
+      </View>
       <View className="-mt-12 items-center gap-1 px-6">
         <View className="rounded-full border-4 border-canvas">
           <Avatar seed={account.name} animal={account.mascot} size={88} />
