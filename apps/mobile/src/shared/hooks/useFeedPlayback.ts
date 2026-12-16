@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import type { VideoPlayer } from "expo-video";
-import { enhanceVideoPlayer } from "../utils/audioEnhancement";
+import { enhanceVideoPlayer } from "../utils/enhanceVideoPlayer";
 
 /** Plays the video only while its page fills the screen; its own audio is kept unless a sound covers it. */
 export function useFeedPlayback(player: VideoPlayer, playing: boolean, covered: boolean) {
