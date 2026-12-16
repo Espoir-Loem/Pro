@@ -11,7 +11,7 @@ export function VoiceNotePlayer({ note, tone }: VoiceNotePlayerProps) {
   const { fore, track } = voiceColors(tone);
   return (
     <View
-      className="w-[210px] flex-row items-center gap-2 rounded-xl border px-2 py-1.5"
+      className="w-fit flex-row items-center gap-2 self-start rounded-xl border px-2 py-1.5"
       style={{ borderColor: track }}
     >
       <PlayButton playing={voice.playing} onPress={voice.toggle} fore={fore} track={track} />
@@ -31,12 +31,12 @@ function PlayButton(props: { playing: boolean; onPress: () => void; fore: string
       accessibilityRole="button"
       accessibilityLabel={props.playing ? "Mettre la note en pause" : "Écouter la note vocale"}
       onPress={props.onPress}
-      className="h-7 w-7 items-center justify-center rounded-full"
+      className="h-6 w-6 items-center justify-center rounded-full"
       style={{ backgroundColor: props.track }}
     >
       <AppIcon
         name={props.playing ? "pause.fill" : "play.fill"}
-        size={15}
+        size={12}
         tintColor={props.fore}
       />
     </Pressable>
@@ -45,11 +45,11 @@ function PlayButton(props: { playing: boolean; onPress: () => void; fore: string
 
 function Waveform({ progress, fore, track }: { progress: number; fore: string; track: string }) {
   return (
-    <View className="h-5 flex-row items-center gap-[2px]">
-      {waveformBars(progress, 14).map((bar, index) => (
+    <View className="h-6 flex-row items-center gap-[2px]">
+      {waveformBars(progress, 20).map((bar, index) => (
         <View
           key={index}
-          className="w-[2px] shrink-0 rounded-full"
+          className="w-[2.5px] shrink-0 rounded-full"
           style={{ height: bar.height, backgroundColor: bar.played ? fore : track }}
         />
       ))}
