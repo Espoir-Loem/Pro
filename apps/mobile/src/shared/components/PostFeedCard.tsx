@@ -36,10 +36,10 @@ export function PostFeedCard(props: PostFeedCardProps) {
   );
 }
 
-function TextOnlyCard({ post, author, role, following, onFollow, height }: PostFeedCardProps) {
+function TextOnlyCard({ post, author, role, following, onFollow }: PostFeedCardProps) {
   return (
     <View className="justify-center bg-[#111318] px-4" style={{ height }}>
-      <View className="justify-center" style={{ height: height * 0.9 }}>
+      <View className="justify-center">
         <MainCard
           post={post}
           author={author}
