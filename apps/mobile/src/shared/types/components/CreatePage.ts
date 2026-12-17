@@ -195,7 +195,11 @@ export type TrimHandleProps = {
   duration: number;
   start: SharedValue<number>;
   end: SharedValue<number>;
-  onSettled: () => void;
+  onSettled: (start: number, end: number) => void;
+};
+
+export type TrimHandleGestureProps = Omit<TrimHandleProps, "initial"> & {
+  position: SharedValue<number>;
 };
 
 export type VolumeRowProps = { label: string; value: number; onChange: (value: number) => void };
