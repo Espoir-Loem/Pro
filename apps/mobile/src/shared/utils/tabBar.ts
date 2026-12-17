@@ -8,7 +8,7 @@ const onDarkMuted = "rgba(255,255,255,0.78)";
 const feedBarStyle = { backgroundColor: "#111318", borderTopColor: "rgba(255,255,255,0.16)" };
 const lightBarStyle = { backgroundColor: colors.surface, borderTopColor: colors.line };
 const barClass = "flex-row items-stretch border-t px-1 pt-1.5";
-const buttonClass = "min-h-[41px] min-w-[48px] flex-1 items-center justify-center px-1 py-0";
+const buttonClass = "min-h-[44px] min-w-[48px] flex-1 items-center justify-center px-1 py-0";
 
 export function barStyle(bottomInset: number, onFeed: boolean) {
   return { className: barClass, style: barInlineStyle(bottomInset, onFeed) };
