@@ -95,6 +95,11 @@ export function filterLabel(id: FilterId): string {
   return filterOf(id).label;
 }
 
+/** Colour of the filter, worn by its swatch and by the record ring. */
+export function filterSwatch(id: FilterId): string {
+  return filterOf(id).swatch;
+}
+
 /** Neighbour filter after a swipe, staying on the first or last one. */
 export function sweptFilter(id: FilterId, step: 1 | -1): FilterId {
   const index = cameraFilters.findIndex((filter) => filter.id === id);
