@@ -4,13 +4,13 @@ import type { CreateFlow } from "../hooks/useCreateFlow";
 import type { CameraKind } from "../utils/capture";
 import type {
   AttachmentEditor,
-  CaptureMode,
   ComposerAttachment,
+  CreateMode,
   ModeChoice,
+  StudioChoice,
   ToolChoice,
 } from "../utils/createFlow";
 import type { ModeTone } from "../utils/createPage";
-import type { FeedSoundId } from "../utils/feedSound";
 import type { FilterId } from "../utils/filters";
 import type { SymbolName } from "./AppIcon";
 
@@ -20,16 +20,16 @@ export type EditorStageProps = CreateStageProps & { editor: AttachmentEditor };
 
 export type ModeBarProps = {
   choices: ModeChoice[];
-  active: CaptureMode;
+  active: CreateMode;
   tone: ModeTone;
-  onChoose: (mode: CaptureMode) => void;
+  onChoose: (mode: CreateMode) => void;
 };
 
 export type ModeLabelProps = {
   choice: ModeChoice;
   active: boolean;
   tone: ModeTone;
-  onChoose: (mode: CaptureMode) => void;
+  onChoose: (mode: CreateMode) => void;
 };
 
 export type ShutterRowProps = { flow: CreateFlow; kind: CameraKind; capture: CameraCapture };
@@ -50,12 +50,7 @@ export type FilterSwatchProps = {
   onChoose: (filter: FilterId) => void;
 };
 
-export type SoundStripProps = {
-  active: FeedSoundId | null;
-  onChoose: (sound: FeedSoundId | null) => void;
-};
-
-export type SoundChipProps = { label: string; active: boolean; onPress: () => void };
+export type SoundRowProps = { title: string; active: boolean; onPress: () => void };
 
 export type FilteredVideoProps = { uri: string; filter: FilterId | undefined; paused: boolean };
 
@@ -74,12 +69,12 @@ export type ToolbarProps = { tools: ToolChoice[]; onPick: (tool: ToolChoice) => 
 
 export type ToolButtonProps = { tool: ToolChoice; onPick: (tool: ToolChoice) => void };
 
-export type CameraTopRailProps = {
-  flow: CreateFlow;
-  capture: CameraCapture;
-  onFilters: () => void;
-  onSounds: () => void;
+export type StudioCardProps = {
+  choice: StudioChoice;
+  onPick: (choice: StudioChoice) => void;
 };
+
+export type CameraTopRailProps = { flow: CreateFlow; capture: CameraCapture };
 
 export type StageActionProps = { action: StageAction };
 
