@@ -102,7 +102,14 @@ export type CapturedUri =
 /** Sample photo or photo taken with the camera. */
 export type PhotoRef = PlaceholderKey | CapturedUri;
 
-export type SharedDocument = { id: string; title: string; kind: string; pages: number };
+export type SharedDocument = {
+  id: string;
+  title: string;
+  kind: string;
+  pages: number;
+  uri?: string;
+  size?: number;
+};
 
 export type PostAttachment =
   | { kind: "photo"; photos: PhotoRef[] }
