@@ -17,6 +17,7 @@ import {
 } from "../shared/utils/searchScreen";
 import type { Person } from "../shared/types";
 import type { FiltersSheetProps, SearchViewProps } from "../shared/types/screens/SearchScreen";
+import { EmptyState } from "../shared/components/EmptyState";
 import { AppIcon } from "../shared/components/AppIcon";
 
 const filterOptions = [allTrades, ...trades];
@@ -78,9 +79,7 @@ function PeopleList({ people: items }: { people: Person[] }) {
 }
 
 function EmptyPeople() {
-  return (
-    <Text className="mt-4 text-base text-muted">Aucun profil ne correspond à cette recherche.</Text>
-  );
+  return <EmptyState title="Aucun profil ne correspond à cette recherche." />;
 }
 
 function PersonRow({ person }: { person: Person }) {
