@@ -3,10 +3,10 @@ import { hatchOffsets } from "../utils/hatch";
 
 const strokes = hatchOffsets(420, 7);
 
-export function HatchSeparator() {
+export function HatchSeparator({ className = "w-[90%] self-center" }: { className?: string }) {
   return (
     <View
-      className="w-[90%] self-center px-5"
+      className={`${className} px-5`}
       importantForAccessibility="no-hide-descendants"
       accessibilityElementsHidden
     >
