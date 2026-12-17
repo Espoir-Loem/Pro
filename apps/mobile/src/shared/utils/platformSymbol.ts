@@ -44,6 +44,12 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   camera: "photo_camera",
   checkmark: "done_all",
   "photo.on.rectangle": "photo_library",
+  minus: "remove",
+  timer: "timer",
+  aspectratio: "aspect_ratio",
+  grid: "grid_view",
+  "flashlight.on.fill": "flashlight_on",
+  "arrow.left.and.right": "swap_horiz",
 };
 
 /** Name declined per platform: SF Symbol on iOS, Material Symbol on Android. */
