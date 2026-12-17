@@ -1,16 +1,20 @@
 import { useState } from "react";
 import { bakePhotos } from "../utils/bakePhoto";
-import { composerTools, createModes } from "../utils/createChoices";
+import { composerTools, createModes, studioChoices } from "../utils/createChoices";
 import {
   attached,
   detached,
   initialCreate,
+  leftEditor,
+  leftSounds,
+  openedEditor,
+  openedSounds,
+  pickedSound,
   retaken,
-  withMode,
+  withCreateMode,
   withPhotoTaken,
   withPhotosPicked,
   withScreen,
-  withSound,
   withVideo,
 } from "../utils/createFlow";
 import { sendCreation } from "../utils/createSend";
@@ -18,8 +22,9 @@ import type { CapturedUri, PhotoRef } from "../types";
 import type { AddDraft } from "../types/utils/addFlow";
 import type {
   AttachmentEditor,
-  CaptureMode,
   ComposerAttachment,
+  CreateMode,
+  CreateScreenKey,
   CreateState,
 } from "../types/utils/createFlow";
 import type { FeedSoundId } from "../types/utils/feedSound";
@@ -41,7 +46,11 @@ export function useCreateFlow(source: CreateSource): CreateFlow {
 }
 
 function lists(source: CreateSource) {
-  return { modes: createModes(source), tools: composerTools(source) };
+  return {
+    modes: createModes(source),
+    tools: composerTools(source),
+    studio: studioChoices(source),
+  };
 }
 
 function actions(setState: SetCreate) {
@@ -49,6 +58,7 @@ function actions(setState: SetCreate) {
     ...editor(setState),
     ...navigation(setState),
     ...choices(setState),
+    ...sounds(setState),
     ...capture(setState),
   };
 }
@@ -79,25 +89,36 @@ function nested<K extends CreateNestedKey>(setState: SetCreate, key: K) {
     setState((current) => withDraft(current, { [key]: { ...current.draft[key], ...patch } }));
 }
 
+function goTo(setState: SetCreate, screen: CreateScreenKey) {
+  return () => setState((current) => withScreen(current, screen));
+}
+
 function navigation(setState: SetCreate) {
-  const go = (update: (current: CreateState) => CreateState) => () => setState(update);
-  const toReview = go((current) => withScreen(current, "review"));
+  const toReview = goTo(setState, "review");
   return {
     review: toReview,
-    retake: go(retaken),
+    retake: () => setState(retaken),
     backToReview: toReview,
-    leaveEditor: go((current) => withScreen(current, "compose")),
+    leaveEditor: () => setState(leftEditor),
+    leaveStudio: goTo(setState, "camera"),
   };
 }
 
 function choices(setState: SetCreate) {
   const set = (update: (current: CreateState) => CreateState) => setState(update);
   return {
-    chooseMode: (mode: CaptureMode) => set((current) => withMode(current, mode)),
+    chooseMode: (mode: CreateMode) => set((current) => withCreateMode(current, mode)),
     chooseFilter: (filter: FilterId) => set((current) => ({ ...current, filter })),
-    chooseSound: (sound: FeedSoundId | null) => set((current) => withSound(current, sound)),
-    openEditor: (editor: AttachmentEditor) => set((current) => withScreen(current, editor)),
+    openEditor: (editor: AttachmentEditor) => set((current) => openedEditor(current, editor)),
     attach: (kind: ComposerAttachment) => set((current) => attached(current, kind)),
+  };
+}
+
+function sounds(setState: SetCreate) {
+  return {
+    openSounds: () => setState(openedSounds),
+    leaveSounds: () => setState(leftSounds),
+    pickSound: (sound: FeedSoundId | null) => setState((current) => pickedSound(current, sound)),
   };
 }
 
