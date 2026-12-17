@@ -1,17 +1,23 @@
 import { expect, it } from "vitest";
 import {
+  activeFilterSpec,
   attached,
   attachmentEditor,
   composeReady,
+  deletedCustomFilter,
   detached,
   editorReady,
   editorSteps,
   isEditorScreen,
   initialCreate,
   leftEditor,
+  loadedCustomFilters,
   openedEditor,
+  pickedCustomFilter,
+  pickedFilter,
   postReady,
   retaken,
+  savedCustomFilter,
   withCreateMode,
   withEditor,
   withMode,
@@ -20,6 +26,8 @@ import {
   withScreen,
   withVideo,
 } from "../src/shared/utils/createFlow";
+import { customFilterSpec, defaultCustomParams } from "../src/shared/utils/customFilters";
+import { filterSpec } from "../src/shared/utils/filters";
 import type { CreateState } from "../src/shared/types/utils/createFlow";
 
 it("s'ouvre sur la caméra vidéo sans filtre", testInitial);
@@ -34,6 +42,8 @@ it("publie une vidéo sans exiger de légende", testPostReady);
 it("rassemble les champs d'un éditeur sur une seule page", testEditorSteps);
 it("réserve l'éditeur aux éléments qui en ont un", testAttachmentEditor);
 it("revient à l'écran qui a ouvert l'éditeur", testEditorReturn);
+it("sélectionne un preset perso ou revient au filtre intégré", testCustomSelect);
+it("supprime et recharge les presets perso enregistrés", testCustomStorage);
 
 function testInitial() {
   const state = initialCreate();
@@ -121,4 +131,23 @@ function testEditorReturn() {
   expect(leftEditor(fromStudio).screen).toBe("studio");
   const fromCompose = openedEditor(withMode(initialCreate(), "text"), "poll");
   expect(leftEditor(fromCompose).screen).toBe("compose");
+}
+
+function testCustomSelect() {
+  const preset = { id: "c1", label: "Studio", params: defaultCustomParams };
+  const saved = savedCustomFilter(initialCreate(), preset);
+  expect(saved).toMatchObject({ customFilterId: "c1", customFilters: [preset] });
+  expect(activeFilterSpec(saved)).toEqual(customFilterSpec(preset));
+  expect(activeFilterSpec(pickedFilter(saved, "mono"))).toEqual(filterSpec("mono"));
+  expect(pickedFilter(saved, "mono").customFilterId).toBeNull();
+}
+
+function testCustomStorage() {
+  const preset = { id: "c1", label: "Studio", params: defaultCustomParams };
+  const saved = savedCustomFilter(initialCreate(), preset);
+  const deleted = deletedCustomFilter(saved, "c1");
+  expect(pickedCustomFilter(saved, null).customFilterId).toBeNull();
+  expect(deleted).toMatchObject({ customFilters: [], customFilterId: null });
+  expect(loadedCustomFilters(saved, []).customFilterId).toBeNull();
+  expect(loadedCustomFilters(saved, [preset]).customFilterId).toBe("c1");
 }
