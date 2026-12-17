@@ -1,21 +1,13 @@
 import type { JobOffer } from "../types";
-import { colors } from "./theme";
-import { glowOf } from "./glow";
 import type { DeadlineTone } from "../types/utils/jobDeadline";
+import { cardGlow, cardTint, cardTints } from "./cardLook";
 
 /** Soft background tints of offer cards. */
-export const offerTints = [
-  colors.accentSoft,
-  colors.skySoft,
-  colors.sandSoft,
-  colors.lilacSoft,
-  colors.warmSoft,
-];
+export const offerTints = cardTints;
 
 /** Stable tint of an offer, derived from its id. */
 export function offerTint(id: string): string {
-  const sum = [...id].reduce((total, char) => total + char.charCodeAt(0), 0);
-  return offerTints[sum % offerTints.length] ?? colors.accentSoft;
+  return cardTint(id);
 }
 
 const chipTones: Record<DeadlineTone, string> = {
@@ -43,5 +35,5 @@ export function offerTags(offer: Pick<JobOffer, "schedule" | "workplace" | "cont
 
 /** Background glow of an offer card: blobs in shades of its tint. */
 export function offerGlow(id: string) {
-  return glowOf(offerTint(id), id);
+  return cardGlow(id);
 }
