@@ -22,13 +22,14 @@ export function TrimBar({ duration, trim, onChange }: TrimBarProps) {
     onChange({ start: start.value, end: endValue });
   };
   const range = { width, duration, start, end };
+  const initials = { start: trim.start, end: trim.end ?? duration };
   return (
     <View className="gap-1">
       <TrimLabels trim={trim} duration={duration} />
       <View onLayout={onLayout} className="h-9 justify-center">
         <Track start={start} end={end} duration={duration} />
-        <Handle {...range} side="start" onSettled={settle} />
-        <Handle {...range} side="end" onSettled={settle} />
+        <Handle {...range} side="start" initial={initials.start} onSettled={settle} />
+        <Handle {...range} side="end" initial={initials.end} onSettled={settle} />
       </View>
     </View>
   );
@@ -43,7 +44,11 @@ function TrimLabels({ trim, duration }: Pick<TrimBarProps, "trim" | "duration">)
   );
 }
 
-function Track({ start, end, duration }: Omit<TrimHandleProps, "side" | "width" | "onSettled">) {
+function Track({
+  start,
+  end,
+  duration,
+}: Omit<TrimHandleProps, "side" | "width" | "initial" | "onSettled">) {
   const style = useAnimatedStyle(() => ({
     left: `${fractionOf(start.value, duration)}%`,
     width: `${fractionOf(end.value - start.value, duration)}%`,
@@ -55,8 +60,8 @@ function Track({ start, end, duration }: Omit<TrimHandleProps, "side" | "width" 
   );
 }
 
-function Handle({ side, width, duration, start, end, onSettled }: TrimHandleProps) {
-  const position = useSharedValue(side === "start" ? start.value : end.value);
+function Handle({ side, initial, width, duration, start, end, onSettled }: TrimHandleProps) {
+  const position = useSharedValue(initial);
   useEffect(() => {
     position.value = side === "start" ? start.value : end.value;
   }, [end, position, side, start]);
