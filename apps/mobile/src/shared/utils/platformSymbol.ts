@@ -10,6 +10,7 @@ const androidSymbols: Partial<Record<string, AndroidSymbol>> = {
   "square.and.arrow.up": "share",
   "plus.circle": "add_circle",
   person: "person",
+  "person.fill": "person",
   house: "home",
   message: "chat_bubble",
   heart: "favorite",
