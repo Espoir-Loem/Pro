@@ -1,6 +1,7 @@
 import { placeholderImages } from "../data/placeholderImages";
 import type { CapturedUri, PhotoRef, PlaceholderKey } from "../types";
 import type { CameraKind, Facing, PickerResult, ShutterAction } from "../types/utils/capture";
+import type { CameraCapture, CaptureTuple } from "../types/hooks/useCameraCapture";
 
 const capturedPrefix = /^(file|blob|data|content|ph|https?):/;
 
@@ -49,6 +50,22 @@ export function cameraAllowed(kind: CameraKind, camera: boolean, microphone: boo
 /** File address of a path written by the camera, which may lack the file scheme. */
 export function fileUri(path: string): CapturedUri {
   return path.startsWith("file://") ? (path as CapturedUri) : `file://${path}`;
+}
+
+/** Assembles the capture journal from the shared hook parts. */
+export function assembleCapture(parts: CaptureTuple): CameraCapture {
+  return { ...faceState(parts), ...parts[3], lens: parts[4] };
+}
+
+function faceState(parts: CaptureTuple) {
+  const [facing, recording, countdown, , , setFacing] = parts;
+  return {
+    facing,
+    recording,
+    countdownLeft: countdown.left,
+    flip: () => setFacing(nextFacing),
+    shutter: countdown.press,
+  };
 }
 
 /** Addresses of the files picked in the gallery, none when the picker was dismissed. */
