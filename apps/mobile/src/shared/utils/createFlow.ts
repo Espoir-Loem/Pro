@@ -1,5 +1,5 @@
 import { addSteps, emptyAddDraft, stepReady } from "./addFlow";
-import { photoLimit } from "./mediaPost";
+import { documentOf, photoLimit } from "./mediaPost";
 import { textPostLimit, checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
 import type { CapturedUri } from "../types";
@@ -9,6 +9,7 @@ import type {
   AttachmentEditor,
   CaptureMode,
   ComposerAttachment,
+  CreateMode,
   CreateScreenKey,
   CreateState,
   EditorStep,
@@ -16,14 +17,9 @@ import type {
 
 /** Create page as it opens: the video camera, no filter, no sound, nothing captured. */
 export function initialCreate(): CreateState {
-  const base = {
-    screen: "camera",
-    mode: "video",
-    filter: "none",
-    sound: null,
-    attachment: null,
-  } as const;
-  return { ...base, draft: emptyAddDraft(), notice: "" };
+  const view = { screen: "camera", returnTo: "camera", mode: "video" } as const;
+  const media = { filter: "none", sound: null, attachment: null } as const;
+  return { ...view, ...media, draft: emptyAddDraft(), notice: "" };
 }
 
 /** Picks the sound laid over the next filmed video, or clears it. */
@@ -38,6 +34,41 @@ function withDraft(state: CreateState, patch: Partial<AddDraft>): CreateState {
 /** Switches mode: text opens the composer, video and photo the camera. */
 export function withMode(state: CreateState, mode: CaptureMode): CreateState {
   return { ...state, mode, screen: mode === "text" ? "compose" : "camera", notice: "" };
+}
+
+/** Picks a capture mode, or opens Pro studio for the other creations. */
+export function withCreateMode(state: CreateState, mode: CreateMode): CreateState {
+  return mode === "studio" ? withScreen(state, "studio") : withMode(state, mode);
+}
+
+/** Opens the full-screen editor of an element joined to the text. */
+export function withEditor(state: CreateState, editor: AttachmentEditor): CreateState {
+  return withScreen({ ...state, mode: "text" }, editor);
+}
+
+/** Opens an editor and remembers the screen it was opened from. */
+export function openedEditor(state: CreateState, editor: AttachmentEditor): CreateState {
+  return { ...withEditor(state, editor), returnTo: state.screen };
+}
+
+/** Back from an editor to the screen that opened it. */
+export function leftEditor(state: CreateState): CreateState {
+  return withScreen(state, state.returnTo);
+}
+
+/** Opens the sound page and remembers the screen it was opened from. */
+export function openedSounds(state: CreateState): CreateState {
+  return { ...withScreen(state, "sounds"), returnTo: state.screen };
+}
+
+/** Back from the sound page to the screen that opened it. */
+export function leftSounds(state: CreateState): CreateState {
+  return withScreen(state, state.returnTo);
+}
+
+/** Keeps the chosen sound and returns to the screen that opened the sound page. */
+export function pickedSound(state: CreateState, sound: FeedSoundId | null): CreateState {
+  return withScreen(withSound(state, sound), state.returnTo);
 }
 
 /** Moves to another screen of the page. */
@@ -86,8 +117,16 @@ export function editorReady(editor: AttachmentEditor, draft: AddDraft): boolean 
   );
 }
 
+/** Full-screen editor of a joined element, or null for photos and PDFs. */
+export function attachmentEditor(kind: ComposerAttachment): AttachmentEditor | null {
+  if (kind === "photo" || kind === "document") return null;
+  return kind;
+}
+
 function attachmentReady(kind: ComposerAttachment, draft: AddDraft): boolean {
-  return kind === "photo" ? draft.photos.length > 0 : editorReady(kind, draft);
+  if (kind === "photo") return draft.photos.length > 0;
+  if (kind === "document") return documentOf(draft.documentId, draft.documents) !== null;
+  return editorReady(kind, draft);
 }
 
 /** Composer may publish a valid text alone, or a valid element with an optional text. */
@@ -102,7 +141,7 @@ export function postReady({ draft }: CreateState): boolean {
   return captured && checkVideoCaption(draft.caption).ok;
 }
 
-const editorScreens: readonly CreateScreenKey[] = ["poll", "document", "event", "offer"];
+const editorScreens: readonly CreateScreenKey[] = ["poll", "event", "offer"];
 
 /** Whether the screen is the full-screen editor of an element joined to the text. */
 export function isEditorScreen(screen: CreateScreenKey): screen is AttachmentEditor {
@@ -110,7 +149,7 @@ export function isEditorScreen(screen: CreateScreenKey): screen is AttachmentEdi
 }
 
 function isEditorStep(step: AddStep): step is EditorStep {
-  return !["visual", "caption", "body", "photos"].includes(step.key);
+  return !["visual", "caption", "body", "photos", "document"].includes(step.key);
 }
 
 /** Fields of a full-screen editor, all on one page, captions left to the composer. */
