@@ -1,14 +1,19 @@
 import { expect, it } from "vitest";
 import {
   attached,
+  attachmentEditor,
   composeReady,
   detached,
   editorReady,
   editorSteps,
   isEditorScreen,
   initialCreate,
+  leftEditor,
+  openedEditor,
   postReady,
   retaken,
+  withCreateMode,
+  withEditor,
   withMode,
   withPhotoTaken,
   withPhotosPicked,
@@ -19,6 +24,7 @@ import type { CreateState } from "../src/shared/types/utils/createFlow";
 
 it("s'ouvre sur la caméra vidéo sans filtre", testInitial);
 it("ouvre l'éditeur pour le texte et la caméra sinon", testMode);
+it("ouvre l'éditeur de l'élément choisi dans la barre", testCreateMode);
 it("passe à l'aperçu après avoir filmé, et refilme depuis l'aperçu", testVideo);
 it("garde quatre photos au plus", testPhotos);
 it("joint les photos de la galerie au texte sans quitter l'éditeur", testComposerPhotos);
@@ -26,6 +32,8 @@ it("joint un sondage valide puis le retire", testAttach);
 it("exige un texte seul, ou une pièce jointe valide", testComposeReady);
 it("publie une vidéo sans exiger de légende", testPostReady);
 it("rassemble les champs d'un éditeur sur une seule page", testEditorSteps);
+it("réserve l'éditeur aux éléments qui en ont un", testAttachmentEditor);
+it("revient à l'écran qui a ouvert l'éditeur", testEditorReturn);
 
 function testInitial() {
   const state = initialCreate();
@@ -36,6 +44,15 @@ function testInitial() {
 function testMode() {
   expect(withMode(initialCreate(), "text").screen).toBe("compose");
   expect(withMode(initialCreate(), "photo")).toMatchObject({ screen: "camera", mode: "photo" });
+}
+
+function testCreateMode() {
+  expect(withCreateMode(initialCreate(), "studio")).toMatchObject({ screen: "studio" });
+  expect(withCreateMode(initialCreate(), "video")).toMatchObject({
+    screen: "camera",
+    mode: "video",
+  });
+  expect(withEditor(initialCreate(), "event")).toMatchObject({ screen: "event", mode: "text" });
 }
 
 function testVideo() {
@@ -87,8 +104,21 @@ function testPostReady() {
 }
 
 function testEditorSteps() {
-  expect(editorSteps("document").map((step) => step.key)).toEqual(["document"]);
+  expect(editorSteps("poll").map((step) => step.key)).toEqual(["pollQuestion", "pollDuration"]);
   expect(editorSteps("event")).toHaveLength(3);
   expect(isEditorScreen("poll")).toBe(true);
   expect(isEditorScreen("compose")).toBe(false);
+}
+
+function testAttachmentEditor() {
+  expect(attachmentEditor("poll")).toBe("poll");
+  expect(attachmentEditor("document")).toBeNull();
+  expect(attachmentEditor("photo")).toBeNull();
+}
+
+function testEditorReturn() {
+  const fromStudio = openedEditor(withCreateMode(initialCreate(), "studio"), "event");
+  expect(leftEditor(fromStudio).screen).toBe("studio");
+  const fromCompose = openedEditor(withMode(initialCreate(), "text"), "poll");
+  expect(leftEditor(fromCompose).screen).toBe("compose");
 }
