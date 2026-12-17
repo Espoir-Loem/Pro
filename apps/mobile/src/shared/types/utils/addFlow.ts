@@ -7,6 +7,7 @@ import type {
   PollInput,
   SharedDocument,
 } from "../index";
+import type { VideoTrim } from "./videoEdit";
 
 export type AddKind = "video" | "photo" | "text" | "poll" | "document" | "event" | "offer";
 
@@ -34,6 +35,7 @@ export type AddDraft = {
   offer: JobOfferInput;
   photos: PhotoRef[];
   videoUri: CapturedUri | "";
+  videoTrim: VideoTrim;
   poll: PollInput;
   documentId: string;
   documents: SharedDocument[];
