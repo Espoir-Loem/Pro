@@ -1,12 +1,15 @@
 import { Image, Pressable, Text, View } from "react-native";
+import { placeholderImages } from "../data/placeholderImages";
 import { photoNextLabel, shutterLabel } from "../utils/capture";
 import { shutterCoreClass } from "../utils/createPage";
+import { customSwatch } from "../utils/customFilters";
 import { filterSwatch, isFiltered } from "../utils/filters";
 import { openGallery } from "../utils/mediaPicker";
-import { colors } from "../utils/theme";
-import type { PhotoRef } from "../types";
-import type { ShutterRowProps } from "../types/components/CreatePage";
-import { AppIcon } from "./AppIcon";
+import type {
+  GalleryStackProps,
+  ShutterRowProps,
+  StackPhotoProps,
+} from "../types/components/CreatePage";
 
 /** Gallery preview on the left, centred shutter ringed with the chosen filter, way to the review on the right. */
 export function CameraShutterRow({ flow, kind, capture }: ShutterRowProps) {
@@ -24,7 +27,13 @@ export function CameraShutterRow({ flow, kind, capture }: ShutterRowProps) {
 }
 
 function Shutter({ flow, capture, kind }: ShutterRowProps) {
-  const ring = isFiltered(flow.filter) ? { borderColor: filterSwatch(flow.filter) } : undefined;
+  const custom = flow.customFilters.find((preset) => preset.id === flow.customFilterId);
+  const ringColor = custom
+    ? customSwatch(custom.params)
+    : isFiltered(flow.filter)
+      ? filterSwatch(flow.filter)
+      : undefined;
+  const ring = ringColor ? { borderColor: ringColor } : undefined;
   return (
     <Pressable
       accessibilityRole="button"
@@ -53,31 +62,31 @@ function Gallery({ flow, kind }: Omit<ShutterRowProps, "capture">) {
   );
 }
 
-function GalleryStack({ photos }: { photos: PhotoRef[] }) {
-  const [top, under] = photos.slice(-2).reverse();
+const fallbackThumbs = [placeholderImages["workspace-wood"], placeholderImages["laptop-cafe"]];
+
+function GalleryStack({ photos }: GalleryStackProps) {
+  const [top, under] = galleryThumbs(photos);
   return (
     <View className="h-11 w-11">
-      {under ? <StackPhoto uri={under} className="left-0 top-1 h-9 w-9 opacity-60" /> : null}
-      {top ? <StackPhoto uri={top} className="right-0 h-10 w-10" /> : <GalleryIcon />}
+      {under !== undefined ? (
+        <StackPhoto source={under} className="left-0 top-1 h-9 w-9 opacity-60" />
+      ) : null}
+      {top !== undefined ? <StackPhoto source={top} className="right-0 h-10 w-10" /> : null}
     </View>
   );
 }
 
-function StackPhoto({ uri, className }: { uri: PhotoRef; className: string }) {
+function galleryThumbs(photos: string[]): (string | number)[] {
+  return photos.length > 0 ? photos.slice(-2).reverse() : fallbackThumbs;
+}
+
+function StackPhoto({ source, className }: StackPhotoProps) {
   return (
     <Image
-      source={{ uri }}
+      source={typeof source === "number" ? source : { uri: source }}
       className={`absolute rounded-lg border-2 border-play ${className}`}
       accessibilityIgnoresInvertColors
     />
-  );
-}
-
-function GalleryIcon() {
-  return (
-    <View className="h-11 w-11 items-center justify-center rounded-xl border-2 border-play">
-      <AppIcon name="photo" size={20} tintColor={colors.play} />
-    </View>
   );
 }
 
