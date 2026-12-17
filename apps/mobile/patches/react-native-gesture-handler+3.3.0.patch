@@ -1,0 +1,500 @@
+diff --git a/node_modules/react-native-gesture-handler/Package.swift b/node_modules/react-native-gesture-handler/Package.swift
+new file mode 100644
+index 0000000..adab157
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/Package.swift
+@@ -0,0 +1,108 @@
++// swift-tools-version: 6.0
++// AUTO-SCAFFOLDED by react-native spm scaffold — safe to edit & commit via patch-package.
++// AUTO-SCAFFOLDED-VERSION: 20
++// rn-xtool-scaffold-revision: 8
++// rn-xtool-swift-importer-paths: ["apple/Handlers","apple","shared/runtime","shared/shadowNodes/react/renderer/components/rngesturehandler_codegen","."]
++// Cache slot: 0.88.1/dual-flavor
++// rn-xtool-podspec-reader: reduced
++// Edit the contents below if needed and re-run `npx patch-package <dep-name>`
++// to persist across `npm install`. To regenerate from the podspec, remove
++// this file (or just this marker) and re-run `npx react-native spm scaffold`.
++//
++// Package references are plain relative paths, computed when this file was
++// scaffolded. They stay correct because the file is re-scaffolded per app
++// and cache slot, and any node_modules relayout reinstalls this package
++// (dropping the file) anyway.
++
++import PackageDescription
++
++let package = Package(
++    name: "RNGestureHandler",
++    platforms: [.iOS("16.4")],
++    products: [
++        .library(name: "RNGestureHandler", targets: ["RNGestureHandler"]),
++    ],
++    dependencies: [
++        .package(name: "ReactNative", path: "../../../../xcframeworks"),
++        .package(name: "React-GeneratedCode", path: "../../../ios"),
++        .package(name: "RNWorklets", path: "../RNWorklets"),
++    ],
++    targets: [
++        .target(
++            name: "RNGestureHandler",
++            dependencies: [.product(name: "ReactHeaders", package: "ReactNative"), .product(name: "ReactNativeHeaders", package: "ReactNative"), .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"), .product(name: "ReactAppHeaders", package: "React-GeneratedCode"), .product(name: "RNWorklets", package: "RNWorklets")],
++            path: ".",
++            sources: [
++                "apple/Handlers/RNFlingHandler.h",
++                "apple/Handlers/RNFlingHandler.m",
++                "apple/Handlers/RNForceTouchHandler.h",
++                "apple/Handlers/RNForceTouchHandler.m",
++                "apple/Handlers/RNHoverHandler.h",
++                "apple/Handlers/RNHoverHandler.m",
++                "apple/Handlers/RNLongPressHandler.h",
++                "apple/Handlers/RNLongPressHandler.m",
++                "apple/Handlers/RNManualHandler.h",
++                "apple/Handlers/RNManualHandler.m",
++                "apple/Handlers/RNNativeViewHandler.h",
++                "apple/Handlers/RNNativeViewHandler.mm",
++                "apple/Handlers/RNPanHandler.h",
++                "apple/Handlers/RNPanHandler.m",
++                "apple/Handlers/RNPinchHandler.h",
++                "apple/Handlers/RNPinchHandler.m",
++                "apple/Handlers/RNRotationHandler.h",
++                "apple/Handlers/RNRotationHandler.m",
++                "apple/Handlers/RNTapHandler.h",
++                "apple/Handlers/RNTapHandler.m",
++                "apple/RNGHStylusData.h",
++                "apple/RNGHStylusData.m",
++                "apple/RNGHTouchEventType.h",
++                "apple/RNGHUIKit.h",
++                "apple/RNGHVector.h",
++                "apple/RNGHVector.m",
++                "apple/RNGestureHandler.h",
++                "apple/RNGestureHandler.mm",
++                "apple/RNGestureHandlerActionType.h",
++                "apple/RNGestureHandlerButton.h",
++                "apple/RNGestureHandlerButton.mm",
++                "apple/RNGestureHandlerButtonComponentView.h",
++                "apple/RNGestureHandlerButtonComponentView.mm",
++                "apple/RNGestureHandlerDetector.h",
++                "apple/RNGestureHandlerDetector.mm",
++                "apple/RNGestureHandlerDirection.h",
++                "apple/RNGestureHandlerEventHandlerType.h",
++                "apple/RNGestureHandlerEvents.h",
++                "apple/RNGestureHandlerEvents.mm",
++                "apple/RNGestureHandlerManager.h",
++                "apple/RNGestureHandlerManager.mm",
++                "apple/RNGestureHandlerModule.h",
++                "apple/RNGestureHandlerModule.mm",
++                "apple/RNGestureHandlerNativeEventUtils.h",
++                "apple/RNGestureHandlerNativeEventUtils.mm",
++                "apple/RNGestureHandlerPointerEvents.h",
++                "apple/RNGestureHandlerPointerTracker.h",
++                "apple/RNGestureHandlerPointerTracker.mm",
++                "apple/RNGestureHandlerPointerType.h",
++                "apple/RNGestureHandlerRegistry.h",
++                "apple/RNGestureHandlerRegistry.m",
++                "apple/RNGestureHandlerRootViewComponentView.mm",
++                "apple/RNGestureHandlerState.h",
++                "apple/RNManualActivationRecognizer.h",
++                "apple/RNManualActivationRecognizer.m",
++                "apple/RNRootViewGestureRecognizer.h",
++                "apple/RNRootViewGestureRecognizer.m",
++                "shared/runtime/RNGHRuntimeDecorator.cpp",
++                "shared/runtime/RNGHRuntimeDecorator.h",
++                "shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/ComponentDescriptors.h",
++                "shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorComponentDescriptor.h",
++                "shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.cpp",
++                "shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.h",
++                "shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorState.h",
++            ],
++            publicHeadersPath: "include",
++            cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("apple/Handlers"), .headerSearchPath("apple"), .headerSearchPath("shared/runtime"), .headerSearchPath("shared/shadowNodes/react/renderer/components/rngesturehandler_codegen"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"])],
++            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("apple/Handlers"), .headerSearchPath("apple"), .headerSearchPath("shared/runtime"), .headerSearchPath("shared/shadowNodes/react/renderer/components/rngesturehandler_codegen"), .headerSearchPath("."), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
++            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
++        ),
++    ],
++    cxxLanguageStandard: .cxx20
++)
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/ComponentDescriptors.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/ComponentDescriptors.h
+new file mode 100644
+index 0000000..e4f3ab1
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/ComponentDescriptors.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/ComponentDescriptors.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/ComponentDescriptors.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNFlingHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNFlingHandler.h
+new file mode 100644
+index 0000000..e87d95f
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNFlingHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNFlingHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNFlingHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNForceTouchHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNForceTouchHandler.h
+new file mode 100644
+index 0000000..a83bddd
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNForceTouchHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNForceTouchHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNForceTouchHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHRuntimeDecorator.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHRuntimeDecorator.h
+new file mode 100644
+index 0000000..6c84b29
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHRuntimeDecorator.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGHRuntimeDecorator.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../shared/runtime/RNGHRuntimeDecorator.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHStylusData.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHStylusData.h
+new file mode 100644
+index 0000000..c4a1d55
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHStylusData.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGHStylusData.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGHStylusData.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHTouchEventType.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHTouchEventType.h
+new file mode 100644
+index 0000000..9ae107f
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHTouchEventType.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGHTouchEventType.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGHTouchEventType.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHUIKit.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHUIKit.h
+new file mode 100644
+index 0000000..7a2508f
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHUIKit.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGHUIKit.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGHUIKit.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHVector.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHVector.h
+new file mode 100644
+index 0000000..811ea8e
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGHVector.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGHVector.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGHVector.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandler.h
+new file mode 100644
+index 0000000..1c5054a
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerActionType.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerActionType.h
+new file mode 100644
+index 0000000..8f40985
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerActionType.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerActionType.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerActionType.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerButton.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerButton.h
+new file mode 100644
+index 0000000..5716a1c
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerButton.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerButton.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerButton.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerButtonComponentView.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerButtonComponentView.h
+new file mode 100644
+index 0000000..b332ae2
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerButtonComponentView.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerButtonComponentView.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerButtonComponentView.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetector.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetector.h
+new file mode 100644
+index 0000000..dfd6ad1
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetector.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerDetector.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerDetector.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorComponentDescriptor.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorComponentDescriptor.h
+new file mode 100644
+index 0000000..b08cbb9
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorComponentDescriptor.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerDetectorComponentDescriptor.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorComponentDescriptor.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorShadowNode.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorShadowNode.h
+new file mode 100644
+index 0000000..4f541df
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorShadowNode.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerDetectorShadowNode.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorShadowNode.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorState.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorState.h
+new file mode 100644
+index 0000000..55afc74
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDetectorState.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerDetectorState.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../shared/shadowNodes/react/renderer/components/rngesturehandler_codegen/RNGestureHandlerDetectorState.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDirection.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDirection.h
+new file mode 100644
+index 0000000..4e7bf1a
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerDirection.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerDirection.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerDirection.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerEventHandlerType.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerEventHandlerType.h
+new file mode 100644
+index 0000000..6506879
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerEventHandlerType.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerEventHandlerType.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerEventHandlerType.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerEvents.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerEvents.h
+new file mode 100644
+index 0000000..e915021
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerEvents.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerEvents.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerEvents.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerManager.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerManager.h
+new file mode 100644
+index 0000000..d24debd
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerManager.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerManager.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerManager.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerModule.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerModule.h
+new file mode 100644
+index 0000000..a951d79
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerModule.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerModule.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerModule.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerNativeEventUtils.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerNativeEventUtils.h
+new file mode 100644
+index 0000000..c76cdea
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerNativeEventUtils.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerNativeEventUtils.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerNativeEventUtils.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerEvents.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerEvents.h
+new file mode 100644
+index 0000000..2eb2512
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerEvents.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerPointerEvents.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerPointerEvents.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerTracker.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerTracker.h
+new file mode 100644
+index 0000000..7f076a7
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerTracker.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerPointerTracker.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerPointerTracker.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerType.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerType.h
+new file mode 100644
+index 0000000..930114f
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerPointerType.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerPointerType.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerPointerType.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerRegistry.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerRegistry.h
+new file mode 100644
+index 0000000..4388b12
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerRegistry.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerRegistry.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerRegistry.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerState.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerState.h
+new file mode 100644
+index 0000000..0c713d7
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNGestureHandlerState.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNGestureHandlerState.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNGestureHandlerState.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNHoverHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNHoverHandler.h
+new file mode 100644
+index 0000000..c95d2dc
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNHoverHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNHoverHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNHoverHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNLongPressHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNLongPressHandler.h
+new file mode 100644
+index 0000000..cd9964f
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNLongPressHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNLongPressHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNLongPressHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNManualActivationRecognizer.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNManualActivationRecognizer.h
+new file mode 100644
+index 0000000..b093855
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNManualActivationRecognizer.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNManualActivationRecognizer.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNManualActivationRecognizer.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNManualHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNManualHandler.h
+new file mode 100644
+index 0000000..dc7f510
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNManualHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNManualHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNManualHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNNativeViewHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNNativeViewHandler.h
+new file mode 100644
+index 0000000..8684a6b
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNNativeViewHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNNativeViewHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNNativeViewHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNPanHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNPanHandler.h
+new file mode 100644
+index 0000000..7bcf723
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNPanHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNPanHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNPanHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNPinchHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNPinchHandler.h
+new file mode 100644
+index 0000000..01aa14b
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNPinchHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNPinchHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNPinchHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNRootViewGestureRecognizer.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNRootViewGestureRecognizer.h
+new file mode 100644
+index 0000000..ebe7b7a
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNRootViewGestureRecognizer.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNRootViewGestureRecognizer.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/RNRootViewGestureRecognizer.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNRotationHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNRotationHandler.h
+new file mode 100644
+index 0000000..84bbc94
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNRotationHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNRotationHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNRotationHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNTapHandler.h b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNTapHandler.h
+new file mode 100644
+index 0000000..ff366a0
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/include/RNGestureHandler/RNTapHandler.h
+@@ -0,0 +1,4 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — the namespaced
++// spelling (<RNGestureHandler/RNTapHandler.h>) of the header,
++// matching how CocoaPods header maps expose it.
++#import "../../apple/Handlers/RNTapHandler.h"
+diff --git a/node_modules/react-native-gesture-handler/react-native-spm-prefix.h b/node_modules/react-native-gesture-handler/react-native-spm-prefix.h
+new file mode 100644
+index 0000000..af5cea0
+--- /dev/null
++++ b/node_modules/react-native-gesture-handler/react-native-spm-prefix.h
+@@ -0,0 +1,10 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — mirrors CocoaPods' default
++// prefix header so ObjC sources that rely on an implicit Foundation/UIKit
++// import compile under SPM (which has no prefix-header mechanism). Safe to
++// delete + regenerate via `npx react-native spm scaffold`.
++#ifdef __OBJC__
++#import <Foundation/Foundation.h>
++#if __has_include(<UIKit/UIKit.h>)
++#import <UIKit/UIKit.h>
++#endif
++#endif
