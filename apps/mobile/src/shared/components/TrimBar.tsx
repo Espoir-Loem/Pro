@@ -2,10 +2,20 @@ import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import type { LayoutChangeEvent } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
+import Animated, {
+  runOnJS,
+  useAnimatedReaction,
+  useAnimatedStyle,
+  useSharedValue,
+} from "react-native-reanimated";
 import type { SharedValue } from "react-native-reanimated";
 import { formatClipTime, minClipLength } from "../utils/videoEdit";
-import type { TrimBarProps, TrimHandleProps, HandleSide } from "../types/components/CreatePage";
+import type {
+  HandleSide,
+  TrimBarProps,
+  TrimHandleGestureProps,
+  TrimHandleProps,
+} from "../types/components/CreatePage";
 
 /** Two-handle range over the clip: the kept part stays filled between the handles. */
 export function TrimBar({ duration, trim, onChange }: TrimBarProps) {
@@ -17,9 +27,8 @@ export function TrimBar({ duration, trim, onChange }: TrimBarProps) {
     end.value = trim.end ?? duration;
   }, [duration, end, start, trim]);
   const onLayout = (event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width);
-  const settle = () => {
-    const endValue = end.value >= duration ? null : end.value;
-    onChange({ start: start.value, end: endValue });
+  const settle = (startValue: number, endValue: number) => {
+    onChange({ start: startValue, end: endValue >= duration ? null : endValue });
   };
   const range = { width, duration, start, end };
   const initials = { start: trim.start, end: trim.end ?? duration };
@@ -62,19 +71,13 @@ function Track({
 
 function Handle({ side, initial, width, duration, start, end, onSettled }: TrimHandleProps) {
   const position = useSharedValue(initial);
-  useEffect(() => {
-    position.value = side === "start" ? start.value : end.value;
-  }, [end, position, side, start]);
-  const gesture = Gesture.Pan()
-    .onChange((event) => {
-      const delta = width > 0 ? (event.changeX / width) * duration : 0;
-      position.value = clampHandle(position.value + delta, side, start, end, duration);
-    })
-    .onEnd(() => {
-      if (side === "start") start.value = position.value;
-      else end.value = position.value;
-      runOnJS(onSettled)();
-    });
+  useAnimatedReaction(
+    () => (side === "start" ? start.value : end.value),
+    (value) => {
+      position.value = value;
+    },
+  );
+  const gesture = useHandleGesture({ side, width, duration, start, end, position, onSettled });
   const style = useAnimatedStyle(() => ({
     left: `${fractionOf(position.value, duration)}%`,
   }));
@@ -90,7 +93,29 @@ function Handle({ side, initial, width, duration, start, end, onSettled }: TrimH
   );
 }
 
+function useHandleGesture({
+  side,
+  width,
+  duration,
+  start,
+  end,
+  position,
+  onSettled,
+}: TrimHandleGestureProps) {
+  return Gesture.Pan()
+    .onChange((event) => {
+      const delta = width > 0 ? (event.changeX / width) * duration : 0;
+      position.value = clampHandle(position.value + delta, side, start, end, duration);
+    })
+    .onEnd(() => {
+      if (side === "start") start.value = position.value;
+      else end.value = position.value;
+      runOnJS(onSettled)(start.value, end.value);
+    });
+}
+
 function fractionOf(value: number, duration: number): number {
+  "worklet";
   return (Math.max(0, value) / Math.max(duration, minClipLength)) * 100;
 }
 
