@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useRouter } from "expo-router";
-import { Pressable, Text, View } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { BlurView } from "expo-blur";
 import { useApp } from "../hooks/useApp";
 import { useFeedActionState } from "../hooks/useFeedActionState";
 import type { FeedActionControls } from "../types/hooks/useFeedActionState";
@@ -12,7 +13,6 @@ import { useSwipeToProfile } from "../hooks/useSwipeToProfile";
 import { profilePath } from "../utils/companyProfile";
 import { authorNameProps, creatorProfileProps } from "../utils/profileLink";
 import { rootProps } from "../utils/videoCard";
-import { formatDateAndCity } from "../utils/feedDate";
 import { squircle } from "../utils/squircle";
 import type { Video } from "../types";
 import type { SocialState } from "../types/hooks/useSocial";
@@ -87,7 +87,7 @@ function commentsProps(props: SceneProps) {
 
 function Caption({ video, social, onOpenComments }: CaptionProps & { social: SocialState }) {
   return (
-    <View className="absolute bottom-6 left-4 right-[68px]">
+    <View className="absolute bottom-3 left-4 right-17">
       <CaptionName video={video} social={social} />
       <CaptionDetails video={video} onOpenComments={onOpenComments} />
       <SoundLine video={video} />
@@ -101,9 +101,9 @@ function CaptionName({ video, social }: { video: Video; social: SocialState }) {
   const following = social.following.includes(video.author);
   const onPress = () => router.push(profilePath(video.author, accounts.accounts));
   return (
-    <View className="flex-row items-center gap-[6px]">
+    <View className="flex-row items-center gap-1.5">
       <Pressable {...authorNameProps(video.author, onPress)}>
-        <Text className="flex-shrink text-lg font-extrabold text-white">{video.author}</Text>
+        <Text className="shrink text-lg font-extrabold text-white">{video.author}</Text>
       </Pressable>
       <FollowButton following={following} onPress={() => social.toggleFollow(video.author)} />
     </View>
@@ -111,28 +111,15 @@ function CaptionName({ video, social }: { video: Video; social: SocialState }) {
 }
 
 function CaptionDetails({ video, onOpenComments }: CaptionProps) {
-  return (
-    <>
-      <CaptionDetailsTop video={video} onOpenComments={onOpenComments} />
-      <CaptionDetailsBottom video={video} />
-    </>
-  );
+  return <CaptionDetailsTop video={video} onOpenComments={onOpenComments} />;
 }
 
 function CaptionDetailsTop({ video, onOpenComments }: CaptionProps) {
   return (
     <>
-      <Text className="mt-[3px] text-sm text-white/80">{video.trade}</Text>
+      <Text className="mt-0.75 text-base text-white/80">{video.trade}</Text>
       <FeedDescription value={video.caption} onOpenComments={onOpenComments} />
     </>
-  );
-}
-
-function CaptionDetailsBottom({ video }: { video: Video }) {
-  return (
-    <Text className="mt-[3px] text-sm text-white/80">
-      {formatDateAndCity(video.publishedAt, video.city)}
-    </Text>
   );
 }
 
@@ -149,9 +136,11 @@ function CreatorProfile({ video }: { video: Video }) {
 }
 
 function FollowButton({ following, onPress }: { following: boolean; onPress: () => void }) {
+  if (following) return null;
   return (
     <Pressable hitSlop={8} {...followProps(following, onPress)}>
-      <Text className="text-sm font-extrabold text-white">{following ? "Suivi" : "Suivre"}</Text>
+      <BlurView intensity={30} tint="dark" style={StyleSheet.absoluteFill} />
+      <Text className="text-sm font-extrabold text-white">Suivre</Text>
     </Pressable>
   );
 }
@@ -162,7 +151,8 @@ function followProps(following: boolean, onPress: () => void) {
     accessibilityLabel: following ? "Ne plus suivre" : "Suivre",
     accessibilityState: { selected: following },
     onPress,
-    className: "min-h-[28px] items-center justify-center rounded-full border border-white/30 px-2",
+    className:
+      "min-h-[28px] items-center justify-center overflow-hidden rounded-full border border-white/30 px-2",
     style: squircle,
   };
 }
@@ -170,7 +160,7 @@ function followProps(following: boolean, onPress: () => void) {
 function SideActions(props: SideActionsProps) {
   const sharing = useShareCaption();
   return (
-    <View className="absolute bottom-[30px] right-3 items-center gap-[12px]">
+    <View className="absolute bottom-4 right-3 items-center gap-3">
       <CreatorProfile video={props.video} />
       <SideActionList {...props} onShare={() => sharing.share(props.video.caption)} />
       <ShareNotice message={sharing.notice} />
@@ -218,7 +208,7 @@ function sideActionProps(action: FeedAction, onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
     accessibilityState: { selected: action.active },
-    className: "my-2 items-center justify-center gap-[3px]",
+    className: "items-center justify-center gap-[3px]",
     onPress,
   };
 }
