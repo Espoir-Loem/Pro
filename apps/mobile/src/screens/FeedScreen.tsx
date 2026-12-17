@@ -135,7 +135,7 @@ function renderPage(
   social: SocialState,
   active: string | null,
 ) {
-  if (entry.kind === "post") return renderPost(entry.post, height, accounts, social);
+  if (entry.kind === "post") return renderPost(entry.post, height, accounts, social, active);
   return (
     <VideoFeedCard
       video={entry.video}
@@ -146,7 +146,13 @@ function renderPage(
   );
 }
 
-function renderPost(post: TextPost, height: number, accounts: Account[], social: SocialState) {
+function renderPost(
+  post: TextPost,
+  height: number,
+  accounts: Account[],
+  social: SocialState,
+  active: string | null,
+) {
   const author = authorOfPost(post, accounts);
   const following = social.following.includes(author);
   const onFollow = () => social.toggleFollow(author);
@@ -158,6 +164,8 @@ function renderPost(post: TextPost, height: number, accounts: Account[], social:
       following={following}
       onFollow={onFollow}
       height={height}
+      social={social}
+      active={post.id === active}
     />
   );
 }
