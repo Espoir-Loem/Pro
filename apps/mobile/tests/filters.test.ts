@@ -4,6 +4,7 @@ import {
   filterCss,
   filterLabel,
   filterMatrix,
+  filterSwatch,
   isFiltered,
   sweptFilter,
   bakedSize,
@@ -36,6 +37,7 @@ function testLookup() {
   expect(filterMatrix("mono")?.slice(0, 3)).toEqual([0.2126, 0.7152, 0.0722]);
   expect(filterCss("mono")).toBe("grayscale(1)");
   expect(filterLabel("warm")).toBe("Chaud");
+  expect(filterSwatch("warm")).toBe(cameraFilters[1]?.swatch);
 }
 
 function testSwipe() {
