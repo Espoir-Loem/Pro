@@ -1,102 +1,124 @@
-import { LinearGradient } from "expo-linear-gradient";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
-import { squircle } from "../utils/squircle";
+import { Pressable, Share, Text, View } from "react-native";
+import { BlurView } from "expo-blur";
+import { useCardMinHeight } from "../hooks/useCardMinHeight";
 import { placeholderImages } from "../data/placeholderImages";
-import { useAttendance } from "../hooks/useAttendance";
-import { attendeeLabel, eventDateParts } from "../utils/eventCard";
-import { colors, scrim } from "../utils/theme";
-import type { EventDateParts } from "../types/utils/eventCard";
-import type { EventCoverProps, EventFooterProps, Props } from "../types/components/EventCard";
+import {
+  attendeeSeeds,
+  dateChipLabel,
+  eventDateParts,
+  eventTint,
+  shareMessage,
+} from "../utils/eventCard";
+import { colors } from "../utils/theme";
+import type { DateCardProps, Props, ShareProps } from "../types/components/EventCard";
 import { AppIcon } from "./AppIcon";
+import { Avatar } from "./Avatar";
+import { HatchSeparator } from "./HatchSeparator";
 import { SquircleView } from "./SquircleView";
 
 export function EventCard({ event }: Props) {
-  const attendance = useAttendance(event.attendees);
+  const minHeight = useCardMinHeight();
   return (
-    <View className="overflow-hidden rounded-[24px] border border-line bg-surface" style={squircle}>
-      <EventCover event={event} date={eventDateParts(event.startsAt)} />
-      <TicketEdge />
-      <EventFooter event={event} attendance={attendance} />
-    </View>
-  );
-}
-
-function EventCover({ event, date }: EventCoverProps) {
-  return (
-    <View className="h-[300px] justify-between overflow-hidden p-4">
-      <Image
-        source={placeholderImages[event.cover]}
-        style={StyleSheet.absoluteFill}
-        resizeMode="cover"
-        accessibilityIgnoresInvertColors
-      />
-      <LinearGradient colors={scrim.photo} style={StyleSheet.absoluteFill} pointerEvents="none" />
-      <View className="flex-row items-start justify-between">
-        <DateBadge date={date} />
-        <Text className="overflow-hidden rounded-full bg-ink/55 px-3 py-1.5 text-sm font-bold text-play">
-          {event.trade}
-        </Text>
-      </View>
-      <View className="gap-1">
-        <Text className="text-sm font-semibold text-play/85">{`${date.weekday} · ${date.time}`}</Text>
-        <Text className="text-[26px] leading-8 font-extrabold text-play">{event.title}</Text>
-        <Text className="text-base text-play/85">Organisé par {event.host}</Text>
-      </View>
-    </View>
-  );
-}
-
-function DateBadge({ date }: { date: EventDateParts }) {
-  return (
-    <SquircleView radius={16} fill={colors.surface} className="min-w-[60px] items-center px-3 py-2">
-      <Text className="text-xs font-extrabold tracking-[1px] text-warm">{date.month}</Text>
-      <Text className="text-[28px] leading-8 font-extrabold text-ink">{date.day}</Text>
-    </SquircleView>
-  );
-}
-
-function TicketEdge() {
-  return (
-    <View className="h-5 justify-center" importantForAccessibility="no-hide-descendants">
-      <View className="mx-5 border-t border-dashed border-line" />
-      <View className="absolute -left-2.5 h-5 w-5 rounded-full border border-line bg-canvas" />
-      <View className="absolute -right-2.5 h-5 w-5 rounded-full border border-line bg-canvas" />
-    </View>
-  );
-}
-
-function EventFooter({ event, attendance }: EventFooterProps) {
-  return (
-    <View className="flex-row items-center gap-3 bg-surface px-4 pt-1 pb-4">
-      <View className="flex-1 gap-0.5">
-        <View className="flex-row items-center gap-1.5">
-          <AppIcon name="mappin" size={15} tintColor={colors.ink} />
-          <Text className="text-base font-bold text-ink">{event.place}</Text>
-        </View>
-        <Text className="text-sm text-muted">{attendeeLabel(attendance.count)}</Text>
-      </View>
-      <AttendButton attendance={attendance} />
-    </View>
-  );
-}
-
-function AttendButton({ attendance }: { attendance: EventFooterProps["attendance"] }) {
-  return (
-    <Pressable {...attendProps(attendance.going, attendance.toggle)}>
-      <Text
-        className={`text-base font-bold ${attendance.going ? "text-accent-ink" : "text-surface"}`}
+    <View>
+      <SquircleView
+        radius={26}
+        fill={eventTint(event.id)}
+        stroke={colors.line}
+        image={placeholderImages[event.cover]}
+        className="px-5 pt-5 pb-4"
+        style={{ minHeight }}
       >
-        {attendance.going ? "Inscrit" : "Je participe"}
-      </Text>
+        <View className="h-11 flex-row items-center justify-between">
+          <TopChip label={dateChipLabel(eventDateParts(event.startsAt))} />
+          <ShareButton event={event} />
+        </View>
+      </SquircleView>
+      <HatchSeparator className="w-full" />
+      <DateCard event={event} />
+    </View>
+  );
+}
+
+function TopChip({ label }: { label: string }) {
+  return (
+    <View className="overflow-hidden rounded-full">
+      <BlurView intensity={45} tint="default" blurMethod="dimezisBlurView">
+        <View className="bg-ink/45 px-3.5 py-2">
+          <Text className="text-[15px] font-semibold text-play">{label}</Text>
+        </View>
+      </BlurView>
+    </View>
+  );
+}
+
+function ShareButton({ event }: ShareProps) {
+  return (
+    <Pressable {...shareProps(event)}>
+      <View className="overflow-hidden rounded-full">
+        <BlurView intensity={45} tint="default" blurMethod="dimezisBlurView">
+          <View className="h-9 w-9 items-center justify-center bg-ink/45">
+            <AppIcon name="square.and.arrow.up" size={16} tintColor={colors.play} />
+          </View>
+        </BlurView>
+      </View>
     </Pressable>
   );
 }
 
-function attendProps(going: boolean, onPress: () => void) {
+function shareProps(event: ShareProps["event"]) {
   return {
     accessibilityRole: "button" as const,
-    accessibilityState: { selected: going },
-    onPress,
-    className: `h-11 justify-center rounded-full px-5 ${going ? "bg-accent-soft" : "bg-accent"}`,
+    accessibilityLabel: `Partager ${event.title}`,
+    onPress: () => void Share.share({ message: shareMessage(event) }),
   };
+}
+
+function DateCard({ event }: DateCardProps) {
+  return (
+    <SquircleView
+      radius={16}
+      fill={colors.surface}
+      stroke={colors.line}
+      className="w-full px-4 py-3"
+    >
+      <View className="flex-row items-stretch gap-3">
+        <View className="flex-1 gap-2">
+          <Text className="text-[15px] font-bold text-ink" numberOfLines={2}>
+            {event.title}
+          </Text>
+          <BandAuthor event={event} />
+        </View>
+        <AttendeeStack event={event} />
+      </View>
+    </SquircleView>
+  );
+}
+
+function BandAuthor({ event }: DateCardProps) {
+  return (
+    <View className="flex-row items-center gap-2">
+      <Avatar seed={event.host} size={24} />
+      <Text className="flex-1 text-xs text-muted" numberOfLines={1}>
+        {`${event.host} · ${event.place}`}
+      </Text>
+    </View>
+  );
+}
+
+function AttendeeStack({ event }: DateCardProps) {
+  const seeds = attendeeSeeds(event, event.attendees);
+  if (seeds.length === 0) return null;
+  return (
+    <View className="flex-row items-center self-center">
+      {seeds.map((seed, index) => (
+        <View
+          key={seed}
+          className={index === 0 ? "" : "-ml-4"}
+          style={{ zIndex: seeds.length - index }}
+        >
+          <Avatar seed={seed} size={36} />
+        </View>
+      ))}
+    </View>
+  );
 }
