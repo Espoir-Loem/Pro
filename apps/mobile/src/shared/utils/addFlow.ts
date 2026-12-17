@@ -48,6 +48,7 @@ function emptyAttachments() {
     photos: [],
     poll: { question: "", options: [...emptyPollOptions], days: pollDurations[1]?.days ?? 3 },
     documentId: sharedDocuments[0].id,
+    documents: [],
     event: { ...emptyEvent },
   };
 }
