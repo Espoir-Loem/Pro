@@ -1,9 +1,14 @@
 import { addSteps, emptyAddDraft, stepReady } from "./addFlow";
+import { customFilterSpec } from "./customFilters";
+import { filterSpec } from "./filters";
 import { documentOf, photoLimit } from "./mediaPost";
 import { textPostLimit, checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
 import type { CapturedUri } from "../types";
+import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import type { FeedSoundId } from "../types/utils/feedSound";
+import type { FilterEntry, FilterId, FilterSpec } from "../types/utils/filters";
+import type { CustomFilter } from "../types/utils/customFilters";
 import type { AddDraft, AddStep } from "../types/utils/addFlow";
 import type {
   AttachmentEditor,
@@ -13,13 +18,21 @@ import type {
   CreateScreenKey,
   CreateState,
   EditorStep,
+  FilterMedia,
 } from "../types/utils/createFlow";
+
+const initialMedia: FilterMedia = {
+  filter: "none",
+  customFilters: [],
+  customFilterId: null,
+  sound: null,
+  attachment: null,
+};
 
 /** Create page as it opens: the video camera, no filter, no sound, nothing captured. */
 export function initialCreate(): CreateState {
   const view = { screen: "camera", returnTo: "camera", mode: "video" } as const;
-  const media = { filter: "none", sound: null, attachment: null } as const;
-  return { ...view, ...media, draft: emptyAddDraft(), notice: "" };
+  return { ...view, ...initialMedia, draft: emptyAddDraft(), notice: "" };
 }
 
 /** Picks the sound laid over the next filmed video, or clears it. */
@@ -69,6 +82,65 @@ export function leftSounds(state: CreateState): CreateState {
 /** Keeps the chosen sound and returns to the screen that opened the sound page. */
 export function pickedSound(state: CreateState, sound: FeedSoundId | null): CreateState {
   return withScreen(withSound(state, sound), state.returnTo);
+}
+
+/** Picks a built-in filter, clearing any personal preset. */
+export function pickedFilter(state: CreateState, filter: FilterId): CreateState {
+  return { ...state, filter, customFilterId: null };
+}
+
+/** Picks a personal preset by its id, or clears it with null. */
+export function pickedCustomFilter(state: CreateState, id: string | null): CreateState {
+  return { ...state, customFilterId: id };
+}
+
+/** Saves a personal preset, replacing the one with the same id, and selects it. */
+export function savedCustomFilter(state: CreateState, preset: CustomFilter): CreateState {
+  const exists = state.customFilters.some((custom) => custom.id === preset.id);
+  const customFilters = exists
+    ? state.customFilters.map((custom) => (custom.id === preset.id ? preset : custom))
+    : [...state.customFilters, preset];
+  return { ...state, customFilters, customFilterId: preset.id };
+}
+
+/** Deletes a personal preset, clearing the selection when it was the active one. */
+export function deletedCustomFilter(state: CreateState, id: string): CreateState {
+  const customFilters = state.customFilters.filter((custom) => custom.id !== id);
+  const customFilterId = state.customFilterId === id ? null : state.customFilterId;
+  return { ...state, customFilters, customFilterId };
+}
+
+/** Presets read from the phone at start: the selection survives only if it still exists. */
+export function loadedCustomFilters(state: CreateState, customs: CustomFilter[]): CreateState {
+  const active = customs.some((custom) => custom.id === state.customFilterId);
+  return { ...state, customFilters: customs, customFilterId: active ? state.customFilterId : null };
+}
+
+/** Rendering form of the active filter: the personal preset when one is selected, else the built-in. */
+export function activeFilterSpec(state: CreateState): FilterSpec {
+  const custom = state.customFilters.find((preset) => preset.id === state.customFilterId);
+  return custom ? customFilterSpec(custom) : filterSpec(state.filter);
+}
+
+/** Whether a rail entry is the selected filter of the page. */
+export function entryIsActive(entry: FilterEntry, state: CreateState): boolean {
+  if (entry.custom) return state.customFilterId === entry.custom.id;
+  return state.customFilterId === null && state.filter === entry.builtin;
+}
+
+/** Selects a rail entry on the page flow. */
+export function pickFilterEntry(flow: CreateFlow, entry: FilterEntry): void {
+  if (entry.custom) flow.pickCustomFilter(entry.custom.id);
+  else if (entry.builtin) flow.chooseFilter(entry.builtin);
+}
+
+/** Long press of a rail entry: edits a personal preset, nothing on a built-in one. */
+export function editPresetHandler(
+  entry: FilterEntry,
+  onEdit: (preset: CustomFilter) => void,
+): (() => void) | undefined {
+  const custom = entry.custom;
+  return custom ? () => onEdit(custom) : undefined;
 }
 
 /** Moves to another screen of the page. */
