@@ -1,8 +1,9 @@
 import { useRef, useState } from "react";
 import { useIsFocused } from "expo-router";
-import { FlatList, Text, View } from "react-native";
+import { FlatList, View } from "react-native";
 import type { LayoutChangeEvent, ListRenderItemInfo } from "react-native";
 import { PostFeedCard } from "../shared/components/PostFeedCard";
+import { EmptyState } from "../shared/components/EmptyState";
 import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { useApp } from "../shared/hooks/useApp";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
@@ -50,8 +51,8 @@ function ScopedFeed({ source, posts, accounts, social, scope }: ScopedFeedProps)
 
 function FeedEmpty({ scope }: { scope: FeedScope }) {
   return (
-    <View className="flex-1 items-center justify-center bg-[#111318] px-8">
-      <Text className="text-center text-lg text-white/80">{emptyMessage(scope)}</Text>
+    <View className="flex-1 items-center justify-center bg-[#111318]">
+      <EmptyState tone="dark" title={emptyMessage(scope)} />
     </View>
   );
 }
