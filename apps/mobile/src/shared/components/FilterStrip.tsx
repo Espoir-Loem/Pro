@@ -8,7 +8,7 @@ export function FilterStrip({ active, onChoose }: FilterStripProps) {
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerClassName="gap-3 px-4"
+      contentContainerClassName="grow justify-center gap-3 px-4"
       accessibilityRole="radiogroup"
       accessibilityLabel="Filtres"
     >
