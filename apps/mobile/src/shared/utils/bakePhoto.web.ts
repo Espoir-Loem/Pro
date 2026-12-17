@@ -1,12 +1,12 @@
-import { bakedSize, filterCss, isFiltered } from "./filters";
+import { bakedSize } from "./filters";
 import { asCapturedUri } from "./capture";
 import type { CapturedUri, PhotoRef } from "../types";
-import type { FilterId } from "../types/utils/filters";
+import type { FilterSpec } from "../types/utils/filters";
 
 /** Writes the filter into the taken or picked photos with a canvas; Normal returns them untouched. */
-export async function bakePhotos(photos: PhotoRef[], filter: FilterId): Promise<PhotoRef[]> {
-  if (!isFiltered(filter)) return photos;
-  const css = filterCss(filter);
+export async function bakePhotos(photos: PhotoRef[], spec: FilterSpec): Promise<PhotoRef[]> {
+  if (spec.matrix === null) return photos;
+  const css = spec.css;
   return Promise.all(
     photos.map((photo) => bakeOne(photo, async (uri) => drawFiltered(await loadImage(uri), css))),
   );
