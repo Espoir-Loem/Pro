@@ -12,6 +12,8 @@ vi.mock("../../src/shared/utils/bakePhoto", () => bake);
 it("filme, applique le filtre et publie la vidéo", testVideo);
 it("écrit le filtre dans les photos avant l'écran de publication", testPhotos);
 it("joint un document au texte puis publie depuis l'éditeur", testComposer);
+it("revient au studio après l'éditeur d'un élément", testBarEditor);
+it("choisit un son depuis la page des sons", testSounds);
 
 function source(): CreateSource {
   const ok = () => true;
@@ -45,13 +47,36 @@ async function testPhotos() {
   expect(page.value.filter).toBe("none");
 }
 
+function testBarEditor() {
+  const page = renderHook(() => useCreateFlow(source()));
+  act(() => page.value.chooseMode("studio"));
+  act(() => page.value.openEditor("poll"));
+  expect(page.value.screen).toBe("poll");
+  act(() => page.value.leaveEditor());
+  expect(page.value.screen).toBe("studio");
+  act(() => page.value.leaveStudio());
+  expect(page.value.screen).toBe("camera");
+}
+
+function testSounds() {
+  const page = renderHook(() => useCreateFlow(source()));
+  act(() => page.value.openSounds());
+  expect(page.value.screen).toBe("sounds");
+  act(() => page.value.pickSound("rnb"));
+  expect(page.value).toMatchObject({ screen: "camera", sound: "rnb" });
+}
+
 function testComposer() {
   const target = source();
   const page = renderHook(() => useCreateFlow(target));
   act(() => page.value.chooseMode("text"));
-  act(() => page.value.openEditor("document"));
   act(() => page.value.attach("document"));
   act(() => page.value.patch({ body: "Mon CV" }));
   act(() => page.value.publish());
-  expect(target.onPublishPost).toHaveBeenCalledWith(expect.objectContaining({ body: "Mon CV" }));
+  expect(target.onPublishPost).toHaveBeenCalledWith(
+    expect.objectContaining({
+      body: "Mon CV",
+      attachment: expect.objectContaining({ kind: "document" }),
+    }),
+  );
 }
