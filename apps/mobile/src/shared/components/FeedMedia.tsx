@@ -4,6 +4,7 @@ import { videoSources } from "../data/videoSources";
 import { useFeedPlayback } from "../hooks/useFeedPlayback";
 import { useFeedSound } from "../hooks/useFeedSound";
 import { useToggle } from "../hooks/useToggle";
+import { useTrimLoop } from "../hooks/useVideoPlayback";
 import { filteredSource } from "../utils/filters";
 import { soundLine, soundOf } from "../utils/feedSound";
 import type {
@@ -25,6 +26,7 @@ export function FeedMedia({ video, active }: FeedMediaProps) {
   const playing = active && !paused.value;
   useFeedPlayback(player, playing, sound !== null);
   useFeedSound(sound, playing);
+  useTrimLoop(uri === null ? player : null, video.trim);
   return (
     <>
       <FeedPicture video={video} player={player} uri={uri} paused={!playing} />
@@ -36,7 +38,9 @@ export function FeedMedia({ video, active }: FeedMediaProps) {
 
 function FeedPicture({ video, player, uri, paused }: FeedPictureProps) {
   if (uri !== null)
-    return <FilteredVideo uri={uri} filter={video.filter ?? "none"} paused={paused} />;
+    return (
+      <FilteredVideo uri={uri} filter={video.filter ?? "none"} trim={video.trim} paused={paused} />
+    );
   if (videoSources[video.id] === undefined) {
     return (
       <View
