@@ -1,5 +1,7 @@
 import { Pressable, ScrollView, Text, useWindowDimensions, View } from "react-native";
+import { useSoundPreview } from "../hooks/useSoundPreview";
 import { reviewActionLabel } from "../utils/createPage";
+import { soundLabel } from "../utils/feedSound";
 import type { CreateStageProps } from "../types/components/CreatePage";
 import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import { FilteredImage } from "./FilteredImage";
@@ -10,12 +12,15 @@ import { SafeStage } from "./SafeStage";
 
 /** What was filmed or photographed, full screen, with the filters to try before going on. */
 export function ReviewStage({ flow }: CreateStageProps) {
+  const filmed = flow.draft.videoUri !== "";
+  useSoundPreview(filmed ? flow.sound : null);
   return (
     <View className="flex-1 bg-black">
       <ReviewMedia flow={flow} />
       <SafeStage>
-        <View className="flex-row px-4 pt-2">
+        <View className="flex-row items-center justify-between px-4 pt-2">
           <RoundButton label="Refaire" icon="chevron.left" onPress={flow.retake} />
+          {filmed ? <SoundPick flow={flow} /> : null}
         </View>
         <View className="gap-4 pb-2">
           <FilterStrip active={flow.filter} onChoose={flow.chooseFilter} />
@@ -34,6 +39,20 @@ export function ReviewStage({ flow }: CreateStageProps) {
         </View>
       </SafeStage>
     </View>
+  );
+}
+
+function SoundPick({ flow }: { flow: CreateFlow }) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Choisir un son"
+      onPress={flow.openSounds}
+      hitSlop={8}
+      className="rounded-full border border-play/40 px-4 py-2"
+    >
+      <Text className="text-xs font-semibold text-play">{soundLabel(flow.sound)}</Text>
+    </Pressable>
   );
 }
 
