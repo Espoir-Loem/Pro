@@ -1,13 +1,13 @@
 import { ImageFormat, Skia } from "@shopify/react-native-skia";
 import type { SkImage } from "@shopify/react-native-skia";
-import { bakedSize, filterMatrix } from "./filters";
+import { bakedSize } from "./filters";
 import { asCapturedUri } from "./capture";
 import type { CapturedUri, PhotoRef } from "../types";
-import type { ColorMatrix, FilterId } from "../types/utils/filters";
+import type { ColorMatrix, FilterSpec } from "../types/utils/filters";
 
 /** Writes the filter into the taken or picked photos with Skia; Normal returns them untouched. */
-export async function bakePhotos(photos: PhotoRef[], filter: FilterId): Promise<PhotoRef[]> {
-  const matrix = filterMatrix(filter);
+export async function bakePhotos(photos: PhotoRef[], spec: FilterSpec): Promise<PhotoRef[]> {
+  const matrix = spec.matrix;
   if (matrix === null) return photos;
   return Promise.all(photos.map((photo) => bakeOne(photo, (uri) => bakePhoto(uri, matrix))));
 }
