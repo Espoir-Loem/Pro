@@ -12,9 +12,11 @@ import type { SharedValue } from "react-native-reanimated";
 import { formatClipTime, minClipLength } from "../utils/videoEdit";
 import type {
   HandleSide,
+  TrimBarGestureProps,
   TrimBarProps,
   TrimHandleGestureProps,
   TrimHandleProps,
+  TrimTrackProps,
 } from "../types/components/CreatePage";
 
 /** Two-handle range over the clip: the kept part stays filled between the handles. */
@@ -25,21 +27,24 @@ export function TrimBar({ duration, trim, onChange }: TrimBarProps) {
   useEffect(() => {
     start.value = trim.start;
     end.value = trim.end ?? duration;
-  }, [duration, end, start, trim]);
+  }, [duration, trim]);
   const onLayout = (event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width);
   const settle = (startValue: number, endValue: number) => {
     onChange({ start: startValue, end: endValue >= duration ? null : endValue });
   };
   const range = { width, duration, start, end };
   const initials = { start: trim.start, end: trim.end ?? duration };
+  const barGesture = useBarGesture({ width, duration, start, end });
   return (
     <View className="gap-1">
       <TrimLabels trim={trim} duration={duration} />
-      <View onLayout={onLayout} className="h-9 justify-center">
-        <Track start={start} end={end} duration={duration} />
-        <Handle {...range} side="start" initial={initials.start} onSettled={settle} />
-        <Handle {...range} side="end" initial={initials.end} onSettled={settle} />
-      </View>
+      <GestureDetector gesture={barGesture}>
+        <View onLayout={onLayout} className="h-11">
+          <Track start={start} end={end} duration={duration} />
+          <Handle {...range} side="start" initial={initials.start} onSettled={settle} />
+          <Handle {...range} side="end" initial={initials.end} onSettled={settle} />
+        </View>
+      </GestureDetector>
     </View>
   );
 }
@@ -53,17 +58,13 @@ function TrimLabels({ trim, duration }: Pick<TrimBarProps, "trim" | "duration">)
   );
 }
 
-function Track({
-  start,
-  end,
-  duration,
-}: Omit<TrimHandleProps, "side" | "width" | "initial" | "onSettled">) {
+function Track({ start, end, duration }: TrimTrackProps) {
   const style = useAnimatedStyle(() => ({
     left: `${fractionOf(start.value, duration)}%`,
     width: `${fractionOf(end.value - start.value, duration)}%`,
   }));
   return (
-    <View className="h-1 rounded-full bg-play/30">
+    <View className="self-center h-1 rounded-full bg-play/30">
       <Animated.View style={style} className="h-1 rounded-full bg-play" />
     </View>
   );
@@ -84,8 +85,8 @@ function Handle({ side, initial, width, duration, start, end, onSettled }: TrimH
   return (
     <GestureDetector gesture={gesture}>
       <Animated.View
-        style={style}
-        className="-ml-2.5 h-9 w-5 items-center justify-center rounded-full bg-play"
+        style={[style, { top: 0 }]}
+        className="absolute h-11 w-11 items-center justify-center rounded-full bg-play"
       >
         <View className="h-5 w-1 rounded-full bg-ink" />
       </Animated.View>
@@ -106,12 +107,26 @@ function useHandleGesture({
     .onChange((event) => {
       const delta = width > 0 ? (event.changeX / width) * duration : 0;
       position.value = clampHandle(position.value + delta, side, start, end, duration);
+      if (side === "start") start.value = position.value;
+      else end.value = position.value;
     })
     .onEnd(() => {
       if (side === "start") start.value = position.value;
       else end.value = position.value;
       runOnJS(onSettled)(start.value, end.value);
     });
+}
+
+function useBarGesture({ width, duration, start, end }: TrimBarGestureProps) {
+  return Gesture.Pan().onChange((event) => {
+    if (width <= 0) return;
+    const delta = (event.changeX / width) * duration;
+    if (delta < 0) {
+      start.value = clampHandle(start.value + delta, "start", start, end, duration);
+    } else {
+      end.value = clampHandle(end.value + delta, "end", start, end, duration);
+    }
+  });
 }
 
 function fractionOf(value: number, duration: number): number {
