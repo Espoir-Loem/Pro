@@ -1,5 +1,7 @@
+import type { useVideo } from "@shopify/react-native-skia";
 import type { ReactNode } from "react";
 import type { Animated } from "react-native";
+import type { SharedValue } from "react-native-reanimated";
 import type { CameraCapture } from "../hooks/useCameraCapture";
 import type { CreateFlow } from "../hooks/useCreateFlow";
 import type { CameraKind } from "../utils/capture";
@@ -13,6 +15,7 @@ import type {
 } from "../utils/createFlow";
 import type { ModeTone } from "../utils/createPage";
 import type { FilterEntry, FilterId, FilterSpec } from "../utils/filters";
+import type { VideoTrim } from "../utils/videoEdit";
 import type {
   CustomFilter,
   CustomFilterParams,
@@ -70,6 +73,9 @@ export type FilteredVideoProps = {
   filter: FilterId | undefined;
   paused: boolean;
   spec?: FilterSpec;
+  trim?: VideoTrim | undefined;
+  volume?: number | undefined;
+  onDuration?: ((seconds: number) => void) | undefined;
 };
 
 export type FilteredImageProps = { uri: string | number; filter: FilterId; spec?: FilterSpec };
@@ -127,7 +133,6 @@ export type FilterParamRowProps = {
 };
 
 export type GalleryStackProps = { photos: string[] };
-
 export type StackPhotoProps = { source: string | number; className: string };
 
 export type FilterCreateButtonProps = { onPress: () => void };
@@ -160,4 +165,64 @@ export type CameraSideRailsProps = {
   flow: CreateFlow;
   controls: CameraOptionsControls;
   editor: FilterEditorControls;
+};
+
+export type TrimBarProps = {
+  duration: number;
+  trim: VideoTrim;
+  onChange: (trim: VideoTrim) => void;
+};
+
+export type HandleSide = "start" | "end";
+
+export type VideoSize = { width: number; height: number };
+
+export type VideoSizeSetter = (width: number, height: number) => void;
+
+export type SkiaVideo = ReturnType<typeof useVideo>;
+
+export type TrimmedSkiaProps = {
+  video: SkiaVideo;
+  trim: VideoTrim | undefined;
+  seek: SharedValue<number | null>;
+  onDuration?: ((seconds: number) => void) | undefined;
+};
+
+export type TrimHandleProps = {
+  side: HandleSide;
+  width: number;
+  duration: number;
+  start: SharedValue<number>;
+  end: SharedValue<number>;
+  onSettled: () => void;
+};
+
+export type VolumeRowProps = { label: string; value: number; onChange: (value: number) => void };
+
+export type ReviewMediaProps = {
+  flow: CreateFlow;
+  spec: FilterSpec;
+  volume: number;
+  onDuration: (seconds: number) => void;
+};
+
+export type ReviewMix = {
+  video: number;
+  chosen: number;
+  setVideo: (value: number) => void;
+  setChosen: (value: number) => void;
+};
+
+export type SoundMixProps = {
+  trim: VideoTrim;
+  duration: number;
+  mix: ReviewMix;
+  onTrim: (trim: VideoTrim) => void;
+};
+
+export type ReviewActionsProps = {
+  flow: CreateFlow;
+  editor: FilterEditorControls;
+  mix: ReviewMix;
+  duration: number;
 };
