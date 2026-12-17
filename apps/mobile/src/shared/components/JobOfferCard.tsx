@@ -1,5 +1,6 @@
 import { Pressable, Text, View } from "react-native";
 import { useToggle } from "../hooks/useToggle";
+import { EmptyState } from "./EmptyState";
 import { formatFeedDate } from "../utils/feedDate";
 import {
   deadlineChipClass,
@@ -75,9 +76,7 @@ function SalaryChip({ salary }: { salary: SalaryRange }) {
   if (!salaryLabel(salary)) return null;
   return (
     <View className="rounded-full bg-ink/[0.07] px-3.5 py-2">
-      <Text className="text-[15px] font-semibold text-ink">
-        {salaryLabel(salary)}
-      </Text>
+      <Text className="text-[15px] font-semibold text-ink">{salaryLabel(salary)}</Text>
     </View>
   );
 }
@@ -167,7 +166,7 @@ function cardProps(offer: JobOffer, pageName: string, onPress: () => void) {
 export function JobOfferEmpty({ label }: { label: string }) {
   return (
     <SquircleView radius={26} fill={colors.surface} stroke={colors.line} className="mt-4 p-5">
-      <Text className="text-base text-muted">{label}</Text>
+      <EmptyState title={label} />
     </SquircleView>
   );
 }
