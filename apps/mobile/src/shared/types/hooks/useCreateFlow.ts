@@ -10,10 +10,11 @@ import type {
 import type { AddDraft } from "../utils/addFlow";
 import type {
   AttachmentEditor,
-  CaptureMode,
   ComposerAttachment,
+  CreateMode,
   CreateState,
   ModeChoice,
+  StudioChoice,
   ToolChoice,
 } from "../utils/createFlow";
 import type { FeedSoundId } from "../utils/feedSound";
@@ -43,10 +44,13 @@ export type CreateFlow = CreateState &
   DraftEditor & {
     modes: ModeChoice[];
     tools: ToolChoice[];
+    studio: StudioChoice[];
     busy: boolean;
-    chooseMode: (mode: CaptureMode) => void;
+    chooseMode: (mode: CreateMode) => void;
     chooseFilter: (filter: FilterId) => void;
-    chooseSound: (sound: FeedSoundId | null) => void;
+    openSounds: () => void;
+    leaveSounds: () => void;
+    pickSound: (sound: FeedSoundId | null) => void;
     captureVideo: (uri: CapturedUri) => void;
     capturePhoto: (uri: CapturedUri) => void;
     pickPhotos: (uris: CapturedUri[]) => void;
@@ -57,6 +61,7 @@ export type CreateFlow = CreateState &
     openEditor: (editor: AttachmentEditor) => void;
     attach: (kind: ComposerAttachment) => void;
     leaveEditor: () => void;
+    leaveStudio: () => void;
     detach: () => void;
     publish: () => void;
     close: () => void;
