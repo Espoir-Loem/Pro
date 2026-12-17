@@ -13,13 +13,13 @@ export function VolumeRow({ label, value, onChange }: VolumeRowProps) {
       <View className="flex-row items-center gap-1">
         <Step
           icon="minus"
-          label={`Baisser ${label}`}
+          label={`Diminuer ${label}`}
           onPress={() => onChange(Math.max(0, value - step))}
         />
         <Text className="w-10 text-center text-sm text-play">{value}%</Text>
         <Step
           icon="plus"
-          label={`Monter ${label}`}
+          label={`Augmenter ${label}`}
           onPress={() => onChange(Math.min(100, value + step))}
         />
       </View>
