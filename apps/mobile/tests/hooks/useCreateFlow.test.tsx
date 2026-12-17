@@ -9,6 +9,12 @@ const bake = vi.hoisted(() => ({
 }));
 vi.mock("../../src/shared/utils/bakePhoto", () => bake);
 
+const storage = vi.hoisted(() => ({
+  getItem: vi.fn(async () => null),
+  setItem: vi.fn(async () => undefined),
+}));
+vi.mock("@react-native-async-storage/async-storage", () => ({ default: storage }));
+
 it("filme, applique le filtre et publie la vidéo", testVideo);
 it("écrit le filtre dans les photos avant l'écran de publication", testPhotos);
 it("joint un document au texte puis publie depuis l'éditeur", testComposer);
