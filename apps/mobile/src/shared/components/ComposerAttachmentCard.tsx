@@ -1,5 +1,6 @@
 import { Image, Pressable, Text, View } from "react-native";
 import { attachmentSummary } from "../utils/createChoices";
+import { attachmentEditor } from "../utils/createFlow";
 import { colors } from "../utils/theme";
 import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import type { AttachmentCardProps } from "../types/components/CreatePage";
@@ -32,13 +33,14 @@ function PhotoRow({ photos }: { photos: CreateFlow["draft"]["photos"] }) {
 
 function AttachmentHead({ flow, kind }: AttachmentCardProps) {
   const summary = attachmentSummary(kind, flow.draft);
+  const editor = attachmentEditor(kind);
   return (
     <View className="flex-row items-start gap-3">
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={`Modifier : ${summary.title}`}
-        disabled={kind === "photo"}
-        onPress={() => kind !== "photo" && flow.openEditor(kind)}
+        disabled={editor === null}
+        onPress={() => editor && flow.openEditor(editor)}
         className="flex-1 gap-1"
       >
         <Text className="text-base font-bold text-ink">{summary.title}</Text>
