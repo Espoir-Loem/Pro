@@ -83,7 +83,10 @@ function captureInput(flow: CreateFlow, kind: CameraKind, options: CameraOptions
 function MirroredViewfinder({ kind, capture, spec, mirrored }: MirroredViewfinderProps) {
   const flipped = mirrored && capture.facing === "front";
   return (
-    <View className="flex-1" style={flipped ? { transform: [{ scaleX: -1 }] } : undefined}>
+    <View
+      className="absolute inset-0"
+      style={flipped ? { transform: [{ scaleX: -1 }] } : undefined}
+    >
       <Viewfinder kind={kind} capture={capture} spec={spec} />
     </View>
   );
