@@ -12,20 +12,22 @@ import { AccountFormSheet } from "../shared/components/AccountFormSheet";
 import type { AccountFormMode } from "../shared/types/components/AccountFormSheet";
 import { AccountSwitcher } from "../shared/components/AccountSwitcher";
 import { MascotEditor } from "../shared/components/MascotEditor";
-import { Avatar } from "../shared/components/Avatar";
+import { ExperienceList } from "../shared/components/ExperienceList";
+import { PortfolioGrid } from "../shared/components/PortfolioGrid";
+import { ProfileHero } from "../shared/components/ProfileHero";
+import { portfolioOf } from "../shared/utils/portfolio";
 import { RoleEditor } from "../shared/components/RoleEditor";
 import { TextPostList } from "../shared/components/TextPostList";
 import { useApp } from "../shared/hooks/useApp";
 import type { AccountsState } from "../shared/types/hooks/useAccounts";
-import type { Account, AccountInput, Stat } from "../shared/types";
+import type { Account, AccountInput, Portfolio, Stat } from "../shared/types";
 import type { BodyProps, FormProps } from "../shared/types/screens/ProfileScreen";
 
 export function ProfileScreen() {
   const { accounts: state } = useApp();
   const [formMode, setFormMode] = useState<AccountFormMode | null>(null);
   return (
-    <ScreenScroll padded={false}>
-      <View className="h-[92px] bg-accent-ink" />
+    <ScreenScroll padded={false} headerPadding={false}>
       <ProfileBody state={state} onCreate={setFormMode} />
       <ProfileForm mode={formMode} state={state} onClose={() => setFormMode(null)} />
     </ScreenScroll>
@@ -33,19 +35,35 @@ export function ProfileScreen() {
 }
 
 function ProfileBody({ state, onCreate }: BodyProps) {
+  const portfolio = portfolioOf(state.activeAccount.id);
   return (
     <>
-      <Identity account={state.activeAccount} />
+      <ProfileHero {...heroProps(state.activeAccount, portfolio)} />
+      <ProfileSummary state={state} />
+      <PortfolioGrid works={portfolio.works} />
+      <ExperienceList experiences={portfolio.experiences} />
+      <SectionTitle label="Comptes et rôles" />
       <AccountSwitcher {...switcherProps(state, onCreate)} />
       <ProfilePanels state={state} />
     </>
   );
 }
 
+function heroProps(account: Account, portfolio: Portfolio) {
+  return {
+    account,
+    portfolio,
+    roleLabel: accountKindLabel(account) + " · " + roleLabels[account.role],
+  };
+}
+
+function SectionTitle({ label }: { label: string }) {
+  return <Text className="mx-4 mt-8 mb-1 text-xl font-extrabold text-ink">{label}</Text>;
+}
+
 function ProfilePanels({ state }: { state: AccountsState }) {
   return (
     <>
-      <ProfileSummary state={state} />
       <ProfileRole state={state} />
       <MascotEditor
         value={state.activeAccount.mascot}
@@ -115,45 +133,9 @@ function submit(state: AccountsState) {
   };
 }
 
-function Identity({ account }: { account: Account }) {
-  return (
-    <View className="-mt-8 items-center gap-1">
-      <Avatar {...avatarProps(account)} />
-      <IdentityName account={account} />
-      <IdentityKind account={account} />
-      <IdentityPlace account={account} />
-    </View>
-  );
-}
-
-function avatarProps(account: Account) {
-  return { seed: account.name, animal: account.mascot, size: 64 };
-}
-
-function IdentityName({ account }: { account: Account }) {
-  return <Text className="mt-2 text-2xl font-extrabold text-ink">{account.name}</Text>;
-}
-
-function IdentityKind({ account }: { account: Account }) {
-  const label = accountKindLabel(account) + " · " + roleLabels[account.role];
-  return (
-    <Text className="text-sm font-extrabold tracking-[0.6px] text-accent-ink uppercase">
-      {label}
-    </Text>
-  );
-}
-
-function IdentityPlace({ account }: { account: Account }) {
-  return (
-    <Text className="text-base text-muted">
-      {account.trade}, {account.city}
-    </Text>
-  );
-}
-
 function StatsRow({ stats }: { stats: Stat[] }) {
   return (
-    <View className="mx-4 mt-4 flex-row rounded-[14px] border border-line bg-surface py-3">
+    <View className="mx-4 mt-6 flex-row border-y border-line py-4">
       {stats.map((stat) => (
         <StatCell key={stat.label} stat={stat} />
       ))}
@@ -163,9 +145,9 @@ function StatsRow({ stats }: { stats: Stat[] }) {
 
 function StatCell({ stat }: { stat: Stat }) {
   return (
-    <View className="flex-1 items-center gap-[2px]">
+    <View className="flex-1 items-center gap-0.5">
       <Text className="text-xl font-extrabold text-ink">{stat.value}</Text>
-      <Text className="text-sm tracking-[0.6px] text-muted uppercase">{stat.label}</Text>
+      <Text className="text-sm text-muted">{stat.label}</Text>
     </View>
   );
 }
@@ -173,9 +155,9 @@ function StatCell({ stat }: { stat: Stat }) {
 function AboutCard({ account }: { account: Account }) {
   const bio = account.bio.length > 0 ? account.bio : "Aucune présentation pour ce compte.";
   return (
-    <View className="mx-4 mt-4 gap-[6px] rounded-[14px] border border-line bg-surface p-3">
-      <Text className="text-base font-extrabold text-ink">À propos</Text>
-      <Text className="text-base text-muted">{bio}</Text>
+    <View className="mx-4 mt-8 gap-2">
+      <Text className="text-xl font-extrabold text-ink">À propos</Text>
+      <Text className="text-base leading-6 text-ink">{bio}</Text>
     </View>
   );
 }
