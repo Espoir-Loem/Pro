@@ -6,7 +6,7 @@ import { filterCss } from "../utils/filters";
 import type { FilteredVideoProps } from "../types/components/CreatePage";
 
 /** Filmed video in the browser, its filter given as a CSS filter. */
-export function FilteredVideo({ uri, filter, paused }: FilteredVideoProps) {
+export function FilteredVideo({ uri, filter, paused, spec }: FilteredVideoProps) {
   const player = useVideoPlayer(uri, setupPlayer);
   useEffect(() => {
     if (paused) player.pause();
@@ -15,7 +15,7 @@ export function FilteredVideo({ uri, filter, paused }: FilteredVideoProps) {
   return (
     <VideoView
       player={player}
-      style={[StyleSheet.absoluteFill, { filter: filterCss(filter) }]}
+      style={[StyleSheet.absoluteFill, { filter: spec ? spec.css : filterCss(filter) }]}
       contentFit="cover"
       nativeControls={false}
     />
