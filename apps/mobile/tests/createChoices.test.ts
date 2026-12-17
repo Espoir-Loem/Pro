@@ -4,26 +4,48 @@ import {
   composerTools,
   createModes,
   editorTitle,
+  studioChoices,
 } from "../src/shared/utils/createChoices";
 import { emptyAddDraft } from "../src/shared/utils/addFlow";
 
 const person = { accountKind: "personal", canPublish: true, canPublishOffer: false } as const;
 const company = { accountKind: "organization", canPublish: true, canPublishOffer: true } as const;
 
-it("propose Vidéo, Photo et Texte sous la caméra", testModes);
-it("réserve l'offre aux organisations dans la barre d'outils", testTools);
+it("propose Vidéo, Photo, Texte et Créer sous la caméra", testModes);
+it("liste les créations de Pro studio", testStudio);
+it("marque bientôt les créations à venir", testStudioSoon);
+it("verrouille Job selon le droit de publier une offre", testStudioRights);
+it("garde PDF et Sondage dans la barre d'outils du composeur", testTools);
 it("titre chaque éditeur plein écran", testTitles);
 it("résume l'élément joint au texte", testSummary);
 
 function testModes() {
-  expect(createModes(person).map((mode) => mode.title)).toEqual(["Vidéo", "Photo", "Texte"]);
-  expect(createModes({ ...person, canPublish: false }).every((mode) => mode.locked)).toBe(true);
+  const titles = createModes(person).map((mode) => mode.title);
+  expect(titles).toEqual(["Vidéo", "Photo", "Texte", "Créer"]);
+  const blocked = createModes({ ...person, canPublish: false });
+  expect(blocked.filter((mode) => mode.mode !== "studio").every((mode) => mode.locked)).toBe(true);
+}
+
+const studioKeys = ["video", "photo", "flyer", "document", "poll", "event", "offer", "audio"];
+
+function testStudio() {
+  expect(studioChoices(company).map((choice) => choice.key)).toEqual(studioKeys);
+}
+
+function testStudioSoon() {
+  const soon = studioChoices(company).filter((choice) => choice.soon);
+  expect(soon.map((choice) => choice.key)).toEqual(["flyer", "audio"]);
+}
+
+function testStudioRights() {
+  expect(studioChoices(company).find((choice) => choice.key === "offer")?.locked).toBe(false);
+  expect(studioChoices(person).find((choice) => choice.key === "offer")?.locked).toBe(true);
 }
 
 function testTools() {
-  expect(composerTools(person).map((tool) => tool.kind)).not.toContain("offer");
-  expect(composerTools(company).at(-1)).toMatchObject({ kind: "offer", locked: false });
-  expect(composerTools({ ...company, canPublishOffer: false }).at(-1)?.locked).toBe(true);
+  expect(composerTools(company).map((tool) => tool.kind)).toEqual(["photo", "poll", "document"]);
+  expect(composerTools(person).map((tool) => tool.kind)).toContain("document");
+  expect(composerTools({ ...company, canPublish: false }).every((tool) => tool.locked)).toBe(true);
 }
 
 function testTitles() {
