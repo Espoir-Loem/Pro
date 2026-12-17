@@ -8,6 +8,7 @@ import { salaryRange } from "./jobSalary";
 import { checkJobOffer, jobTitleLimit, jobTitleMin } from "./jobs";
 import { checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
+import { fullTrim } from "./videoEdit";
 import type { EventInput, JobOfferInput, VideoInput } from "../types";
 import type { AddDraft, AddKind, AddStep, AddStepKey, StepCheck } from "../types/utils/addFlow";
 
@@ -36,6 +37,7 @@ export function emptyAddDraft(): AddDraft {
   return {
     posterId: videoPosters[0].id,
     videoUri: "",
+    videoTrim: fullTrim,
     caption: "",
     body: "",
     ...emptyAttachments(),
