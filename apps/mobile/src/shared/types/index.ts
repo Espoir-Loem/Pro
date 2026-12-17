@@ -9,6 +9,8 @@ export type FeedScope = "for-you" | "following" | "company";
 
 export type FeedScopeOption = { key: FeedScope; label: string };
 
+import type { VideoTrim } from "./utils/videoEdit";
+
 export type Video = {
   id: string;
   author: string;
@@ -25,6 +27,8 @@ export type Video = {
   source?: CapturedUri;
   /** Look applied when the filmed video plays; the file itself stays untouched. */
   filter?: FilterId;
+  /** Kept part of the filmed video when it plays, set at creation. */
+  trim?: VideoTrim;
 };
 
 export type Person = {
@@ -213,6 +217,8 @@ export type VideoInput = {
   filter?: FilterId;
   /** Sound laid over the filmed video when it plays, chosen at creation. */
   sound?: FeedSoundId;
+  /** Kept part of the filmed video when it plays, chosen at creation. */
+  trim?: VideoTrim;
 };
 
 export type CommentCheck = { ok: true; body: string } | { ok: false; reason: "empty" | "too_long" };
