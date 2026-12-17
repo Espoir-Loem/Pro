@@ -5,11 +5,11 @@ import { filterMatrix, videoFrameRect } from "../utils/filters";
 import type { FilteredVideoProps } from "../types/components/CreatePage";
 
 /** Filmed video drawn by Skia with the filter of its author, filling its parent. */
-export function FilteredVideo({ uri, filter, paused }: FilteredVideoProps) {
+export function FilteredVideo({ uri, filter, paused, spec }: FilteredVideoProps) {
   const [size, setSize] = useState({ width: 0, height: 0 });
   const video = useVideo(uri, { looping: true, paused, volume: 0 });
   const rect = videoFrameRect(size.width, size.height, video.rotation);
-  const matrix = filterMatrix(filter);
+  const matrix = spec ? spec.matrix : filterMatrix(filter);
   return (
     <View style={StyleSheet.absoluteFill} onLayout={(event) => setSize(event.nativeEvent.layout)}>
       <Canvas style={StyleSheet.absoluteFill}>
