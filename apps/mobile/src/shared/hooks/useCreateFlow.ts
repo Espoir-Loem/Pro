@@ -1,22 +1,30 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { bakePhotos } from "../utils/bakePhoto";
 import { composerTools, createModes, studioChoices } from "../utils/createChoices";
 import {
+  activeFilterSpec,
   attached,
+  deletedCustomFilter,
   detached,
   initialCreate,
   leftEditor,
   leftSounds,
+  loadedCustomFilters,
   openedEditor,
   openedSounds,
+  pickedCustomFilter,
+  pickedFilter,
   pickedSound,
   retaken,
+  savedCustomFilter,
   withCreateMode,
   withPhotoTaken,
   withPhotosPicked,
   withScreen,
   withVideo,
 } from "../utils/createFlow";
+import { parseCustomFilters } from "../utils/customFilters";
 import { sendCreation } from "../utils/createSend";
 import type { CapturedUri, PhotoRef } from "../types";
 import type { AddDraft } from "../types/utils/addFlow";
@@ -29,6 +37,7 @@ import type {
 } from "../types/utils/createFlow";
 import type { FeedSoundId } from "../types/utils/feedSound";
 import type { FilterId } from "../types/utils/filters";
+import type { CustomFilter } from "../types/utils/customFilters";
 import type {
   CreateContext,
   CreateFlow,
@@ -41,6 +50,7 @@ import type {
 export function useCreateFlow(source: CreateSource): CreateFlow {
   const [state, setState] = useState<CreateState>(initialCreate);
   const [busy, setBusy] = useState(false);
+  useCustomFiltersSync(setState, state.customFilters);
   const flow = { ...state, busy, ...lists(source), ...actions(setState) };
   return { ...flow, ...sending({ state, source, setState, setBusy }) };
 }
@@ -58,6 +68,7 @@ function actions(setState: SetCreate) {
     ...editor(setState),
     ...navigation(setState),
     ...choices(setState),
+    ...filters(setState),
     ...sounds(setState),
     ...capture(setState),
   };
@@ -108,9 +119,18 @@ function choices(setState: SetCreate) {
   const set = (update: (current: CreateState) => CreateState) => setState(update);
   return {
     chooseMode: (mode: CreateMode) => set((current) => withCreateMode(current, mode)),
-    chooseFilter: (filter: FilterId) => set((current) => ({ ...current, filter })),
+    chooseFilter: (filter: FilterId) => set((current) => pickedFilter(current, filter)),
     openEditor: (editor: AttachmentEditor) => set((current) => openedEditor(current, editor)),
     attach: (kind: ComposerAttachment) => set((current) => attached(current, kind)),
+  };
+}
+
+function filters(setState: SetCreate) {
+  return {
+    pickCustomFilter: (id: string | null) => setState((current) => pickedCustomFilter(current, id)),
+    saveCustomFilter: (preset: CustomFilter) =>
+      setState((current) => savedCustomFilter(current, preset)),
+    deleteCustomFilter: (id: string) => setState((current) => deletedCustomFilter(current, id)),
   };
 }
 
@@ -137,14 +157,18 @@ const bakeNotice = "Le filtre n'a pas pu être appliqué. Réessayez.";
 function toPost(state: CreateState, setState: SetCreate, setBusy: (busy: boolean) => void) {
   if (state.mode !== "photo") return setState((current) => withScreen(current, "post"));
   setBusy(true);
-  bakePhotos(state.draft.photos, state.filter)
+  bakePhotos(state.draft.photos, activeFilterSpec(state))
     .then((photos) => setState((current) => baked(current, photos)))
     .catch(() => setState((current) => ({ ...current, notice: bakeNotice })))
     .finally(() => setBusy(false));
 }
 
 function baked(current: CreateState, photos: PhotoRef[]): CreateState {
-  return { ...withScreen(withDraft(current, { photos }), "post"), filter: "none" };
+  return {
+    ...withScreen(withDraft(current, { photos }), "post"),
+    filter: "none",
+    customFilterId: null,
+  };
 }
 
 const refusedNotice = "Publication refusée. Vérifiez le contenu puis réessayez.";
@@ -156,4 +180,24 @@ function publish(state: CreateState, source: CreateSource, setState: SetCreate) 
   }
   setState(initialCreate);
   source.onClose();
+}
+
+const customFiltersKey = "pro.customFilters.v1";
+
+function useCustomFiltersSync(setState: SetCreate, customs: CustomFilter[]) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => loadCustomFilters(setState, setReady), []);
+  useEffect(() => persistCustomFilters(ready, customs), [customs, ready]);
+}
+
+function loadCustomFilters(setState: SetCreate, setReady: (ready: boolean) => void) {
+  AsyncStorage.getItem(customFiltersKey)
+    .then((text) => setState((current) => loadedCustomFilters(current, parseCustomFilters(text))))
+    .then(() => setReady(true))
+    .catch(() => setReady(true));
+}
+
+function persistCustomFilters(ready: boolean, customs: CustomFilter[]) {
+  if (ready)
+    void AsyncStorage.setItem(customFiltersKey, JSON.stringify(customs)).catch(() => undefined);
 }
