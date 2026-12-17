@@ -1,6 +1,7 @@
 import { addSteps, emptyAddDraft, stepReady } from "./addFlow";
 import { customFilterSpec } from "./customFilters";
 import { filterSpec } from "./filters";
+import { fullTrim } from "./videoEdit";
 import { documentOf, photoLimit } from "./mediaPost";
 import { textPostLimit, checkTextPost } from "./textPost";
 import { checkVideoCaption } from "./videoPost";
@@ -150,7 +151,7 @@ export function withScreen(state: CreateState, screen: CreateScreenKey): CreateS
 
 /** Keeps the filmed or picked video and shows it full screen. */
 export function withVideo(state: CreateState, videoUri: CapturedUri): CreateState {
-  return withScreen(withDraft(state, { videoUri, photos: [] }), "review");
+  return withScreen(withDraft(state, { videoUri, videoTrim: fullTrim, photos: [] }), "review");
 }
 
 /** Adds a photo taken with the camera, four at most, staying on the camera. */
@@ -168,7 +169,7 @@ export function withPhotosPicked(state: CreateState, uris: CapturedUri[]): Creat
 
 /** Drops what was captured and goes back to the camera. */
 export function retaken(state: CreateState): CreateState {
-  return withScreen(withDraft(state, { videoUri: "", photos: [] }), "camera");
+  return withScreen(withDraft(state, { videoUri: "", videoTrim: fullTrim, photos: [] }), "camera");
 }
 
 /** Joins the edited element to the text and returns to the composer. */
