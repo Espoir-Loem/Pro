@@ -5,6 +5,7 @@ import type {
   JobOfferInput,
   PhotoRef,
   PollInput,
+  SharedDocument,
 } from "../index";
 
 export type AddKind = "video" | "photo" | "text" | "poll" | "document" | "event" | "offer";
@@ -35,6 +36,7 @@ export type AddDraft = {
   videoUri: CapturedUri | "";
   poll: PollInput;
   documentId: string;
+  documents: SharedDocument[];
   event: EventInput;
 };
 
