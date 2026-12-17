@@ -10,7 +10,7 @@ export function toggleFeedAction(state: FeedActionState, key: FeedActionKey): Fe
 }
 
 export function feedActions(
-  video: Video,
+  video: Pick<Video, "likes" | "comments">,
   state: FeedActionState = initialFeedActionState,
   comments: string = video.comments,
 ): FeedAction[] {
@@ -25,7 +25,7 @@ function shareAction(): FeedAction {
   return { key: "share", icon: "square.and.arrow.up", label: "Partager", value: "", active: false };
 }
 
-function likeAction(video: Video, state: FeedActionState): FeedAction {
+function likeAction(video: Pick<Video, "likes" | "comments">, state: FeedActionState): FeedAction {
   return {
     key: "like",
     icon: state.liked ? "heart.fill" : "heart",
