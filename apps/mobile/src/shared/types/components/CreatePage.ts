@@ -188,6 +188,19 @@ export type TrimmedSkiaProps = {
   onDuration?: ((seconds: number) => void) | undefined;
 };
 
+export type TrimBarGestureProps = {
+  width: number;
+  duration: number;
+  start: SharedValue<number>;
+  end: SharedValue<number>;
+};
+
+export type TrimTrackProps = {
+  start: SharedValue<number>;
+  end: SharedValue<number>;
+  duration: number;
+};
+
 export type TrimHandleProps = {
   side: HandleSide;
   initial: number;
