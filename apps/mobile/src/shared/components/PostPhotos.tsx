@@ -5,32 +5,34 @@ import { squircle } from "../utils/squircle";
 import type { PhotoRef } from "../types";
 import type { PhotosProps } from "../types/components/PostAttachment";
 
-const pageHeight = 320;
+const fallbackHeight = 320;
 
-/** Photos of a post as a swipeable carousel, one photo per page. */
-export function PostPhotos({ photos }: PhotosProps) {
+export function PostPhotos({ photos, height }: PhotosProps) {
   const { size, onLayout } = useLayoutSize();
+  const pageHeight = height ?? fallbackHeight;
   return (
-    <View onLayout={onLayout} className="overflow-hidden rounded-[12px]" style={squircle}>
+    <View
+      onLayout={onLayout}
+      className={height ? "flex-1 bg-[#111318]" : "overflow-hidden rounded-[12px]"}
+      style={height ? undefined : squircle}
+    >
       <FlatList
         data={photos}
         keyExtractor={photoKey}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        renderItem={(info) => <PhotoPage photo={info.item} width={size.width} />}
+        renderItem={(info) => (
+          <PhotoPage photo={info.item} width={size.width} height={pageHeight} />
+        )}
       />
     </View>
   );
 }
 
-function PhotoPage({ photo, width }: { photo: PhotoRef; width: number }) {
+function PhotoPage({ photo, width, height }: { photo: PhotoRef; width: number; height: number }) {
   return (
-    <Image
-      source={photoSource(photo)}
-      style={{ width, height: pageHeight }}
-      accessibilityIgnoresInvertColors
-    />
+    <Image source={photoSource(photo)} style={{ width, height }} accessibilityIgnoresInvertColors />
   );
 }
 
