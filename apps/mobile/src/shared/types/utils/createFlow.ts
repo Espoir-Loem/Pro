@@ -1,4 +1,5 @@
 import type { AddDraft, AddStep, AddStepKey } from "./addFlow";
+import type { SymbolName } from "../components/AppIcon";
 import type { FeedSoundId } from "./feedSound";
 import type { FilterId } from "./filters";
 
@@ -6,12 +7,16 @@ export type CaptureMode = "video" | "photo" | "text";
 
 export type ComposerAttachment = "photo" | "poll" | "document" | "event" | "offer";
 
-export type AttachmentEditor = Exclude<ComposerAttachment, "photo">;
+export type AttachmentEditor = Exclude<ComposerAttachment, "photo" | "document">;
 
-export type CreateScreenKey = "camera" | "review" | "post" | "compose" | AttachmentEditor;
+export type CreateMode = CaptureMode | "studio";
+
+export type CreateScreenKey =
+  "camera" | "review" | "post" | "compose" | "sounds" | "studio" | AttachmentEditor;
 
 export type CreateState = {
   screen: CreateScreenKey;
+  returnTo: CreateScreenKey;
   mode: CaptureMode;
   filter: FilterId;
   sound: FeedSoundId | null;
@@ -20,7 +25,7 @@ export type CreateState = {
   notice: string;
 };
 
-export type ModeChoice = { mode: CaptureMode; title: string; locked: boolean };
+export type ModeChoice = { mode: CreateMode; title: string; locked: boolean };
 
 export type ToolChoice = {
   kind: ComposerAttachment;
@@ -31,6 +36,20 @@ export type ToolChoice = {
 
 export type AttachmentSummary = { title: string; detail: string };
 
-export type EditorStepKey = Exclude<AddStepKey, "visual" | "caption" | "body" | "photos">;
+export type StudioKey =
+  "video" | "photo" | "flyer" | "document" | "poll" | "event" | "offer" | "audio";
+
+export type StudioChoice = {
+  key: StudioKey;
+  title: string;
+  icon: SymbolName;
+  locked: boolean;
+  soon: boolean;
+};
+
+export type EditorStepKey = Exclude<
+  AddStepKey,
+  "visual" | "caption" | "body" | "photos" | "document"
+>;
 
 export type EditorStep = AddStep & { key: EditorStepKey };
