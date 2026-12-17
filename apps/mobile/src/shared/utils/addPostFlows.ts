@@ -28,7 +28,7 @@ export const postChecks: Record<PostStepKey, StepCheck> = {
   photos: (draft) => draft.photos.length > 0,
   pollQuestion: (draft) => checkPoll(draft.poll).ok,
   pollDuration: (draft) => pollDurations.some((duration) => duration.days === draft.poll.days),
-  document: (draft) => documentOf(draft.documentId) !== null,
+  document: (draft) => documentOf(draft.documentId, draft.documents) !== null,
 };
 
 function pollInputOf({ poll }: AddDraft): PostInput | null {
@@ -41,7 +41,7 @@ function pollInputOf({ poll }: AddDraft): PostInput | null {
 }
 
 function documentInputOf(draft: AddDraft): PostInput | null {
-  const document = documentOf(draft.documentId);
+  const document = documentOf(draft.documentId, draft.documents);
   return document ? { body: draft.caption, attachment: { kind: "document", document } } : null;
 }
 
