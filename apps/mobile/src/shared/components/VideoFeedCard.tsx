@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useRouter } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { BlurView } from "expo-blur";
+import { LinearGradient } from "expo-linear-gradient";
 import { useApp } from "../hooks/useApp";
 import { useFeedActionState } from "../hooks/useFeedActionState";
 import type { FeedActionControls } from "../types/hooks/useFeedActionState";
@@ -14,6 +15,7 @@ import { profilePath } from "../utils/companyProfile";
 import { authorNameProps, creatorProfileProps } from "../utils/profileLink";
 import { rootProps } from "../utils/videoCard";
 import { squircle } from "../utils/squircle";
+import { scrim } from "../utils/theme";
 import type { Video } from "../types";
 import type { SocialState } from "../types/hooks/useSocial";
 import { AppIcon } from "./AppIcon";
@@ -63,9 +65,20 @@ function VideoFeedScene(props: SceneProps) {
   return (
     <>
       <FeedMedia video={props.video} active={props.active && !props.commentsOpen} />
+      <FeedScrim />
       <VideoFeedOverlay {...props} commentCount={count} />
       <CommentsSheet {...commentsProps(props)} />
     </>
+  );
+}
+
+function FeedScrim() {
+  return (
+    <LinearGradient
+      colors={scrim.feed}
+      className="absolute bottom-0 left-0 right-0 h-72"
+      pointerEvents="none"
+    />
   );
 }
 
@@ -208,7 +221,7 @@ function sideActionProps(action: FeedAction, onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
     accessibilityState: { selected: action.active },
-    className: "items-center justify-center gap-[3px]",
+    className: "min-h-11 min-w-11 items-center justify-center gap-[3px]",
     onPress,
   };
 }
