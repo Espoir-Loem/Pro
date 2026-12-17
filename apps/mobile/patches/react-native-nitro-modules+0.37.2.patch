@@ -1,0 +1,360 @@
+diff --git a/node_modules/react-native-nitro-modules/Package.swift b/node_modules/react-native-nitro-modules/Package.swift
+new file mode 100644
+index 0000000..9fd82dd
+--- /dev/null
++++ b/node_modules/react-native-nitro-modules/Package.swift
+@@ -0,0 +1,155 @@
++// swift-tools-version: 6.4;(experimentalMultiLang)
++// AUTO-SCAFFOLDED by react-native spm scaffold — safe to edit & commit via patch-package.
++// AUTO-SCAFFOLDED-VERSION: 20
++// rn-xtool-scaffold-revision: 8
++// rn-xtool-swift-importer-paths: ["apple/core/core","apple/core/threading","apple/core/utils","apple/turbomodule","cpp/core/core","cpp/core/entrypoint","cpp/core/jsi","cpp/core/platform","cpp/core/prototype","cpp/core/registry","cpp/core/templates","cpp/core/threading","cpp/core/utils","cpp/threading","cpp/views",".","rn-spm-swift"]
++// Cache slot: 0.88.1/dual-flavor
++// rn-xtool-podspec-reader: reduced
++// Edit the contents below if needed and re-run `npx patch-package <dep-name>`
++// to persist across `npm install`. To regenerate from the podspec, remove
++// this file (or just this marker) and re-run `npx react-native spm scaffold`.
++//
++// Package references are plain relative paths, computed when this file was
++// scaffolded. They stay correct because the file is re-scaffolded per app
++// and cache slot, and any node_modules relayout reinstalls this package
++// (dropping the file) anyway.
++
++import PackageDescription
++
++// Mixed Swift + Objective-C target (one SwiftPM mixed-language target). Objective-C
++// finds NitroModules-Swift.h in the directory Swift Build writes it to,
++// which belongs to the root build: the build passes it in
++// RN_SPM_SWIFT_HEADERS_DIR. Swift sees the module's Objective-C through
++// rn-spm-swift/umbrella.h.
++let rnSpmSwiftHeadersDir = Context.environment["RN_SPM_SWIFT_HEADERS_DIR"]
++    ?? (Context.packageDirectory + "/.build/out/Intermediates.noindex/GeneratedModuleMaps-iphoneos")
++let rnSpmBridgingHeader = Context.packageDirectory + "/rn-spm-swift/umbrella.h"
++
++let package = Package(
++    name: "NitroModules",
++    platforms: [.iOS("16.4")],
++    products: [
++        .library(name: "NitroModules", targets: ["NitroModules"]),
++    ],
++    dependencies: [
++        .package(name: "ReactNative", path: "../../../../xcframeworks"),
++        .package(name: "React-GeneratedCode", path: "../../../ios"),
++    ],
++    targets: [
++        .target(
++            name: "NitroModules",
++            dependencies: [.product(name: "ReactHeaders", package: "ReactNative"), .product(name: "ReactNativeHeaders", package: "ReactNative"), .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"), .product(name: "ReactAppHeaders", package: "React-GeneratedCode")],
++            path: ".",
++            sources: [
++                "apple/core/core/AnyMap.swift",
++                "apple/core/core/ArrayBuffer.swift",
++                "apple/core/core/ArrayBufferHolder.hpp",
++                "apple/core/core/HybridObject.swift",
++                "apple/core/core/Null.swift",
++                "apple/core/core/Promise.swift",
++                "apple/core/core/PromiseHolder.hpp",
++                "apple/core/core/RuntimeError.swift",
++                "apple/core/platform/NitroLogger.cpp",
++                "apple/core/platform/ThreadUtils.cpp",
++                "apple/core/threading/UIThreadDispatcher.cpp",
++                "apple/core/threading/UIThreadDispatcher.hpp",
++                "apple/core/utils/AnyMapUtils.hpp",
++                "apple/core/utils/Date+fromChrono.swift",
++                "apple/core/utils/DateToChronoDate.hpp",
++                "apple/core/utils/MemoryHelper.swift",
++                "apple/core/utils/Result.hpp",
++                "apple/core/utils/RuntimeError.hpp",
++                "apple/core/utils/SwiftClosure.hpp",
++                "apple/core/utils/SwiftClosure.swift",
++                "apple/turbomodule/NativeNitroModules+NewArch.mm",
++                "apple/turbomodule/NativeNitroModules+OldArch.mm",
++                "apple/turbomodule/NativeNitroModules.h",
++                "apple/views/HybridView.swift",
++                "apple/views/RecyclableView.swift",
++                "cpp/core/core/AnyMap.cpp",
++                "cpp/core/core/AnyMap.hpp",
++                "cpp/core/core/ArrayBuffer.cpp",
++                "cpp/core/core/ArrayBuffer.hpp",
++                "cpp/core/core/BoxedHybridObject.cpp",
++                "cpp/core/core/BoxedHybridObject.hpp",
++                "cpp/core/core/HybridFunction.hpp",
++                "cpp/core/core/HybridObject.cpp",
++                "cpp/core/core/HybridObject.hpp",
++                "cpp/core/core/Null.hpp",
++                "cpp/core/core/Promise.cpp",
++                "cpp/core/core/Promise.hpp",
++                "cpp/core/entrypoint/HybridNitroModulesProxy.cpp",
++                "cpp/core/entrypoint/HybridNitroModulesProxy.hpp",
++                "cpp/core/entrypoint/InstallNitro.cpp",
++                "cpp/core/entrypoint/InstallNitro.hpp",
++                "cpp/core/jsi/JSICache.cpp",
++                "cpp/core/jsi/JSICache.hpp",
++                "cpp/core/jsi/JSIConverter+AnyMap.hpp",
++                "cpp/core/jsi/JSIConverter+ArrayBuffer.hpp",
++                "cpp/core/jsi/JSIConverter+Date.hpp",
++                "cpp/core/jsi/JSIConverter+Exception.hpp",
++                "cpp/core/jsi/JSIConverter+Function.hpp",
++                "cpp/core/jsi/JSIConverter+HostObject.hpp",
++                "cpp/core/jsi/JSIConverter+NativeState.hpp",
++                "cpp/core/jsi/JSIConverter+Null.hpp",
++                "cpp/core/jsi/JSIConverter+Optional.hpp",
++                "cpp/core/jsi/JSIConverter+Promise.hpp",
++                "cpp/core/jsi/JSIConverter+Tuple.hpp",
++                "cpp/core/jsi/JSIConverter+UnorderedMap.hpp",
++                "cpp/core/jsi/JSIConverter+Variant.hpp",
++                "cpp/core/jsi/JSIConverter+Vector.hpp",
++                "cpp/core/jsi/JSIConverter.hpp",
++                "cpp/core/jsi/JSIHelpers.hpp",
++                "cpp/core/platform/NitroLogger.hpp",
++                "cpp/core/platform/ThreadUtils.hpp",
++                "cpp/core/prototype/HybridObjectPrototype.cpp",
++                "cpp/core/prototype/HybridObjectPrototype.hpp",
++                "cpp/core/prototype/Prototype.hpp",
++                "cpp/core/prototype/PrototypeChain.hpp",
++                "cpp/core/registry/HybridObjectRegistry.cpp",
++                "cpp/core/registry/HybridObjectRegistry.hpp",
++                "cpp/core/templates/CountTrailingOptionals.hpp",
++                "cpp/core/templates/FutureType.hpp",
++                "cpp/core/templates/InstanceMethod.hpp",
++                "cpp/core/templates/IsFunctionProp.hpp",
++                "cpp/core/templates/IsSharedPtrTo.hpp",
++                "cpp/core/templates/PromiseType.hpp",
++                "cpp/core/templates/TypeIndex.hpp",
++                "cpp/core/threading/Dispatcher.cpp",
++                "cpp/core/threading/Dispatcher.hpp",
++                "cpp/core/threading/ThreadPool.cpp",
++                "cpp/core/threading/ThreadPool.hpp",
++                "cpp/core/utils/AssertPromiseState.hpp",
++                "cpp/core/utils/BorrowingReference.hpp",
++                "cpp/core/utils/CommonGlobals.cpp",
++                "cpp/core/utils/CommonGlobals.hpp",
++                "cpp/core/utils/FastVectorCopy.hpp",
++                "cpp/core/utils/JSCallback.hpp",
++                "cpp/core/utils/NitroDefines.hpp",
++                "cpp/core/utils/NitroHash.hpp",
++                "cpp/core/utils/NitroTypeInfo.cpp",
++                "cpp/core/utils/NitroTypeInfo.hpp",
++                "cpp/core/utils/PropNameIDCache.cpp",
++                "cpp/core/utils/PropNameIDCache.hpp",
++                "cpp/core/utils/ReferenceState.hpp",
++                "cpp/core/utils/WeakReference+Borrowing.hpp",
++                "cpp/core/utils/WeakReference.hpp",
++                "cpp/threading/CallInvokerDispatcher.hpp",
++                "cpp/views/CachedProp.hpp",
++                "cpp/views/RawPropsCompat.cpp",
++                "cpp/views/RawPropsCompat.hpp",
++                "cpp/views/ReactNativeCore.hpp",
++                "cpp/views/ReactProp.hpp",
++                "cpp/views/ViewComponentDescriptor.hpp",
++                "cpp/views/ViewPropsHolderState.hpp",
++            ],
++            publicHeadersPath: "cpp",
++            cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("apple/core/core"), .headerSearchPath("apple/core/threading"), .headerSearchPath("apple/core/utils"), .headerSearchPath("apple/turbomodule"), .headerSearchPath("cpp/core/core"), .headerSearchPath("cpp/core/entrypoint"), .headerSearchPath("cpp/core/jsi"), .headerSearchPath("cpp/core/platform"), .headerSearchPath("cpp/core/prototype"), .headerSearchPath("cpp/core/registry"), .headerSearchPath("cpp/core/templates"), .headerSearchPath("cpp/core/threading"), .headerSearchPath("cpp/core/utils"), .headerSearchPath("cpp/threading"), .headerSearchPath("cpp/views"), .headerSearchPath("."), .headerSearchPath("rn-spm-swift"), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .unsafeFlags(["-I", rnSpmSwiftHeadersDir])],
++            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("apple/core/core"), .headerSearchPath("apple/core/threading"), .headerSearchPath("apple/core/utils"), .headerSearchPath("apple/turbomodule"), .headerSearchPath("cpp/core/core"), .headerSearchPath("cpp/core/entrypoint"), .headerSearchPath("cpp/core/jsi"), .headerSearchPath("cpp/core/platform"), .headerSearchPath("cpp/core/prototype"), .headerSearchPath("cpp/core/registry"), .headerSearchPath("cpp/core/templates"), .headerSearchPath("cpp/core/threading"), .headerSearchPath("cpp/core/utils"), .headerSearchPath("cpp/threading"), .headerSearchPath("cpp/views"), .headerSearchPath("."), .headerSearchPath("rn-spm-swift"), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .unsafeFlags(["-I", rnSpmSwiftHeadersDir]), .unsafeFlags(["-std=c++20"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
++            swiftSettings: [.unsafeFlags(["-import-objc-header", rnSpmBridgingHeader])],
++            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
++        ),
++    ],
++    swiftLanguageModes: [.v5],
++    cxxLanguageStandard: .cxx20
++)
+diff --git a/node_modules/react-native-nitro-modules/Package@swift-6.5.swift b/node_modules/react-native-nitro-modules/Package@swift-6.5.swift
+new file mode 100644
+index 0000000..60d70df
+--- /dev/null
++++ b/node_modules/react-native-nitro-modules/Package@swift-6.5.swift
+@@ -0,0 +1,155 @@
++// swift-tools-version: 6.5
++// AUTO-SCAFFOLDED by react-native spm scaffold — safe to edit & commit via patch-package.
++// AUTO-SCAFFOLDED-VERSION: 20
++// rn-xtool-scaffold-revision: 8
++// rn-xtool-swift-importer-paths: ["apple/core/core","apple/core/threading","apple/core/utils","apple/turbomodule","cpp/core/core","cpp/core/entrypoint","cpp/core/jsi","cpp/core/platform","cpp/core/prototype","cpp/core/registry","cpp/core/templates","cpp/core/threading","cpp/core/utils","cpp/threading","cpp/views",".","rn-spm-swift"]
++// Cache slot: 0.88.1/dual-flavor
++// rn-xtool-podspec-reader: reduced
++// Edit the contents below if needed and re-run `npx patch-package <dep-name>`
++// to persist across `npm install`. To regenerate from the podspec, remove
++// this file (or just this marker) and re-run `npx react-native spm scaffold`.
++//
++// Package references are plain relative paths, computed when this file was
++// scaffolded. They stay correct because the file is re-scaffolded per app
++// and cache slot, and any node_modules relayout reinstalls this package
++// (dropping the file) anyway.
++
++import PackageDescription
++
++// Mixed Swift + Objective-C target (one SwiftPM mixed-language target). Objective-C
++// finds NitroModules-Swift.h in the directory Swift Build writes it to,
++// which belongs to the root build: the build passes it in
++// RN_SPM_SWIFT_HEADERS_DIR. Swift sees the module's Objective-C through
++// rn-spm-swift/umbrella.h.
++let rnSpmSwiftHeadersDir = Context.environment["RN_SPM_SWIFT_HEADERS_DIR"]
++    ?? (Context.packageDirectory + "/.build/out/Intermediates.noindex/GeneratedModuleMaps-iphoneos")
++let rnSpmBridgingHeader = Context.packageDirectory + "/rn-spm-swift/umbrella.h"
++
++let package = Package(
++    name: "NitroModules",
++    platforms: [.iOS("16.4")],
++    products: [
++        .library(name: "NitroModules", targets: ["NitroModules"]),
++    ],
++    dependencies: [
++        .package(name: "ReactNative", path: "../../../../xcframeworks"),
++        .package(name: "React-GeneratedCode", path: "../../../ios"),
++    ],
++    targets: [
++        .target(
++            name: "NitroModules",
++            dependencies: [.product(name: "ReactHeaders", package: "ReactNative"), .product(name: "ReactNativeHeaders", package: "ReactNative"), .product(name: "ReactNativeDependenciesHeaders", package: "ReactNative"), .product(name: "ReactAppHeaders", package: "React-GeneratedCode")],
++            path: ".",
++            sources: [
++                "apple/core/core/AnyMap.swift",
++                "apple/core/core/ArrayBuffer.swift",
++                "apple/core/core/ArrayBufferHolder.hpp",
++                "apple/core/core/HybridObject.swift",
++                "apple/core/core/Null.swift",
++                "apple/core/core/Promise.swift",
++                "apple/core/core/PromiseHolder.hpp",
++                "apple/core/core/RuntimeError.swift",
++                "apple/core/platform/NitroLogger.cpp",
++                "apple/core/platform/ThreadUtils.cpp",
++                "apple/core/threading/UIThreadDispatcher.cpp",
++                "apple/core/threading/UIThreadDispatcher.hpp",
++                "apple/core/utils/AnyMapUtils.hpp",
++                "apple/core/utils/Date+fromChrono.swift",
++                "apple/core/utils/DateToChronoDate.hpp",
++                "apple/core/utils/MemoryHelper.swift",
++                "apple/core/utils/Result.hpp",
++                "apple/core/utils/RuntimeError.hpp",
++                "apple/core/utils/SwiftClosure.hpp",
++                "apple/core/utils/SwiftClosure.swift",
++                "apple/turbomodule/NativeNitroModules+NewArch.mm",
++                "apple/turbomodule/NativeNitroModules+OldArch.mm",
++                "apple/turbomodule/NativeNitroModules.h",
++                "apple/views/HybridView.swift",
++                "apple/views/RecyclableView.swift",
++                "cpp/core/core/AnyMap.cpp",
++                "cpp/core/core/AnyMap.hpp",
++                "cpp/core/core/ArrayBuffer.cpp",
++                "cpp/core/core/ArrayBuffer.hpp",
++                "cpp/core/core/BoxedHybridObject.cpp",
++                "cpp/core/core/BoxedHybridObject.hpp",
++                "cpp/core/core/HybridFunction.hpp",
++                "cpp/core/core/HybridObject.cpp",
++                "cpp/core/core/HybridObject.hpp",
++                "cpp/core/core/Null.hpp",
++                "cpp/core/core/Promise.cpp",
++                "cpp/core/core/Promise.hpp",
++                "cpp/core/entrypoint/HybridNitroModulesProxy.cpp",
++                "cpp/core/entrypoint/HybridNitroModulesProxy.hpp",
++                "cpp/core/entrypoint/InstallNitro.cpp",
++                "cpp/core/entrypoint/InstallNitro.hpp",
++                "cpp/core/jsi/JSICache.cpp",
++                "cpp/core/jsi/JSICache.hpp",
++                "cpp/core/jsi/JSIConverter+AnyMap.hpp",
++                "cpp/core/jsi/JSIConverter+ArrayBuffer.hpp",
++                "cpp/core/jsi/JSIConverter+Date.hpp",
++                "cpp/core/jsi/JSIConverter+Exception.hpp",
++                "cpp/core/jsi/JSIConverter+Function.hpp",
++                "cpp/core/jsi/JSIConverter+HostObject.hpp",
++                "cpp/core/jsi/JSIConverter+NativeState.hpp",
++                "cpp/core/jsi/JSIConverter+Null.hpp",
++                "cpp/core/jsi/JSIConverter+Optional.hpp",
++                "cpp/core/jsi/JSIConverter+Promise.hpp",
++                "cpp/core/jsi/JSIConverter+Tuple.hpp",
++                "cpp/core/jsi/JSIConverter+UnorderedMap.hpp",
++                "cpp/core/jsi/JSIConverter+Variant.hpp",
++                "cpp/core/jsi/JSIConverter+Vector.hpp",
++                "cpp/core/jsi/JSIConverter.hpp",
++                "cpp/core/jsi/JSIHelpers.hpp",
++                "cpp/core/platform/NitroLogger.hpp",
++                "cpp/core/platform/ThreadUtils.hpp",
++                "cpp/core/prototype/HybridObjectPrototype.cpp",
++                "cpp/core/prototype/HybridObjectPrototype.hpp",
++                "cpp/core/prototype/Prototype.hpp",
++                "cpp/core/prototype/PrototypeChain.hpp",
++                "cpp/core/registry/HybridObjectRegistry.cpp",
++                "cpp/core/registry/HybridObjectRegistry.hpp",
++                "cpp/core/templates/CountTrailingOptionals.hpp",
++                "cpp/core/templates/FutureType.hpp",
++                "cpp/core/templates/InstanceMethod.hpp",
++                "cpp/core/templates/IsFunctionProp.hpp",
++                "cpp/core/templates/IsSharedPtrTo.hpp",
++                "cpp/core/templates/PromiseType.hpp",
++                "cpp/core/templates/TypeIndex.hpp",
++                "cpp/core/threading/Dispatcher.cpp",
++                "cpp/core/threading/Dispatcher.hpp",
++                "cpp/core/threading/ThreadPool.cpp",
++                "cpp/core/threading/ThreadPool.hpp",
++                "cpp/core/utils/AssertPromiseState.hpp",
++                "cpp/core/utils/BorrowingReference.hpp",
++                "cpp/core/utils/CommonGlobals.cpp",
++                "cpp/core/utils/CommonGlobals.hpp",
++                "cpp/core/utils/FastVectorCopy.hpp",
++                "cpp/core/utils/JSCallback.hpp",
++                "cpp/core/utils/NitroDefines.hpp",
++                "cpp/core/utils/NitroHash.hpp",
++                "cpp/core/utils/NitroTypeInfo.cpp",
++                "cpp/core/utils/NitroTypeInfo.hpp",
++                "cpp/core/utils/PropNameIDCache.cpp",
++                "cpp/core/utils/PropNameIDCache.hpp",
++                "cpp/core/utils/ReferenceState.hpp",
++                "cpp/core/utils/WeakReference+Borrowing.hpp",
++                "cpp/core/utils/WeakReference.hpp",
++                "cpp/threading/CallInvokerDispatcher.hpp",
++                "cpp/views/CachedProp.hpp",
++                "cpp/views/RawPropsCompat.cpp",
++                "cpp/views/RawPropsCompat.hpp",
++                "cpp/views/ReactNativeCore.hpp",
++                "cpp/views/ReactProp.hpp",
++                "cpp/views/ViewComponentDescriptor.hpp",
++                "cpp/views/ViewPropsHolderState.hpp",
++            ],
++            publicHeadersPath: "cpp",
++            cSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("apple/core/core"), .headerSearchPath("apple/core/threading"), .headerSearchPath("apple/core/utils"), .headerSearchPath("apple/turbomodule"), .headerSearchPath("cpp/core/core"), .headerSearchPath("cpp/core/entrypoint"), .headerSearchPath("cpp/core/jsi"), .headerSearchPath("cpp/core/platform"), .headerSearchPath("cpp/core/prototype"), .headerSearchPath("cpp/core/registry"), .headerSearchPath("cpp/core/templates"), .headerSearchPath("cpp/core/threading"), .headerSearchPath("cpp/core/utils"), .headerSearchPath("cpp/threading"), .headerSearchPath("cpp/views"), .headerSearchPath("."), .headerSearchPath("rn-spm-swift"), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .unsafeFlags(["-I", rnSpmSwiftHeadersDir])],
++            cxxSettings: [.define("RCT_NEW_ARCH_ENABLED", to: "1"), .headerSearchPath("apple/core/core"), .headerSearchPath("apple/core/threading"), .headerSearchPath("apple/core/utils"), .headerSearchPath("apple/turbomodule"), .headerSearchPath("cpp/core/core"), .headerSearchPath("cpp/core/entrypoint"), .headerSearchPath("cpp/core/jsi"), .headerSearchPath("cpp/core/platform"), .headerSearchPath("cpp/core/prototype"), .headerSearchPath("cpp/core/registry"), .headerSearchPath("cpp/core/templates"), .headerSearchPath("cpp/core/threading"), .headerSearchPath("cpp/core/utils"), .headerSearchPath("cpp/threading"), .headerSearchPath("cpp/views"), .headerSearchPath("."), .headerSearchPath("rn-spm-swift"), .unsafeFlags(["-include", "react-native-spm-prefix.h"]), .unsafeFlags(["-I", rnSpmSwiftHeadersDir]), .unsafeFlags(["-std=c++20"]), .define("DEBUG", .when(configuration: .debug)), .define("NDEBUG", .when(configuration: .release))],
++            swiftSettings: [.unsafeFlags(["-import-objc-header", rnSpmBridgingHeader])],
++            linkerSettings: [.linkedFramework("UIKit"), .linkedFramework("Foundation"), .linkedFramework("CoreGraphics")]
++        ),
++    ],
++    swiftLanguageModes: [.v5],
++    cxxLanguageStandard: .cxx20
++)
+diff --git a/node_modules/react-native-nitro-modules/react-native-spm-prefix.h b/node_modules/react-native-nitro-modules/react-native-spm-prefix.h
+new file mode 100644
+index 0000000..af5cea0
+--- /dev/null
++++ b/node_modules/react-native-nitro-modules/react-native-spm-prefix.h
+@@ -0,0 +1,10 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold — mirrors CocoaPods' default
++// prefix header so ObjC sources that rely on an implicit Foundation/UIKit
++// import compile under SPM (which has no prefix-header mechanism). Safe to
++// delete + regenerate via `npx react-native spm scaffold`.
++#ifdef __OBJC__
++#import <Foundation/Foundation.h>
++#if __has_include(<UIKit/UIKit.h>)
++#import <UIKit/UIKit.h>
++#endif
++#endif
+diff --git a/node_modules/react-native-nitro-modules/rn-spm-swift/NitroModules/NitroModules-Swift.h b/node_modules/react-native-nitro-modules/rn-spm-swift/NitroModules/NitroModules-Swift.h
+new file mode 100644
+index 0000000..ada7b8c
+--- /dev/null
++++ b/node_modules/react-native-nitro-modules/rn-spm-swift/NitroModules/NitroModules-Swift.h
+@@ -0,0 +1,2 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold (mixed Swift + Objective-C target).
++#import <NitroModules-Swift.h>
+diff --git a/node_modules/react-native-nitro-modules/rn-spm-swift/umbrella.h b/node_modules/react-native-nitro-modules/rn-spm-swift/umbrella.h
+new file mode 100644
+index 0000000..7339eeb
+--- /dev/null
++++ b/node_modules/react-native-nitro-modules/rn-spm-swift/umbrella.h
+@@ -0,0 +1,8 @@
++// AUTO-SCAFFOLDED by react-native spm scaffold (mixed Swift + Objective-C target).
++// Swift bridging header: what the CocoaPods umbrella gives Swift — Foundation,
++// UIKit and the module headers (minus the C++ ones Swift cannot import).
++#import <Foundation/Foundation.h>
++#if __has_include(<UIKit/UIKit.h>)
++#import <UIKit/UIKit.h>
++#endif
++#import "../apple/turbomodule/NativeNitroModules.h"
