@@ -35,3 +35,11 @@ function testPostInputs() {
   expect(photo?.attachment).toEqual({ kind: "photo", photos: ["coffee"] });
   expect(postInputs.document(draftWith({ documentId: "inconnu" }))).toBeNull();
 }
+
+it("accepte un PDF importé dans le brouillon", () => {
+  const imported = { id: "file:///cv.pdf", title: "CV", kind: "", pages: 0, size: 2048 };
+  expect(stepReady("document", 0, draftWith({ documentId: imported.id }))).toBe(false);
+  const draft = draftWith({ documentId: imported.id, documents: [imported] });
+  expect(stepReady("document", 0, draft)).toBe(true);
+  expect(postInputs.document(draft)).not.toBeNull();
+});
