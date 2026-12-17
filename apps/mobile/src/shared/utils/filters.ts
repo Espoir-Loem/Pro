@@ -1,4 +1,13 @@
-import type { CameraFilter, ColorMatrix, FilterId, FrameRect } from "../types/utils/filters";
+import { customFilterSpec } from "./customFilters";
+import type {
+  CameraFilter,
+  ColorMatrix,
+  FilterEntry,
+  FilterId,
+  FilterSpec,
+  FrameRect,
+} from "../types/utils/filters";
+import type { CustomFilter } from "../types/utils/customFilters";
 
 const identity: ColorMatrix = [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0];
 
@@ -122,6 +131,36 @@ export function videoFrameRect(width: number, height: number, rotation: number):
   const sideways = degrees === 90 || degrees === 270;
   const drawn = sideways ? { width: height, height: width } : { width, height };
   return { x: (width - drawn.width) / 2, y: (height - drawn.height) / 2, ...drawn, degrees };
+}
+
+/** Rendering form of a built-in filter. */
+export function filterSpec(id: FilterId): FilterSpec {
+  return { matrix: filterMatrix(id), css: filterCss(id) };
+}
+
+/** Every selectable filter of a rail: built-ins first, then the author's own presets. */
+export function filterEntries(customs: CustomFilter[]): FilterEntry[] {
+  return [...cameraFilters.map(builtinEntry), ...customs.map(customEntry)];
+}
+
+function builtinEntry(filter: CameraFilter): FilterEntry {
+  return {
+    key: filter.id,
+    label: filter.label,
+    spec: filterSpec(filter.id),
+    builtin: filter.id,
+    custom: null,
+  };
+}
+
+function customEntry(custom: CustomFilter): FilterEntry {
+  return {
+    key: custom.id,
+    label: custom.label,
+    spec: customFilterSpec(custom),
+    builtin: null,
+    custom,
+  };
 }
 
 /** File to play through the filter, null when the video plays as filmed or is bundled. */
