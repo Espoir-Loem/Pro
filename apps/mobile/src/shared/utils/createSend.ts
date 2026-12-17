@@ -1,6 +1,7 @@
 import { videoInputOf } from "./addFlow";
 import { postInputs } from "./addPostFlows";
 import { isFiltered } from "./filters";
+import { trimActive } from "./videoEdit";
 import type { PostInput, VideoInput } from "../types";
 import type { AddDraft } from "../types/utils/addFlow";
 import type { ComposerAttachment, CreateState } from "../types/utils/createFlow";
@@ -16,7 +17,8 @@ export function sendCreation(state: CreateState, source: CreateSource): boolean 
 /** Video payload carrying the filter and the sound chosen before publishing. */
 export function filmedVideo({ draft, filter, sound }: CreateState): VideoInput {
   const input = videoInputOf(draft);
-  const filtered = isFiltered(filter) ? { ...input, filter } : input;
+  const edited = trimActive(draft.videoTrim) ? { ...input, trim: draft.videoTrim } : input;
+  const filtered = isFiltered(filter) ? { ...edited, filter } : edited;
   return sound === null ? filtered : { ...filtered, sound };
 }
 
