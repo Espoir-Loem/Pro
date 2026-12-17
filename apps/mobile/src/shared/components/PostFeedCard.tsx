@@ -191,7 +191,7 @@ function SideAction({ action, onPress }: { action: FeedAction; onPress: () => vo
       accessibilityRole="button"
       accessibilityLabel={action.label}
       accessibilityState={{ selected: action.active }}
-      className="items-center justify-center gap-[3px]"
+      className="min-h-11 min-w-11 items-center justify-center gap-[3px]"
       onPress={onPress}
     >
       <AppIcon name={action.icon} size={34} tintColor="#FFFFFF" />
