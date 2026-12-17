@@ -190,6 +190,7 @@ export type TrimmedSkiaProps = {
 
 export type TrimHandleProps = {
   side: HandleSide;
+  initial: number;
   width: number;
   duration: number;
   start: SharedValue<number>;
