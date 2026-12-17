@@ -1,4 +1,4 @@
-import type { PhotoRef, PlaceholderKey, SharedDocument } from "../index";
+import type { PhotoRef, PlaceholderKey } from "../index";
 import type { DraftEditor } from "../hooks/useCreateFlow";
 
 export type AddFlowStepProps = { flow: DraftEditor };
@@ -15,10 +15,4 @@ export type PhotoTileProps = {
   badge: string;
   numbered: boolean;
   onPress: (key: PlaceholderKey) => void;
-};
-
-export type DocumentRowProps = {
-  document: SharedDocument;
-  active: boolean;
-  onPress: (id: string) => void;
 };
