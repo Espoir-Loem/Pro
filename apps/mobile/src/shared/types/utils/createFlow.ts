@@ -2,6 +2,7 @@ import type { AddDraft, AddStep, AddStepKey } from "./addFlow";
 import type { SymbolName } from "../components/AppIcon";
 import type { FeedSoundId } from "./feedSound";
 import type { FilterId } from "./filters";
+import type { CustomFilter } from "./customFilters";
 
 export type CaptureMode = "video" | "photo" | "text";
 
@@ -19,6 +20,8 @@ export type CreateState = {
   returnTo: CreateScreenKey;
   mode: CaptureMode;
   filter: FilterId;
+  customFilters: CustomFilter[];
+  customFilterId: string | null;
   sound: FeedSoundId | null;
   attachment: ComposerAttachment | null;
   draft: AddDraft;
@@ -26,6 +29,12 @@ export type CreateState = {
 };
 
 export type ModeChoice = { mode: CreateMode; title: string; locked: boolean };
+
+/** Media part of the create state, reset when the page reopens. */
+export type FilterMedia = Pick<
+  CreateState,
+  "filter" | "customFilters" | "customFilterId" | "sound" | "attachment"
+>;
 
 export type ToolChoice = {
   kind: ComposerAttachment;
