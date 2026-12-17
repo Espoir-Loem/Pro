@@ -1,5 +1,10 @@
 import { feedSounds, recordedSounds, videoSounds } from "../data/feedSounds";
-import type { FeedSound, ViewableToken } from "../types/utils/feedSound";
+import type { FeedSound, FeedSoundId, ViewableToken } from "../types/utils/feedSound";
+
+/** Name of the sound chosen for the next video, "Original" when none. */
+export function soundLabel(id: FeedSoundId | null): string {
+  return id === null ? "Original" : feedSounds[id].title;
+}
 
 /** Sound laid over a video, the one chosen at creation first, null when it plays its own audio. */
 export function soundOf(videoId: string): FeedSound | null {
