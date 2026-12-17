@@ -19,6 +19,7 @@ import type {
 } from "../utils/createFlow";
 import type { FeedSoundId } from "../utils/feedSound";
 import type { FilterId } from "../utils/filters";
+import type { CustomFilter } from "../utils/customFilters";
 
 export type CreateSource = {
   onClose: () => void;
@@ -48,6 +49,9 @@ export type CreateFlow = CreateState &
     busy: boolean;
     chooseMode: (mode: CreateMode) => void;
     chooseFilter: (filter: FilterId) => void;
+    pickCustomFilter: (id: string | null) => void;
+    saveCustomFilter: (preset: CustomFilter) => void;
+    deleteCustomFilter: (id: string) => void;
     openSounds: () => void;
     leaveSounds: () => void;
     pickSound: (sound: FeedSoundId | null) => void;
