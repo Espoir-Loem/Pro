@@ -221,6 +221,7 @@ function sideActionProps(action: FeedAction, onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: action.label,
     accessibilityState: { selected: action.active },
+    hitSlop: 10,
     className: "min-h-11 min-w-11 items-center justify-center gap-[3px]",
     onPress,
   };

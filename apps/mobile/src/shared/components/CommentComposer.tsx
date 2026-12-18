@@ -45,6 +45,7 @@ function cancelProps(onCancel: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: "Annuler la réponse",
     onPress: onCancel,
+    hitSlop: 10,
     className: "my-2 items-center justify-center",
   };
 }

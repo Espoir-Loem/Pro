@@ -30,6 +30,7 @@ function AttachChoiceButton({ choice, onPick }: AttachChoiceButtonProps) {
       accessibilityRole="button"
       accessibilityLabel={choice.label}
       onPress={() => onPick(choice.key)}
+      hitSlop={10}
       className="items-center gap-1.5"
     >
       <View

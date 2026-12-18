@@ -49,6 +49,7 @@ function descriptionPressProps(onOpenComments: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: "Ouvrir les commentaires",
     onPress: onOpenComments,
+    hitSlop: 10,
   };
 }
 

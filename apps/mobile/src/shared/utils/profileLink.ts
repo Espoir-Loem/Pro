@@ -3,6 +3,7 @@ export function creatorProfileProps(author: string, onPress: () => void) {
     accessibilityRole: "button" as const,
     accessibilityLabel: "Voir le profil de " + author,
     onPress,
+    hitSlop: 10,
     className: "rounded-full",
   };
 }

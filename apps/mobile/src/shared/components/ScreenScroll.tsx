@@ -14,5 +14,6 @@ function scrollProps(paddingTop: number, padded: boolean) {
     className: "flex-1 bg-canvas",
     contentContainerStyle: { paddingTop },
     contentContainerClassName: padded ? "px-4 pb-8" : "pb-8",
+    decelerationRate: "fast" as const,
   };
 }

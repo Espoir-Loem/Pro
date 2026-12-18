@@ -33,20 +33,20 @@ function RootStack() {
 const rootOptions = {
   headerShown: false,
   animation: "fade" as const,
-  animationDuration: 160,
+  animationDuration: 200,
   gestureEnabled: false,
 };
 
-const tabsOptions = { animation: "fade" as const, animationDuration: 120, gestureEnabled: false };
+const tabsOptions = { animation: "fade" as const, animationDuration: 150, gestureEnabled: false };
 const secondaryOptions = {
   animation: "slide_from_right" as const,
-  animationDuration: 180,
+  animationDuration: 220,
   gestureEnabled: true,
 };
 
 const createOptions = {
   presentation: "fullScreenModal" as const,
   animation: "slide_from_bottom" as const,
-  animationDuration: 220,
+  animationDuration: 250,
   gestureEnabled: false,
 };

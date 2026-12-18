@@ -4,8 +4,9 @@ const dismissDistanceRatio = 1 / 3;
 const dismissVelocity = 800;
 const keepVelocity = -500;
 
-/** iOS spring used to present and dismiss the sheet without overshoot, perceived over about 500 ms. */
-export const sheetSpring = { duration: 340, dampingRatio: 1 };
+/** Spring used to present and dismiss the sheet. Slightly underdamped for a lively,
+ * desktop-like feel without excessive overshoot, perceived over about 400 ms. */
+export const sheetSpring = { duration: 400, dampingRatio: 0.9 };
 
 /** Spring used when a drag hands off to physics, with a light settle. */
 export const sheetReleaseSpring = { duration: 300, dampingRatio: 0.85 };

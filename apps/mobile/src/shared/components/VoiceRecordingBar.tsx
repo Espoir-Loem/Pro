@@ -31,6 +31,7 @@ export function VoiceRecordingBar({ recorder, onSend }: VoiceRecordingBarProps) 
         accessibilityRole="button"
         accessibilityLabel="Envoyer la note vocale"
         onPress={send}
+        hitSlop={10}
         className="h-9 w-9 items-center justify-center rounded-full bg-accent"
       >
         <AppIcon name="arrow.up" size={18} tintColor={colors.surface} />
@@ -52,6 +53,7 @@ function BarButton({ label, icon, onPress }: BarButtonProps) {
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
+      hitSlop={10}
       className="h-9 w-9 items-center justify-center"
     >
       <AppIcon name={icon} size={22} tintColor={colors.muted} />
@@ -71,6 +73,7 @@ export function MicButton({ onPress, size = 36 }: MicButtonProps) {
       accessibilityRole="button"
       accessibilityLabel="Enregistrer une note vocale"
       onPress={onPress}
+      hitSlop={12}
       className="items-center justify-center rounded-full bg-accent"
       style={{ width: size, height: size }}
     >
