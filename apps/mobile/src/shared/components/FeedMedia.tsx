@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { videoSources } from "../data/videoSources";
@@ -24,16 +25,22 @@ export function FeedMedia({ video, active }: FeedMediaProps) {
   const sound = soundOf(video.id);
   const player = useVideoPlayer(uri === null ? (source ?? null) : null);
   const paused = useToggle(false);
+  const [seeking, setSeeking] = useState(false);
   const playing = active && !paused.value;
   useFeedPlayback(player, playing, sound !== null);
-  useFeedSound(sound, playing);
+  useFeedSound(sound, playing && !seeking);
   useTrimLoop(uri === null ? player : null, video.trim);
   return (
     <>
       <FeedPicture video={video} player={player} uri={uri} paused={!playing} />
       <View className="absolute top-0 right-0 bottom-0 left-0 bg-[rgba(0,0,0,0.12)]" />
       <FeedPlayButton playing={playing} onPress={paused.toggle} />
-      <VideoTimeline player={player} style={{ zIndex: 10 }} />
+      <VideoTimeline
+        player={player}
+        style={{ zIndex: 10 }}
+        onSeekStart={() => setSeeking(true)}
+        onSeekEnd={() => setSeeking(false)}
+      />
     </>
   );
 }

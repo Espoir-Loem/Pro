@@ -11,10 +11,20 @@ export type VideoPlayerLike = {
   pause: () => void;
 };
 
-export type Props = { player: VideoPlayerLike | null; style?: StyleProp<ViewStyle> };
+export type SeekCallbacks = {
+  /** Called when a real drag starts, so the covering sound can pause too. */
+  onSeekStart?: (() => void) | undefined;
+  /** Called when the drag settles or is cancelled. */
+  onSeekEnd?: (() => void) | undefined;
+};
+
+export type Props = SeekCallbacks & {
+  player: VideoPlayerLike | null;
+  style?: StyleProp<ViewStyle>;
+};
 
 /** Live state of the timeline: playback time, seek gesture and derived progress. */
-export type Timeline = {
+export type Timeline = SeekCallbacks & {
   player: VideoPlayerLike | null;
   duration: number;
   progress: number;
@@ -24,6 +34,7 @@ export type Timeline = {
   trackWidth: MutableRefObject<number>;
   lastSeek: MutableRefObject<number>;
   wasPlaying: MutableRefObject<boolean>;
+  engaged: MutableRefObject<boolean>;
   setIsSeeking: (value: boolean) => void;
   setDisplayTime: (value: number) => void;
 };

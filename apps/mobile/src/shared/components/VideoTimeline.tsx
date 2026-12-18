@@ -1,14 +1,20 @@
 import { useState, useRef, useEffect } from "react";
 import { Pressable, View } from "react-native";
-import type { GestureResponderEvent } from "react-native";
-import type { Props, Timeline, VideoPlayerLike } from "../types/components/VideoTimeline";
+import type { AccessibilityActionEvent, GestureResponderEvent } from "react-native";
+import type {
+  Props,
+  SeekCallbacks,
+  Timeline,
+  VideoPlayerLike,
+} from "../types/components/VideoTimeline";
 
 const seekThrottleMs = 50;
+const seekStepSeconds = 5;
 
 /** Progress bar with YouTube-like control: drag to scrub the video continuously,
  *  it pauses while you drag and resumes after. Thin bar glued to the bottom. */
-export function VideoTimeline({ player, style }: Props) {
-  const timeline = useTimeline(player);
+export function VideoTimeline({ player, style, onSeekStart, onSeekEnd }: Props) {
+  const timeline = useTimeline(player, { onSeekStart, onSeekEnd });
   return (
     <View className="absolute bottom-0 left-0 right-0" style={style}>
       <Pressable {...trackPressProps(timeline)} className="w-full pt-4">
@@ -18,19 +24,21 @@ export function VideoTimeline({ player, style }: Props) {
   );
 }
 
-function useTimeline(player: VideoPlayerLike | null): Timeline {
+function useTimeline(player: VideoPlayerLike | null, callbacks: SeekCallbacks): Timeline {
   const [displayTime, setDisplayTime] = useState(player?.currentTime ?? 0);
   const [isSeeking, setIsSeeking] = useState(false);
   const seekProgress = useRef(0);
   const trackWidth = useRef(0);
   const lastSeek = useRef(0);
   const wasPlaying = useRef(false);
+  const engaged = useRef(false);
   useTimeSync(player, isSeeking, setDisplayTime);
   const duration = player?.duration ?? 0;
   const shown = isSeeking ? seekProgress.current * duration : displayTime;
   const buffered = player?.bufferedPosition ?? 0;
   return {
-    player, duration, isSeeking, seekProgress, trackWidth, lastSeek, wasPlaying,
+    player, duration, isSeeking, seekProgress, trackWidth, lastSeek, wasPlaying, engaged,
+    ...callbacks,
     setIsSeeking, setDisplayTime,
     progress: ratio(shown, duration),
     buffered: ratio(buffered, duration),
@@ -57,8 +65,11 @@ function trackPressProps(timeline: Timeline) {
     accessibilityRole: "adjustable" as const,
     accessibilityLabel: "Timeline de la vidéo",
     accessibilityValue: { now: Math.round(timeline.progress * 100), min: 0, max: 100 },
+    accessibilityActions: [{ name: "increment" as const }, { name: "decrement" as const }],
+    onAccessibilityAction: (event: AccessibilityActionEvent) =>
+      stepSeek(timeline, event.nativeEvent.actionName),
     onStartShouldSetResponder: () => true,
-    onResponderGrant: () => grantSeek(timeline),
+    onResponderGrant: () => timeline.setIsSeeking(true),
     onResponderMove: (event: GestureResponderEvent) => moveSeek(timeline, event.nativeEvent.locationX),
     onResponderRelease: (event: GestureResponderEvent) =>
       releaseSeek(timeline, event.nativeEvent.locationX),
@@ -68,21 +79,24 @@ function trackPressProps(timeline: Timeline) {
   };
 }
 
-/** Grab the timeline: pause the video so the scrub stays stable. */
-function grantSeek(timeline: Timeline) {
-  timeline.setIsSeeking(true);
-  if (!timeline.player?.playing) return;
-  timeline.wasPlaying.current = true;
-  timeline.player.pause();
-}
-
-/** Follow the finger: the video seeks continuously, throttled to stay smooth. */
+/** Follow the finger: pause on the first real drag, then seek continuously, throttled. */
 function moveSeek(timeline: Timeline, x: number) {
+  engage(timeline);
   timeline.seekProgress.current = ratio(x, timeline.trackWidth.current);
   const now = Date.now();
   if (now - timeline.lastSeek.current < seekThrottleMs) return;
   timeline.lastSeek.current = now;
   scrubTo(timeline);
+}
+
+/** First drag movement: pause the video and its sound, remembering to resume them. */
+function engage(timeline: Timeline) {
+  if (timeline.engaged.current) return;
+  timeline.engaged.current = true;
+  timeline.onSeekStart?.();
+  if (!timeline.player?.playing) return;
+  timeline.wasPlaying.current = true;
+  timeline.player.pause();
 }
 
 function scrubTo(timeline: Timeline) {
@@ -100,6 +114,13 @@ function finishSeek(timeline: Timeline) {
   scrubTo(timeline);
   timeline.setIsSeeking(false);
   timeline.setDisplayTime(timeline.seekProgress.current * timeline.duration);
+  disengage(timeline);
+}
+
+function disengage(timeline: Timeline) {
+  if (!timeline.engaged.current) return;
+  timeline.engaged.current = false;
+  timeline.onSeekEnd?.();
 }
 
 function resumeIfWasPlaying(timeline: Timeline) {
@@ -112,6 +133,19 @@ function resumeIfWasPlaying(timeline: Timeline) {
 function cancelSeek(timeline: Timeline) {
   finishSeek(timeline);
   timeline.wasPlaying.current = false;
+}
+
+/** VoiceOver/TalkBack: jump a few seconds forward or backward. */
+function stepSeek(timeline: Timeline, action: string) {
+  const direction = action === "increment" ? 1 : -1;
+  const current = timeline.player?.currentTime ?? 0;
+  const time = clampTime(current + direction * seekStepSeconds, timeline.duration);
+  if (timeline.player) timeline.player.currentTime = time;
+  timeline.setDisplayTime(time);
+}
+
+function clampTime(value: number, duration: number): number {
+  return Math.min(duration, Math.max(0, value));
 }
 
 function Track({ timeline }: { timeline: Timeline }) {
@@ -132,15 +166,26 @@ function Track({ timeline }: { timeline: Timeline }) {
   );
 }
 
-/** Round handle following the position, enlarged while dragged. */
+/** Round handle following the position, enlarged while dragged, kept inside the edges. */
 function Thumb({ progress, seeking }: { progress: number; seeking: boolean }) {
   const scale = seeking ? 1.4 : 1;
   return (
     <View
       className="absolute h-3 w-3 rounded-full bg-white"
-      style={{ left: `${progress * 100}%`, top: -4.5, marginLeft: -6, transform: [{ scale }] }}
+      style={{
+        left: `${progress * 100}%`,
+        top: -4.5,
+        marginLeft: thumbOffset(progress),
+        transform: [{ scale }],
+      }}
     />
   );
+}
+
+function thumbOffset(progress: number): number {
+  if (progress <= 0) return 0;
+  if (progress >= 1) return -12;
+  return -6;
 }
 
 function ratio(value: number, total: number): number {
