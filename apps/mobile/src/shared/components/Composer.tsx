@@ -1,7 +1,9 @@
+import Animated from "react-native-reanimated";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { composerCounter, composerHasText } from "../utils/composer";
 import { colors } from "../utils/theme";
 import { useVoiceRecorder } from "../hooks/useVoiceRecorder";
+import { usePressFeedback } from "../hooks/usePressFeedback";
 import type {
   ComposerFrameProps,
   ComposerPillProps,
@@ -70,9 +72,16 @@ function inputProps(value: string, placeholder: string, onChange: (value: string
 }
 
 function SendButton({ disabled, onPress }: SendButtonProps) {
+  const { onPressIn, onPressOut, style } = usePressFeedback();
   return (
-    <Pressable {...sendProps(disabled, onPress)}>
-      <AppIcon name="arrow.up" size={18} tintColor={colors.surface} />
+    <Pressable
+      {...sendProps(disabled, onPress)}
+      onPressIn={disabled ? undefined : onPressIn}
+      onPressOut={disabled ? undefined : onPressOut}
+    >
+      <Animated.View style={[style, disabled ? { opacity: 0.4 } : {}]}>
+        <AppIcon name="arrow.up" size={18} tintColor={colors.surface} />
+      </Animated.View>
     </Pressable>
   );
 }
@@ -84,6 +93,7 @@ function sendProps(disabled: boolean, onPress: () => void) {
     accessibilityState: { disabled },
     disabled,
     onPress,
+    hitSlop: 10,
     className: `h-9 w-9 items-center justify-center rounded-full bg-accent ${disabled ? "opacity-40" : ""}`,
   };
 }

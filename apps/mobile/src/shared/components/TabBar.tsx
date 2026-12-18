@@ -1,6 +1,14 @@
+import { useEffect } from "react";
+import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  type SharedValue,
+} from "react-native-reanimated";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { usePressFeedback } from "../hooks/usePressFeedback";
 import { barStyle, tabButtonProps, tabIconColor } from "../utils/tabBar";
+import type { TabKey } from "../types";
 import type {
   Props,
   TabDefinition,
@@ -43,6 +51,13 @@ function TabBarShell({ active, onChange, bottomInset }: Props & { bottomInset: n
 
 function TabItems({ active, onChange }: Props) {
   const onFeed = active === "feed";
+  const activeKey = useSharedValue<TabKey>(active);
+
+  // Sync the shared value when the active prop changes (e.g. from deep links)
+  useEffect(() => {
+    activeKey.value = active;
+  }, [active]);
+
   return (
     <>
       {tabs.map((tab) => (
@@ -52,23 +67,41 @@ function TabItems({ active, onChange }: Props) {
           active={tab.key === active}
           onFeed={onFeed}
           onChange={onChange}
+          activeKey={activeKey}
         />
       ))}
     </>
   );
 }
 
-function TabItem({ tab, active, onFeed, onChange }: ItemProps) {
+function TabItem({ tab, active, onFeed, onChange, activeKey }: ItemProps & {
+  activeKey: SharedValue<TabKey>;
+}) {
+  const press = usePressFeedback();
+  const itemStyle = useTabItemStyle(activeKey, tab.key);
   return (
-    <Pressable {...tabButtonProps(tab, active, onChange)}>
-      <TabContent tab={tab} active={active} onFeed={onFeed} />
+    <Pressable {...tabButtonProps(tab, active, onChange)} {...pressHandlers(press)} hitSlop={10}>
+      <Animated.View style={[itemStyle, press.style]}>
+        <TabContent tab={tab} active={active} onFeed={onFeed} />
+      </Animated.View>
     </Pressable>
   );
 }
 
+function useTabItemStyle(activeKey: SharedValue<TabKey>, key: TabKey) {
+  return useAnimatedStyle(() => {
+    const isActive = activeKey.value === key;
+    return { transform: [{ scale: isActive ? 1 : 0.92 }], opacity: isActive ? 1 : 0.6 };
+  });
+}
+
+function pressHandlers(press: ReturnType<typeof usePressFeedback>) {
+  return { onPressIn: press.onPressIn, onPressOut: press.onPressOut };
+}
+
 function TabContent({ tab, active, onFeed }: TabContentProps) {
   return (
-    <>
+    <View className="items-center justify-center gap-1">
       {tab.action ? (
         <>
           <AddActionIcon active={active} />
@@ -80,14 +113,14 @@ function TabContent({ tab, active, onFeed }: TabContentProps) {
       {tab.showLabel === false ? null : (
         <TabLabel label={tab.label} active={active} onFeed={onFeed} />
       )}
-    </>
+    </View>
   );
 }
 
 function TabLabel({ label, active, onFeed }: { label: string; active: boolean; onFeed: boolean }) {
   return (
     <Text
-      className="mt-px text-[11px] font-semibold"
+      className="text-[11px] font-semibold text-center"
       style={{ color: tabIconColor(active, onFeed) }}
     >
       {label}

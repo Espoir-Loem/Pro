@@ -1,5 +1,7 @@
+import Animated from "react-native-reanimated";
 import { Pressable, Text, View } from "react-native";
 import type { EmptyStateAction, EmptyStateProps } from "../types/components/EmptyState";
+import { usePressFeedback } from "../hooks/usePressFeedback";
 
 const tones = {
   dark: { title: "text-white", detail: "text-white/70" },
@@ -19,13 +21,19 @@ export function EmptyState({ title, detail, tone = "light", action }: EmptyState
 }
 
 function EmptyAction({ label, onPress }: EmptyStateAction) {
+  const { onPressIn, onPressOut, style } = usePressFeedback();
   return (
     <Pressable
       accessibilityRole="button"
       onPress={onPress}
-      className="mt-2 min-h-11 items-center justify-center rounded-full bg-play px-5"
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      hitSlop={10}
+      className="mt-2 min-h-11 items-center justify-center rounded-full bg-play px-5 hover:opacity-90 active:scale-95"
     >
-      <Text className="text-base font-bold text-ink">{label}</Text>
+      <Animated.View style={style}>
+        <Text className="text-base font-bold text-ink">{label}</Text>
+      </Animated.View>
     </Pressable>
   );
 }
