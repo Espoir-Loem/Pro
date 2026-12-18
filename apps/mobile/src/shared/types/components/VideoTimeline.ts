@@ -6,6 +6,9 @@ export type VideoPlayerLike = {
   currentTime: number;
   duration: number;
   bufferedPosition: number;
+  playing: boolean;
+  play: () => void;
+  pause: () => void;
 };
 
 export type Props = { player: VideoPlayerLike | null; style?: StyleProp<ViewStyle> };
@@ -19,6 +22,8 @@ export type Timeline = {
   isSeeking: boolean;
   seekProgress: MutableRefObject<number>;
   trackWidth: MutableRefObject<number>;
+  lastSeek: MutableRefObject<number>;
+  wasPlaying: MutableRefObject<boolean>;
   setIsSeeking: (value: boolean) => void;
   setDisplayTime: (value: number) => void;
 };
