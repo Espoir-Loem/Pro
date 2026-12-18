@@ -15,6 +15,7 @@ import type {
 } from "../types/components/FeedMedia";
 import { AppIcon } from "./AppIcon";
 import { FilteredVideo } from "./FilteredVideo";
+import { VideoTimeline } from "./VideoTimeline";
 
 /** Video of a feed page with its sound, playing only while the page is on screen. */
 export function FeedMedia({ video, active }: FeedMediaProps) {
@@ -32,6 +33,7 @@ export function FeedMedia({ video, active }: FeedMediaProps) {
       <FeedPicture video={video} player={player} uri={uri} paused={!playing} />
       <View className="absolute top-0 right-0 bottom-0 left-0 bg-[rgba(0,0,0,0.12)]" />
       <FeedPlayButton playing={playing} onPress={paused.toggle} />
+      <VideoTimeline player={player} style={{ zIndex: 10 }} />
     </>
   );
 }
