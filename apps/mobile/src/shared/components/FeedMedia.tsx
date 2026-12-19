@@ -71,11 +71,7 @@ function FeedPlayButton({ playing, onPress }: FeedPlayButtonProps) {
       onPress={onPress}
       className="absolute top-0 right-0 bottom-0 left-0 items-center justify-center"
     >
-      {playing ? null : (
-        <View className="items-center justify-center rounded-full bg-black/40 p-4">
-          <AppIcon name="play.fill" size={56} tintColor="#FFFFFF" />
-        </View>
-      )}
+      {playing ? null : <AppIcon name="play.fill" size={56} tintColor="rgba(255, 255, 255, 0.4)" />}
     </Pressable>
   );
 }
