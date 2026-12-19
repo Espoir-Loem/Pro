@@ -2,14 +2,8 @@ import { Pressable, Text, View } from "react-native";
 import { useToggle } from "../hooks/useToggle";
 import { EmptyState } from "./EmptyState";
 import { formatFeedDate } from "../utils/feedDate";
-import {
-  deadlineChipClass,
-  offerGlow,
-  offerTags,
-  offerTint,
-  saveButtonClass,
-} from "../utils/jobCard";
-import { deadlineLabel, deadlineTone } from "../utils/jobDeadline";
+import { offerGlow, offerTags, offerTint, saveButtonClass } from "../utils/jobCard";
+import { deadlineLabel } from "../utils/jobDeadline";
 import { salaryLabel } from "../utils/jobSalary";
 import { colors } from "../utils/theme";
 import type { JobOffer, SalaryRange } from "../types";
@@ -82,8 +76,8 @@ function SalaryChip({ salary }: { salary: SalaryRange }) {
 }
 
 function DeadlineCard({ deadline }: { deadline: string }) {
-  const tone = deadlineTone(deadline, new Date());
-  if (!deadlineLabel(deadline, new Date())) return null;
+  const label = deadlineLabel(deadline, new Date());
+  if (!label) return null;
   return (
     <SquircleView
       radius={16}
@@ -91,15 +85,9 @@ function DeadlineCard({ deadline }: { deadline: string }) {
       stroke={colors.line}
       className="w-[90%] flex-row items-center gap-2 self-center px-4 py-2.5"
     >
-      <AppIcon
-        name="calendar"
-        size={14}
-        tintColor={tone === "urgent" ? colors.warm : colors.muted}
-      />
+      <AppIcon name="calendar" size={14} tintColor={colors.muted} />
       <Text className="flex-1 text-xs text-muted">Date d'échéance</Text>
-      <Text className={`text-xs ${deadlineChipClass(tone)}`}>
-        {deadlineLabel(deadline, new Date())}
-      </Text>
+      <Text className="text-xs font-bold text-muted">{label}</Text>
     </SquircleView>
   );
 }
