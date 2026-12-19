@@ -9,6 +9,7 @@ import { AppIcon } from "./AppIcon";
 import type {
   CreateStageProps,
   ReviewMediaProps,
+  RoundButtonProps,
 } from "../types/components/CreatePage";
 import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import type { FilterEditorControls } from "../types/hooks/useFilterEditor";
@@ -28,7 +29,6 @@ export function ReviewStage({ flow }: CreateStageProps) {
         <ReviewTop flow={flow} filmed={filmed} />
         <ReviewActions flow={flow} editor={editor} />
       </SafeStage>
-      {/* ReviewEditor removed : zero controller, no re-edition écran */}
     </View>
   );
 }
@@ -57,18 +57,13 @@ function ReviewActions({ flow, editor }: { flow: CreateFlow; editor: FilterEdito
 function ReviewMedia({ flow, spec }: Pick<ReviewMediaProps, "flow" | "spec">) {
   if (flow.draft.videoUri) {
     return (
-      <FilteredVideo
-        uri={flow.draft.videoUri}
-        filter={flow.filter}
-        spec={spec}
-        paused={false}
-      />
+      <FilteredVideo uri={flow.draft.videoUri} filter={flow.filter} spec={spec} paused={false} />
     );
   }
   return null;
 }
 
-function RoundButton({ label, icon, onPress }: { label: string; icon: string; onPress: () => void }) {
+function RoundButton({ label, icon, onPress }: RoundButtonProps) {
   return (
     <Pressable
       accessibilityRole="button"
