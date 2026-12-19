@@ -1,4 +1,7 @@
 {
-  "metroPort": 8081,
-  "xtoolPath": "/usr/local/bin/xtool"
+  "metroPort": 8001,
+  "xtoolPath": "/usr/local/bin/xtool",
+  "knownLimits": {
+    "allow": ["@react-native-async-storage/async-storage"]
+  }
 }
