@@ -1,10 +1,11 @@
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { placeholderImages } from "../data/placeholderImages";
 import { photoNextLabel, shutterLabel } from "../utils/capture";
 import { shutterCoreClass } from "../utils/createPage";
 import { customSwatch } from "../utils/customFilters";
 import { filterSwatch, isFiltered } from "../utils/filters";
 import { openGallery } from "../utils/mediaPicker";
+import { CachedImage } from "./CachedImage";
 import type {
   GalleryStackProps,
   ShutterRowProps,
@@ -82,7 +83,7 @@ function galleryThumbs(photos: string[]): (string | number)[] {
 
 function StackPhoto({ source, className }: StackPhotoProps) {
   return (
-    <Image
+    <CachedImage
       source={typeof source === "number" ? source : { uri: source }}
       className={`absolute rounded-lg border-2 border-play ${className}`}
       accessibilityIgnoresInvertColors
