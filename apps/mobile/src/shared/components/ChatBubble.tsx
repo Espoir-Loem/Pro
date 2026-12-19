@@ -1,5 +1,6 @@
-import { Image, Linking, Pressable, Text, View } from "react-native";
+import { Linking, Pressable, Text, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
+import { useCachedMedia } from "../hooks/useCachedMedia";
 import { enhanceVideoPlayer } from "../utils/enhanceVideoPlayer";
 import { formatFileSize, mediaBox } from "../utils/chatAttachment";
 import { bubbleTime } from "../utils/conversation";
@@ -11,6 +12,7 @@ import type {
   MediaBubbleProps,
 } from "../types/components/Conversation";
 import { AppIcon } from "./AppIcon";
+import { CachedImage } from "./CachedImage";
 import { RichText } from "./RichText";
 import { SquircleView } from "./SquircleView";
 import { VoiceNotePlayer } from "./VoiceNotePlayer";
@@ -55,8 +57,8 @@ function BubbleAttachment({ attachment, mine }: BubbleAttachmentProps) {
 function PhotoBubble({ attachment }: MediaBubbleProps) {
   const box = mediaBox(attachment.width, attachment.height);
   return (
-    <Image
-      source={{ uri: attachment.uri }}
+    <CachedImage
+      uri={attachment.uri}
       accessibilityLabel="Photo envoyée"
       style={{ ...box, borderRadius: 10 }}
       resizeMode="cover"
@@ -65,7 +67,8 @@ function PhotoBubble({ attachment }: MediaBubbleProps) {
 }
 
 function VideoBubble({ attachment }: MediaBubbleProps) {
-  const player = useVideoPlayer(attachment.uri, enhanceVideoPlayer);
+  const source = useCachedMedia(attachment.uri);
+  const player = useVideoPlayer(source, enhanceVideoPlayer);
   const box = mediaBox(attachment.width, attachment.height);
   return (
     <VideoView
