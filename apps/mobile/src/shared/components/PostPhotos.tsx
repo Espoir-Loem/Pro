@@ -1,4 +1,4 @@
-import { FlatList, Image, View } from "react-native";
+import { FlatList, View } from "react-native";
 import { useLayoutSize } from "../hooks/useLayoutSize";
 import { photoSource } from "../utils/capture";
 import { squircle } from "../utils/squircle";
@@ -32,11 +32,12 @@ export function PostPhotos({ photos, height }: PhotosProps) {
 }
 
 function PhotoPage({ photo, width, height }: { photo: PhotoRef; width: number; height: number }) {
-  const source = photoSource(photo);
-  if (typeof source === "number")
-    return <Image source={source} style={{ width, height }} accessibilityIgnoresInvertColors />;
   return (
-    <CachedImage uri={source.uri} style={{ width, height }} accessibilityIgnoresInvertColors />
+    <CachedImage
+      source={photoSource(photo)}
+      style={{ width, height }}
+      accessibilityIgnoresInvertColors
+    />
   );
 }
 
