@@ -34,22 +34,24 @@ import type {
   SideActionProps,
 } from "../types/components/VideoFeedCard";
 
-export function VideoFeedCard({ video, height, social, active }: Props) {
+export function VideoFeedCard({ video, height, social, active, warm }: Props) {
   const router = useRouter();
   const { accounts } = useApp();
   const openProfile = () => router.push(profilePath(video.author, accounts.accounts));
   const pan = useSwipeToProfile(openProfile);
   return (
     <View {...rootProps(video, height, pan)}>
-      <VideoFeedContent video={video} social={social} active={active} />
+      <VideoFeedContent video={video} social={social} active={active} warm={warm} />
     </View>
   );
 }
 
-function VideoFeedContent({ video, social, active }: VideoFeedContentProps) {
+function VideoFeedContent({ video, social, active, warm }: VideoFeedContentProps) {
   const [commentsOpen, setCommentsOpen] = useState(false);
   const actions = useFeedActionState();
-  return <VideoFeedBody {...{ video, social, active, commentsOpen, setCommentsOpen, actions }} />;
+  return (
+    <VideoFeedBody {...{ video, social, active, warm, commentsOpen, setCommentsOpen, actions }} />
+  );
 }
 
 function VideoFeedBody(props: VideoFeedBodyProps) {
@@ -64,7 +66,11 @@ function VideoFeedScene(props: SceneProps) {
   const count = commentCount(props.video.comments, props.social.commentsFor(props.video.id).length);
   return (
     <>
-      <FeedMedia video={props.video} active={props.active && !props.commentsOpen} />
+      <FeedMedia
+        video={props.video}
+        active={props.active && !props.commentsOpen}
+        warm={props.warm}
+      />
       <FeedScrim />
       <VideoFeedOverlay {...props} commentCount={count} />
       <CommentsSheet {...commentsProps(props)} />
