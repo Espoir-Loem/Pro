@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import Animated from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
 import { usePressFeedback } from "../hooks/usePressFeedback";
@@ -14,6 +14,7 @@ import type {
 import { colors } from "../utils/theme";
 import { placeholderImages } from "../data/placeholderImages";
 import { Avatar } from "./Avatar";
+import { CachedImage } from "./CachedImage";
 
 const tabs: ProfileTab[] = [
   { key: "portfolio", label: "Portfolio" },
@@ -30,7 +31,13 @@ function coverSource(cover: string) {
 }
 
 /** TikTok-style tabs filtering the profile content by category. */
-export function ProfileContentTabs({ account, videos, posts, jobs, works }: ProfileContentTabsProps) {
+export function ProfileContentTabs({
+  account,
+  videos,
+  posts,
+  jobs,
+  works,
+}: ProfileContentTabsProps) {
   const [active, setActive] = useState<ProfileTabKey>("portfolio");
   return (
     <View className="mt-6">
@@ -47,7 +54,13 @@ export function ProfileContentTabs({ account, videos, posts, jobs, works }: Prof
   );
 }
 
-function TabRow({ active, onChange }: { active: ProfileTabKey; onChange: (key: ProfileTabKey) => void }) {
+function TabRow({
+  active,
+  onChange,
+}: {
+  active: ProfileTabKey;
+  onChange: (key: ProfileTabKey) => void;
+}) {
   return (
     <View className="border-b border-line" accessibilityRole="tablist">
       <ScrollView
@@ -90,9 +103,7 @@ function TabButton({ tab, active, onPress }: ProfileTabButtonProps) {
 
 function TabLabel({ tab, active }: { tab: ProfileTab; active: boolean }) {
   return (
-    <Text className={`text-base font-bold ${active ? "text-ink" : "text-muted"}`}>
-      {tab.label}
-    </Text>
+    <Text className={`text-base font-bold ${active ? "text-ink" : "text-muted"}`}>{tab.label}</Text>
   );
 }
 
@@ -123,7 +134,7 @@ function WorkTile({ work }: { work: ProfileContentTabsProps["works"][number] }) 
       accessibilityLabel={`${work.title}, ${work.detail}`}
       className="aspect-[4/5] w-[48.5%] justify-end overflow-hidden rounded-[18px] p-3"
     >
-      <Image
+      <CachedImage
         source={coverSource(work.cover)}
         style={StyleSheet.absoluteFill}
         accessibilityIgnoresInvertColors
@@ -147,17 +158,22 @@ export function VideoGrid({ videos, author, mascot }: ProfileVideoGridProps) {
   );
 }
 
-function VideoTile({ video, author, mascot }: { video: Video; author: string; mascot: AnimalKind | null }) {
+function VideoTile({
+  video,
+  author,
+  mascot,
+}: {
+  video: Video;
+  author: string;
+  mascot: AnimalKind | null;
+}) {
   return (
     <View
       accessible
       accessibilityLabel={`${video.caption}, ${video.city}`}
       className="aspect-[4/5] w-[48.5%] justify-end overflow-hidden rounded-[18px] p-3"
     >
-      <View
-        className="absolute top-0 right-0 bottom-0 left-0"
-        style={{ backgroundColor: video.poster }}
-      />
+      <TilePoster color={video.poster} />
       <LinearGradient colors={tileShade} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <View className="absolute top-3 left-3 flex-row items-center gap-1">
         <Avatar seed={author} animal={mascot} size={26} />
@@ -168,6 +184,12 @@ function VideoTile({ video, author, mascot }: { video: Video; author: string; ma
       </Text>
       <Text className="text-sm text-play/80">{video.city}</Text>
     </View>
+  );
+}
+
+function TilePoster({ color }: { color: string }) {
+  return (
+    <View className="absolute top-0 right-0 bottom-0 left-0" style={{ backgroundColor: color }} />
   );
 }
 
