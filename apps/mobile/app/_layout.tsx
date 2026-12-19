@@ -1,11 +1,16 @@
 import "../global.css";
+import { useEffect } from "react";
 import { View } from "react-native";
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { AppStateProvider } from "../src/shared/components/AppStateProvider";
+import { startMediaCache } from "../src/shared/utils/mediaCacheClient";
 
 export default function RootLayout() {
+  useEffect(() => {
+    void startMediaCache().catch(() => undefined);
+  }, []);
   return (
     <GestureHandlerRootView className="flex-1">
       <SafeAreaProvider>
