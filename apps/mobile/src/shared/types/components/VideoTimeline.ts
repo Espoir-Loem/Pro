@@ -27,6 +27,7 @@ export type Props = SeekCallbacks & {
 export type Timeline = SeekCallbacks & {
   player: VideoPlayerLike | null;
   duration: number;
+  time: number;
   progress: number;
   buffered: number;
   isSeeking: boolean;
