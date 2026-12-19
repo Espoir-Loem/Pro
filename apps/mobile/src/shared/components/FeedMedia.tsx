@@ -71,7 +71,11 @@ function FeedPlayButton({ playing, onPress }: FeedPlayButtonProps) {
       onPress={onPress}
       className="absolute top-0 right-0 bottom-0 left-0 items-center justify-center"
     >
-      {playing ? null : <AppIcon name="play" size={56} tintColor="#FFFFFF" />}
+      {playing ? null : (
+        <View className="items-center justify-center rounded-full bg-black/40 p-4">
+          <AppIcon name="play.fill" size={56} tintColor="#FFFFFF" />
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -79,7 +83,7 @@ function FeedPlayButton({ playing, onPress }: FeedPlayButtonProps) {
 /** Sound of the video under its caption, as the TikTok ticker. */
 export function SoundLine({ video }: SoundLineProps) {
   return (
-    <View className="mt-2 flex-row items-center gap-1.5">
+    <View className="flex-row items-center gap-1.5">
       <AppIcon name="music.note" size={14} tintColor="#FFFFFF" />
       <Text className="flex-1 text-sm font-semibold text-white" numberOfLines={1}>
         {soundLine(soundOf(video.id), video.author)}
