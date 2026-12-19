@@ -1,0 +1,22 @@
+diff --git a/node_modules/@shopify/react-native-skia/src/external/reanimated/useVideo.ts b/node_modules/@shopify/react-native-skia/src/external/reanimated/useVideo.ts
+--- a/node_modules/@shopify/react-native-skia/src/external/reanimated/useVideo.ts
++++ b/node_modules/@shopify/react-native-skia/src/external/reanimated/useVideo.ts
+@@ -49,15 +49,12 @@
+   volume: 0,
+ };
+ 
+ const useOption = <T>(value: MaybeAnimated<T>) => {
+   "worklet";
+-  const defaultValue = Rea.useSharedValue(
+-    Rea.isSharedValue(value) ? value.value : value
+-  );
+-  return Rea.isSharedValue(value)
+-    ? (value as SharedValue<T>)
+-    : (defaultValue as SharedValue<T>);
++  const shared = Rea.isSharedValue(value);
++  const defaultValue = Rea.useSharedValue(shared ? null : value);
++  return shared ? (value as SharedValue<T>) : (defaultValue as SharedValue<T>);
+ };
+ 
+ const disposeVideo = (video: Video | null) => {
+   "worklet";
