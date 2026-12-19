@@ -2,6 +2,7 @@ import { Linking, Pressable, Text, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useCachedMedia } from "../hooks/useCachedMedia";
 import { enhanceVideoPlayer } from "../utils/enhanceVideoPlayer";
+import { mediaCache } from "../utils/mediaCacheClient";
 import { formatFileSize, mediaBox } from "../utils/chatAttachment";
 import { bubbleTime } from "../utils/conversation";
 import { colors } from "../utils/theme";
@@ -58,7 +59,7 @@ function PhotoBubble({ attachment }: MediaBubbleProps) {
   const box = mediaBox(attachment.width, attachment.height);
   return (
     <CachedImage
-      uri={attachment.uri}
+      source={{ uri: attachment.uri }}
       accessibilityLabel="Photo envoyée"
       style={{ ...box, borderRadius: 10 }}
       resizeMode="cover"
@@ -82,7 +83,7 @@ function VideoBubble({ attachment }: MediaBubbleProps) {
 
 function DocumentBubble({ attachment, mine }: DocumentBubbleProps) {
   const ink = mine ? colors.surface : colors.ink;
-  const open = () => void Linking.openURL(attachment.uri).catch(() => undefined);
+  const open = () => void openDocument(attachment.uri);
   return (
     <Pressable
       accessibilityRole="button"
@@ -102,4 +103,10 @@ function DocumentBubble({ attachment, mine }: DocumentBubbleProps) {
       </View>
     </Pressable>
   );
+}
+
+async function openDocument(uri: string): Promise<void> {
+  const source = await mediaCache.resolve(uri);
+  await Linking.openURL(source ?? uri).catch(() => undefined);
+  mediaCache.release(uri);
 }
