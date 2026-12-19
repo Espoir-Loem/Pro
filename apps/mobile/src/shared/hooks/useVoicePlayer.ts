@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
 import type { AudioPlayer } from "expo-audio";
+import { useCachedMedia } from "./useCachedMedia";
 import { enhanceAudioPlayer } from "../utils/audioEnhancement";
 import { playExclusive, releaseAudio } from "../utils/audioFocus";
 import { voiceView } from "../utils/voiceNote";
@@ -9,7 +10,8 @@ import type { VoicePlayer } from "../types/hooks/useVoice";
 
 /** Playback of one voice note with professional audio processing. */
 export function useVoicePlayer(note: VoiceNote): VoicePlayer {
-  const player = useAudioPlayer(note.uri);
+  const source = useCachedMedia(note.uri);
+  const player = useAudioPlayer(source);
   useEffect(() => enhanceAudioPlayer(player), [player]);
   useEffect(() => () => releaseAudio(player), [player]);
 
