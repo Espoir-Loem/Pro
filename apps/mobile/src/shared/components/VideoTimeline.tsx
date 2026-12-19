@@ -1,6 +1,14 @@
 import { useState, useRef, useEffect } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import type { AccessibilityActionEvent, GestureResponderEvent } from "react-native";
+import { formatClipTime } from "../utils/videoEdit";
+import {
+  bubbleLeft,
+  markerOffset,
+  timelineBubbleWidth,
+  timelineHeight,
+  timelineSeekHeight,
+} from "../utils/videoTimeline";
 import type {
   Props,
   SeekCallbacks,
@@ -11,8 +19,8 @@ import type {
 const seekThrottleMs = 50;
 const seekStepSeconds = 5;
 
-/** Progress bar with YouTube-like control: drag to scrub the video continuously,
- *  it pauses while you drag and resumes after. Thin bar glued to the bottom. */
+/** Progress bar with YouTube-like control: a thin presence line at rest, expanded while
+ *  held to show the played and buffered parts with the time, then drag to scrub. */
 export function VideoTimeline({ player, style, onSeekStart, onSeekEnd }: Props) {
   const timeline = useTimeline(player, { onSeekStart, onSeekEnd });
   return (
@@ -37,9 +45,18 @@ function useTimeline(player: VideoPlayerLike | null, callbacks: SeekCallbacks): 
   const shown = isSeeking ? seekProgress.current * duration : displayTime;
   const buffered = player?.bufferedPosition ?? 0;
   return {
-    player, duration, isSeeking, seekProgress, trackWidth, lastSeek, wasPlaying, engaged,
+    player,
+    duration,
+    isSeeking,
+    seekProgress,
+    trackWidth,
+    lastSeek,
+    wasPlaying,
+    engaged,
     ...callbacks,
-    setIsSeeking, setDisplayTime,
+    setIsSeeking,
+    setDisplayTime,
+    time: shown,
     progress: ratio(shown, duration),
     buffered: ratio(buffered, duration),
   };
@@ -70,7 +87,8 @@ function trackPressProps(timeline: Timeline) {
       stepSeek(timeline, event.nativeEvent.actionName),
     onStartShouldSetResponder: () => true,
     onResponderGrant: () => timeline.setIsSeeking(true),
-    onResponderMove: (event: GestureResponderEvent) => moveSeek(timeline, event.nativeEvent.locationX),
+    onResponderMove: (event: GestureResponderEvent) =>
+      moveSeek(timeline, event.nativeEvent.locationX),
     onResponderRelease: (event: GestureResponderEvent) =>
       releaseSeek(timeline, event.nativeEvent.locationX),
     onResponderTerminationRequest: () => false,
@@ -100,7 +118,8 @@ function engage(timeline: Timeline) {
 }
 
 function scrubTo(timeline: Timeline) {
-  if (timeline.player) timeline.player.currentTime = timeline.seekProgress.current * timeline.duration;
+  if (timeline.player)
+    timeline.player.currentTime = timeline.seekProgress.current * timeline.duration;
 }
 
 /** Drop the timeline: land on the exact position, then resume if it was playing. */
@@ -149,43 +168,65 @@ function clampTime(value: number, duration: number): number {
 }
 
 function Track({ timeline }: { timeline: Timeline }) {
+  const height = timelineHeight(timeline.isSeeking);
   return (
     <View
       onLayout={(event) => (timeline.trackWidth.current = event.nativeEvent.layout.width)}
-      className="relative h-[3px] w-full"
+      className="relative w-full"
+      style={{ height }}
     >
-      <View className="absolute top-0 right-0 bottom-0 left-0 overflow-hidden bg-white/30">
-        <View className="h-full bg-white/40" style={{ width: `${timeline.buffered * 100}%` }} />
-        <View
-          className="absolute top-0 bottom-0 left-0 bg-white"
-          style={{ width: `${timeline.progress * 100}%` }}
-        />
-      </View>
-      <Thumb progress={timeline.progress} seeking={timeline.isSeeking} />
+      <TrackFill timeline={timeline} />
+      {timeline.isSeeking ? <SeekMarker timeline={timeline} /> : null}
+      {timeline.isSeeking ? <TimeBubble timeline={timeline} /> : null}
     </View>
   );
 }
 
-/** Round handle following the position, enlarged while dragged, kept inside the edges. */
-function Thumb({ progress, seeking }: { progress: number; seeking: boolean }) {
-  const scale = seeking ? 1.4 : 1;
+function TrackFill({ timeline }: { timeline: Timeline }) {
+  return (
+    <View className="absolute top-0 right-0 bottom-0 left-0 overflow-hidden bg-white/20">
+      {timeline.isSeeking ? <BufferedFill progress={timeline.buffered} /> : null}
+      <View className="h-full bg-white/60" style={{ width: `${timeline.progress * 100}%` }} />
+    </View>
+  );
+}
+
+function BufferedFill({ progress }: { progress: number }) {
   return (
     <View
-      className="absolute h-3 w-3 rounded-full bg-white"
-      style={{
-        left: `${progress * 100}%`,
-        top: -4.5,
-        marginLeft: thumbOffset(progress),
-        transform: [{ scale }],
-      }}
+      className="absolute top-0 bottom-0 left-0 bg-white/30"
+      style={{ width: `${progress * 100}%` }}
     />
   );
 }
 
-function thumbOffset(progress: number): number {
-  if (progress <= 0) return 0;
-  if (progress >= 1) return -12;
-  return -6;
+/** Thin playhead, kept inside the track and never drawn as a circle. */
+function SeekMarker({ timeline }: { timeline: Timeline }) {
+  return (
+    <View
+      className="absolute top-0 bottom-0 w-0.5 bg-white"
+      style={{ left: `${timeline.progress * 100}%`, marginLeft: markerOffset(timeline.progress) }}
+    />
+  );
+}
+
+function TimeBubble({ timeline }: { timeline: Timeline }) {
+  return (
+    <View
+      pointerEvents="none"
+      className="absolute items-center"
+      style={{
+        left: bubbleLeft(timeline.progress, timeline.trackWidth.current),
+        marginLeft: -timelineBubbleWidth / 2,
+        bottom: timelineSeekHeight + 8,
+        width: timelineBubbleWidth,
+      }}
+    >
+      <Text className="rounded bg-black/70 px-1.5 py-0.5 text-xs font-semibold text-white">
+        {formatClipTime(timeline.time)} / {formatClipTime(timeline.duration)}
+      </Text>
+    </View>
+  );
 }
 
 function ratio(value: number, total: number): number {
