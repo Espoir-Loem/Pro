@@ -100,7 +100,7 @@ function commentsProps(props: SceneProps) {
 
 function Caption({ video, social, onOpenComments }: CaptionProps & { social: SocialState }) {
   return (
-    <View className="absolute bottom-3 left-4 right-17 gap-1">
+    <View className="absolute bottom-3 left-4 right-17 gap-0.5">
       <CaptionName video={video} social={social} />
       <CaptionDetails video={video} onOpenComments={onOpenComments} />
       <SoundLine video={video} />
