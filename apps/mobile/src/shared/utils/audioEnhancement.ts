@@ -2,7 +2,7 @@ import type { AudioPlayer } from "expo-audio";
 
 import { applyGate, encodeWavBlob, measureSamples, normalizeGainDb } from "./voiceProcessing";
 
-const TARGET_RMS_DB = -17;
+const TARGET_RMS_DB = -12;
 const CEILING_DBFS = -1.5;
 const SAMPLE_RATE = 44100;
 
