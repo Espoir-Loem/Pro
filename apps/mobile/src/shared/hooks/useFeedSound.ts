@@ -2,7 +2,7 @@ import { useEffect, useRef, useCallback } from "react";
 import type { MutableRefObject } from "react";
 import { setAudioModeAsync, useAudioPlayer } from "expo-audio";
 import type { AudioPlayer } from "expo-audio";
-import type { FeedSound } from "../types/utils/feedSound";
+import type { FeedSound, VolumeAtStep } from "../types/utils/feedSound";
 import {
   applyNormalizedGain,
   enhanceAudioPlayer,
@@ -18,22 +18,33 @@ const FADE_STEPS = 20;
 export function useFeedSound(sound: FeedSound | null, playing: boolean) {
   const player = useAudioPlayer(sound?.source);
   const fade = useFade(player);
-  useEffect(() => prepare(player, sound?.source), [player, sound?.source]);
+  usePrepare(player, sound?.source);
   useEffect(() => () => releaseAudio(player), [player]);
   useEffect(() => fade(sound !== null && playing), [fade, sound, playing]);
   return { player };
 }
 
-function prepare(player: AudioPlayer, source: number | undefined) {
+/** Warm the player for a source, ignoring the async gain once the source is gone. */
+function usePrepare(player: AudioPlayer, source: number | undefined) {
+  useEffect(() => {
+    const active = { current: true };
+    prepare(player, source, () => active.current);
+    return () => {
+      active.current = false;
+    };
+  }, [player, source]);
+}
+
+function prepare(player: AudioPlayer, source: number | undefined, isActive: () => boolean) {
   enhanceAudioPlayer(player);
   player.loop = true;
   void setAudioModeAsync({ playsInSilentMode: true });
-  if (source !== undefined) void warmGain(player, String(source));
+  if (source !== undefined) void warmGain(player, String(source), isActive);
 }
 
-async function warmGain(player: AudioPlayer, uri: string) {
+async function warmGain(player: AudioPlayer, uri: string, isActive: () => boolean) {
   await precomputeNormalizedGain(uri);
-  applyNormalizedGain(player, uri);
+  if (isActive()) applyNormalizedGain(player, uri);
 }
 
 /** Start or stop one player, crossfading from the previous one when switching. */
@@ -81,7 +92,7 @@ function settlePause(player: AudioPlayer, restore: number) {
   player.volume = restore;
 }
 
-function rampVolume(player: AudioPlayer, ms: number, valueAt: (step: number) => number, done?: () => void) {
+function rampVolume(player: AudioPlayer, ms: number, valueAt: VolumeAtStep, done?: () => void) {
   let step = 0;
   const tick = () => {
     step += 1;
