@@ -1,10 +1,11 @@
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { attachmentSummary } from "../utils/createChoices";
 import { attachmentEditor } from "../utils/createFlow";
 import { colors } from "../utils/theme";
 import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import type { AttachmentCardProps } from "../types/components/CreatePage";
 import { AppIcon } from "./AppIcon";
+import { CachedImage } from "./CachedImage";
 
 /** Element joined to the text: its summary, a way to edit it and a way to remove it. */
 export function ComposerAttachmentCard({ flow, kind }: AttachmentCardProps) {
@@ -20,7 +21,7 @@ function PhotoRow({ photos }: { photos: CreateFlow["draft"]["photos"] }) {
   return (
     <View className="flex-row gap-2">
       {photos.map((photo) => (
-        <Image
+        <CachedImage
           key={photo}
           source={{ uri: photo }}
           className="h-20 w-20 rounded-lg"
