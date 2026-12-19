@@ -1,12 +1,13 @@
 import Animated from "react-native-reanimated";
 import { LinearGradient } from "expo-linear-gradient";
-import { Image, Pressable, Share, StyleSheet, Text, View } from "react-native";
+import { Pressable, Share, StyleSheet, Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
 import { placeholderImages } from "../data/placeholderImages";
 import { colors, scrim } from "../utils/theme";
 import type { ProfileHeroProps } from "../types/components/Profile";
 import { AppIcon } from "./AppIcon";
 import { Avatar } from "./Avatar";
+import { CachedImage } from "./CachedImage";
 import { usePressFeedback } from "../hooks/usePressFeedback";
 
 /** Profile header: cover, avatar, name, trade, city, bio and the share action. */
@@ -14,7 +15,7 @@ export function ProfileHero({ account, portfolio, roleLabel }: ProfileHeroProps)
   return (
     <>
       <View className="h-52 overflow-hidden rounded-b-[2.5rem]" style={squircle}>
-        <Image
+        <CachedImage
           source={placeholderImages[portfolio.cover]}
           style={StyleSheet.absoluteFill}
           accessibilityIgnoresInvertColors
@@ -72,10 +73,18 @@ function HeadlineLine({ headline }: { headline: string }) {
   return <Text className="mt-2 max-w-90 text-center text-sm leading-5 text-muted">{headline}</Text>;
 }
 
-function ShareButton({ account, roleLabel }: { account: ProfileHeroProps["account"]; roleLabel: string }) {
+function ShareButton({
+  account,
+  roleLabel,
+}: {
+  account: ProfileHeroProps["account"];
+  roleLabel: string;
+}) {
   const { onPressIn, onPressOut, style } = usePressFeedback();
   const onPress = () =>
-    void Share.share({ message: `${account.name} · ${roleLabel} · ${account.trade}, ${account.city}` });
+    void Share.share({
+      message: `${account.name} · ${roleLabel} · ${account.trade}, ${account.city}`,
+    });
   return (
     <Pressable
       accessibilityRole="button"
