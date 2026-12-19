@@ -1,7 +1,8 @@
 import type { VideoPlayer } from "expo-video";
 import type { Video } from "../index";
+import type { FeedSound } from "../utils/feedSound";
 
-export type FeedMediaProps = { video: Video; active: boolean };
+export type FeedMediaProps = { video: Video; active: boolean; warm: boolean };
 
 export type FeedPictureProps = {
   video: Video;
@@ -9,6 +10,8 @@ export type FeedPictureProps = {
   uri: string | null;
   paused: boolean;
 };
+
+export type FeedSoundProps = { sound: FeedSound | null; playing: boolean };
 
 export type FeedPlayButtonProps = { playing: boolean; onPress: () => void };
 
