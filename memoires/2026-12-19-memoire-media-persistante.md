@@ -59,7 +59,7 @@ Portes ouvertes :
 
 - Aucune reprise de téléchargement partielle : un fichier interrompu est supprimé et retéléchargé.
 - Une seule limite globale, sans quota par type de contenu.
-- Les documents du chat ne sont pas encore ouverts depuis la copie locale.
+- L'ouverture d'un document du chat résout la copie locale avant l'ouverture externe ; le rendu interne des PDF reste un aperçu de pages, pas le document réel.
 - La mesure sur l'iPhone, cache froid et cache chaud, reste à faire avant de changer les 512 Mo ou la fenêtre de préchargement.
 
 ## Lien
