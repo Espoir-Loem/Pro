@@ -133,6 +133,19 @@ reports/
 
 Le dossier canonique du client mobile est `apps/mobile`. Chaque application garde ses tests locaux : dans le client mobile, ils vivent sous `apps/mobile/tests` en fichiers `*.test.ts` ou `*.test.tsx`. Dans le client mobile, aucune déclaration `type` ou `interface` nommée ne vit hors de `apps/mobile/src/shared/types` ; les types vont dans `apps/mobile/src/shared/types`, les hooks dans `apps/mobile/src/shared/hooks`, les composants dans `apps/mobile/src/shared/components`, les utilitaires dans `apps/mobile/src/shared/utils` et les données locales dans `apps/mobile/src/shared/data`. Les règles partagées et les contrats typés entre clients restent dans `packages/domain`. Les scripts déterministes restent dans `scripts/`.
 
+Tout passe par `pnpm`, jamais par `npm`, `npx` ou `yarn` : `pnpm install` pour installer, `pnpm <script>` pour lancer un script, `pnpm dlx` pour un outil ponctuel, depuis `apps/mobile` pour le client mobile.
+
+### Client mobile : démarrer et développer avec rn-xtool
+
+`rn-xtool` construit l'app iOS sur Linux via `xtool` (remplacement de Xcode). Il s'exécute depuis `apps/mobile` : `pnpm dlx react-native-xtool@alpha <commande>`.
+
+- **iPhone** : en USB, déverrouillé, Developer Mode activé, certificat du développeur approuvé, accès réseau local autorisé à la première ouverture. Wi-Fi optionnel via `setup --wifi`.
+- **Port Metro** : `metroPort` de `rn-xtool.config.json` (8001). Il est cuit dans l'app : le changer impose rebuild et réinstallation.
+- **Serveur de développement** : `start` lance Metro seul. Toute modification JS se recharge par Fast Refresh, **sans rebuild**.
+- **Rebuild natif uniquement quand le natif change** (dépendance native, configuration, patch, port, binaire) : `build` puis `install`, ou `run` qui enchaîne build, installation et Metro. Jamais de rebuild pour un changement JS seul.
+- **xtool ne lie pas encore les binaires précompilés** : une librairie native doit fournir son `Package.swift` ou rester en Objective-C pur (async-storage 2.x, pas 3.x).
+- **Cycle** : modifier, vérifier sur l'appareil ou par les tests, puis `pnpm check` à la racine du dépôt (format, lint, typecheck, tests, docs, KPI, style) avant commit.
+
 ## 10. Git, branches, commits et releases
 
 - Branches permanentes : `main`, `staging`, `develop`. Aucun push direct.
@@ -176,8 +189,8 @@ Le dossier canonique du client mobile est `apps/mobile`. Chaque application gard
 - Toute vérification déterministe devient un script puis une étape CI.
 - Le contrôle documentaire est porté par `scripts/check_docs.py`, testé par `scripts/test_check_docs.py` et rejoué par `.github/workflows/documentation.yml` sur chaque push et chaque pull request.
 - Le contrôle de style est porté par `scripts/check_code_style.py`, testé par `scripts/test_check_code_style.py` et rejoué par les mêmes étapes.
-- La configuration est épinglée dans `package.json`, `package-lock.json`, `tsconfig.json`, `vitest.config.ts`, `eslint.config.mjs`, `.prettierrc.json`, `pyproject.toml`, `rustfmt.toml`, `clippy.toml`, `rust-toolchain.toml` et `.pre-commit-config.yaml`.
-- Les commandes `npm run check` et `pre-commit run --all-files` rejouent l'ensemble des contrôles locaux avant toute pull request.
+- La configuration est épinglée dans `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `vitest.config.ts`, `eslint.config.mjs`, `.prettierrc.json`, `pyproject.toml`, `rustfmt.toml`, `clippy.toml`, `rust-toolchain.toml` et `.pre-commit-config.yaml`.
+- Les commandes `pnpm check` et `pre-commit run --all-files` rejouent l'ensemble des contrôles locaux avant toute pull request.
 - Un script est nommé clairement, documenté, idempotent et exécutable sans contexte humain.
 - Si un audit ou un modèle ne sait pas faire une vérification de façon fiable, écrire le script plutôt que de deviner.
 - Les tokens servent aux échecs, aux arbitrages et au jugement. Ils ne servent pas à refaire à la main ce qu'un script peut rejouer.
@@ -195,3 +208,16 @@ Arrêter l'action. Vérifier l'ordre de prévalence de la section 2. Si la deman
 - Écrire un avenant ou un rapport avec la date, le périmètre, les fichiers modifiés, les contrôles et la conclusion.
 - Avant de terminer, vérifier : typographie interdite, liens relatifs résolus, numérotation FS, US et D sans saut, blocs Mermaid fermés, listes de décisions retenues et ouvertes à jour.
 - `CLAUDE.md` reste un court renvoi vers ce fichier. Aucune règle n'est dupliquée ailleurs.
+
+## 16. Méthode de travail des agents : précis, économe, prouvable
+
+- Chaque tâche commence par une question vérifiable en une phrase : symptôme observé, résultat attendu mesurable. Une demande courte se tranche par le contexte du dépôt et les logs, pas par une question immédiate. On ne demande un arbitrage que pour un choix coûteux ou irréversible.
+- Lire les sources primaires avant de supposer : le code concerné, le code de la librairie dans `node_modules`, la documentation officielle. Une recherche ciblée prime sur la lecture large du dépôt.
+- Formuler au plus trois hypothèses, les classer par coût de preuve, tester la moins coûteuse d'abord par une mesure exécutable (test, log, commande, compteur). Nommer les hypothèses réfutées dans la réponse ou la note, ne pas les réexplorer.
+- Si la lecture ne tranche pas après deux passages, passer à la mesure : sonde réversible et nettoyée, test minimal, lecture des logs. Le doute qui persiste part dans `memoires/` avec ses options, il ne boucle pas en réflexion.
+- Corriger au point le plus étroit qui couvre toutes les causes du même type : un seul endroit, réutilisation de l'existant, aucune duplication (section 7). Un bug de librairie se corrige dans la librairie par le mécanisme du projet plutôt que par un contournement dans le code métier.
+- TDD quand les tests existants couvrent déjà la surface touchée : test qui échoue pour la bonne raison, correctif minimal, puis refactor. Une tranche à la fois, jamais de batterie de tests écrits d'avance sur des comportements imaginés.
+- Vérifier avant de déclarer terminé : test ciblé, suite concernée, typecheck, lint et format sur les fichiers touchés. Tout échec est classé : régression de la tâche ou échec préexistant prouvé par `git status` et l'historique.
+- Borner le périmètre : les fichiers hors tâche et le travail en cours du porteur ne sont ni modifiés ni commités. Un fichier égale un commit (section 10). Ce qui reste ouvert est nommé dans la réponse ou la note, pas empilé dans la même tâche.
+- Économiser les tokens : ne pas relire ce qui vient d'être prouvé, ne pas résumer ce que le diff montre, citer les chemins, les commandes et les chiffres mesurés. Les tokens servent au jugement, aux échecs et aux arbitrages (section 13).
+- Répondre court : résultat d'abord, preuve ensuite, réserve ouverte en une ligne. Aucun remplissage, aucune affirmation sans mesure ou source datée.
