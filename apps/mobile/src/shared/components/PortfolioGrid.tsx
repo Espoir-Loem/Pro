@@ -1,10 +1,11 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { squircle } from "../utils/squircle";
 import { placeholderImages } from "../data/placeholderImages";
 import { scrim } from "../utils/theme";
 import type { PortfolioGridProps } from "../types/components/Profile";
 import type { PortfolioWork } from "../types";
+import { CachedImage } from "./CachedImage";
 
 export function PortfolioGrid({ works }: PortfolioGridProps) {
   if (works.length === 0) return null;
@@ -27,7 +28,7 @@ function WorkTile({ work }: { work: PortfolioWork }) {
       style={squircle}
       accessibilityLabel={`${work.title}, ${work.detail}`}
     >
-      <Image
+      <CachedImage
         source={placeholderImages[work.cover]}
         style={StyleSheet.absoluteFill}
         accessibilityIgnoresInvertColors
