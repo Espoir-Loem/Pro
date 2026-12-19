@@ -7,11 +7,13 @@ import { useFeedSound } from "../hooks/useFeedSound";
 import { useToggle } from "../hooks/useToggle";
 import { useTrimLoop } from "../hooks/useVideoPlayback";
 import { filteredSource } from "../utils/filters";
+import { feedVideoSource } from "../utils/feedPlayback";
 import { soundLine, soundOf } from "../utils/feedSound";
 import type {
   FeedMediaProps,
   FeedPictureProps,
   FeedPlayButtonProps,
+  FeedSoundProps,
   SoundLineProps,
 } from "../types/components/FeedMedia";
 import { AppIcon } from "./AppIcon";
@@ -19,16 +21,20 @@ import { FilteredVideo } from "./FilteredVideo";
 import { VideoTimeline } from "./VideoTimeline";
 
 /** Video of a feed page with its sound, playing only while the page is on screen. */
-export function FeedMedia({ video, active }: FeedMediaProps) {
+export function FeedMedia({ video, active, warm }: FeedMediaProps) {
+  if (!warm) return <FeedPoster video={video} />;
+  return <WarmFeedMedia video={video} active={active} />;
+}
+
+function WarmFeedMedia({ video, active }: Omit<FeedMediaProps, "warm">) {
   const source = videoSources[video.id];
   const uri = filteredSource(source, video.filter);
   const sound = soundOf(video.id);
-  const player = useVideoPlayer(uri === null ? (source ?? null) : null);
+  const player = useVideoPlayer(feedVideoSource(uri === null ? source : null));
   const paused = useToggle(false);
   const [seeking, setSeeking] = useState(false);
   const playing = active && !paused.value;
   useFeedPlayback(player, playing, sound !== null);
-  useFeedSound(sound, playing && !seeking);
   useTrimLoop(uri === null ? player : null, video.trim);
   return (
     <>
@@ -41,8 +47,14 @@ export function FeedMedia({ video, active }: FeedMediaProps) {
         onSeekStart={() => setSeeking(true)}
         onSeekEnd={() => setSeeking(false)}
       />
+      <FeedSoundLayer sound={sound} playing={playing && !seeking} />
     </>
   );
+}
+
+function FeedSoundLayer({ sound, playing }: FeedSoundProps) {
+  useFeedSound(sound, playing);
+  return null;
 }
 
 function FeedPicture({ video, player, uri, paused }: FeedPictureProps) {
@@ -50,15 +62,17 @@ function FeedPicture({ video, player, uri, paused }: FeedPictureProps) {
     return (
       <FilteredVideo uri={uri} filter={video.filter ?? "none"} trim={video.trim} paused={paused} />
     );
-  if (videoSources[video.id] === undefined) {
-    return (
-      <View
-        className="absolute top-0 right-0 bottom-0 left-0"
-        style={{ backgroundColor: video.poster }}
-      />
-    );
-  }
+  if (videoSources[video.id] === undefined) return <FeedPoster video={video} />;
   return <VideoView player={player} style={fill} contentFit="cover" nativeControls={false} />;
+}
+
+function FeedPoster({ video }: Pick<FeedPictureProps, "video">) {
+  return (
+    <View
+      className="absolute top-0 right-0 bottom-0 left-0"
+      style={{ backgroundColor: video.poster }}
+    />
+  );
 }
 
 const fill = { position: "absolute" as const, top: 0, right: 0, bottom: 0, left: 0 };
