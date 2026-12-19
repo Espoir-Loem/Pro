@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { videoSources } from "../data/videoSources";
+import { useCachedMedia } from "../hooks/useCachedMedia";
 import { useFeedPlayback } from "../hooks/useFeedPlayback";
 import { useFeedSound } from "../hooks/useFeedSound";
 import { useToggle } from "../hooks/useToggle";
@@ -14,6 +15,7 @@ import type {
   FeedPictureProps,
   FeedPlayButtonProps,
   FeedSoundProps,
+  FeedTimelineProps,
   SoundLineProps,
 } from "../types/components/FeedMedia";
 import { AppIcon } from "./AppIcon";
@@ -30,7 +32,9 @@ function WarmFeedMedia({ video, active }: Omit<FeedMediaProps, "warm">) {
   const source = videoSources[video.id];
   const uri = filteredSource(source, video.filter);
   const sound = soundOf(video.id);
-  const player = useVideoPlayer(feedVideoSource(uri === null ? source : null));
+  const cachedSource = useCachedMedia(uri === null ? source : null);
+  const cachedUri = useCachedMedia(uri);
+  const player = useVideoPlayer(feedVideoSource(cachedSource));
   const paused = useToggle(false);
   const [seeking, setSeeking] = useState(false);
   const playing = active && !paused.value;
@@ -38,17 +42,28 @@ function WarmFeedMedia({ video, active }: Omit<FeedMediaProps, "warm">) {
   useTrimLoop(uri === null ? player : null, video.trim);
   return (
     <>
-      <FeedPicture video={video} player={player} uri={uri} paused={!playing} />
+      <FeedPicture
+        video={video}
+        player={player}
+        uri={typeof cachedUri === "string" ? cachedUri : null}
+        paused={!playing}
+      />
       <View className="absolute top-0 right-0 bottom-0 left-0 bg-[rgba(0,0,0,0.12)]" />
       <FeedPlayButton playing={playing} onPress={paused.toggle} />
-      <VideoTimeline
-        player={player}
-        style={{ zIndex: 10 }}
-        onSeekStart={() => setSeeking(true)}
-        onSeekEnd={() => setSeeking(false)}
-      />
+      <FeedTimeline player={player} setSeeking={setSeeking} />
       <FeedSoundLayer sound={sound} playing={playing && !seeking} />
     </>
+  );
+}
+
+function FeedTimeline({ player, setSeeking }: FeedTimelineProps) {
+  return (
+    <VideoTimeline
+      player={player}
+      style={{ zIndex: 10 }}
+      onSeekStart={() => setSeeking(true)}
+      onSeekEnd={() => setSeeking(false)}
+    />
   );
 }
 
@@ -62,7 +77,7 @@ function FeedPicture({ video, player, uri, paused }: FeedPictureProps) {
     return (
       <FilteredVideo uri={uri} filter={video.filter ?? "none"} trim={video.trim} paused={paused} />
     );
-  if (videoSources[video.id] === undefined) return <FeedPoster video={video} />;
+  if (video.filter || videoSources[video.id] === undefined) return <FeedPoster video={video} />;
   return <VideoView player={player} style={fill} contentFit="cover" nativeControls={false} />;
 }
 
