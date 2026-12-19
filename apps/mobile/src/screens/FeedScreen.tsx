@@ -8,9 +8,11 @@ import { VideoFeedCard } from "../shared/components/VideoFeedCard";
 import { useApp } from "../shared/hooks/useApp";
 import { useInfiniteFeed } from "../shared/hooks/useInfiniteFeed";
 import { authorOfPost, feedEntries, roleOfPost } from "../shared/utils/feedEntries";
+import { isWarm, warmWindow } from "../shared/utils/feedPlayback";
 import { organizationNames, scopeVideos } from "../shared/utils/feedScope";
 import { visibleKey } from "../shared/utils/feedSound";
 import type { ViewableToken } from "../shared/types/utils/feedSound";
+import type { FeedWarmWindow } from "../shared/types/utils/feedPlayback";
 import type { FeedEntry, FeedPagesProps, ScopedFeedProps } from "../shared/types/utils/feedEntries";
 import type { Account, FeedScope, TextPost } from "../shared/types";
 import type { SocialState } from "../shared/types/hooks/useSocial";
@@ -71,9 +73,11 @@ function FeedPages({ pageHeight, entries, accounts, onEndReached, social }: Feed
   ).current;
   const focused = useIsFocused();
   const active = focused ? activeKey : null;
+  const activeIndex = entries.findIndex((entry) => entryKey(entry) === activeKey);
+  const warm = warmWindow(activeIndex < 0 ? 0 : activeIndex, entries.length);
   return (
     <FlatList
-      {...listProps(pageHeight, entries, accounts, onEndReached, social, active)}
+      {...listProps(pageHeight, entries, accounts, onEndReached, social, active, warm)}
       onViewableItemsChanged={onViewable}
       viewabilityConfig={viewability}
       extraData={active}
@@ -91,11 +95,12 @@ function listProps(
   onEndReached: () => void,
   social: SocialState,
   active: string | null,
+  warm: FeedWarmWindow,
 ) {
   return {
     data: entries,
     keyExtractor: entryKey,
-    renderItem: renderEntry(pageHeight, accounts, social, active),
+    renderItem: renderEntry(pageHeight, accounts, social, active, warm),
     getItemLayout: (_data: Readonly<ArrayLike<FeedEntry>> | undefined, index: number) =>
       itemLayout(index, pageHeight),
     ...pagingProps,
@@ -124,17 +129,20 @@ function renderEntry(
   accounts: Account[],
   social: SocialState,
   active: string | null,
+  warm: FeedWarmWindow,
 ) {
   return (info: ListRenderItemInfo<FeedEntry>) =>
-    renderPage(info.item, pageHeight, accounts, social, active);
+    renderPage(info.item, info.index, pageHeight, accounts, social, active, warm);
 }
 
 function renderPage(
   entry: FeedEntry,
+  index: number,
   height: number,
   accounts: Account[],
   social: SocialState,
   active: string | null,
+  warm: FeedWarmWindow,
 ) {
   if (entry.kind === "post") return renderPost(entry.post, height, accounts, social, active);
   return (
@@ -143,6 +151,7 @@ function renderPage(
       height={height}
       social={social}
       active={entry.video.id === active}
+      warm={isWarm(index, warm)}
     />
   );
 }
