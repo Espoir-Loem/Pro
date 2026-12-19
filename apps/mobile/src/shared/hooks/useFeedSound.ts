@@ -10,6 +10,7 @@ import {
 } from "../utils/audioEnhancement";
 import { playExclusive, releaseAudio } from "../utils/audioFocus";
 import { ensurePlaybackAudioMode } from "../utils/audioSession";
+import { useCachedMedia } from "./useCachedMedia";
 
 const CROSSFADE_MS = 200;
 const FADE_STEPS = 20;
@@ -19,16 +20,17 @@ const ramps = new WeakMap<AudioPlayer, ReturnType<typeof setInterval>>();
 /** The sound of the video on screen, looped and heard even with the silent switch on.
  *  Switching videos crossfades the old sound out and the new one in. */
 export function useFeedSound(sound: FeedSound | null, playing: boolean) {
-  const player = useAudioPlayer(sound?.source, audioOptions);
+  const source = useCachedMedia(sound?.source) ?? undefined;
+  const player = useAudioPlayer(source, audioOptions);
   const fade = useFade(player);
-  usePrepare(player, sound?.source);
+  usePrepare(player, source);
   useEffect(() => () => stopSoundResources(player), [player]);
   useEffect(() => fade(sound !== null && playing), [fade, sound, playing]);
   return { player };
 }
 
 /** Warm the player for a source, ignoring the async gain once the source is gone. */
-function usePrepare(player: AudioPlayer, source: number | undefined) {
+function usePrepare(player: AudioPlayer, source: number | string | undefined) {
   useEffect(() => {
     const active = { current: true };
     prepare(player, source, () => active.current);
@@ -38,7 +40,11 @@ function usePrepare(player: AudioPlayer, source: number | undefined) {
   }, [player, source]);
 }
 
-function prepare(player: AudioPlayer, source: number | undefined, isActive: () => boolean) {
+function prepare(
+  player: AudioPlayer,
+  source: number | string | undefined,
+  isActive: () => boolean,
+) {
   enhanceAudioPlayer(player);
   player.loop = true;
   void ensurePlaybackAudioMode();
