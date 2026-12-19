@@ -24,6 +24,7 @@ export function FeedDescription({ value, onOpenComments }: Props) {
 }
 
 function FeedDescriptionContent(props: ContentProps) {
+  if (props.value.trim().length === 0) return null;
   return (
     <View>
       <DescriptionTextSection {...props} />
@@ -55,7 +56,7 @@ function descriptionPressProps(onOpenComments: () => void) {
 
 function descriptionTextProps(expanded: boolean, setTruncated: (value: boolean) => void) {
   return {
-    className: "mt-2 text-base text-white",
+    className: "text-base text-white",
     numberOfLines: expanded ? undefined : collapsedDescriptionLines,
     onTextLayout: descriptionLayout(expanded, setTruncated),
   };
