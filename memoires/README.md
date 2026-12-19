@@ -35,4 +35,5 @@ Toute note contient, dans cet ordre :
 - [2026-11-25-outillage-depot.md](./2026-11-25-outillage-depot.md), versions vérifiées de l'outillage du dépôt.
 - [2026-11-26-outils-securite.md](./2026-11-26-outils-securite.md), versions vérifiées des contrôles SCA, SAST, secrets, licences, SBOM et VEX.
 - [2026-11-26-sources-hypotheses-cycle1.md](./2026-11-26-sources-hypotheses-cycle1.md), sources datées derrière H1 à H8 et règle de passage au niveau Élevée.
+- [2026-12-19-son-unique-feed-warning-reanimated.md](./2026-12-19-son-unique-feed-warning-reanimated.md), son unique dans le feed par le set exclusif partagé, warning Reanimated au rendu causé par Skia et patché.
 - [modele-de-note.md](./modele-de-note.md), modèle à recopier pour une nouvelle note.
