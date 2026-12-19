@@ -1,4 +1,4 @@
-import { Image, ScrollView, Text, TextInput, View } from "react-native";
+import { ScrollView, Text, TextInput, View } from "react-native";
 import { addCounter, publisherLine } from "../utils/addFlow";
 import { captionPlaceholder } from "../utils/addPickers";
 import { postReady } from "../utils/createFlow";
@@ -7,6 +7,7 @@ import { colors } from "../utils/theme";
 import type { CreateStageProps } from "../types/components/CreatePage";
 import type { CreateFlow } from "../types/hooks/useCreateFlow";
 import { FilteredVideo } from "./FilteredVideo";
+import { CachedImage } from "./CachedImage";
 import { PublishButton } from "./PublishButton";
 import { SafeStage } from "./SafeStage";
 import { KeyboardSpacer } from "./KeyboardSpacer";
@@ -62,7 +63,11 @@ function PostThumb({ flow }: { flow: CreateFlow }) {
       {flow.draft.videoUri ? (
         <FilteredVideo uri={flow.draft.videoUri} filter={flow.filter} paused />
       ) : first ? (
-        <Image source={{ uri: first }} className="h-full w-full" accessibilityIgnoresInvertColors />
+        <CachedImage
+          source={{ uri: first }}
+          className="h-full w-full"
+          accessibilityIgnoresInvertColors
+        />
       ) : null}
     </View>
   );
