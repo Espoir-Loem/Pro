@@ -1,6 +1,6 @@
 import { useEffect, useRef, useCallback } from "react";
 import type { MutableRefObject } from "react";
-import { setAudioModeAsync, useAudioPlayer } from "expo-audio";
+import { useAudioPlayer } from "expo-audio";
 import type { AudioPlayer } from "expo-audio";
 import type { FeedSound, VolumeAtStep } from "../types/utils/feedSound";
 import {
@@ -9,17 +9,20 @@ import {
   precomputeNormalizedGain,
 } from "../utils/audioEnhancement";
 import { playExclusive, releaseAudio } from "../utils/audioFocus";
+import { ensurePlaybackAudioMode } from "../utils/audioSession";
 
 const CROSSFADE_MS = 200;
 const FADE_STEPS = 20;
+const audioOptions = { preferredForwardBufferDuration: 4 };
+const ramps = new WeakMap<AudioPlayer, ReturnType<typeof setInterval>>();
 
 /** The sound of the video on screen, looped and heard even with the silent switch on.
  *  Switching videos crossfades the old sound out and the new one in. */
 export function useFeedSound(sound: FeedSound | null, playing: boolean) {
-  const player = useAudioPlayer(sound?.source);
+  const player = useAudioPlayer(sound?.source, audioOptions);
   const fade = useFade(player);
   usePrepare(player, sound?.source);
-  useEffect(() => () => releaseAudio(player), [player]);
+  useEffect(() => () => stopSoundResources(player), [player]);
   useEffect(() => fade(sound !== null && playing), [fade, sound, playing]);
   return { player };
 }
@@ -38,7 +41,7 @@ function usePrepare(player: AudioPlayer, source: number | undefined) {
 function prepare(player: AudioPlayer, source: number | undefined, isActive: () => boolean) {
   enhanceAudioPlayer(player);
   player.loop = true;
-  void setAudioModeAsync({ playsInSilentMode: true });
+  void ensurePlaybackAudioMode();
   if (source !== undefined) void warmGain(player, String(source), isActive);
 }
 
@@ -70,6 +73,12 @@ function stopSound(player: AudioPlayer, previous: MutableRefObject<AudioPlayer |
   releaseAudio(player);
 }
 
+/** Stops a leaving sound: no fade keeps writing to a released player. */
+function stopSoundResources(player: AudioPlayer) {
+  clearRamp(player);
+  releaseAudio(player);
+}
+
 function fadeIn(player: AudioPlayer, ms: number): void {
   const target = player.volume;
   void player.play();
@@ -93,18 +102,29 @@ function settlePause(player: AudioPlayer, restore: number) {
 }
 
 function rampVolume(player: AudioPlayer, ms: number, valueAt: VolumeAtStep, done?: () => void) {
-  let step = 0;
-  const tick = () => {
-    step += 1;
-    player.volume = clamp(valueAt(step));
-    if (step >= FADE_STEPS) finishRamp(interval, done);
-  };
-  const interval = setInterval(tick, ms / FADE_STEPS);
+  clearRamp(player);
+  const interval = setInterval(rampTick(player, valueAt, done), ms / FADE_STEPS);
+  ramps.set(player, interval);
 }
 
-function finishRamp(interval: ReturnType<typeof setInterval>, done?: () => void) {
-  clearInterval(interval);
+function rampTick(player: AudioPlayer, valueAt: VolumeAtStep, done?: () => void) {
+  let step = 0;
+  return () => {
+    step += 1;
+    player.volume = clamp(valueAt(step));
+    if (step >= FADE_STEPS) finishRamp(player, done);
+  };
+}
+
+function finishRamp(player: AudioPlayer, done?: () => void) {
+  clearRamp(player);
   done?.();
+}
+
+function clearRamp(player: AudioPlayer) {
+  const interval = ramps.get(player);
+  if (interval !== undefined) clearInterval(interval);
+  ramps.delete(player);
 }
 
 function clamp(value: number): number {
