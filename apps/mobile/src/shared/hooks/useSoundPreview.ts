@@ -4,8 +4,7 @@ import { feedSounds } from "../data/feedSounds";
 import { playExclusive, releaseAudio } from "../utils/audioFocus";
 import type { FeedSoundId } from "../types/utils/feedSound";
 import { AppState, AppStateStatus } from "react-native";
-
-type AppStateValue = "active" | "background" | "inactive" | "extension" | "unknown";
+import type { AppStateValue } from "../types/AppStateValue";
 
 /** Plays the chosen sound over the preview, at the given level, looping, and stops with the page. */
 export function useSoundPreview(sound: FeedSoundId | null, volume = 1): void {
