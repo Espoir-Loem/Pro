@@ -13,6 +13,11 @@ export type FeedPictureProps = {
 
 export type FeedSoundProps = { sound: FeedSound | null; playing: boolean };
 
+export type FeedTimelineProps = {
+  player: VideoPlayer;
+  setSeeking: (value: boolean) => void;
+};
+
 export type FeedPlayButtonProps = { playing: boolean; onPress: () => void };
 
 export type SoundLineProps = { video: Video };
