@@ -1,9 +1,10 @@
-import { Image, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { placeholderImages } from "../data/placeholderImages";
 import { photoBadge, photoChoices, photoLabel } from "../utils/addPickers";
 import { squircle } from "../utils/squircle";
 import type { PhotoPickerProps, PhotoTileProps } from "../types/components/AddPostSteps";
 import { FieldLabel } from "./FieldLabel";
+import { CachedImage } from "./CachedImage";
 
 /** Grid of sample photos; selected ones are outlined and, when numbered, show their order. */
 export function PhotoPicker({ label, selected, onPress, numbered }: PhotoPickerProps) {
@@ -35,7 +36,7 @@ function PhotoTile({ photo, badge, numbered, onPress }: PhotoTileProps) {
       className={`aspect-square w-[31.5%] overflow-hidden rounded-[14px] border-2 ${badge ? "border-accent" : "border-transparent"}`}
       style={squircle}
     >
-      <Image
+      <CachedImage
         source={placeholderImages[photo]}
         className="h-full w-full"
         accessibilityIgnoresInvertColors
