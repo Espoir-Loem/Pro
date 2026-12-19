@@ -3,6 +3,7 @@ import { StyleSheet } from "react-native";
 import { useVideoPlayer, VideoView } from "expo-video";
 import type { VideoPlayer } from "expo-video";
 import { useDurationReport, useTrimLoop } from "../hooks/useVideoPlayback";
+import { useCachedMedia } from "../hooks/useCachedMedia";
 import { filterCss } from "../utils/filters";
 import type { FilteredVideoProps } from "../types/components/CreatePage";
 
@@ -16,7 +17,8 @@ export function FilteredVideo({
   volume,
   onDuration,
 }: FilteredVideoProps) {
-  const player = useVideoPlayer(uri, setupPlayer);
+  const source = useCachedMedia(uri);
+  const player = useVideoPlayer(source, setupPlayer);
   usePlayerState(player, paused, volume);
   useTrimLoop(player, trim);
   useDurationReport(player, onDuration);
